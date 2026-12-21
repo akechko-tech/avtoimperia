@@ -91,7 +91,8 @@ require('./harness.js')(`{
     CK(s.log.some(x=>/перешли узлы прежней/.test(x.text))&&u.e===3,'запись в журнале; прежняя машина при своих узлах');}
 
   /* ---------- 2. старые сохранения: lv → уровни узлов без потерь ---------- */
-  {let s=migrate(__S.read('lamborghini-1968-05'));G=s;const F=formulaAt(s.y);s.formula[F.id]={y:1967,m:0,lv:3};const d=formulaDonor(s),st=carStats(d,3,s.y),car=formulaCar(s);
+  {let s=migrate(__S.read('lamborghini-1968-05'));G=s;const F=formulaAt(s.y);s.formula[F.id]={y:1967,m:0,lv:3};const d=formulaDonor(s),C82=Object.assign({},CEIL82);Object.assign(CEIL82,{eff:9,hp:9,grip:9,brk:9});/* 0.82: потолки узлов (ceil82.js) — отдельно, здесь — перевод сохранения */
+    const st=carStats(d,3,s.y),car=formulaCar(s);Object.assign(CEIL82,C82);
     // числа — из прежнего кода (до узлов) на том же сохранении с lv=3
     CK(st.hp<=410*1.02&&st.hp>=410*0.9&&st.kg===789&&near(st.cd,0.53715312,1e-9),/* 0.82 (82.6): потолок мощности — лучшие моторы года (1968 — 410 л. с.), доводка его не поднимает: было 447 */'Ламборгини-1968, lv=3: уровни те же, мощность — в пределах лучших моторов года ('+Math.round(st.hp)+' л. с., '+st.kg+' кг, '+Math.round(st.vmax*3.6)+' км/ч)');
     CK(car.u&&car.u.e===3&&car.u.b===3&&car.u.g===0&&car.u.w===0&&car.lv===undefined&&car.lv0===3,'ступени переведены: мотор 3, кузов 3');

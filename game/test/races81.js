@@ -29,7 +29,7 @@ setupRender=()=>{};setupRaceUI=()=>{};auRaceStart=()=>{};auSfx=()=>{};openRaceRe
 // 81.46 п. 2–3: две открытые записи — одной строкой; «Гонки сезона» — ближайшая своя
 {newGame('renault','fr','T','normal');const s=G;s.y=1925;s.m=5;s.cash=1e7;s.models.forEach(m=>m.status='prod');
   const R=raceOpenMine81(s);const A=adviceList(s),t=A.find(x=>x.icon==='🏁'&&/^Открыта запись/.test(x.text));
-  ok(R.length>=2&&t&&/^Открыта запись: /.test(t.text)&&tipOpp(t),'открытые записи ('+R.length+'): '+(t?t.text.slice(0,90):'—'));
+  ok(R.length>=1&&t&&/^Открыта запись/.test(t.text)&&tipOpp(t)/* 0.82: запись на старт — только в месяц гонки */,'открытые записи ('+R.length+'): '+(t?t.text.slice(0,90):'—'));
   const nx=raceNextMine81(s);const line=raceAutoLine(s);ok(nx&&/ближайшая ваша/.test(line),'«Гонки сезона»: '+(nx?nx.name:'нет своих гонок'));}
 // 81.38 п. 6: у завода КНР на рынке пилотов — свои заводские испытатели (имена вымышленные), растут с гонками; у других стран их нет
 {newGame('rao','cn','T','normal');const s=G;s.y=1960;const L=availDrivers(s).filter(d=>d.cn81&&!d.real81);ok(L.length>=2&&L.every(d=>/вымышлен/.test(d.note)),'КНР 1960: испытатели на рынке пилотов — '+L.map(d=>d.n).join(', '));

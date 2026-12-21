@@ -1,0 +1,276 @@
+series	y0	y1	driver_en	driver_ru	nat	make	model	rank	source_url
+n_btcc	1960	1960	Doc Shepherd	Док Шепард	GB	Austin	A40	1	https://en.wikipedia.org/wiki/1960_British_Saloon_Car_Championship
+n_btcc	1960	1960	John Young	Джон Янг	GB	Ford	Anglia	2	https://en.wikipedia.org/wiki/1960_British_Saloon_Car_Championship
+n_btcc	1960	1960	Edward Lewis	Эдвард Льюис	GB	Austin	A40	3	https://en.wikipedia.org/wiki/1960_British_Saloon_Car_Championship
+n_btcc	1960	1960	John Aley	Джон Эйли	GB	Austin	A35	3	https://en.wikipedia.org/wiki/1960_British_Saloon_Car_Championship
+n_btcc	1960	1960	Andrew Hedges	Эндрю Хеджес	GB	Austin	A40	3	https://en.wikipedia.org/wiki/1960_British_Saloon_Car_Championship
+n_btcc	1964	1964	Jim Clark	Джим Кларк	GB	Ford	Lotus Cortina	1	https://en.wikipedia.org/wiki/1964_British_Saloon_Car_Championship
+n_btcc	1964	1964	John Fitzpatrick	Джон Фитцпатрик	GB	Morris	Mini Cooper S	1	https://en.wikipedia.org/wiki/1964_British_Saloon_Car_Championship
+n_btcc	1964	1964	Mike Young	Майк Янг	GB	Ford	Anglia Super	2	https://en.wikipedia.org/wiki/1964_British_Saloon_Car_Championship
+n_btcc	1964	1964	Chris McLaren	Крис Маклорен	GB	Jaguar	Mk II 3.8	2	https://en.wikipedia.org/wiki/1964_British_Saloon_Car_Championship
+n_btcc	1964	1964	Bob Olthoff	Боб Олтхофф	ZA	Ford	Cortina Lotus	2	https://en.wikipedia.org/wiki/1964_British_Saloon_Car_Championship
+n_btcc	1964	1964	Peter Arundell	Питер Арандел	GB	Ford	Cortina Lotus	2	https://en.wikipedia.org/wiki/1964_British_Saloon_Car_Championship
+n_btcc	1964	1964	Gawaine Baillie	Гавейн Бэйли	GB	Ford	Galaxie	3	https://en.wikipedia.org/wiki/1964_British_Saloon_Car_Championship
+n_btcc	1968	1968	Frank Gardner	Фрэнк Гарднер	AU	Ford	Cortina Lotus / Escort Twin Cam	1	https://en.wikipedia.org/wiki/1968_British_Saloon_Car_Championship
+n_btcc	1968	1968	Brian Muir	Брайан Мьюир	AU	Ford	Falcon Sprint	1	https://en.wikipedia.org/wiki/1968_British_Saloon_Car_Championship
+n_btcc	1968	1968	Brian Robinson	Брайан Робинсон	GB	Ford	Cortina Lotus / Escort Twin Cam	2	https://en.wikipedia.org/wiki/1968_British_Saloon_Car_Championship
+n_btcc	1968	1968	John Rhodes	Джон Роудс	GB	Austin	Mini Cooper S	2	https://en.wikipedia.org/wiki/1968_British_Saloon_Car_Championship
+n_btcc	1968	1968	Roy Pierpoint	Рой Пирпойнт	GB	Ford	Falcon Sprint	2	https://en.wikipedia.org/wiki/1968_British_Saloon_Car_Championship
+n_btcc	1968	1968	John Fitzpatrick	Джон Фитцпатрик	GB	Ford	Escort 1300 GT	2	https://en.wikipedia.org/wiki/1968_British_Saloon_Car_Championship
+n_btcc	1970	1970	Bill McGovern	Билл Макговерн	GB	Hillman	Imp	1	https://en.wikipedia.org/wiki/1970_British_Saloon_Car_Championship
+n_btcc	1970	1970	Frank Gardner	Фрэнк Гарднер	AU	Ford	Mustang Boss 302	1	https://en.wikipedia.org/wiki/1970_British_Saloon_Car_Championship
+n_btcc	1970	1970	Brian Muir	Брайан Мьюир	AU	Chevrolet	Camaro Z28	2	https://en.wikipedia.org/wiki/1970_British_Saloon_Car_Championship
+n_btcc	1970	1970	John Fitzpatrick	Джон Фитцпатрик	GB	Ford	Escort 1300 GT	2	https://en.wikipedia.org/wiki/1970_British_Saloon_Car_Championship
+n_btcc	1970	1970	Chris Craft	Крис Крафт	GB	Ford	Escort Twin Cam	2	https://en.wikipedia.org/wiki/1970_British_Saloon_Car_Championship
+n_btcc	1972	1972	Bill McGovern	Билл Макговерн	GB	Sunbeam	Imp	1	https://en.wikipedia.org/wiki/1972_British_Saloon_Car_Championship
+n_btcc	1972	1972	Dave Matthews	Дэйв Мэттьюз	GB	Ford	Escort RS1600	1	https://en.wikipedia.org/wiki/1972_British_Saloon_Car_Championship
+n_btcc	1972	1972	Frank Gardner	Фрэнк Гарднер	AU	Chevrolet	Camaro	1	https://en.wikipedia.org/wiki/1972_British_Saloon_Car_Championship
+n_btcc	1972	1972	Jonathan Buncombe	Джонатан Банкомб	GB	Mini	Cooper S	2	https://en.wikipedia.org/wiki/1972_British_Saloon_Car_Championship
+n_btcc	1972	1972	Brian Muir	Брайан Мьюир	AU	Ford	Capri RS2600	2	https://en.wikipedia.org/wiki/1972_British_Saloon_Car_Championship
+n_btcc	1972	1972	Melvyn Adams	Мелвин Адамс	GB	Sunbeam	Imp	3	https://en.wikipedia.org/wiki/1972_British_Saloon_Car_Championship
+n_btcc	1976	1976	Bernard Unett	Бернард Юнетт	GB	Chrysler	Avenger 1300 GT	1	https://en.wikipedia.org/wiki/1976_British_Saloon_Car_Championship
+n_btcc	1976	1976	Win Percy	Вин Перси	GB	Toyota	Celica GT	1	https://en.wikipedia.org/wiki/1976_British_Saloon_Car_Championship
+n_btcc	1976	1976	Gerry Marshall	Джерри Маршалл	GB	Vauxhall	Firenza Magnum 2300	2	https://en.wikipedia.org/wiki/1976_British_Saloon_Car_Championship
+n_btcc	1976	1976	Gordon Spice	Гордон Спайс	GB	Ford	Capri II 3.0	2	https://en.wikipedia.org/wiki/1976_British_Saloon_Car_Championship
+n_btcc	1976	1976	Tom Walkinshaw	Том Уолкиншоу	GB	Ford	Capri II 3.0	2	https://en.wikipedia.org/wiki/1976_British_Saloon_Car_Championship
+n_btcc	1980	1980	Win Percy	Вин Перси	GB	Mazda	RX-7	1	https://en.wikipedia.org/wiki/1980_British_Saloon_Car_Championship
+n_btcc	1980	1980	Alan Curnow	Алан Курноу	GB	Ford	Fiesta	1	https://en.wikipedia.org/wiki/1980_British_Saloon_Car_Championship
+n_btcc	1980	1980	Gordon Spice	Гордон Спайс	GB	Ford	Capri	2	https://en.wikipedia.org/wiki/1980_British_Saloon_Car_Championship
+n_btcc	1980	1980	Andy Rouse	Энди Раус	GB	Ford	Capri	2	https://en.wikipedia.org/wiki/1980_British_Saloon_Car_Championship
+n_btcc	1984	1984	Andy Rouse	Энди Раус	GB	Rover	Vitesse	1	https://en.wikipedia.org/wiki/1984_British_Saloon_Car_Championship
+n_btcc	1988	1988	Frank Sytner	Фрэнк Ситнер	GB	BMW	M3	1	https://en.wikipedia.org/wiki/1988_British_Touring_Car_Championship
+n_btcc	1988	1988	Phil Dowsett	Фил Даусетт	GB	Toyota	Corolla GT	1	https://en.wikipedia.org/wiki/1988_British_Touring_Car_Championship
+n_btcc	1988	1988	Andy Rouse	Энди Раус	GB	Ford	Sierra RS500	1	https://en.wikipedia.org/wiki/1988_British_Touring_Car_Championship
+n_btcc	1988	1988	Godfrey Hall	Годфри Холл	GB	BMW	M3	2	https://en.wikipedia.org/wiki/1988_British_Touring_Car_Championship
+n_btcc	1988	1988	Jerry Mahony	Джерри Махони	GB	Ford	Sierra RS500	3	https://en.wikipedia.org/wiki/1988_British_Touring_Car_Championship
+n_btcc	1988	1988	James Shead	Джеймс Шид	GB	Volkswagen	Golf GTI	3	https://en.wikipedia.org/wiki/1988_British_Touring_Car_Championship
+n_btcc	1992	1992	Tim Harvey	Тим Харви	GB	BMW	318iS	1	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship
+n_btcc	1992	1992	Will Hoy	Уилл Хой	GB	Toyota	Carina	1	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship
+n_btcc	1992	1992	Andy Rouse	Энди Раус	GB	Toyota	Carina	2	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship
+n_btcc	1992	1992	Thorkild Thyrring	Торкильд Тюррин	DK	Toyota	Carina	3	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship
+n_btcc	1992	1992	John Cleland	Джон Клиленд	GB	Vauxhall	Cavalier	1	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship
+n_drm	1972	1976	Hans-Joachim Stuck	Ханс-Йоахим Штук	DE	Ford	Capri RS2600	1	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft_art69280; http://motorsportwinners.com/defunct/deutsche-rennsport-meisterschaft-drm; https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1976
+n_drm	1972	1976	Dieter Glemser	Дитер Глемзер	DE	Ford	Escort RS1600	1	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft_art69280; http://motorsportwinners.com/defunct/deutsche-rennsport-meisterschaft-drm; https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1976
+n_drm	1972	1976	Hans Heyer	Ханс Хайер	DE	Ford	Escort RS	1	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft_art69280; http://motorsportwinners.com/defunct/deutsche-rennsport-meisterschaft-drm; https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1976
+n_drm	1972	1976	Harald Menzel	Харальд Мензель	DE	Ford	Escort RS1600	2	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft_art69280; http://motorsportwinners.com/defunct/deutsche-rennsport-meisterschaft-drm; https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1976
+n_drm	1972	1976	Gerhard Schuler	Герхард Шулер	DE	Ford	Escort RS1600	2	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft_art69280; http://motorsportwinners.com/defunct/deutsche-rennsport-meisterschaft-drm; https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1976
+n_drm	1972	1976	Dieter Basche	Дитер Башe	DE	BMW	2002	2	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft_art69280; http://motorsportwinners.com/defunct/deutsche-rennsport-meisterschaft-drm; https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1976
+n_drm	1972	1976	Toine Hezemans	Тойне Хеземанс	NL	BMW	3.0 CSL	2	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft_art69280; http://motorsportwinners.com/defunct/deutsche-rennsport-meisterschaft-drm; https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1976
+n_drm	1972	1976	Helmut Koinigg	Хельмут Койниг	AT	Ford	Escort BDA	3	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft_art69280; http://motorsportwinners.com/defunct/deutsche-rennsport-meisterschaft-drm; https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1976
+n_drm	1972	1976	Rolf Stommelen	Рольф Штоммелен	DE	Porsche	911 Carrera RSR	2	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft_art69280; http://motorsportwinners.com/defunct/deutsche-rennsport-meisterschaft-drm; https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1976
+n_drm	1972	1976	Jörg Obermoser	Йорг Обермозер	DE	BMW	2002 Ti	3	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft_art69280; http://motorsportwinners.com/defunct/deutsche-rennsport-meisterschaft-drm; https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1976
+n_drm	1972	1976	Helmut Kelleners	Хельмут Келленерс	DE	Porsche	934	2	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft_art69280; http://motorsportwinners.com/defunct/deutsche-rennsport-meisterschaft-drm; https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1976
+n_drm	1972	1976	Bob Wollek	Боб Воллек	FR	Porsche	934	1	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft_art69280; http://motorsportwinners.com/defunct/deutsche-rennsport-meisterschaft-drm; https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1976
+n_drm	1977	1977	Rolf Stommelen	Рольф Штоммелен	DE	Porsche	935	1	https://www.driverdb.com/championships/drm/1977/standings; http://autonatives.de/motorsport-blog/motorsport-historie/drm-1977-gruppe-5-gelo-kremer
+n_drm	1977	1977	Bob Wollek	Боб Воллек	FR	Porsche	935 K2	1	https://www.driverdb.com/championships/drm/1977/standings; http://autonatives.de/motorsport-blog/motorsport-historie/drm-1977-gruppe-5-gelo-kremer
+n_drm	1977	1977	Manfred Winkelhock	Манфред Винкельхок	DE	BMW	320i	1	https://www.driverdb.com/championships/drm/1977/standings; http://autonatives.de/motorsport-blog/motorsport-historie/drm-1977-gruppe-5-gelo-kremer
+n_drm	1977	1977	Hans Heyer	Ханс Хайер	DE	Ford	Escort	2	https://www.driverdb.com/championships/drm/1977/standings; http://autonatives.de/motorsport-blog/motorsport-historie/drm-1977-gruppe-5-gelo-kremer
+n_drm	1977	1977	Eddie Cheever	Эдди Чивер	US	BMW	320i	2	https://www.driverdb.com/championships/drm/1977/standings; http://autonatives.de/motorsport-blog/motorsport-historie/drm-1977-gruppe-5-gelo-kremer
+n_drm	1977	1977	Marc Surer	Марк Сюрер	CH	BMW	320i	2	https://www.driverdb.com/championships/drm/1977/standings; http://autonatives.de/motorsport-blog/motorsport-historie/drm-1977-gruppe-5-gelo-kremer
+n_drm	1977	1977	Manfred Schurti	Манфред Шурти	LI	Porsche	935	2	https://www.driverdb.com/championships/drm/1977/standings; http://autonatives.de/motorsport-blog/motorsport-historie/drm-1977-gruppe-5-gelo-kremer
+n_drm	1977	1977	Hans-Joachim Stuck	Ханс-Йоахим Штук	DE	BMW	320i	2	https://www.driverdb.com/championships/drm/1977/standings; http://autonatives.de/motorsport-blog/motorsport-historie/drm-1977-gruppe-5-gelo-kremer
+n_drm	1977	1977	Tim Schenken	Тим Шенкен	AU	Porsche	935	3	https://www.driverdb.com/championships/drm/1977/standings; http://autonatives.de/motorsport-blog/motorsport-historie/drm-1977-gruppe-5-gelo-kremer
+n_drm	1977	1977	Franz Konrad	Франц Конрад	AT	Porsche	935	3	https://www.driverdb.com/championships/drm/1977/standings; http://autonatives.de/motorsport-blog/motorsport-historie/drm-1977-gruppe-5-gelo-kremer
+n_drm	1978	1981	Harald Ertl	Харальд Эртль	AT	BMW	320 Turbo	1	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft-gruppe-5-drm; https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft
+n_drm	1978	1981	Klaus Ludwig	Клаус Людвиг	DE	Porsche	935 K3	1	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft-gruppe-5-drm; https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft
+n_drm	1978	1981	Hans Heyer	Ханс Хайер	DE	Lancia	Beta Montecarlo	1	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft-gruppe-5-drm; https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft
+n_drm	1978	1981	Manfred Winkelhock	Манфред Винкельхок	DE	Ford	Capri Turbo	2	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft-gruppe-5-drm; https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft
+n_drm	1978	1981	Klaus Niedzwiedz	Клаус Нидцвидц	DE	Ford	Capri Turbo	2	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft-gruppe-5-drm; https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft
+n_drm	1978	1981	Markus Höttinger	Маркус Хёттингер	AT	BMW	320	3	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft-gruppe-5-drm; https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft
+n_drm	1982	1985	Bob Wollek	Боб Воллек	FR	Porsche	936 / 956	1	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft-drm-gruppe-c
+n_drm	1982	1985	Stefan Bellof	Штефан Беллоф	DE	Porsche	956 B	1	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft-drm-gruppe-c
+n_drm	1982	1985	Jochen Mass	Йохен Масс	DE	Porsche	956 B	1	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft-drm-gruppe-c
+n_drm	1982	1985	Hans-Joachim Stuck	Ханс-Йоахим Штук	DE	Porsche	956 B	1	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft-drm-gruppe-c
+n_drm	1982	1985	Klaus Niedzwiedz	Клаус Нидцвидц	DE	Ford	Capri	2	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft-drm-gruppe-c
+n_drm	1982	1985	Kurt Lotterschmid	Курт Лоттершмид	DE	Lotec	M1C BMW	3	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft-drm-gruppe-c
+n_dtm	1984	1984	Volker Strycek	Фолькер Штрицек	DE	BMW	635 CSi	1	https://en.wikipedia.org/wiki/1984_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1986	1986	Kurt Thiim	Курт Тим	DK	Rover	Vitesse	1	https://en.wikipedia.org/wiki/1986_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1988	1988	Klaus Ludwig	Клаус Людвиг	DE	Ford	Sierra RS500 Cosworth	1	https://en.wikipedia.org/wiki/1988_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1992	1992	Frank Biela	Франк Биела	DE	Audi	V8 quattro Evolution	1	https://en.wikipedia.org/wiki/1992_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1992	1992	Frank Jelinski	Франк Елински	DE	Audi	V8 quattro Evolution	2	https://en.wikipedia.org/wiki/1992_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1992	1992	Hans-Joachim Stuck	Ханс-Йоахим Штук	DE	Audi	V8 quattro Evolution	1	https://en.wikipedia.org/wiki/1992_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1992	1992	Altfrid Heger	Альтфрид Хегер	DE	Audi	V8 quattro Evolution	3	https://en.wikipedia.org/wiki/1992_Deutsche_Tourenwagen_Meisterschaft
+n_atcc	1970	1970	Ian Geoghegan	Иэн Гегеган	AU	Ford	Mustang	1	https://en.wikipedia.org/wiki/1970_Australian_Touring_Car_Championship
+n_atcc	1970	1970	Peter Manton	Питер Мэнтон	AU	Morris	Mini Cooper S	2	https://en.wikipedia.org/wiki/1970_Australian_Touring_Car_Championship
+n_atcc	1970	1970	Jim McKeown	Джим Маккеон	AU	Porsche	911S	2	https://en.wikipedia.org/wiki/1970_Australian_Touring_Car_Championship
+n_atcc	1970	1970	Bryan Thomson	Брайан Томсон	AU	Chevrolet	Camaro SS	2	https://en.wikipedia.org/wiki/1970_Australian_Touring_Car_Championship
+n_atcc	1970	1970	Phil Barnes	Фил Барнс	AU	Morris	Cooper S	3	https://en.wikipedia.org/wiki/1970_Australian_Touring_Car_Championship
+n_atcc	1970	1970	Robin Pare	Робин Пэр	AU	Ford	Mustang	3	https://en.wikipedia.org/wiki/1970_Australian_Touring_Car_Championship
+n_atcc	1970	1970	Chris Brauer	Крис Брауэр	AU	Ford	Mustang	3	https://en.wikipedia.org/wiki/1970_Australian_Touring_Car_Championship
+n_atcc	1970	1970	Bob Brown	Боб Браун	AU	Morris	Cooper S	3	https://en.wikipedia.org/wiki/1970_Australian_Touring_Car_Championship
+n_atcc	1975	1975	Peter Brock	Питер Брок	AU	Holden	LH Torana SL/R 5000 L34	1	https://en.wikipedia.org/wiki/1975_Australian_Touring_Car_Championship
+n_atcc	1975	1975	Colin Bond	Колин Бонд	AU	Holden	LH Torana SL/R 5000 L34	1	https://en.wikipedia.org/wiki/1975_Australian_Touring_Car_Championship
+n_atcc	1975	1975	Bob Morris	Боб Моррис	AU	Holden	LH Torana SL/R 5000 L34	1	https://en.wikipedia.org/wiki/1975_Australian_Touring_Car_Championship
+n_atcc	1975	1975	Ron Dickson	Рон Диксон	AU	Holden	LH Torana SL/R 5000 L34	3	https://en.wikipedia.org/wiki/1975_Australian_Touring_Car_Championship
+n_atcc	1975	1975	Bob Forbes	Боб Форбс	AU	Holden	LH Torana SL/R 5000 L34	3	https://en.wikipedia.org/wiki/1975_Australian_Touring_Car_Championship
+n_atcc	1975	1975	Don Holland	Дон Холланд	AU	Mazda	RX-3	3	https://en.wikipedia.org/wiki/1975_Australian_Touring_Car_Championship
+n_atcc	1975	1975	Christine Gibson	Кристин Гибсон	AU	Alfa Romeo	2000 GTV	3	https://en.wikipedia.org/wiki/1975_Australian_Touring_Car_Championship
+n_atcc	1980	1980	Peter Brock	Питер Брок	AU	Holden	VB Commodore	1	https://en.wikipedia.org/wiki/1980_Australian_Touring_Car_Championship
+n_atcc	1980	1980	Kevin Bartlett	Кевин Бартлетт	AU	Chevrolet	Camaro Z28	1	https://en.wikipedia.org/wiki/1980_Australian_Touring_Car_Championship
+n_atcc	1980	1980	Peter Williamson	Питер Уильямсон	AU	Toyota	Celica	2	https://en.wikipedia.org/wiki/1980_Australian_Touring_Car_Championship
+n_atcc	1980	1980	Steve Masterton	Стив Мастертон	AU	Ford	Capri Mk II	3	https://en.wikipedia.org/wiki/1980_Australian_Touring_Car_Championship
+n_atcc	1980	1980	Mike Quinn	Майк Куинн	AU	Toyota	Corolla	3	https://en.wikipedia.org/wiki/1980_Australian_Touring_Car_Championship
+n_atcc	1980	1980	Garry Willmington	Гарри Уиллмингтон	AU	Ford	XD Falcon	3	https://en.wikipedia.org/wiki/1980_Australian_Touring_Car_Championship
+n_atcc	1980	1980	Brian Sampson	Брайан Сэмпсон	AU	Holden	VB Commodore	3	https://en.wikipedia.org/wiki/1980_Australian_Touring_Car_Championship
+n_atcc	1984	1984	Dick Johnson	Дик Джонсон	AU	Ford	XE Falcon	1	https://en.wikipedia.org/wiki/1984_Australian_Touring_Car_Championship
+n_atcc	1984	1984	Peter Brock	Питер Брок	AU	Holden	VH Commodore	1	https://en.wikipedia.org/wiki/1984_Australian_Touring_Car_Championship
+n_atcc	1984	1984	Peter McLeod	Питер Маклеод	AU	Mazda	RX-7	1	https://en.wikipedia.org/wiki/1984_Australian_Touring_Car_Championship
+n_atcc	1984	1984	Warren Cullen	Уоррен Каллен	AU	Holden	VH Commodore	2	https://en.wikipedia.org/wiki/1984_Australian_Touring_Car_Championship
+n_atcc	1984	1984	Jim Richards	Джим Ричардс	NZ	BMW	635 CSi	2	https://en.wikipedia.org/wiki/1984_Australian_Touring_Car_Championship
+n_atcc	1984	1984	Andrew Harris	Эндрю Харрис	AU	Holden	VH Commodore	2	https://en.wikipedia.org/wiki/1984_Australian_Touring_Car_Championship
+n_atcc	1984	1984	Allan Grice	Аллан Грайс	AU	Holden	VH Commodore	2	https://en.wikipedia.org/wiki/1984_Australian_Touring_Car_Championship
+n_atcc	1984	1984	Murray Carter	Мюррей Картер	AU	Mazda	RX-7	3	https://en.wikipedia.org/wiki/1984_Australian_Touring_Car_Championship
+n_atcc	1984	1984	Allan Moffat	Аллан Моффат	CA	Mazda	RX-7	2	https://en.wikipedia.org/wiki/1984_Australian_Touring_Car_Championship
+n_atcc	1984	1984	George Fury	Джордж Фьюри	AU	Nissan	Bluebird	3	https://en.wikipedia.org/wiki/1984_Australian_Touring_Car_Championship
+n_atcc	1984	1984	Brian Bolwell	Брайан Болуэлл	AU	Ford	Escort	3	https://en.wikipedia.org/wiki/1984_Australian_Touring_Car_Championship
+n_atcc	1984	1984	Glenn Seton	Гленн Сетон	AU	Ford	Capri	3	https://en.wikipedia.org/wiki/1984_Australian_Touring_Car_Championship
+n_atcc	1990	1990	Jim Richards	Джим Ричардс	NZ	Nissan	Skyline GTS-R / GT-R	1	https://en.wikipedia.org/wiki/1990_Australian_Touring_Car_Championship
+n_atcc	1990	1990	Peter Brock	Питер Брок	AU	Ford	Sierra RS500	1	https://en.wikipedia.org/wiki/1990_Australian_Touring_Car_Championship
+n_atcc	1990	1990	Larry Perkins	Ларри Перкинс	AU	Holden	VL Commodore SS Group A SV	3	https://en.wikipedia.org/wiki/1990_Australian_Touring_Car_Championship
+n_atcc	1990	1990	Andrew Miedecke	Эндрю Мидеки	AU	Ford	Sierra RS500	3	https://en.wikipedia.org/wiki/1990_Australian_Touring_Car_Championship
+n_atcc	1990	1990	George Fury	Джордж Фьюри	AU	Ford	Sierra RS500	3	https://en.wikipedia.org/wiki/1990_Australian_Touring_Car_Championship
+n_atcc	1990	1990	Kevin Waldock	Кевин Уолдок	AU	Ford	Sierra RS500	3	https://en.wikipedia.org/wiki/1990_Australian_Touring_Car_Championship
+n_atcc	1994	1995	Mark Skaife	Марк Скейф	AU	Holden	VP/VR Commodore	1	https://en.wikipedia.org/wiki/1994_Australian_Touring_Car_Championship; https://en.wikipedia.org/wiki/1995_Australian_Touring_Car_Championship
+n_atcc	1994	1995	John Bowe	Джон Боу	AU	Ford	EB/EF Falcon	1	https://en.wikipedia.org/wiki/1994_Australian_Touring_Car_Championship; https://en.wikipedia.org/wiki/1995_Australian_Touring_Car_Championship
+n_atcc	1994	1995	Glenn Seton	Гленн Сетон	AU	Ford	EB/EF Falcon	1	https://en.wikipedia.org/wiki/1994_Australian_Touring_Car_Championship; https://en.wikipedia.org/wiki/1995_Australian_Touring_Car_Championship
+n_atcc	1994	1995	Peter Brock	Питер Брок	AU	Holden	VP/VR Commodore	1	https://en.wikipedia.org/wiki/1994_Australian_Touring_Car_Championship; https://en.wikipedia.org/wiki/1995_Australian_Touring_Car_Championship
+n_atcc	1994	1995	Larry Perkins	Ларри Перкинс	AU	Holden	VP/VR Commodore	2	https://en.wikipedia.org/wiki/1994_Australian_Touring_Car_Championship; https://en.wikipedia.org/wiki/1995_Australian_Touring_Car_Championship
+n_atcc	1994	1995	Alan Jones	Алан Джонс	AU	Ford	EB/EF Falcon	2	https://en.wikipedia.org/wiki/1994_Australian_Touring_Car_Championship; https://en.wikipedia.org/wiki/1995_Australian_Touring_Car_Championship
+n_atcc	1994	1995	Jim Richards	Джим Ричардс	NZ	Holden	VP/VR Commodore	2	https://en.wikipedia.org/wiki/1994_Australian_Touring_Car_Championship; https://en.wikipedia.org/wiki/1995_Australian_Touring_Car_Championship
+n_atcc	1994	1995	Dick Johnson	Дик Джонсон	AU	Ford	EB/EF Falcon	2	https://en.wikipedia.org/wiki/1994_Australian_Touring_Car_Championship; https://en.wikipedia.org/wiki/1995_Australian_Touring_Car_Championship
+n_atcc	1994	1995	Tomas Mezera	Томаш Мезера		Holden	VP/VR Commodore	2	https://en.wikipedia.org/wiki/1994_Australian_Touring_Car_Championship; https://en.wikipedia.org/wiki/1995_Australian_Touring_Car_Championship
+n_atcc	1994	1995	Neil Crompton	Нил Кромптон	AU	Holden	VP/VR Commodore	3	https://en.wikipedia.org/wiki/1994_Australian_Touring_Car_Championship; https://en.wikipedia.org/wiki/1995_Australian_Touring_Car_Championship
+n_atcc	1994	1995	Tony Longhurst	Тони Лонгхерст	AU	Holden	VP Commodore / Ford EF Falcon	3	https://en.wikipedia.org/wiki/1994_Australian_Touring_Car_Championship; https://en.wikipedia.org/wiki/1995_Australian_Touring_Car_Championship
+n_atcc	1994	1995	Wayne Gardner	Уэйн Гарднер	AU	Holden	VP/VR Commodore	3	https://en.wikipedia.org/wiki/1994_Australian_Touring_Car_Championship; https://en.wikipedia.org/wiki/1995_Australian_Touring_Car_Championship
+n_atcc	1994	1995	Paul Morris	Пол Моррис	AU	Holden	VP Commodore	3	https://en.wikipedia.org/wiki/1994_Australian_Touring_Car_Championship; https://en.wikipedia.org/wiki/1995_Australian_Touring_Car_Championship
+n_atcc	1994	1995	Allan Grice	Аллан Грайс	AU	Holden	VP/VR Commodore	3	https://en.wikipedia.org/wiki/1994_Australian_Touring_Car_Championship; https://en.wikipedia.org/wiki/1995_Australian_Touring_Car_Championship
+n_bric	1970	1977	Will Sparrow	Уилл Спэрроу	GB	Mini	Cooper S 1275	1	https://en.wikipedia.org/wiki/British_Rally_Championship; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1970	1977	Chris Sclater	Крис Склейтер	GB	Ford	Escort RS1600	1	https://en.wikipedia.org/wiki/British_Rally_Championship; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1970	1977	Roger Clark	Роджер Кларк	GB	Ford	Escort RS1600 / RS1800	1	https://en.wikipedia.org/wiki/British_Rally_Championship; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1970	1977	Billy Coleman	Билли Коулман	IE	Ford	Escort RS1600	1	https://en.wikipedia.org/wiki/British_Rally_Championship; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1970	1977	Ari Vatanen	Ари Ватанен	FI	Ford	Escort RS1800	1	https://en.wikipedia.org/wiki/British_Rally_Championship; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1970	1977	Russell Brookes	Расселл Брукс	GB	Ford	Escort RS1800	1	https://en.wikipedia.org/wiki/British_Rally_Championship; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1970	1977	Brian Culcheth	Брайан Калчет	GB	Triumph	2.5 PI	2	https://en.wikipedia.org/wiki/British_Rally_Championship; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1970	1977	Adrian Boyd	Эдриан Бойд	IE	Ford	Escort TC	2	https://en.wikipedia.org/wiki/British_Rally_Championship; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1970	1977	Tony Fall	Тони Фолл	GB	Datsun	240Z	3	https://en.wikipedia.org/wiki/British_Rally_Championship; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1970	1977	Cahal Curley	Кэхал Кёрли	GB	Ford	Escort TC	3	https://en.wikipedia.org/wiki/British_Rally_Championship; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1978	1985	Hannu Mikkola	Ханну Миккола	FI	Ford	Escort RS1800	1	https://britishrallychampionship.co.uk/history/; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1978	1985	Pentti Airikkala	Пентти Айриккала	FI	Vauxhall	Chevette 2300 HS	1	https://britishrallychampionship.co.uk/history/; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1978	1985	Russell Brookes	Расселл Брукс	GB	Vauxhall	Chevette 2300 HSR	1	https://britishrallychampionship.co.uk/history/; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1978	1985	Stig Blomqvist	Стиг Бломквист	SE	Audi	Quattro	1	https://britishrallychampionship.co.uk/history/; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1978	1985	Ari Vatanen	Ари Ватанен	FI	Ford	Escort RS	1	https://britishrallychampionship.co.uk/history/; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1978	1985	Jimmy McRae	Джимми Макрей	GB	Opel	Manta 400	1	https://britishrallychampionship.co.uk/history/; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1978	1985	Tony Pond	Тони Понд	GB	Triumph	TR7 V8	2	https://britishrallychampionship.co.uk/history/; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1978	1985	Malcolm Wilson	Малкольм Уилсон	GB	Ford	Escort RS	2	https://britishrallychampionship.co.uk/history/; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1990	1994	David Llewellin	Дэвид Луэллин	GB	Toyota	Celica	1	https://britishrallychampionship.co.uk/history/; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1990	1994	Malcolm Wilson	Малкольм Уилсон	GB	Ford	Escort RS Cosworth	1	https://britishrallychampionship.co.uk/history/; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1990	1994	Stephen Finlay	Стивен Финлей	GB	Ford	Escort RS Cosworth	2	https://britishrallychampionship.co.uk/history/; http://motorsportwinners.com/current/british-rally-championship
+n_bric	1996	1996	Gwyndaf Evans	Гвиндаф Эванс	GB	Ford	Escort RS2000	1	http://www.dlg.speedfreaks.org/archive/1996/ukrally.html
+n_bric	1996	1996	Mark Higgins	Марк Хиггинс	GB	Nissan	Sunny GTi	1	http://www.dlg.speedfreaks.org/archive/1996/ukrally.html
+n_bric	1996	1996	Justin Dale	Джастин Дейл	GB	Peugeot	306 S16	2	http://www.dlg.speedfreaks.org/archive/1996/ukrally.html
+n_bric	1996	1996	Stephanie Simmonite	Стефани Симмонит	GB	Ford	Escort RS2000	2	http://www.dlg.speedfreaks.org/archive/1996/ukrally.html
+n_bric	1996	1996	David Higgins	Дэвид Хиггинс	GB	Honda	Civic VTi	2	http://www.dlg.speedfreaks.org/archive/1996/ukrally.html
+n_bric	1996	1996	Neil Simpson	Нил Симпсон	GB	Ford	Escort RS2000	2	http://www.dlg.speedfreaks.org/archive/1996/ukrally.html
+n_bric	1996	1996	Jason Sharpe	Джейсон Шарп	GB	Peugeot	306 S16	3	http://www.dlg.speedfreaks.org/archive/1996/ukrally.html
+n_bric	1996	1996	Nigel Cannell	Найджел Каннелл	GB	Vauxhall	Astra GSi	3	http://www.dlg.speedfreaks.org/archive/1996/ukrally.html
+n_bric	1996	1996	Don Whitehurst	Дон Уайтхерст	GB	Vauxhall	Nova	3	http://www.dlg.speedfreaks.org/archive/1996/ukrally.html
+n_bric	1996	1996	Ercan Kazaz	Эркан Казаз	GB	Nissan	Sunny GTi	3	http://www.dlg.speedfreaks.org/archive/1996/ukrally.html
+n_bric	1996	1996	Juuso Pykälistö	Юусо Пюкяллисто	FI	Vauxhall	Astra	3	http://www.dlg.speedfreaks.org/archive/1996/ukrally.html
+n_bric	1996	1996	Mark Bentley	Марк Бентли	GB	Ford	Escort RS2000	3	http://www.dlg.speedfreaks.org/archive/1996/ukrally.html
+n_bric	1996	1996	Jouko Puhakka	Юко Пухакка	FI	Volkswagen	Golf GTi	3	http://www.dlg.speedfreaks.org/archive/1996/ukrally.html
+n_bric	1996	1996	Jarmo Kytölehto	Ярмо Кютелехто	FI	Ford	Escort RS2000	3	http://www.dlg.speedfreaks.org/archive/1996/ukrally.html
+n_bric	1997	1997	Mark Higgins	Марк Хиггинс	GB	Nissan	Sunny GTi	1	http://www.dlg.speedfreaks.org/archive/1997/ukrally.html
+n_bric	1997	1997	Martin Rowe	Мартин Роу	GB	Renault	Maxi Megane	1	http://www.dlg.speedfreaks.org/archive/1997/ukrally.html
+n_bric	1997	1997	Alister McRae	Алистер Макрей	GB	Volkswagen	Golf GTi	1	http://www.dlg.speedfreaks.org/archive/1997/ukrally.html
+n_bric	1997	1997	Gwyndaf Evans	Гвиндаф Эванс	GB	Ford	Escort Super/Maxi	2	http://www.dlg.speedfreaks.org/archive/1997/ukrally.html
+n_bric	1997	1997	Robbie Head	Робби Хед	GB	Renault	Maxi Megane	2	http://www.dlg.speedfreaks.org/archive/1997/ukrally.html
+n_bric	1997	1997	Tapio Laukkanen	Тапио Лаукканен	FI	Volkswagen	Golf GTi	2	http://www.dlg.speedfreaks.org/archive/1997/ukrally.html
+n_bric	1997	1997	Justin Dale	Джастин Дейл	GB	Peugeot	306 S16	2	http://www.dlg.speedfreaks.org/archive/1997/ukrally.html
+n_bric	1997	1997	Stephanie Simmonite	Стефани Симмонит	GB	Ford	Escort	3	http://www.dlg.speedfreaks.org/archive/1997/ukrally.html
+n_bric	1997	1997	Philip Young	Филип Янг	GB	Ford	Escort	3	http://www.dlg.speedfreaks.org/archive/1997/ukrally.html
+n_bric	1997	1997	Steve Wedgbury	Стив Веджбери	GB	Skoda	Felicia	3	http://www.dlg.speedfreaks.org/archive/1997/ukrally.html
+n_bric	1997	1997	Don Whitehurst	Дон Уайтхерст	GB	Vauxhall	Nova	3	http://www.dlg.speedfreaks.org/archive/1997/ukrally.html
+n_bric	1997	1997	Ashley Blenkhorn	Эшли Бленкхорн	GB	Volkswagen	Golf GTi	3	http://www.dlg.speedfreaks.org/archive/1997/ukrally.html
+n_bric	1997	1997	Wayne Sisson	Уэйн Сиссон	GB	Vauxhall	Astra	3	http://www.dlg.speedfreaks.org/archive/1997/ukrally.html
+n_bric	1997	1997	Stig Blomqvist	Стиг Бломквист	SE	Skoda	Felicia	2	http://www.dlg.speedfreaks.org/archive/1997/ukrally.html
+n_bric	1998	1998	Martin Rowe	Мартин Роу	GB	Renault	Megane Kit Car	1	https://en.wikipedia.org/wiki/1998_British_Rally_Championship
+n_bric	1998	1998	Gwyndaf Evans	Гвиндаф Эванс	GB	SEAT	Ibiza Kit Car	1	https://en.wikipedia.org/wiki/1998_British_Rally_Championship
+n_bric	1998	1998	Alister McRae	Алистер Макрей	GB	Volkswagen	Golf GTI Kit Car	1	https://en.wikipedia.org/wiki/1998_British_Rally_Championship
+n_bric	1998	1998	Tapio Laukkanen	Тапио Лаукканен	FI	Renault	Megane Kit Car	2	https://en.wikipedia.org/wiki/1998_British_Rally_Championship
+n_bric	1998	1998	Jarmo Kytölehto	Ярмо Кютелехто	FI	Vauxhall	Astra Kit Car	2	https://en.wikipedia.org/wiki/1998_British_Rally_Championship
+n_bric	1998	1998	Barbara Armstrong	Барбара Армстронг	GB	SEAT	Ibiza Kit Car	3	https://en.wikipedia.org/wiki/1998_British_Rally_Championship
+n_bric	1998	1998	Stephanie Simmonite	Стефани Симмонит	GB	Ford	Escort RS2000	3	https://en.wikipedia.org/wiki/1998_British_Rally_Championship
+n_bric	1998	1998	Marko Ipatti	Марко Ипатти	FI	Mitsubishi	Lancer Evolution 4	3	https://en.wikipedia.org/wiki/1998_British_Rally_Championship
+n_bric	1998	1998	Mark Higgins	Марк Хиггинс	GB	Nissan	Almera Kit Car	2	https://en.wikipedia.org/wiki/1998_British_Rally_Championship
+wrc	1975	1975	Sandro Munari	Сандро Мунари	IT	Lancia	Stratos HF	1	https://en.wikipedia.org/wiki/1975_World_Rally_Championship
+wrc	1975	1975	Björn Waldegård	Бьорн Вальдегорд	SE	Lancia	Stratos HF	1	https://en.wikipedia.org/wiki/1975_World_Rally_Championship
+wrc	1975	1975	Hannu Mikkola	Ханну Миккола	FI	Fiat	124 Abarth Rallye	1	https://en.wikipedia.org/wiki/1975_World_Rally_Championship
+wrc	1975	1975	Markku Alén	Маркку Ален	FI	Fiat	124 Abarth Rallye	1	https://en.wikipedia.org/wiki/1975_World_Rally_Championship
+wrc	1975	1975	Stig Blomqvist	Стиг Бломквист	SE	Saab	96 V4	2	https://en.wikipedia.org/wiki/1975_World_Rally_Championship
+wrc	1975	1975	Simo Lampinen	Симо Лампинен	FI	Lancia	Beta Coupé	3	https://en.wikipedia.org/wiki/1975_World_Rally_Championship
+wrc	1986	1986	Tony Pond	Тони Понд	GB	MG	Metro 6R4	2	https://en.wikipedia.org/wiki/1986_World_Rally_Championship
+wrc	1986	1986	Malcolm Wilson	Малкольм Уилсон	GB	MG	Metro 6R4	2	https://en.wikipedia.org/wiki/1986_World_Rally_Championship
+wrc	1986	1986	Per Eklund	Пер Эклунд	SE	MG	Metro 6R4	3	https://en.wikipedia.org/wiki/1986_World_Rally_Championship
+wrc	1996	1996	Tommi Mäkinen	Томми Мякинен	FI	Mitsubishi	Lancer Evo III	1	https://en.wikipedia.org/wiki/1996_World_Rally_Championship
+wrc	1996	1996	Colin McRae	Колин Макрей	GB	Subaru	Impreza 555	1	https://en.wikipedia.org/wiki/1996_World_Rally_Championship
+wrc	1996	1996	Carlos Sainz	Карлос Сайнс	ES	Ford	Escort RS Cosworth	1	https://en.wikipedia.org/wiki/1996_World_Rally_Championship
+wrc	1996	1996	Piero Liatti	Пьеро Льятти	IT	Subaru	Impreza 555	2	https://en.wikipedia.org/wiki/1996_World_Rally_Championship
+n_su_s	1955	1957	Evgeny Veretov	Евгений Веретов	SU	Москвич	404-Спорт	1	http://ussr-autosport.ru/1957/1957ussr.html; http://www.ussr-autosport.ru/1955/1955review.pdf
+n_su_s	1955	1957	Evgeny Tsyplakov	Евгений Цыплаков	SU	Москвич	404-Спорт	1	http://ussr-autosport.ru/1957/1957ussr.html; http://www.ussr-autosport.ru/1955/1955review.pdf
+n_su_s	1955	1957	Viktor Galkin	Виктор Галкин	SU	Москвич	СА	2	http://ussr-autosport.ru/1957/1957ussr.html; http://www.ussr-autosport.ru/1955/1955review.pdf
+n_su_s	1955	1957	Nikolay Klimanov	Николай Климанов	SU	Москвич	СА	2	http://ussr-autosport.ru/1957/1957ussr.html; http://www.ussr-autosport.ru/1955/1955review.pdf
+n_su_s	1955	1957	Vladimir Orlov	Владимир Орлов	SU	Москвич	407	2	http://ussr-autosport.ru/1957/1957ussr.html; http://www.ussr-autosport.ru/1955/1955review.pdf
+n_su_s	1955	1957	Anatoly Prokhorov	Анатолий Прохоров	SU	Москвич	407	3	http://ussr-autosport.ru/1957/1957ussr.html; http://www.ussr-autosport.ru/1955/1955review.pdf
+n_su_s	1955	1957	Valentin Basharov	Валентин Башаров	SU	Москвич	407	3	http://ussr-autosport.ru/1957/1957ussr.html; http://www.ussr-autosport.ru/1955/1955review.pdf
+n_su_s	1955	1957	A. Ipatenko	А. Ипатенко	SU	Победа	М-20	3	http://ussr-autosport.ru/1957/1957ussr.html; http://www.ussr-autosport.ru/1955/1955review.pdf
+n_su_s	1971	1971	Eduard Pistunovich	Эдуард Пистунович	SU	ВАЗ	2101	1	https://vaz2101.spb.ru/forum/index.php?/articles/ (ВАЗ-2101: братство кольца)
+n_su_s	1971	1971	Yakov Lukyanov	Яков Лукьянов	SU	ВАЗ	2101	1	https://vaz2101.spb.ru/forum/index.php?/articles/ (ВАЗ-2101: братство кольца)
+n_su_s	1971	1971	Sergey Parfenov	Сергей Парфёнов	SU	ВАЗ	2101	2	https://vaz2101.spb.ru/forum/index.php?/articles/ (ВАЗ-2101: братство кольца)
+n_su_s	1971	1971	Valery Frolov	Валерий Фролов	SU	ВАЗ	2101	2	https://vaz2101.spb.ru/forum/index.php?/articles/ (ВАЗ-2101: братство кольца)
+n_su_s	1976	1976	Valery Ankuda	Валерий Анкуда	SU	ВАЗ	2103	1	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Vitaly Bogatyrev	Виталий Богатырев	SU	ВАЗ	2103 / 21011	1	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Vladimir Trushin	Владимир Трушин	SU	ВАЗ	2103	1	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Ain Koovit	Айн Коовит	SU	ВАЗ	2103	2	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Grigory Levitsky	Григорий Левицкий	SU	ВАЗ	2103	2	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Vladimir Drozd	Владимир Дрозд	SU	ВАЗ	2103	3	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Mikhail Loginov	Михаил Логинов	SU	ВАЗ	2103	3	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Ildar Rakhmanov	Ильдар Рахманов	SU	Москвич	412	3	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Viktor Kalnins	Виктор Калныньш	SU	ГАЗ	24 Волга	1	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Yuri Levchenko	Юрий Левченко	SU	ГАЗ	24 Волга	2	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Alexander Nevzglyad	Александр Невзгляд	SU	ГАЗ	24 Волга	2	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Yuri Fedorov	Юрий Фёдоров	SU	ГАЗ	24 Волга	3	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Sulev Adamson	Сулев Адамсон	SU	ГАЗ	24 Волга	3	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Valerijonas Vaisvila	Валерийонас Вайшвила	SU	ВАЗ	21011	1	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Ivan Kobylyansky	Иван Кобылянский	SU	ВАЗ	21011	2	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Yuri Serov	Юрий Серов	SU	ВАЗ	21011	2	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Yakov Lukyanov	Яков Лукьянов	SU	ВАЗ	21011	1	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Yuvenaly Kryukov	Ювеналий Крюков	SU	ВАЗ	21011	2	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Vilnis Melnbardis	Вилнис Мелнбардис	SU	ВАЗ	21011	2	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Arnold Dambis	Арнольд Дамбис	SU	ВАЗ	21011	3	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Yuri Terenetsky	Юрий Теренецкий	SU	ГАЗ	24 Волга	1	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Leonid Kaverin	Леонид Каверин	SU	ГАЗ	24 Волга	2	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_s	1976	1976	Aivar Pogins	Айвар Погиньш	SU	ГАЗ	24 Волга	2	http://www.ussr-autosport.ru/1976/1976ussrt1.html; http://www.ussr-autosport.ru/1976/1976ussrt2.html
+n_su_f	1957	1957	Dmitry Borisov	Дмитрий Борисов	SU	АСК	ГАЗ-20	1	http://ussr-autosport.ru/1957/1957ussr.html
+n_su_f	1957	1957	Anatoly Avdeev	Анатолий Авдеев	SU	АСК	ГАЗ-20	1	http://ussr-autosport.ru/1957/1957ussr.html
+n_su_f	1957	1957	Vladimir Ptushkin	Владимир Птушкин	SU	АСК	ГАЗ-20	2	http://ussr-autosport.ru/1957/1957ussr.html
+n_su_f	1957	1957	Yuri Chvirov	Юрий Чвиров	SU	Москвич	Г1	3	http://ussr-autosport.ru/1957/1957ussr.html
+n_su_f	1957	1957	Viktor Danilov	Виктор Данилов	SU	Москвич	Г2	3	http://ussr-autosport.ru/1957/1957ussr.html
+n_su_f	1976	1976	Vladimir Grekov	Владимир Греков	SU	Эстония	18 / ВАЗ-2106	1	http://www.ussr-autosport.ru/1976/1976ussr1.html
+n_su_f	1976	1976	Guram Dgebuadze	Гурам Дгебуадзе	SU	Эстония	16М / Москвич-412	1	http://www.ussr-autosport.ru/1976/1976ussr1.html
+n_su_f	1976	1976	Eduard Markovsky	Эдуард Марковский	SU	Эстония	18 / Москвич-412	2	http://www.ussr-autosport.ru/1976/1976ussr1.html
+n_su_f	1976	1976	Anatoly Savvin	Анатолий Саввин	SU	Эстония	18М / Москвич-412	2	http://www.ussr-autosport.ru/1976/1976ussr1.html
+n_su_f	1976	1976	Mikhail Lvov	Михаил Львов	SU	Эстония	18 / Москвич-412	2	http://www.ussr-autosport.ru/1976/1976ussr1.html
+n_su_f	1976	1976	Sergey Panasenko	Сергей Панасенко	SU	Эстония	16М / Москвич-412	3	http://www.ussr-autosport.ru/1976/1976ussr1.html
+n_su_f	1976	1976	Henri Saarm	Хенри Саарм	SU	Эстония	16С / ГАЗ-24	3	http://www.ussr-autosport.ru/1976/1976ussr1.html
+n_su_f	1976	1976	Rimantas Kesminas	Римантас Кесминас	SU	Эстония	18 / ВАЗ-2103	3	http://www.ussr-autosport.ru/1976/1976ussr1.html
+n_su_f	1976	1976	Lembit Teesalu	Лембит Теесалу	SU	Эстония	18 / ВАЗ-2103	3	http://www.ussr-autosport.ru/1976/1976ussr1.html
+n_su_f	1976	1976	Yuri Terenetsky	Юрий Теренецкий	SU	Москвич	Г5М	1	http://www.ussr-autosport.ru/1976/1976ussr1.html
+n_su_f	1976	1976	Peep Laansoo	Пеэп Лаансоо	SU	Эстония	18М / ВАЗ-2103	3	http://www.ussr-autosport.ru/1976/1976ussr1.html
+n_su_f	1976	1976	Vladislav Barkovsky	Владислав Барковский	SU	БПС-Эстония	ВАЗ-21011 (Ф3)	1	http://www.ussr-autosport.ru/1976/1976ussr1.html
+n_su_f	1976	1976	Enn Griffel	Энн Гриффель	SU	Эстония	19 / ВАЗ-21011 (Ф3)	2	http://www.ussr-autosport.ru/1976/1976ussr1.html
+n_su_f	1976	1976	Toomas Napa	Тоомас Напа	SU	Эстония	18 / ВАЗ-21011 (Ф3)	2	http://www.ussr-autosport.ru/1976/1976ussr1.html
+n_su_f	1976	1976	Antanas Juravicius	Антанас Юрявичюс	SU	Эстония	18 / ВАЗ-2101 (Ф3)	3	http://www.ussr-autosport.ru/1976/1976ussr1.html
+n_su_f	1976	1976	Anatoly Alkhimovich	Анатолий Альхимович	SU	Эстония	18 / ВАЗ-21011 (Ф3)	3	http://www.ussr-autosport.ru/1976/1976ussr1.html
+n_su_f	1976	1976	Valery Lukashevich	Валерий Лукашевич	SU	Эстония	18 / ВАЗ-21011 (Ф3)	3	http://www.ussr-autosport.ru/1976/1976ussr1.html
+n_su_f	1976	1976	Alexander Katenev	Александр Катенев	SU	Эстония	18 / ВАЗ-2101 (Ф3)	3	http://www.ussr-autosport.ru/1976/1976ussr1.html
+n_su_f	1976	1976	Edgard Lindgren	Эдгард Линдгрен	SU	Эстония	18М / ВАЗ-21011 (Ф3)	3	http://www.ussr-autosport.ru/1976/1976ussr1.html

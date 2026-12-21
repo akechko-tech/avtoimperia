@@ -1,0 +1,583 @@
+папка	строка источника
+drivers	file	item	what_missing	note
+drivers	careers.tsv	Фарина, Фанхио, Аскари, Гонсалес (first_season)	довоенные старты до 1950	счёт по Европе/Ф-1: Фарина 1950 (довоенные гран-при не учтены), Фанхио 1948 и Аскари 1947 — по памяти/Wikipedia, не сверено построчно
+drivers	careers.tsv	«Особые» из списка: Икс/Андретти/Пике/Фойт/Хилл Г./Фиттипальди/Хьюм/Рёрль/Макларен/Ринд/Сёртис/Белл/Мирс/Ватанен/Т. Мякинен	—	проверены по Wikipedia (infobox/таблицы): Икс 1966-1985 (+Дакар 1981-2000), Андретти CART 1964-1994, Пике Ф-1 1978-91 + Инди 1992-93, Фойт Инди 1957-1992 (формально ушёл в мае 1993; последний Cup 1994), Хилл Г. Ф-1 1958-75, Фиттипальди Ф-1 1970-80 + CART 1984-96, Хьюм Ф-1 1965-74 (затем туринг Австралии до 1992), Мирс 1976-1992, Ватанен WRC 1974-98 (+2003), Т. Мякинен WRC 1973-81 (+1994)
+drivers	careers.tsv	Строки для выносливости/туринга с границами по Ле-Ману	полная карьера (Hurley Haywood, Peter Gregg, Wollek, Holbert, Larrousse, Walkinshaw, Cecotto last)	удалены/оставлены пустыми, потому что infobox в Wikipedia не даёт общих лет (для части — только Ле-Ман)
+drivers	careers.tsv	Джемс Хант, Шектер и др.	other_discs	для ряда строк other_discs пусто — внесены только подтверждённые факты (не выдумывал)
+drivers	careers.tsv	Количество строк	140 заказано, 159 выдано	NASCAR 24, USAC/CART 25, ралли 23, Ф-1 58, выносливость 19, туринг 10 (меньше запрошенных ~15 — не хватило проверяемых данных; без Ravaglia, Quester, Gardner, Heyer и др.)
+drivers	careers.tsv	USAC/CART: смерти	—	Бобби Айзек (инфаркт после гонки 1977), Хоторн (дорожная авария 1959) — death_year пусто
+drivers	load.tsv	gp 1920-е	число этапов и стартов у пилотов	не найдено (кроме 1925 — 4 Grandes Épreuves по памяти); отдельных примеров нет
+drivers	load.tsv	gp 1930-е: starts_max, 1950-е: вне чемпионата — число гонок на пилота	реальные счётчики	для Ф-1 1950-х взят только Брэбхэм 1958 из Wikipedia; Мосс/Фанхио/Хоторн по сезонам — не собирал
+drivers	load.tsv	nascar 1972-1999: число этапов по годам	сверка по страницам сезонов	данные по памяти (1972:31, 1973:28, 1990:29, 1999:34 и т.д.), medium
+drivers	load.tsv	endurance/touring/rally: число этапов по годам	таблицы чемпионатов	собрано выборочно (WRC 1973:13, 1976:10, 1999:14; WSC 1958:6, 1962:15, 1966:13; BTCC/ETCC/DTM — нет)
+drivers	load.tsv	motogp: starts_typical/starts_max	реальные примеры (Хейлвуд, Агостини)	таблицы стартов по гонщику не парсил; значения — оценка (число этапов × число классов)
+drivers	load.tsv	Хилл Ф. (Фил Хилл 1961-62)	example	в таблице load.tsv нет отдельного примера; в Wikipedia таблицах Phil Hill/Gurney/Andretti разбор «Career summary» неполный
+drivers	moto_prod.tsv	Италия: Formula 3 / derivate di serie до 1984	правила, годы, победители	не найдено; найдены только Trofeo «Moto di Serie» и Sport Production с 1984
+drivers	moto_prod.tsv	Франция: Coupe Kawasaki	вообще	не найдено в выдаче поиска
+drivers	moto_prod.tsv	Великобритания: чемпионат Production (ACU/Superbike до 1988)	вообще	только Production TT и Thruxton 500
+drivers	moto_prod.tsv	ФРГ, СССР, Индия	вообще	для СССР найдены лишь описания гоночных моделей (Иж-54/55, Восток, М-72); для Индии — только история Ideal Jawa/Madras Motor Sports Club; ФРГ — не найдено
+drivers	moto_prod.tsv	Suzuka 4 Hours	вообще	не найдено (Suzuka 8h собран)
+drivers	moto_prod.tsv	Thruxton 500: месяцы; Bol d'Or: полный список 1960-1999	—	месяцы не найдены; победители Bol d'Or 1976-1999 есть в sports.fr, в файле только выборка
+drivers	moto_prod.tsv	Production TT: победители 1970-1976 по классам	—	не собрано полностью (iomtt.com имеет таблицы по гонкам: TT70-TT76 race_seq 1-3)
+drivers	moto_classes.tsv	Наименьший вес по периодам (кг)	—	не найдено в источниках; в файле веса отсутствуют
+drivers	moto_classes.tsv	typical_hp 350/125 и 1949-59	—	ряд значений «по памяти» (помечено в тексте), часть пустая
+drivers	moto_classes.tsv	Sidecar: лимит объёма по годам	—	найдено только 600 cc в 1949 (сайт MotoGP)
+drivers	moto_classes.tsv	TT Formula 1/2/3: конечный год	—	не найден
+drivers	moto_riders.tsv	Чемпионы колясок (Оливер, Дойбель, Эндерс и т. д.)	—	не включены (Wikipedia-таблицы по колясочникам не парсил)
+drivers	moto_riders.tsv	TT-легенды (Дж. Гатри, А. Беннетт, Хислоп, Дж. Данлоп вне GP)	годы и марки	включены только Дж. Данлоп (1976-2000), С. Вудс (1922-1939), М. Грант (1970-1984) — по данным Wikipedia; остальные без проверяемых лет
+drivers	moto_riders.tsv	rank	подиумы	rank = лучшее итоговое место в зачёте любого класса по Wikipedia-таблицам; в 50cc 1970-74 и 1977 таблицы не распарсились
+drivers	moto_riders.tsv	last_season у Росси/Биаджи/Капироcси и др.	—	реальный конец карьеры (после 1999) оставлен как в источнике; titles — только до 1999 (Росси: 2)
+drivers	travel.tsv	Дни в пути	точные данные по пилотам	только Кларк 1965 (4-6 января, Йоханнесбург→Сидней→Окленд) и общие сведения; остальное оценки low
+f1	year	item	reason
+f1	1950	Battista Guidotti	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1950	[fr	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1950	Clemente Biondetti	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1950	Giovanni Bracco	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1950	Brian Shawe-Taylor	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1950	Maserati / Brian Shawe-Taylor	rounds: в таблице en-вики пусто
+f1	1950	Clemente Biondetti	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1950	Franco Comotti	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1950	Franco Comotti	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1950	Luigi de Filippis	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1950	Franco Bordoni	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1950	Luigi Platé	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1951	Peter Hirt	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1951	Francis Rochat	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1951	John James	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1951	Juan Jover	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1951	Philip Fotheringham-Parker	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1951	Georges Grignard	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1951	Jacques Swaters	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1952	Robin Montgomerie-Charrington	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1952	Alan Brown	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1952	Eric Brandon	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1952	Peter Hirt	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1952	Franco Comotti	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1952	Hans Stuck	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1952	Roger Laurent	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1952	Rudolf Schoeller	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1952	Tony Crook	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1952	Robert O'Brien	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1952	Lance Macklin	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1952	Dries van der Lof	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1952	Roger Laurent	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1952	Jan Flinterman	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	Kenneth McAlpine	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	Ian Stewart	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	Jack Fairman	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	Jimmy Stewart	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	Adolfo Schwelm Cruz	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	Alan Brown	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	Alan Brown	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	Alan Brown	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	Helmut Glöckler	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	John Barber	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	Rodney Nuckey	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	Tony Crook	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	Jacques Swaters	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	Peter Hirt	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	Fred Wacker	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	Georges Berger	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	Pablo Birger	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	Lance Macklin	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	Albert Scherrer	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	Jack Fairman	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	John Fitch	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1953	Oscar Gálvez	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1954	Jacques Swaters	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1954	Fred Wacker	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1954	Georges Berger	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1954	Jacques Pollet	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1954	Roger Loyer	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1954	Guerino Bertocchi	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1954	Jorge Daponte	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1954	Ottorino Volonterio	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1955	Jacques Pollet	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1955	Jean Lucas	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1955	Jesús Iglesias	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1955	Mike Sparken	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1955	Pablo Birger	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1955	Horace Gould	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1955	Horace Gould	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1955	John Fitch	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1955	Lance Macklin	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1956	André Milhoux	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1956	Horace Gould	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1956	Gerino Gerini	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1956	Gerino Gerini	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1956	Luigi Piotti	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1956	Luigi Piotti	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1956	Ottorino Volonterio	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1956	Óscar González	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1957	Dick Gibson	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1957	Les Leston	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1957	Mike MacDowel	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1957	Tony Marsh	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1957	Alejandro de Tomaso	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1957	Horace Gould	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1957	Luigi Piotti	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1957	Ivor Bueb	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1957	Ottorino Volonterio	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1958	André Guelfi	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1958	Christian Goethals	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1958	Dick Gibson	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1958	François Picard	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1958	Ian Burgess	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1958	Ian Burgess	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1958	Jack Fairman	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1958	Tom Bridger	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1958	Tony Marsh	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1958	Wolfgang Seidel	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1958	Ivor Bueb	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1958	Gerino Gerini	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1958	André Testut	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1958	Horace Gould	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1958	Luigi Taramazzo	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1958	Wolfgang Seidel	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1959	Ivor Bueb	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1959	Ian Burgess	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1959	Alejandro de Tomaso	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1959	Bill Moss	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1959	Colin Davis	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1959	George Constantine	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1959	Henry Taylor	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1959	Jack Fairman	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1959	Jean Lucienbonnet	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1959	Keith Greene	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1959	Mario Araujo de Cabral	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1959	Mike Taylor	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1959	Peter Ashdown	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1959	Tim Parnell	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1959	Ferrari / Tony Brooks	rounds: в таблице en-вики пусто
+f1	1959	David Piper	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1959	Dennis Taylor	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1959	Pete Lovely	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1960	Henry Taylor	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1960	Ian Burgess	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1960	Arthur Owen	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1960	Chuck Daigh	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1960	Gino Munaron	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1960	Jack Fairman	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1960	Keith Greene	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1960	Lance Reventlow	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1960	Mário de Araújo Cabral	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1960	Pete Lovely	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1960	Piero Drogo	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1960	Roberto Bonomi	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1960	Vic Wilson	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1960	Wolfgang Seidel	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1960	Alberto Rodríguez Larreta	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1960	David Piper	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1960	Jim Hall	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1960	Mike Taylor	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1960	Chuck Daigh	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1960	Lance Reventlow	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1961	Ian Burgess	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1961	Jackie Lewis	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1961	Bernard Collomb	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1961	Hap Sharp	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1961	Jack Fairman	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1961	Massimo Natili	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1961	Renato Pirocchi	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1961	Gerry Ashmore	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1961	Henry Taylor	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1961	Michael May	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1961	Tony Marsh	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1961	Wolfgang Seidel	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1961	Gaetano Starrabba	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1961	Jack Fairman	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1961	Jim Hall	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1961	Lloyd Ruby	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1961	Tim Parnell	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	Bruce Johnstone	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	Ian Burgess	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	Jackie Lewis	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	Bernard Collomb	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	Hap Sharp	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	Mike Harris	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	Timmy Mayer	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	Jay Chamberlain	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	Ernesto Prinoth	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	Gerry Ashmore	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	Gunther Seiffert	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	Heinz Schiller	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	Jim Hall	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	John Campbell-Jones	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	Neville Lederle	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	Rob Schroeder	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	Tony Settember	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	Tony Shelly	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	Tony Shelly	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	Wolfgang Seidel	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1962	Ben Pon	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1963	Frank Dochnal	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1963	Mário de Araújo Cabral	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1963	Trevor Blokdyk	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1963	John Campbell-Jones	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1963	Jim Hall	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1963	Bernard Collomb	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1963	Brausch Niemann	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1963	Hap Sharp	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1963	Kurt Kuhnke	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1963	Paddy Driver	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1963	Rodger Ward	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1963	Tim Parnell	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1963	Tony Settember	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1963	Ian Burgess	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1964	Hap Sharp	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1964	Ian Raby	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1964	Jean-Claude Rudaz	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1964	John Taylor	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1964	Bernard Collomb	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1965	Roberto Bussinello	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1965	David Prophet	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1965	Ian Raby	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1965	Alan Rollinson	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1965	John Rhodes	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1965	Trevor Blokdyk	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1965	Bob Bondurant	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1965	Bob Bondurant	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1965	Brausch Niemann	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1965	Brian Gubby	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1965	Brian Raubenheimer	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1965	Neville Lederle	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1966	Bob Bondurant	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1966	Vic Wilson	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1966	John Taylor	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1966	Alan Rees	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1966	Chris Irwin	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1966	Chris Lawrence	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1966	Bob Bondurant	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1967	David Hobbs	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1967	Alan Rees	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1967	Luki Botha	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1967	Alan Rees	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1967	Tom Jones	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1967	Al Pease	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1967	Jonathan Williams	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1967	Chris Irwin	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1967	Eppie Wietzes	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1967	Mike Fisher	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1968	Basil van Rooyen	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1968	Robin Widdows	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1968	Al Pease	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1968	David Hobbs	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1968	Bill Brack	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1969	Bill Brack	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1969	George Eaton	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1969	John Cordts	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1969	Peter Westbury	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1969	Sam Tingle	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1969	Xavier Perrot	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1969	John Miles	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1969	Pete Lovely	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1969	Basil van Rooyen	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1970	George Eaton	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1970	Peter Westbury	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1970	John Miles	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1970	Pete Lovely	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1970	Hubert Hahne	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1971	George Eaton	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1971	Pete Lovely	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1971	David Hobbs	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1972	Bill Brack	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1974	Eppie Wietzes	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1974	Paddy Driver	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1974	David Hobbs	driver_ru: нет статьи в ru-вики (langlinks), написание транслитерировано вручную — проверить
+f1	1950	Alta: Joe Kelly, Geoffrey Crossley	команда исключена: ехала не более половины сезона (раундов 2 из 7) — по правилу задания
+f1	1950	Cooper: Harry Schell	команда исключена: ехала не более половины сезона (раундов 1 из 7) — по правилу задания
+f1	1950	ERA: Leslie Johnson, Peter Walker, Tony Rolt, Raymond Mays, Cuth Harrison, Bob Gerard	команда исключена: ехала не более половины сезона (раундов 3 из 7) — по правилу задания
+f1	1950	Gordini: Robert Manzon, Maurice Trintignant, André Simon	команда исключена: ехала не более половины сезона (раундов 3 из 7) — по правилу задания
+f1	1950	SVA: Rudi Fischer	команда исключена: ехала не более половины сезона (раундов 1 из 7) — по правилу задания
+f1	1951	Alta: Joe Kelly	команда исключена: ехала не более половины сезона (раундов 1 из 8) — по правилу задания
+f1	1951	BRM: Reg Parnell, Peter Walker, Ken Richardson, Hans Stuck	команда исключена: ехала не более половины сезона (раундов 2 из 8) — по правилу задания
+f1	1951	ERA: Bob Gerard, Brian Shawe-Taylor	команда исключена: ехала не более половины сезона (раундов 1 из 8) — по правилу задания
+f1	1951	HWM: George Abecassis, Stirling Moss	команда исключена: ехала не более половины сезона (раундов 1 из 8) — по правилу задания
+f1	1951	OSCA: Franco Rol	команда исключена: ехала не более половины сезона (раундов 1 из 8) — по правилу задания
+f1	1952	AFM: Hans Stuck, Willi Heeks, Helmut Niedermayr, Ludwig Fischer, Willi Krakau, Harry Merkel	команда исключена: ехала не более половины сезона (раундов 2 из 8) — по правилу задания
+f1	1952	Alta: Peter Whitehead, Graham Whitehead	команда исключена: ехала не более половины сезона (раундов 3 из 8) — по правилу задания
+f1	1952	Balsa: Marcel Balsa	команда исключена: ехала не более половины сезона (раундов 1 из 8) — по правилу задания
+f1	1952	Cisitalia: Piero Dusio	команда исключена: ехала не более половины сезона (раундов 1 из 8) — по правилу задания
+f1	1952	Connaught: Kenneth McAlpine, Ken Downing, Eric Thompson, Dennis Poore, Stirling Moss	команда исключена: ехала не более половины сезона (раундов 3 из 8) — по правилу задания
+f1	1952	ERA: Stirling Moss	команда исключена: ехала не более половины сезона (раундов 3 из 8) — по правилу задания
+f1	1952	Heck: Ernst Klodwig	команда исключена: ехала не более половины сезона (раундов 1 из 8) — по правилу задания
+f1	1952	Nacke: Günther Bechem	команда исключена: ехала не более половины сезона (раундов 1 из 8) — по правилу задания
+f1	1952	OSCA: Élie Bayol	команда исключена: ехала не более половины сезона (раундов 1 из 8) — по правилу задания
+f1	1952	Reif: Rudolf Krause	команда исключена: ехала не более половины сезона (раундов 1 из 8) — по правилу задания
+f1	1952	Veritas: Toni Ulmen, Arthur Legat, Fritz Riess, Theo Helfrich, Adolf Brudes, Paul Pietsch, Hans Klenk, Josef Peters	команда исключена: ехала не более половины сезона (раундов 3 из 8) — по правилу задания
+f1	1953	AFM: Hans Stuck, Theo Fitzau, Günther Bechem	команда исключена: ехала не более половины сезона (раундов 2 из 9) — по правилу задания
+f1	1953	EMW: Edgar Barth	команда исключена: ехала не более половины сезона (раундов 1 из 9) — по правилу задания
+f1	1953	Greifzu: Rudolf Krause	команда исключена: ехала не более половины сезона (раундов 1 из 9) — по правилу задания
+f1	1953	Heck: Ernst Klodwig	команда исключена: ехала не более половины сезона (раундов 1 из 9) — по правилу задания
+f1	1953	OSCA: Louis Chiron, Élie Bayol	команда исключена: ехала не более половины сезона (раундов 4 из 9) — по правилу задания
+f1	1953	Veritas: Arthur Legat, Wolfgang Seidel, Willi Heeks, Theo Helfrich, Oswald Karch, Ernst Loof, Hans Herrmann, Erwin Bauer	команда исключена: ехала не более половины сезона (раундов 2 из 9) — по правилу задания
+f1	1954	Connaught: Bill Whitehouse, Leslie Marr, John Riseley-Prichard, Don Beauman, Leslie Thorne	команда исключена: ехала не более половины сезона (раундов 1 из 9) — по правилу задания
+f1	1954	Cooper: Peter Whitehead, Alan Brown, Horace Gould, Bob Gerard, Eric Brandon, Rodney Nuckey	команда исключена: ехала не более половины сезона (раундов 1 из 9) — по правилу задания
+f1	1954	HWM: Lance Macklin	команда исключена: ехала не более половины сезона (раундов 1 из 9) — по правилу задания
+f1	1954	Klenk: Theo Helfrich	команда исключена: ехала не более половины сезона (раундов 1 из 9) — по правилу задания
+f1	1954	Lancia: Alberto Ascari, Luigi Villoresi	команда исключена: ехала не более половины сезона (раундов 1 из 9) — по правилу задания
+f1	1954	Vanwall: Peter Collins	команда исключена: ехала не более половины сезона (раундов 3 из 9) — по правилу задания
+f1	1955	Arzani-Volpini: Luigi Piotti	команда исключена: ехала не более половины сезона (раундов 1 из 7) — по правилу задания
+f1	1955	Connaught: Kenneth McAlpine, Jack Fairman, Tony Rolt, Peter Walker, Leslie Marr	команда исключена: ехала не более половины сезона (раундов 1 из 7) — по правилу задания
+f1	1955	Cooper: Jack Brabham	команда исключена: ехала не более половины сезона (раундов 1 из 7) — по правилу задания
+f1	1955	HWM: Ted Whiteaway	команда исключена: ехала не более половины сезона (раундов 1 из 7) — по правилу задания
+f1	1956	BRM: Tony Brooks, Ron Flockhart	команда исключена: ехала не более половины сезона (раундов 2 из 8) — по правилу задания
+f1	1956	Bugatti: Maurice Trintignant	команда исключена: ехала не более половины сезона (раундов 1 из 8) — по правилу задания
+f1	1956	Connaught: Piero Scotti, Archie Scott Brown, Desmond Titterington, Jack Fairman, Les Leston, Ron Flockhart	команда исключена: ехала не более половины сезона (раундов 3 из 8) — по правилу задания
+f1	1956	Cooper: Bob Gerard	команда исключена: ехала не более половины сезона (раундов 1 из 8) — по правилу задания
+f1	1956	Emeryson: Paul Emery	команда исключена: ехала не более половины сезона (раундов 1 из 8) — по правилу задания
+f1	1957	BRM: Ron Flockhart, Roy Salvadori, Herbert MacKay-Fraser, Jack Fairman, Les Leston	команда исключена: ехала не более половины сезона (раундов 3 из 8) — по правилу задания
+f1	1957	Connaught: Stuart Lewis-Evans, Ivor Bueb	команда исключена: ехала не более половины сезона (раундов 1 из 8) — по правилу задания
+f1	1957	Porsche: Umberto Maglioli, Edgar Barth, Carel Godin de Beaufort	команда исключена: ехала не более половины сезона (раундов 1 из 8) — по правилу задания
+f1	1958	Connaught: Bernie Ecclestone, Bruce Kessler, Paul Emery, Jack Fairman, Ivor Bueb	команда исключена: ехала не более половины сезона (раундов 2 из 11) — по правилу задания
+f1	1958	OSCA: Giulio Cabianca, Luigi Piotti	команда исключена: ехала не более половины сезона (раундов 1 из 11) — по правилу задания
+f1	1958	Porsche: Carel Godin de Beaufort, Edgar Barth	команда исключена: ехала не более половины сезона (раундов 2 из 11) — по правилу задания
+f1	1959	Aston Martin: Roy Salvadori, Carroll Shelby	команда исключена: ехала не более половины сезона (раундов 4 из 9) — по правилу задания
+f1	1959	Behra-Porsche: Maria Teresa de Filippis, Wolfgang von Trips, Jean Behra	команда исключена: ехала не более половины сезона (раундов 2 из 9) — по правилу задания
+f1	1959	Connaught: Bob Said	команда исключена: ехала не более половины сезона (раундов 1 из 9) — по правилу задания
+f1	1959	Fry: Mike Parkes	команда исключена: ехала не более половины сезона (раундов 1 из 9) — по правилу задания
+f1	1959	JBW: Brian Naylor	команда исключена: ехала не более половины сезона (раундов 1 из 9) — по правилу задания
+f1	1959	Kurtis Kraft: Rodger Ward	команда исключена: ехала не более половины сезона (раундов 1 из 9) — по правилу задания
+f1	1959	Maserati: Giorgio Scarlatti, Carel Godin de Beaufort, André Testut, Giulio Cabianca, Phil Cade	команда исключена: ехала не более половины сезона (раундов 4 из 9) — по правилу задания
+f1	1959	Porsche: Carel Godin de Beaufort, Harry Blanchard	команда исключена: ехала не более половины сезона (раундов 2 из 9) — по правилу задания
+f1	1959	Tec-Mec: Fritz d'Orey	команда исключена: ехала не более половины сезона (раундов 1 из 9) — по правилу задания
+f1	1959	Vanwall: Tony Brooks	команда исключена: ехала не более половины сезона (раундов 1 из 9) — по правилу задания
+f1	1960	Aston Martin: Roy Salvadori, Maurice Trintignant	команда исключена: ехала не более половины сезона (раундов 2 из 10) — по правилу задания
+f1	1960	Behra-Porsche: Masten Gregory, Fred Gamble	команда исключена: ехала не более половины сезона (раундов 2 из 10) — по правилу задания
+f1	1960	JBW: Brian Naylor	команда исключена: ехала не более половины сезона (раундов 4 из 10) — по правилу задания
+f1	1960	Maserati: Giorgio Scarlatti, Nasif Estéfano, Antonio Creus, Gino Munaron, Ettore Chimeri, Horace Gould, Bob Drake	команда исключена: ехала не более половины сезона (раундов 3 из 10) — по правилу задания
+f1	1960	Porsche: Edgar Barth, Hans Herrmann	команда исключена: ехала не более половины сезона (раундов 1 из 10) — по правилу задания
+f1	1960	Vanwall: Tony Brooks	команда исключена: ехала не более половины сезона (раундов 1 из 10) — по правилу задания
+f1	1961	De Tomaso: Giorgio Scarlatti, Nino Vaccarella, Roberto Lippi, Roberto Bussinello	команда исключена: ехала не более половины сезона (раундов 2 из 8) — по правилу задания
+f1	1961	Emeryson: Olivier Gendebien, Lucien Bianchi, Willy Mairesse, André Pilette	команда исключена: ехала не более половины сезона (раундов 3 из 8) — по правилу задания
+f1	1961	Gilby: Keith Greene	команда исключена: ехала не более половины сезона (раундов 1 из 8) — по правилу задания
+f1	1961	JBW: Brian Naylor	команда исключена: ехала не более половины сезона (раундов 1 из 8) — по правилу задания
+f1	1962	De Tomaso: Nasif Estéfano, Roberto Lippi	команда исключена: ехала не более половины сезона (раундов 1 из 9) — по правилу задания
+f1	1962	Emeryson: Wolfgang Seidel	команда исключена: ехала не более половины сезона (раундов 1 из 9) — по правилу задания
+f1	1962	Gilby: Keith Greene	команда исключена: ехала не более половины сезона (раундов 2 из 9) — по правилу задания
+f1	1962	LDS: Doug Serrurier	команда исключена: ехала не более половины сезона (раундов 1 из 9) — по правилу задания
+f1	1963	Brabham: David Prophet	команда исключена: ехала не более половины сезона (раундов 1 из 10) — по правилу задания
+f1	1963	De Tomaso: Roberto Lippi	команда исключена: ехала не более половины сезона (раундов 1 из 10) — по правилу задания
+f1	1963	Gilby: Ian Raby	команда исключена: ехала не более половины сезона (раундов 3 из 10) — по правилу задания
+f1	1963	LDS: Doug Serrurier, Peter de Klerk, Sam Tingle	команда исключена: ехала не более половины сезона (раундов 1 из 10) — по правилу задания
+f1	1963	Stebro: Peter Broeker	команда исключена: ехала не более половины сезона (раундов 1 из 10) — по правилу задания
+f1	1964	ATS: Mário de Araújo Cabral	команда исключена: ехала не более половины сезона (раундов 1 из 10) — по правилу задания
+f1	1964	Honda: Ronnie Bucknum	команда исключена: ехала не более половины сезона (раундов 3 из 10) — по правилу задания
+f1	1964	Porsche: Carel Godin de Beaufort	команда исключена: ехала не более половины сезона (раундов 2 из 10) — по правилу задания
+f1	1964	Scirocco: André Pilette	команда исключена: ехала не более половины сезона (раундов 2 из 10) — по правилу задания
+f1	1965	Alfa Special: Peter de Klerk, Doug Serrurier	команда исключена: ехала не более половины сезона (раундов 1 из 10) — по правилу задания
+f1	1965	LDS: Sam Tingle, Jackie Pretorius	команда исключена: ехала не более половины сезона (раундов 1 из 10) — по правилу задания
+f1	1966	Honda: Richie Ginther, Ronnie Bucknum	команда исключена: ехала не более половины сезона (раундов 3 из 9) — по правилу задания
+f1	1966	Matra: Hubert Hahne, Jacky Ickx, Jo Schlesser, Jean-Pierre Beltoise	команда исключена: ехала не более половины сезона (раундов 1 из 9) — по правилу задания
+f1	1966	Shannon: Trevor Taylor	команда исключена: ехала не более половины сезона (раундов 1 из 9) — по правилу задания
+f1	1967	LDS: Sam Tingle	команда исключена: ехала не более половины сезона (раундов 1 из 11) — по правилу задания
+f1	1967	Lola: Hubert Hahne, David Hobbs, Brian Redman	команда исключена: ехала не более половины сезона (раундов 1 из 11) — по правилу задания
+f1	1967	Matra: Johnny Servoz-Gavin, Jean-Pierre Beltoise, Jo Schlesser, Jacky Ickx	команда исключена: ехала не более половины сезона (раундов 4 из 11) — по правилу задания
+f1	1967	Protos: Brian Hart, Kurt Ahrens Jr.	команда исключена: ехала не более половины сезона (раундов 1 из 11) — по правилу задания
+f1	1968	LDS: Sam Tingle	команда исключена: ехала не более половины сезона (раундов 1 из 12) — по правилу задания
+f1	1968	Lola: Hubert Hahne	команда исключена: ехала не более половины сезона (раундов 1 из 12) — по правилу задания
+f1	1969	BMW: Hubert Hahne, Gerhard Mitter, Dieter Quester	команда исключена: ехала не более половины сезона (раундов 1 из 11) — по правилу задания
+f1	1969	Cooper: Vic Elford	команда исключена: ехала не более половины сезона (раундов 5 из 11) — по правилу задания
+f1	1969	Eagle: Al Pease	команда исключена: ехала не более половины сезона (раундов 1 из 11) — по правилу задания
+f1	1969	Tecno: François Cevert	команда исключена: ехала не более половины сезона (раундов 1 из 11) — по правилу задания
+f1	1970	Bellasi: Silvio Moser	команда исключена: ехала не более половины сезона (раундов 5 из 13) — по правилу задания
+f1	1971	Bellasi: Silvio Moser	команда исключена: ехала не более половины сезона (раундов 1 из 11) — по правилу задания
+f1	1972	Connew: François Migault	команда исключена: ехала не более половины сезона (раундов 2 из 12) — по правилу задания
+f1	1973	Ensign: Rikky von Opel	команда исключена: ехала не более половины сезона (раундов 7 из 15) — по правилу задания
+f1	1973	Tecno: Chris Amon	команда исключена: ехала не более половины сезона (раундов 5 из 15) — по правилу задания
+f1	1974	Amon: Chris Amon, Larry Perkins	команда исключена: ехала не более половины сезона (раундов 4 из 15) — по правилу задания
+f1	1974	Lyncar: John Nicholson	команда исключена: ехала не более половины сезона (раундов 1 из 15) — по правилу задания
+f1	1974	Maki: Howden Ganley	команда исключена: ехала не более половины сезона (раундов 2 из 15) — по правилу задания
+f1	1974	Parnelli: Mario Andretti	команда исключена: ехала не более половины сезона (раундов 2 из 15) — по правилу задания
+f1	1974	Penske: Mark Donohue	команда исключена: ехала не более половины сезона (раундов 2 из 15) — по правилу задания
+f1	1974	Token: Ian Ashley, Tom Pryce, David Purley	команда исключена: ехала не более половины сезона (раундов 4 из 15) — по правилу задания
+f1	1975	Lola: Graham Hill, Rolf Stommelen	команда исключена: ехала не более половины сезона (раундов 6 из 14) — по правилу задания
+f1	1975	Lyncar: John Nicholson	команда исключена: ехала не более половины сезона (раундов 1 из 14) — по правилу задания
+f1	1975	Maki: Hiroshi Fushida, Tony Trimmer	команда исключена: ехала не более половины сезона (раундов 5 из 14) — по правилу задания
+f1	1975	Penske: John Watson	команда исключена: ехала не более половины сезона (раундов 1 из 14) — по правилу задания
+f1	1976	BRM: Ian Ashley	команда исключена: ехала не более половины сезона (раундов 1 из 16) — по правилу задания
+f1	1976	Boro: Larry Perkins	команда исключена: ехала не более половины сезона (раундов 6 из 16) — по правилу задания
+f1	1976	Kojima: Masahiro Hasemi	команда исключена: ехала не более половины сезона (раундов 1 из 16) — по правилу задания
+f1	1976	Maki: Tony Trimmer	команда исключена: ехала не более половины сезона (раундов 1 из 16) — по правилу задания
+f1	1976	Parnelli: Mario Andretti	команда исключена: ехала не более половины сезона (раундов 2 из 16) — по правилу задания
+f1	1976	Williams: Emilio Zapico	команда исключена: ехала не более половины сезона (раундов 1 из 16) — по правилу задания
+f1	1977	Apollon: Loris Kessel	команда исключена: ехала не более половины сезона (раундов 1 из 17) — по правилу задания
+f1	1977	Boro: Brian Henton	команда исключена: ехала не более половины сезона (раундов 2 из 17) — по правилу задания
+f1	1977	Kojima: Noritake Takahara, Kazuyoshi Hoshino	команда исключена: ехала не более половины сезона (раундов 1 из 17) — по правилу задания
+f1	1977	LEC: David Purley	команда исключена: ехала не более половины сезона (раундов 5 из 17) — по правилу задания
+f1	1977	McGuire: Brian McGuire	команда исключена: ехала не более половины сезона (раундов 1 из 17) — по правилу задания
+f1	1977	Renault: Jean-Pierre Jabouille	команда исключена: ехала не более половины сезона (раундов 5 из 17) — по правилу задания
+f1	1978	Hesketh: Divina Galica, Eddie Cheever, Derek Daly	команда исключена: ехала не более половины сезона (раундов 6 из 16) — по правилу задания
+f1	1978	March: Patrick Nève	команда исключена: ехала не более половины сезона (раундов 1 из 16) — по правилу задания
+f1	1979	Alfa Romeo: Bruno Giacomelli, Vittorio Brambilla	команда исключена: ехала не более половины сезона (раундов 5 из 15) — по правилу задания
+f1	1979	Kauhsen: Gianfranco Brancatelli	команда исключена: ехала не более половины сезона (раундов 2 из 15) — по правилу задания
+f1	1983	Spirit: Stefan Johansson	команда исключена: ехала не более половины сезона (раундов 6 из 15) — по правилу задания
+f1	1985	Lola: Alan Jones	команда исключена: ехала не более половины сезона (раундов 4 из 16) — по правилу задания
+f1	1985	Spirit: Mauro Baldi	команда исключена: ехала не более половины сезона (раундов 3 из 16) — по правилу задания
+f1	1986	AGS: Ivan Capelli	команда исключена: ехала не более половины сезона (раундов 2 из 16) — по правилу задания
+f1	1987	Coloni: Nicola Larini	команда исключена: ехала не более половины сезона (раундов 2 из 16) — по правилу задания
+f1	1989	FIRST: Gabriele Tarquini	команда исключена: ехала не более половины сезона (раундов 0 из 16) — по правилу задания
+f1	1995	Larrousse: Christophe Bouchut, Éric Bernard	команда исключена: ехала не более половины сезона (раундов 0 из 17) — по правилу задания
+f1	1995	Simtek: Domenico Schiattarella, Jos Verstappen	команда исключена: ехала не более половины сезона (раундов 5 из 17) — по правилу задания
+f1	1997	Lola: Vincenzo Sospiri, Ricardo Rosset	команда исключена: ехала не более половины сезона (раундов 1 из 17) — по правилу задания
+f1	1966	Matra	strength: absent from constructors table; emitted as unclassified (0 pts, 0 wins)
+f1	1967	Protos	strength: absent from constructors table; emitted as unclassified (0 pts, 0 wins)
+f1	1969	BMW	strength: absent from constructors table; emitted as unclassified (0 pts, 0 wins)
+f1	1969	Tecno	strength: absent from constructors table; emitted as unclassified (0 pts, 0 wins)
+f1	1977	Fittipaldi	strength: absent from constructors table; emitted as unclassified (0 pts, 0 wins)
+f1	1984	Tyrrell	strength: absent from constructors table; emitted as unclassified (0 pts, 0 wins)
+f1	1991	Coloni	strength: absent from constructors table; emitted as unclassified (0 pts, 0 wins)
+f1	1995	Larrousse	strength: absent from constructors table; emitted as unclassified (0 pts, 0 wins)
+f1	1950	Johnnie Parsons; Bill Holland	strength: drivers in standings (mostly Indy 500 one-offs) with no F1 lineup row; not mapped to a make
+f1	1951	Lee Wallard; Mike Nazaruk; Manny Ayulo; Bobby Ball	strength: drivers in standings (mostly Indy 500 one-offs) with no F1 lineup row; not mapped to a make
+f1	1952	Troy Ruttman; Jim Rathmann; Sam Hanks; Bill Vukovich	strength: drivers in standings (mostly Indy 500 one-offs) with no F1 lineup row; not mapped to a make
+f1	1953	Bill Vukovich; Art Cross; Sam Hanks; Duane Carter; Óscar Alfredo Gálvez; Fred Agabashian; Paul Russo	strength: drivers in standings (mostly Indy 500 one-offs) with no F1 lineup row; not mapped to a make
+f1	1954	Bill Vukovich; Jimmy Bryan; Jack McGrath; Mike Nazaruk; Troy Ruttman; Duane Carter	strength: drivers in standings (mostly Indy 500 one-offs) with no F1 lineup row; not mapped to a make
+f1	1955	Bob Sweikert; Tony Bettenhausen; Paul Russo; Johnny Thomson; Walt Faulkner; Bill Homeier; Bill Vukovich	strength: drivers in standings (mostly Indy 500 one-offs) with no F1 lineup row; not mapped to a make
+f1	1956	Sam Hanks; Paul Russo	strength: drivers in standings (mostly Indy 500 one-offs) with no F1 lineup row; not mapped to a make
+f1	1957	Sam Hanks; Jim Rathmann; Jimmy Bryan; Paul Russo	strength: drivers in standings (mostly Indy 500 one-offs) with no F1 lineup row; not mapped to a make
+f1	1958	Vanwall VW5 / Ferrari Dino 246	tech: typical_weight_kg не найден в источниках
+f1	1959	Cooper T51-Climax / Ferrari Dino 246	tech: typical_weight_kg не найден в источниках
+f1	1960	Cooper T53-Climax / Ferrari 256 (передний мотор)	tech: typical_weight_kg не найден в источниках
+f1	1962	Lotus 25-Climax / BRM P57	tech: typical_weight_kg не найден в источниках
+f1	1963	Lotus 25-Climax	tech: typical_weight_kg не найден в источниках
+f1	1964	Lotus 25/33-Climax, BRM P261	tech: typical_weight_kg не найден в источниках
+f1	1966	Brabham BT19-Repco / Ferrari 312	tech: typical_weight_kg не найден в источниках
+f1	1967	Lotus 49-Ford Cosworth DFV	tech: typical_weight_kg не найден в источниках
+f1	1968	Lotus 49B-Ford Cosworth DFV	tech: typical_weight_kg не найден в источниках
+f1	1971	Tyrrell 003-Ford / Ferrari 312B	tech: typical_weight_kg не найден в источниках
+f1	1976	Ferrari 312T2 / McLaren M23-Ford	tech: typical_weight_kg не найден в источниках
+f1	1978	Lotus 79-Ford / Ferrari 312T3; Renault RS01/RS10	tech: typical_weight_kg не найден в источниках
+f1	1981	Williams FW07C-Ford; Ferrari 126CK (турбо)	tech: typical_weight_kg не найден в источниках
+f1	1982	Ferrari 126C2 (турбо) / McLaren MP4/1B-Ford	tech: typical_weight_kg не найден в источниках
+f1	1950-1960	min_weight_kg	tech: минимального веса не было (пусто)
+f1	1950	best_turbo_hp 1950–51	tech: колонка заполнена для механического нагнетателя Alfa 158/159 (не турбо)
+us	series	years	what	where_searched
+us	all	all	национальность (nat) каждого пилота: в таблицах сезонов её нет; везде US по умолчанию, иностранцы проставлены только из моего списка/classicscars (IMSA) - ПРОВЕРИТЬ	racing-reference, champcarstats, ultimateracinghistory, racingsportscars
+us	all	all	русская транскрипция driver_ru: автоматическая (скрипт) + ручные имена звёзд; требуется вычитка	-
+us	nascar	1949-1999	rank - эвристика по месту в итоговой таблице года-выборки (1-5 -> 1; 6-15 -> 2; остальные 3), не экспертная оценка	racing-reference yeardet
+us	nascar	1949-1999	роли пилотов только в годах-выборках (1950,54,58,62,66,70,74,78,82,86,90,94,98); в остальные годы периода состав не читался	racing-reference
+us	nascar	1949-1966	число минимальных построек/гомологация (500/1000 шт.) для 1957-64 и объявленный возраст модели (2 года) - только косвенно (Wikipedia Sportsman), не из правил	Wikipedia, carsforsale, nascar.com
+us	nascar	1967-1970,1972-1980	тексты правил 1967-68, 1969-70 и 1972-80 (aerowarriors держит только 1969-71 rule books, прочитан 1971 Section 20-1); возраст кузова для 1972-80 не найден	aerowarriors.com/rules, nascarhall.com
+us	nascar	1955-1966	иностранные машины на обычных этапах не найдены; только дорожные этапы 1953 (Langhorne) и 1954 (Linden)	purethunderracing, ESPN
+us	champ	1905-1910	регламент AAA тех лет и постоянный состав: у champcarstats только 6-9 стартёров на гонку; список <22	champcarstats
+us	champ	1935-38,1954-55,1969-72	year-страницы champcarstats (1937,1955,1970) отдали битый ответ - гонки угаданы по id (193701/02, 195501/03, 197002/05/03)	champcarstats
+us	champ	all	champcarstats.com/points/YYYY.htm - 404; итоговые очки не читались, роли = по участию в 2-3 гонках (Инди + обычный этап)	champcarstats
+us	champ	1976,1973,1999	не брались как годы-выборки (1974/1977/1998 покрывают периоды)	-
+us	champ	all	колёсная база/кузов/возраст модели неприменимы (open-wheel), min_wheelbase пуст	-
+us	transam	1966-1972 (кроме 67,69,71,72)	итоговая таблица сезона не читалась: используем 2 гонки выборки (Lime Rock, Mid-Ohio); Under-2.0 гонки 1971-72 отдельно ("u") не брались	racingsportscars, touringcarracing.net
+us	transam	1973-1999	таблицы итоговых очков сезона не нашлись (Wikipedia даёт только победителей/топ-10); состав берётся по 2-4 гонкам года на ultimateracinghistory	Wikipedia, racingyears (платные данные не загружаются), ultimateracinghistory
+us	transam	1973-99	колёсная база/возраст кузова/объём мотора по годам - не найдены, только общие описания	gotransam.com, Wikipedia, conventional.company
+us	canam	1975-1976	гонок Can-Am не было (серия приостановлена, F5000/Formula A)	sportscardigest
+us	canam	1980-1986	racingsportscars не содержит 1980-86; состав взят по ultimateracinghistory (1980,82,84,85,86)	racingsportscars, ultimateracinghistory
+us	imsa	1971-1977	в classicscars нет страниц 1972/1975 (404); использованы ultimateracinghistory 1973,75,77 (на 2-6 гонок); РАЗМЕР классов в стартёрах всех классов вместе	classicscars.com wspr
+us	imsa	all	минимальная колёсная база и возраст модели не найдены; в правилах 1990 есть список допущенных серийных моделей (mulsannescorner 1990IMSAGTP.pdf)	mulsannescorner.com
+us	irl	1996-1999	страница ultimateracinghistory raceid=5880 (1999) дала 0 строк; период 1998-99 по 2 гонкам 1998	ultimateracinghistory
+us	irl	1996-1999	"15 постоянных участников" - взято 15 на каждый из двух периодов (96-97, 98-99)	-
+us	imsa/transam/canam	all	"rank" для open/GT серий - эвристика: победа/подиум в выбранных гонках и число стартов; не итоговая таблица сезона	-
+us	imsa	1971-1972	состав не снят (в выборке только 1973-77+); RSC IMSA.html содержит 1971-72, но результаты гонок не загружались	racingsportscars IMSA.html
+us	transam	1973-1999	периоды 1973-75 и т.д. - по 2-5 гонкам года; Trans-Am 1983-86 ровно как смесь 1984/85	ultimateracinghistory
+world	series	years	what	where_searched
+world	n_btcc	1984,1990,1996,1998	машины (марка/модель) пилотов из итоговых таблиц (в выдержках только имена, без колонки Car)	en.wikipedia сезонов BTCC; нужен fetch full_content
+world	n_btcc	1958-1959,1961-63,1965-67,1969,1971,1973-75,1977-79,1981-83,1985-87,1989,1991,1993-95,1997,1999	итоговые таблицы	не запрашивались (шаг 3-4 года, экономия)
+world	n_btcc	1960-1999	starters_typical/min/max	touringcarracing.net не открывался
+world	n_drm	1972-1985	полные таблицы Div I/II (только топ-10 1977 и победители этапов)	driverdb, autonatives; de.wikipedia не fetch-нут полностью
+world	n_drm	1973-1976,1978-1981	списки 12-16 постоянных участников по марке	нет итоговых таблиц в выдержках
+world	n_dtm	1984,1986,1988,1990,1992,1995	марки/модели пилотов (en.wikipedia даёт имена без машины в выдержке; 1988 вообще не вернул таблицу)	en.wikipedia; нужен full_content
+world	n_dtm	1993-1996	rank-списки с марками (Mercedes/Alfa/Opel)	таблицы 1995 есть без привязки пилот→марка
+world	n_itst	1990-1999	всё (Campionato Italiano Superturismo)	не искалось
+world	n_frst	1976-1999	всё (France Supertourisme / Production)	не искалось
+world	n_se	1959-1999	всё	не искалось
+world	n_es	1966-1998	всё	не искалось
+world	n_cs_h	1970-1991	всё (Mistrovství ČSSR – závody do vrchu)	не искалось
+world	n_jtc	1985-1998	всё (JTC: Group A, Skyline/Sierra/Mustang; Supertourer)	en.wikipedia/1990 и /1994 JTC вернули 404
+world	n_jp_f2	1973-1986	всё	не искалось
+world	n_jp_f3k	1987-1995	всё	не искалось
+world	n_jp_fn	1996-1999	всё	не искалось
+world	n_ar_tc	1937-1999	всё (Turismo Carretera)	не искалось
+world	n_br_sc	1979-1999	всё (Stock Car Brasil)	не искалось
+world	imc	1970-1972	International Championship for Manufacturers (WRC-предшественник)	en.wikipedia/1971_International_Championship_for_Manufacturers → 404
+world	wrc	1973-1974,1976-1979,1981-1985,1987-1990,1992-1995,1997-1999	итоговые таблицы	не запрашивались; в 1975 нет зачёта пилотов
+world	wrc	1980,1991	марки для пилотов (в выдержках колонка Car отсутствует)	en.wikipedia 1980/1991
+world	n_atcc	1960-1969,1971-1974,1976-1979,1981-1983,1986-1989,1991-1993,1996-1999	итоговые таблицы	не запрашивались
+world	n_atcc	1970-1999	starters_typical	только число строк таблицы
+world	n_su_s	1958-1970,1972-1975,1977-1991	итоговые таблицы/протоколы (есть только 1955-57, 1971, 1976)	ussr-autosport.ru индексы 1970/1982/1988 есть, протоколы не fetch-нуты
+world	n_su_s	1955-1991	допуск ЗАЗ (Запорожец) и машин соцстран в чемпионате СССР: подтверждения НЕТ; соцстраны выступали в Кубке Дружбы (Polski Fiat 125p, Wartburg 353, Zastava 101, Škoda 110R/120S/130RS), не в чемпионате СССР	vaz2101.spb.ru
+world	n_su_f	1958-1975,1977-1991	протоколы формул	не fetch-нуты
+world	n_bric	1970-1995	итоговые таблицы пилотов (только чемпионы и победители этапов)	motorsportwinners, Wikipedia
+world	n_bric	1990-1994	полная таблица; модели Llewellin/McRae	не найдено
+world2	series	years	what	why
+world2	n_btcc	1984	машины пилотов (итоговая таблица есть, колонки Car нет)	en.wikipedia 1984 BSCC без составов; touringcarracing.net не запрашивался
+world2	n_btcc	1978,1980	пилоты 5-16 места	на en.wikipedia в итоговой таблице только 4 строки
+world2	n_dtm	1986	марки у части пилотов; составы 1986 только по de.wikipedia (4 пилота с машиной из 16)	в таблице Fahrzeug не у всех
+world2	n_wrc_note	1973,1975,1977	итоговой таблицы пилотов нет (чемпионат пилотов с 1979; в 1977 только Кубок FIA — 3 строки)	ранги получены очками за подиумы этапов (3-2-1): приближённо, 1977 — Мунари/Вальдегорд/Дарниш по Кубку
+world2	wrc	1979	пилоты с 6 места (марки не привязались в таблице Team|Drivers|Cars)	en.wikipedia 1979 — часть строк без марки
+world2	wrc	1985	10-15 места итоговой таблицы	en.wikipedia 1985 даёт 9 разобранных строк
+world2	n_itst	1990	модели (только марки)	motorsporttop20.com PDF
+world2	n_itst	1990,1993	ранги 15+	только top-14
+world2	n_frst	1978,1984,1988,1997	итоговые таблицы пилотов	touringcarracing.net — только текст (чемпионы: 1978 Guitteny/Capri, 1984 Snobeck/Alfetta, 1988 Ragnotti/Renault 21 4x4), supertouringregister 1997 — только заявки
+world2	n_se	1975,1985	полные имена и машины	touringcarracing.net — таблицы только с фамилиями, без машин (1975 Group1: Emanuelsson/Camaro и т.д.); 1985 не открыт
+world2	n_es	1980,1990	итоговые таблицы	1980 — только текст (чемпион Peñacoba, Zakspeed Escort); 1990 не найдено; 1995 — только 5 строк
+world2	n_jtc	1986	пилоты по классам: взят только класс 3 (5 строк), классы 1-2 без латиницы	weblio/ja.wikipedia 1986
+world2	n_jp_f2	1975	всё (в 1975 Японская F2000, не F2)	не найдено
+world2	n_jp_f2	1985	модели шасси у 6 пилотов	grokipedia/jracingrecords
+world2	n_jp_f3k	1988,1992	всё	en.wikipedia 1988/1992 JF3000 без таблицы пилотов
+world2	n_jp_f3k	1995	шасси у 5 пилотов (в entries нет)	en.wikipedia 1995
+world2	n_jp_fn	1999	шасси у 7 пилотов	en.wikipedia 1999 Formula Nippon
+world2	n_ar_tc	1980	итоговая таблица	es.wikipedia Anexo:Temporada_1980 не открылась
+world2	n_ar_tc	1940,1970	только топ-3	es.wikipedia
+world2	n_ar_tc	1950,1960	итоговая таблица	нет; ранги — по числу побед/подиумов этапов, чемпион (Хуан Гальвес) первым
+world2	n_br_sc	1980-1998	модель	единая марка Chevrolet (Opala; 1998 Omega) по таблицам заявок pt.wikipedia
+world2	n_cs_h	1970-е,1980-е	всё (Mistrovství ČSSR do vrchu)	cs.wikipedia/edda.cz — нет итоговых таблиц с машинами в доступных страницах
+world2	n_drm	1980,1983	пилоты без машины в таблицах (машина известна только у победителей этапов)	de.wikipedia — 9 строк 1980 и 3 строки 1983
+wsc	year	round	item	field	note
+wsc	1953	2	Mille Miglia	laps	нет числа кругов
+wsc	1953	2	Mille Miglia	km	нет дистанции победителя
+wsc	1953	7	Carrera Panamericana	laps/km/lap_km	нет страницы результатов RacingSportsCars (Wikipedia-сезон не содержит дистанции)
+wsc	1954	3	Mille Miglia	date	Wikipedia 1954-05-01, RacingSportsCars 1954-05-02 (расхождение 1 день, оставлена Wikipedia)
+wsc	1954	3	Mille Miglia	laps	нет числа кругов
+wsc	1954	6	Carrera Panamericana	laps/km/lap_km	нет страницы результатов RacingSportsCars (Wikipedia-сезон не содержит дистанции)
+wsc	1955	3	Mille Miglia	laps	нет числа кругов
+wsc	1956	3	Mille Miglia	laps	нет числа кругов
+wsc	1957	3	Mille Miglia	laps	нет числа кругов
+wsc	1957	6	Sveriges Grand Prix	date	Wikipedia 1957-08-08 vs RacingSportsCars 1957-08-11; взята дата RacingSportsCars
+wsc	1957	7	Gran Premio de Venezuela	date	Wikipedia 1957-11-11 vs RacingSportsCars 1957-11-03; взята дата RacingSportsCars
+wsc	1963	1	Daytona 3 Hours	winner_drivers	полное имя не найдено: Pedro Rodriguez
+wsc	1963	3	Targa Florio	winner_drivers	полное имя не найдено: Abate
+wsc	1964	3	Targa Florio	winner_drivers	полное имя не найдено: Pucci
+wsc	1964	3	Targa Florio	winner_drivers	полное имя не найдено: Davis
+wsc	1964	9	Double 500 km	date	Wikipedia 1964-09-19, RacingSportsCars 1964-09-20 (расхождение 1 день, оставлена Wikipedia)
+wsc	1964	9	Double 500 km	winner_drivers	полное имя не найдено: Walt Hansgen
+wsc	1966	5	1000km Spa	date	Wikipedia 1966-05-25 vs RacingSportsCars 1966-05-22; взята дата RacingSportsCars
+wsc	1972	1	1000km of Buenos Aires †	date	Wikipedia 1972-01-10 vs RacingSportsCars 1972-01-09; взята дата RacingSportsCars
+wsc	1979	7	Watkins Glen 6 Hours	date	Wikipedia 1979-07-08 vs RacingSportsCars 1979-07-07; взята дата RacingSportsCars
+wsc	1980	2	Brands Hatch 6 Hours	km	нет дистанции победителя
+wsc	1980	8	6 Hours of Watkins Glen	date	Wikipedia 1980-07-06 vs RacingSportsCars 1980-07-05; взята дата RacingSportsCars
+wsc	1986	4	Kouros 1000km Spa	date	Wikipedia 1986-09-14, RacingSportsCars 1986-09-15 (расхождение 1 день, оставлена Wikipedia)
+wsc	1991	8	SWC in Autopolis (430 km)	date	Wikipedia 1991-10-28 vs RacingSportsCars 1991-10-27; взята дата RacingSportsCars
+wsc	1980	2	Brands Hatch 6 Hours	km	RSC без дистанции; км = круги×длина круга (147×4.207), расчёт
+wsc	1953	2	Милле Милья	laps	не найдено (нет данных в источниках)
+wsc	1953	2	Милле Милья	km	не найдено (нет данных в источниках)
+wsc	1953	7	Карера Панамерикана	lap_km	не найдено (нет данных в источниках)
+wsc	1953	7	Карера Панамерикана	laps	не найдено (нет данных в источниках)
+wsc	1953	7	Карера Панамерикана	km	не найдено (нет данных в источниках)
+wsc	1954	3	Милле Милья	laps	не найдено (нет данных в источниках)
+wsc	1954	6	Карера Панамерикана	lap_km	не найдено (нет данных в источниках)
+wsc	1954	6	Карера Панамерикана	laps	не найдено (нет данных в источниках)
+wsc	1954	6	Карера Панамерикана	km	не найдено (нет данных в источниках)
+wsc	1955	3	Милле Милья	laps	не найдено (нет данных в источниках)
+wsc	1956	3	Милле Милья	laps	не найдено (нет данных в источниках)
+wsc	1957	3	Милле Милья	laps	не найдено (нет данных в источниках)
+wsc	1965	4	Турист Трофи (Оултон-Парка)	lap_km	не найдено (нет данных в источниках)
+wsc	1966	1	24 часа Дайтоны	lap_km	не найдено (нет данных в источниках)
+wsc	1966	7	24 часа Ле-Мана	lap_km	не найдено (нет данных в источниках)
+wsc	1970	3	1000 км Брэндс-Хэтча (BOAC)	lap_km	не найдено (нет данных в источниках)
+wsc	1989	8	480 км Мехико	lap_km	не найдено (нет данных в источниках)
+wsc	1966	4	Hockenheim	round	Хоккенхайм 1966 исключён: не шёл в зачёт марок свыше 2000 см³ (только до 2000)
+wsc	1988		Brno	country	Чехословакия: код cs отсутствует в списке игры; нужен флаг/код
+wsc	1962		1962-65	winner	победитель = абсолютный/GT-победитель по источнику (RSC/Wikipedia), не по классу GT III; Charade/Bridgehampton 1962, Bridgehampton 1964 спорны
+wsc	1963	3	Targa Florio	winner_drivers	Abate, Pucci, Davis (1964) — только фамилии; полные имена не найдены в источниках
+wsc	1985		Fuji	distance	RSC: 273 км, один пилот Hoshino (укороченная гонка)
+wsc	1979		Dijon/Brands/Florio/Vallelunga	winner	RSC-победитель — неучтённая машина (Joest 908/3); оставлен победитель зачёта по Wikipedia
+wsc	1964	9	Bridgehampton	date	Wikipedia 19 сен (GT III), RSC 20 сен; оставлена 19
+wsc	1955	1	Buenos Aires	winner_drivers	«E. S. Valiente / J.-M. Ibanez» и «D. Jenkinson» — как на Wikipedia, полные имена не уточнены
