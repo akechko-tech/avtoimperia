@@ -737,12 +737,17 @@ function aiControl(c,trk,dt){
   // 0.26: тормозим к боксам загодя (быстрые машины на овале не успевали — и оставались без бензина); заезд засчитан и на скорости
   // 0.30: бензин — и на последнем круге: если до финиша не хватит, заезжаем (раньше на последний круг в боксы не заезжали — и сходили «без топлива»)
   const cfg=trk.cfg,rem=Math.max(0,trk.raceLen-c.prog),nx=pitNext81(trk,rem),fuelLow=!!(c.fuelRate&&c.fuel<nx*c.fuelRate*1.06+5);c.wantPit=!!(cfg.pits&&((c.lap<cfg.laps-1&&(c.tyre+nx*c.tyreRate*1.5>97||c.dmg>55||c.pitCall||c.fixNeed>0))||(fuelLow&&c.lap<cfg.laps)));
-  if(c.wantPit){const toLine=((n-c.idx)%n)*step+(trk.pit?PITL.sA:0)/* 0.80: тормозим к съезду в пит-лейн */,need=Math.max(0,(v*v-144)/(2*Math.max(1.5,bdec*0.9)))+25;if(toLine<Math.max(110,need)&&(!trk.pit||(toLine>-20&&c.lap<cfg.laps-1))){const vE=trk.pit?pitVLim(c)+6:13;c.brk=v>vE?0.8:0;c.thr=v<vE-3?0.4:0;}}
+  if(c.punct&&trk.pit&&c.lap<cfg.laps-1)c.wantPit=true;
+  if(c.wantPit){const toLine=((n-c.idx)%n)*step+(trk.pit?PITL.sA:0)/* 0.80: тормозим к съезду в пит-лейн */;if(!trk.pit||(toLine>-20&&c.lap<cfg.laps-1)){
+      // 0.82 (82.8): тормозить к съезду заранее, по своим тормозам и сцеплению (мокро, стёртые шины), а не полной педалью за 110 м
+      const vE=trk.pit?pitVLim(c)+6:13,va=Math.sqrt(vE*vE+2*Q.bh*0.62*Math.max(0,toLine-6));
+      if(v>va*0.985){const cap=Math.min(brakeCapR(c,Q.mu,0.84),brakeCapF(c,Q.mu,0.84))*Math.sqrt(Math.max(0.04,1-Math.min(1,lat)**2));c.thr=0;c.brk=clamp((Q.bh*0.62+(v-va)*2)/(brakeDec(c,Q.mu)+0.01),0,Math.max(0.1,cap));}
+      else if(v<vE-3&&toLine<40)c.thr=Math.max(c.thr,0.4);}}
   // без боксов (дорожная гонка): бензина до финиша не хватит — остановка у обочины, механик заливает бак
   else if(!cfg.pits&&c.fuelRate&&c.fuel<rem*c.fuelRate+3&&c.fuel<30&&!(c.stopT>0)){c.stopT=18*(c.fuelK||1);c.stopWhy='заправка';c.fuel=100;if(c.you&&R.mode!=='sim')rMsgT(`${c.drvName||c.label}: заправка у обочины`,1.4);}
   if(gs<2.5){c.thr=0;c.brk=1;}
   // на спущенном колесе у самого финиша — доезжаем осторожно, иначе останавливаемся менять
-  if(c.punct||c.tyreSwap){if(c.flat&&!c.tyreSwap){const vF=Math.max(6,c.vtop*(twRimN(c)?0.38:0.45));c.thr=v<vF?Math.min(c.thr,v<3?0.9:0.6):0;if(v>vF+1.5)c.brk=Math.max(c.brk,0.3);}else{c.thr=0;c.brk=v>4?Math.min(0.45,0.7*brakeCapR(c,Q.mu,0.8)*Math.sqrt(Math.max(0.05,1-Math.min(1,lat)**2))):1;/* 0.82: полный тормоз на спущенном колесе ставил машину поперёк */}}
+  if(c.punct||c.tyreSwap){if(c.flat&&!c.tyreSwap){const vF=Math.max(6,flatV82(c));c.thr=v<vF?Math.min(c.thr,v<3?0.9:0.6):0;if(v>vF+1.5)c.brk=Math.max(c.brk,Math.min(0.3,0.6*brakeCapR(c,Q.mu,0.8)));}else{c.thr=0;c.brk=v>4?Math.min(0.45,0.7*brakeCapR(c,Q.mu,0.8)*Math.sqrt(Math.max(0.05,1-Math.min(1,lat)**2))):1;/* 0.82: полный тормоз на спущенном колесе ставил машину поперёк */}}
   // 0.30: бак пуст — механик доливает из запасной канистры (их возили в машине): полминуты стоянки, бензина — до боксов; без механика (с 1925 года в Гран-при) — дольше
   if(c.fuelRate&&c.fuel<=0&&!(c.pitT>0)&&!(c.stopT>0)&&!c.dnf){c.canN=(c.canN||0)+1;if(c.canN>3){c.dnf='кончилось топливо';if(c.you)rMsgT(`${c.drvName||c.label}: СХОД — кончилось топливо`,2.5);}
     else{c.stopT=(R.rc&&R.rc.y>=1925&&R.rc.t!=='rally'&&R.rc.t!=='endurance'?40:24)*(c.fuelK||1);c.stopWhy='канистра';c.fuel=Math.min(100,22+rem*c.fuelRate*0.5);if(c.you&&R.mode!=='sim')rMsgT(`${c.drvName||c.label}: бензин кончился — доливают из канистры`,1.6);}}
@@ -868,7 +873,7 @@ function wearSetup(c,trk,rc){
   // 0.80: кольцо с пит-лейном, а гонка — один круг (круг года по паспорту длинный: Монца 1922 — 10 км): боксы на последнем круге закрыты
   // (pitOpen), заехать некуда — значит, бака и шин должно хватать до финиша. Раньше расход считался «с остановкой»: бак кончался на 55 %
   // дистанции, шины стирались до проколов к 83 % — и все, игрок и соперники, дважды стояли с канистрой и доезжали на ободах
-  const noStop=!!(trk.pit&&trk.cfg.laps<=1);
+  const noStop=!!(trk.pit&&trk.cfg.laps<=1);c.noStop82=noStop;
   const lifeFrac=noStop?clamp(life/km,1.8,3):clamp(life/km,0.7,3);c.tyreRate=100/(lifeFrac*trk.raceLen);c.tyreSurf0=TYRE_SURF[trk.cfg.terr]||1;
   const expP=clamp(km*p.w.punct*(tr.rough||1)/1100,0,1.4);c.punctRate=expP/trk.raceLen;
   // бака почти хватает на всю гонку — механики заливают с запасом, чтобы доехать без заправки; иначе нужна остановка
@@ -1117,8 +1122,9 @@ function raceTick(dt){
   try{pitSignal(me,T);}catch(_){errQuiet(_);}
   if(me){if(me.hit){if(me.hit>6){R.shake=0.6;rMsg('УДАР!',0.9);auSfx('crash',Math.min(1,me.hit/15));}else auSfx('bump',0.5);me.hit=0;}
     if(me.overheat>3.9)rMsg('ПЕРЕГРЕВ!',2);
-    {const ph=tyrePhase(me.tyre/100);if(ph>me.tyrePh&&!me.punct){rMsg(ph===1?'ШИНЫ СТЁРТЫ НАПОЛОВИНУ — СЦЕПЛЕНИЕ НИЖЕ':T.pit?'ШИНЫ НА ПРЕДЕЛЕ — ДЕРЖАТ ПЛОХО. В БОКСЫ!':'ШИНЫ НА ПРЕДЕЛЕ — ДЕРЖАТ ПЛОХО, ЖМИТЕ 🔧',2.2);}me.tyrePh=ph;}
-    if(me.punct&&!me.punctSaid){me.punctSaid=1;const w=twPunctTxt(me).toUpperCase();rMsg(me.flat?`ПРОКОЛ: ${w}! ДО ФИНИША БЛИЗКО — ДОТЯНИТЕ`:me.punctWhy==='wear'?`ШИНА СТЁРТА ДО КОРДА — ЛОПНУЛА: ${w}. ${T.pit?'В БОКСЫ!':'ЖМИТЕ 🔧'}`:`ПРОКОЛ: ${w}! ${T.pit&&!(me.st&&me.st.mech&&me.spares>0)?'В БОКСЫ!':'ЖМИТЕ 🔧'}`,2.4);}if(!me.punct)me.punctSaid=0;
+    {const ph=tyrePhase(me.tyre/100);if(ph>me.tyrePh&&!me.punct){rMsg(ph===1?'ШИНЫ СТЁРТЫ НАПОЛОВИНУ — СЦЕПЛЕНИЕ НИЖЕ':(TW_NMF[twWorst(me)]+' стёрта на '+Math.round(me.tyre)+' %').toUpperCase()+(me.noStop82?' — ДЕРЖИТ ХУЖЕ, НО ДО ФИНИША ХВАТИТ':T.pit?(pitOpen(me,T)?' — В БОКСЫ!':' — БЕРЕГИТЕ ДО ФИНИША'):' — ЖМИТЕ 🔧'),2.6);}me.tyrePh=ph;}
+    if(me.punct&&!me.punctSaid){me.punctSaid=1;const w=twPunctTxt(me).toUpperCase();const pit=T.pit&&!(me.st&&me.st.mech&&me.spares>0),open=T.pit&&pitOpen(me,T);
+      rMsg((me.punctWhy==='wear'?`ШИНА СТЁРТА ДО КОРДА — ЛОПНУЛА: ${w}. `:`ПРОКОЛ: ${w}! `)+(pit?(open?'ТИХО — ДО БОКСОВ!':'БОКСОВ НА ЭТОМ КРУГЕ НЕТ — ДОЕЗЖАЙТЕ ДО ФИНИША, НЕ БЫСТРЕЕ 90 КМ/Ч'):me.flat?'ДО ФИНИША БЛИЗКО — ДОТЯНИТЕ':'ЖМИТЕ 🔧'),3.2);}if(!me.punct)me.punctSaid=0;
     if(me.punct&&twRimN(me)&&!me.rimSaid){me.rimSaid=1;rMsg('ПОКРЫШКА РАЗЛЕТЕЛАСЬ — ЕДЕМ НА ОБОДЕ!',2.2);}
     if(me.slipR>0.22&&me.vx>10&&!me.skidSaid){me.skidSaid=1;rMsg('ЗАНОС!',0.9);}if(me.slipR<0.1)me.skidSaid=0;
     // 0.37: буксуем в грязи — человек толкает (см. c.push в физике)

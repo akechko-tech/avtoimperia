@@ -40,6 +40,7 @@ function drive82(c,trk,dt,sk){
   // на старте машины держат свой ряд 3 с, потом плавно сходятся на линию; дальше у каждого — чуть своя линия
   const tr=R&&R.t!==undefined?R.t-(c.relT&&c.relT<90?c.relT:0):99,fade=clamp(1-(tr-3)/9,0.12,1);
   let goal=c.laneT!==undefined?c.laneT-base:tr<3&&c.o82!==undefined?c.o82:(c.lane||0)*fade;
+  if(c.o82===undefined||!(R&&R.t-c.t82<0.5))c.o82=clamp(c.lat-base,-trk.W,trk.W);if(R)c.t82=R.t;/* руль взял автопилот — путь от того места, где машина */
   if(c.o82===undefined)c.o82=clamp(c.lat-base,-trk.W,trk.W);
   // коридор: рядом чужая машина — не ближе корпуса с запасом (traffic82)
   if(c.cor82){const lo=c.cor82[0]-base,hi=c.cor82[1]-base;goal=lo>hi?(lo+hi)/2:clamp(goal,lo,hi);}
@@ -84,8 +85,10 @@ function safeV82(c,o,g){const vb=Math.max(0,o.vx),v=Math.max(0,c.vx),d=g<16?Math
   return free<=0?Math.max(0,vb-1.5):Math.sqrt(vb*vb*(o.brk>0.3?0.92:1)+2*a*free);}
 function folV82(c){let v=c.vf82===undefined?1e9:c.vf82;if(c.follow&&c.follow!==c.fol82)v=Math.min(v,safeV82(c,c.follow,c.follow.prog-c.prog));return v;}
 function aiTraffic(T){const W2=T.W/2-1.2,L=R.cars,n=T.n;
-  for(const c of L){if(c.player&&R.mode==='drive'||c.dnf||c.fin!==null)continue;c.follow=null;c.fol82=null;c.cor82=null;c.vf82=1e9;
-    if(c.stopT>0||c.punct||c.tyreSwap||(c.pitT>0)){c.laneT=c.pitT>0?undefined:-(T.W/2+0.6);c.pass82=null;continue;}
+  for(const c of L){if((c.player&&R.mode==='drive'&&c.apit!==1)||c.dnf||c.fin!==null)continue;c.follow=null;c.fol82=null;c.cor82=null;c.vf82=1e9;
+    if(c.pitT>0){c.laneT=undefined;c.pass82=null;continue;}
+    // поломка, прокол со сменой: сначала к краю дороги, на обочину — когда ход уже малый; на спущенном «до боксов» — у края, не мешая
+    if(c.stopT>0||c.tyreSwap||(c.punct&&!c.flat)){c.laneT=c.vx>11?-(T.W/2-1.3):-(T.W/2+0.6);c.pass82=null;continue;}
     if(c.wait||c.pitRail){c.laneT=undefined;continue;}
     const v=Math.max(0,c.vx),P=pathOf82(T,linePrec(c));let blk=null,bg=1e9,lo=-W2,hi=W2;
     for(const o of L){if(o===c||o.pitRail||o.parked||o.inWater===2||(o.dnf&&Math.abs(o.lat)>T.W/2+0.5)||(o.ghostT>0&&o.fin!==null))continue;let g=o.prog-c.prog;
