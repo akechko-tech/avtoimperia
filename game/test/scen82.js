@@ -49,5 +49,17 @@ require('./harness.js')(`{
   {const s=G;s.pending=[];ownVerdict(s,{win:0,title:'Суд проигран',deck:'',L:[['Расходы на юристов за год',32400]],tail:'x'});const t=s.pending[s.pending.length-1].text;CK(!/присуждено вам/.test(t)&&/Расходы на юристов за год: \\$32/.test(t),'суд проигран: '+t.replace(/\\n/g,' '));}
   {const s=G;s.pending=[];const c=JSON.stringify(DPOL.std.d).match(/[\\d,]+/)[0],b=String(Math.round(DPOL.std.m*1000)/10).replace('.',',');CK(c===b,'скидка дилерам: на кнопке '+b+', в строке '+c);}
   {const s=G,rc=raceByKey('lemans-1967'),c0=s.cash;s.cash-=5000;s.ent82={key:rc.key,t:mi(s),sum:5000};CK(entryBack82(s,rc)===5000&&s.cash===c0&&!s.ent82,'оборванный заезд: взнос засчитан');s.ent82={key:'x',sum:5};CK(entryBack82(s,rc)===0&&s.cash===c0,'чужая заявка — не засчитывается');}
+  // 82.34 п. 3: сложность «GT40» — победа в Ле-Мане 1965 года редка, 1966-го — в большинстве
+  {legDiff='normal';legMake(legById('gt40'));const s=G,md=s.models.find(m=>m.legRace),res={};let seed=7;const r0=Math.random;Math.random=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+   const win=(y,N)=>{const rc=raceByKey('lemans-'+y),E=['jimclark','andretti','foyt'].map(id=>({drv:id,md,prep:2,tyre:'hard',gear:0}));s.y=y;s.m=rc.m;let w=0;for(let i=0;i<N;i++)if(raceCalc({rc,entries:E}).res[0].you)w++;return w/N;};
+   for(const y of [1964,1965,1966])res[y]=win(y,250);s.rdept=6;md.rr=RR_MAX;md.rp=RP_MAX;const m65=win(1965,250);Math.random=r0;
+   CK(res[1964]<=0.2&&res[1965]<=0.2&&m65<=0.25&&m65>=0.03,'Ле-Ман 1964 — '+res[1964]+', 1965 — '+res[1965]+' (лучший отдел — '+m65+'): не чаще одной партии из пяти');CK(res[1966]>=0.55&&res[1966]<=0.95,'Ле-Ман 1966 — '+res[1966]+': в большинстве партий');
+   s.y=1965;s.m=5;const rc=raceByKey('lemans-1965');CK(/ещё не доведена/.test(raceAdvice(rc,{drv:'clark',car:md.id,prep:1,tyre:'hard',gear:0},md,carStats(md,1,1965),s).tips[0]||''),'в заявке 1965 года сказано, почему машина не доедет');
+   CK(legRel82(s,raceByKey('nurb1000-1965'),md)>0.4&&legRel82(s,raceByKey('lemans-1966'),md)===1&&legRel82(s,rc,s.models[0])===1,'короткая гонка — надёжнее; с 1966 года и у серийной машины поправки нет');}
+  // 82.15: глава «Без советников»
+  {const ch=SAGA.rao.find(c=>c.id==='rao3'),pre=ch.sc.map(x=>x.say).join(' '),st=Math.random;newGame('rao','cn','','normal','');const s=G;s.y=1960;s.m=5;s.saga={seen:['rao1','rao2'],pick:{},last:-99,t0:0};
+   CK(!sagaReady(s,ch),'в июне 1960 года главы ещё нет');s.m=6;CK(!!sagaReady(s,ch),'в июле 1960 года глава открывается');
+   CK(!/варит сплав|снова идут|8 месяцев/.test(pre)&&ch.o.every(o=>/Как было/.test(o.res)),'исход истории — после выбора');CK(/Jiefang/.test(ch.sc[1].img||''),'картинка — грузовик');
+   const k=o=>{const L=o.fx.b.lineCap;return (1-L[0])*L[1];};CK(k(ch.o[1])>k(ch.o[0])*2&&ch.o[0].fx.b.lineCap[1]===8,'ждать хуже, чем варить свою сталь: '+sagaFxText(ch.o[0].fx,s)+' / '+sagaFxText(ch.o[1].fx,s));}
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);

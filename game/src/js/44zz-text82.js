@@ -89,3 +89,5 @@ function champPaper82(s,id,y){const C=champCar82(s,id,y);if(!C||!C.md)return {};
    raceGo списывает взнос и сохраняет партию до заезда; вкладку выгрузило посреди гонки — игрок подавал заявку снова и платил второй раз. */
 function entryBack82(s,rc){const E=s&&s.ent82;if(!E)return 0;delete s.ent82;if(E.key!==rc.key||s.raceDone[rc.key]!==undefined||!(E.sum>0))return 0;s.cash+=E.sum;try{const b=rbudOf(s);b.spent-=E.sum;b.n=Math.max(0,b.n-1);}catch(e){errQuiet(e);}return E.sum;}
 {const f0=raceResults;raceResults=function(rc){const r=f0.apply(this,arguments);try{if(G&&G.ent82&&rc&&G.ent82.key===rc.key)delete G.ent82;}catch(e){errQuiet(e);}return r;};}
+// хозяин в списках гонщиков и в протоколе — тот, кто во главе фирмы в этом году (82.37 п. 1)
+{const f0=meName;meName=function(s){try{if(s&&!s.racer&&s.succ80&&s.succ80.name)return s.succ80.name;}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}

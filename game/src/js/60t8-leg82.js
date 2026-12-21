@@ -38,3 +38,45 @@ let LEG82_STEP=0;
 // старая партия: гонка цели уже выиграна, а звезда не отмечена (сохранение посреди месяца) — отметить при загрузке
 {const m0=migrate;migrate=function(){const s=m0.apply(this,arguments);try{if(s&&s.leg&&!s.leg.done){const L=legById(s.leg.id),pi=legNow(s);if(L)L.goals.forEach((g,i)=>{if(!s.leg.st[i]&&LEG82_RACE.has(g.k)&&legCheck(s,g,pi)){s.leg.st[i]=1;s.leg.at[i]=pi;
     (s.log=s.log||[]).push({d:dstr(s),text:`Сценарий: ${'★'.repeat(i+1)} взята — ${legGoalT(g)}.`,kind:'good'});}});}}catch(e){errQuiet(e);}return s;};}
+/* ===== 82.34 п. 3 — «GT40»: быстра, но до 1966 года не доезжает =====
+   Замер (расчётом, 21 декабря): победа тройки GT40 в Ле-Мане 1964 года — 74–86 %, 1965-го — 41–55 %, 1966-го — 99–100 %: машина сценария
+   доезжала сутки в 9 случаях из 10. В истории: 1964 — все три сошли (коробки Colotti, пожар); 1965 — все шесть сошли к седьмому часу
+   (коробка, сцепление, прокладки головок блока); к 1966 году мотор с коробкой прошёл на стенде 48 часов по записи круга Ле-Мана, а
+   тормозные диски и суппорты стали менять за 2–3 минуты. Источники: corporate.ford.com (ford-gt40-origins; le-mans-committee-victory),
+   media.ford.com («Ford 1966 Le Mans release»), motorsportmagazine.com («Fordissimo», 2006; «Ford’s first Le Mans win», 2016).
+   race.rel — доля, с которой машина сценария доезжает «24 часа» сверх обычного расчёта, по годам; на гонке короче — степень от дистанции
+   (1 000 км Нюрбургринга — около 0,6). Доводка гонками (md.rr, 43-season.js) прибавляет к 1965 году до rrK — победа возможна, но редка. */
+{const L=legById('gt40');if(L&&L.race){L.race.rel=[[1964,0.05],[1965,0.1],[1966,1]];L.race.rrK=0.05;L.race.relKm=4800;
+  // 1966 год: победа — в большинстве партий, а не наверняка
+  L.race.k={'lemans-1965':0.92,'lemans-1966':1.15,'lemans-1967':1.12};
+  L.race.relWhy={1964:'коробки передач Colotti не держат сутки, тормоза перегреваются',1965:'коробка, сцепление и прокладки головок блока сдают к седьмому часу',1966:''};
+  L.story='Апрель 1964 года. Феррари сорвал сделку с Фордом в последний день, и Генри Форд II решил побить его в Ле-Мане. В Британии строят GT40: она быстра, но не доезжает — в 1964 и 1965 годах все машины сошли. Чтобы победить в 1966-м, доводите её гонками на выносливость.';}}
+function legRel82(s,rc,md){const L=legRaceOf(s),T=L&&L.race.rel;if(!T||!md||!md.legRace||!rc||!['endurance','road','circuit'].includes(rc.t)||!(rc.km>=500))return 1;
+  let b=null;for(const [y,v] of T)if(rc.y>=y)b=v;if(b==null||b>=1)return 1;if(rc.y>=1965)b+=(L.race.rrK||0)*clamp((md.rr||0)/RR_MAX,0,1);return Math.pow(b,Math.min(1,rc.km/L.race.relKm));}
+function legRelWhy82(s,rc){const L=legRaceOf(s),W=L&&L.race.relWhy;return (W&&W[rc.y])||'';}
+// шанс доехать: в расчёте, в советах и в заявке — по той же машине (carStats помечает статы машины сценария)
+{const f0=carStats;carStats=function(md){const r=f0.apply(this,arguments);if(r&&md&&md.legRace)r.leg82=md;return r;};}
+{const f0=finishChance;finishChance=function(st,rc,s){const v=f0.apply(this,arguments);try{const k=st&&st.leg82?legRel82(s,rc,st.leg82):1;return k<1?Math.max(0.02,v*k):v;}catch(e){errQuiet(e);return v;}};}
+{const f0=raceAdvice;raceAdvice=function(rc,e,md,st,s){const a=f0.apply(this,arguments);try{if(a&&a.tips&&legRel82(s,rc,md)<0.8)a.tips.unshift(`«${md.name}» ещё не доведена: ${legRelWhy82(s,rc)||'долгую гонку не держит'}. Доводка — гонки на выносливость: после каждой поломок меньше. В истории все GT40 сошли и в 1964, и в 1965 году.`);}catch(x){errQuiet(x);}return a;};}
+// живой заезд: та же доля — через надёжность машины (отказ в 41-race.js растёт как ((1−надёжность)/норма)^1,6)
+let LEG82_REL=1,LEG82_LIVE=null;   // LEG82_LIVE — {key,y}: в этом заезде машина сценария ещё не доведена
+{const f0=kitK;kitK=function(s,key){const v=f0.apply(this,arguments);return key==='trel'&&LEG82_REL<1?v*LEG82_REL:v;};}
+{const f0=startRace;startRace=function(setup){LEG82_REL=1;LEG82_LIVE=null;try{const s=G,rc=setup&&setup.rc,e=setup&&setup.mode!=='calc'&&(setup.entries||[]).find(x=>x.md&&x.md.legRace);
+    if(e&&legRel82(s,rc,e.md)<0.98){const st=carStats(e.md,e.prep,rc.y),dl=(RDEPT[s.rdept||0].rel||1)*kitK(s,'trel'),rel=clamp(st.rel*dl,0.3,0.995),ref=fieldRelRef(rc,s),dnf=dnfTarget(rc.y,rc.t)*(rc.dnfK||1);
+      const want=-Math.log(Math.max(0.02,finishChance(st,rc,s)))/Math.max(0.05,-Math.log(1-dnf)*1.1),r1=clamp(1-ref*Math.pow(want,1/1.6),0.3,0.995);LEG82_LIVE={key:rc.key,y:rc.y};if(r1<rel)LEG82_REL=r1/rel;}}catch(e){errQuiet(e);}
+  try{return f0.apply(this,arguments);}finally{LEG82_REL=1;}};}
+// поломка недоведённой машины — чаще сход, а не ремонт (у своих машин в игре на обочине чинится 88 % поломок); что ломалось — по истории года
+if(typeof RACE_FAIL_PART!=='undefined')Object.assign(RACE_FAIL_PART,{'прокладка головки блока':'e','тормоза':'k'});
+{const f0=carFailure;carFailure=function(c){try{const V=LEG82_LIVE;if(V&&R&&R.rc&&R.rc.key===V.key&&c.you&&c.md&&c.md.legRace&&Math.random()<(c.player?0.65:0.85)){
+    const what=pick(V.y<1965?['коробка передач','коробка передач','тормоза','подвеска']:['коробка передач','сцепление','прокладка головки блока','прокладка головки блока']);
+    (c.stopLog||(c.stopLog=[])).push(what);c.dnf=what;c.thr=0;rMsgT(`${c.player?'':(c.drvName||c.label)+': '}СХОД — ${what}`,2.5);return;}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
+{const f0=legTip;legTip=function(s,L){const h=f0.apply(this,arguments);try{const T=L&&L.race&&L.race.rel;if(T&&!s.leg.done){const x=T.filter(q=>s.y>=q[0]).pop();if(x&&x[1]<1)return `Помощник: «${L.race.car}» быстра, но не доведена — ${(L.race.relWhy||{})[s.y]||'долгую гонку не держит'}. Доводите её гонками на выносливость (1 000 км Нюрбургринга, «Тарга Флорио», Ле-Ман): к 1966 году она должна держать сутки.`;}}catch(e){errQuiet(e);}return h;};}
+// заводская программа (race.k) — только машине сценария: «Мустанг» и фургон в той же заявке её не получают
+{const f0=mgrPerf;mgrPerf=function(s,rc,e,md){const v=f0.apply(this,arguments);try{const L=legRaceOf(s);if(L&&L.race.car&&L.race.k&&rc&&L.race.k[rc.key]&&md&&!md.legRace&&(s.models||[]).some(m=>m.legRace))return v/L.race.k[rc.key];}catch(_){errQuiet(_);}return v;};}
+// помощник в гонке из цели выставляет команду на машинах сценария (в Ле-Мане 1966 года Ford привёз восемь Mk II), а не один GT40 с «Мустангом» и фургоном
+{const f0=managerPlan;managerPlan=function(s,rc){const M=f0.apply(this,arguments);try{const L=legRaceOf(s);if(!L||!L.race.car||!M||!M.entries.length||!legGoalRace(L,rc.key))return M;
+    const md=(s.models||[]).find(m=>m.legRace&&m.status==='prod');if(!md||!mgrCarsFor(s,rc).some(m=>m.id===md.id))return M;
+    const n=Math.min(raceRule(rc).cars||3,4),P=(s.drivers||[]).filter(id=>!drvOut(s,id)).concat(availDrivers(s).sort((a,b)=>b.sk-a.sk).slice(0,6).map(d=>d.id)).filter((x,i,a)=>a.indexOf(x)===i).map(id=>({id,sk:mgrDrv(s,id).sk})).sort((a,b)=>b.sk-a.sk);
+    let best=null;for(let k=Math.min(n,P.length);k>=1&&!best;k--)for(const prep of [1,2]){if(!prepAllowed(prep,s,rc,md))continue;const entries=P.slice(0,k).map(p=>({drv:p.id,car:md.id,prep,tyre:'hard',gear:0})),cost=entries.reduce((a,e)=>a+entryCost(rc,e,s).total,0);if(cost>s.cash)continue;
+      const O=mgrOdds(s,rc,entries,260);if(!best||O.win>best.O.win)best={entries,cost,ev:O.win,O};}
+    return best||M;}catch(e){errQuiet(e);return M;}};managerPlan.c=f0.c;}
