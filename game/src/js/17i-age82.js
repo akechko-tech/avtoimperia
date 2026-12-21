@@ -85,7 +85,7 @@ function hpCap82(t){const y=Math.floor(t);if(HPCAP82[y])return HPCAP82[y];let m=
    себестоимости $5–8 тыс. Тягач в игре собирался из легковых и средних узлов: детали — 33–36 % цены (1979–1990), у массовой легковой — 60–80 %.
    Теперь у машин от 12 тонн груза детали не дешевле 58 % обычной цены такого грузовика (мосты, рама, дизель, шины — покупные). С 1961 года, входит до 1966-го.
    Доля — оценка: валовая прибыль изготовителей тяжёлых грузовиков — 10–20 % выручки. */
-const HEAVY82={pay:12,k:.6,k1:.52,p:.25};   // лёгкие и средние грузовики и фургоны — не дешевле половины обычной цены: четырёхтонка на узлах 1950 года в 1980-м обходилась в 17 % цены
+const HEAVY82={pay:12,k:.68,k1:.6,p:.25};   // лёгкие и средние грузовики и фургоны — не дешевле половины обычной цены: четырёхтонка на узлах 1950 года в 1980-м обходилась в 17 % цены
 let matRaw82=null;function heavyK82(md,s){try{const v=matRaw82(md,s);return v>0?matCost(md,s)/v:1;}catch(e){errQuiet(e);return 1;}}   // во сколько раз — строкой в «Как посчитано»
 {const f0=matCost;matRaw82=f0;matCost=function(md,s){const v=f0.apply(this,arguments);try{const b=md&&byId(BODIES,md.b);if(!b||!b.truck||!(b.pay>0)||md.ai||!['truck','van','dump','tank','mail','refuse'].includes(bodyKind(b)))return v;s=s||G;const t=yf(s);if(t<=AGE82.y0)return v;const f=clamp((t-AGE82.y0)/AGE82.rampY,0,1)*ageIn82(s),lo=softLo82(v,(b.pay>=HEAVY82.pay?HEAVY82.k:HEAVY82.k1)*prefP('truck',s.country,s)*payK(md),HEAVY82.p);return v<lo?v+(lo-v)*f:v;}catch(e){errQuiet(e);return v;}};}
 /* ---------- заказы выставки — по спросу и цене ----------
