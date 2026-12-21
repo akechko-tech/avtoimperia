@@ -12,7 +12,9 @@ function legendLookOf(md,p){try{if(!md||!md.legend)return '';const L=LEGEND_BY[m
 // растянуть готовую модель под размеры паспорта: кузов — по осям; колёса и люди — целиком, без искажения
 function legendShape(M,S){const P=legendLook(S.lg);if(!P||!M||!M.F.length)return M;
   let a=[1e9,1e9,1e9],b=[-1e9,-1e9,-1e9];M.F.forEach(f=>{if(f.l===3||f.w)return;f.p.forEach(q=>{for(let i=0;i<3;i++){if(q[i]<a[i])a[i]=q[i];if(q[i]>b[i])b[i]=q[i];}});});
-  const cl=(v,d)=>v&&d>0?Math.max(0.72,Math.min(1.38,v/1000/d)):1,sx=cl(P.wid,b[0]-a[0]),sy=cl(P.hgt,b[1]),sz=cl(P.len,b[2]-a[2]),cz=(a[2]+b[2])/2;
+  // 0.82: паспортная ширина — без зеркал: меряем кузов ниже пояса (с зеркалами борт и колея ужимались на 5–12 %)
+  let wa=1e9,wb0=-1e9;M.F.forEach(f=>{if(f.l===3||f.w)return;f.p.forEach(q=>{if(q[1]<b[1]*0.6){if(q[0]<wa)wa=q[0];if(q[0]>wb0)wb0=q[0];}});});if(!(wb0>wa)){wa=a[0];wb0=b[0];}
+  const cl=(v,d)=>v&&d>0?Math.max(0.72,Math.min(1.38,v/1000/d)):1,sx=cl(P.wid,wb0-wa),sy=cl(P.hgt,b[1]),sz=cl(P.len,b[2]-a[2]),cz=(a[2]+b[2])/2;
   // база: колёса ставим по паспорту, если она есть, иначе — растяжением
   const wbNow=(()=>{const W=M.wheels||[];if(W.length<2)return 0;const zs=W.map(w=>w[2]);return Math.max(...zs)-Math.min(...zs);})(),swb=P.wb&&wbNow>0?Math.max(0.72,Math.min(1.38,P.wb/1000/wbNow)):sz;
   const szz=P.len?sz:swb;/* только база — длина растёт вместе с ней */const T=q=>[q[0]*sx,q[1]*sy,cz+(q[2]-cz)*szz],nT=n=>{const v=[n[0]/sx,n[1]/sy,n[2]/szz],l=Math.hypot(...v)||1;return v.map(x=>x/l);};
