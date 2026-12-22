@@ -18,6 +18,7 @@ const BRKC82={form:[[1950,7],[1958,8.4],[1966,9.5],[1970,11],[1976,12.5],[1982,1
 const PK82={canam:[[1966,1.25],[1970,1.6],[1972,2],[1974,2.2],[1976,1.25],[1986,1.25]],wsc:[[1960,1],[1966,1.1],[1970,1.3],[1977,1.2],[1984,1.3],[1988,1.5],[1992,1.35]],imsa:[[1971,1.1],[1984,1.25],[1990,1.45],[1998,1.3]],nascar:[[1960,1],[1966,1.25],[1987,1.3],[1989,1.05],[1999,1]]};
 // легковые гонки (BTCC, DTM, ATCC, Транс-Ам): поле серии ехало на машинах весом 700 кг со сцеплением «Формулы» — вес не меньше, шина не цепче, мощность не намного больше класса
 const TOUR82={kg:[[1960,1000],[1966,1150],[1980,1100],[1992,1020],[2000,1000]],grip:[[1960,0.98],[1970,1.12],[1980,1.25],[1990,1.36],[1997,1.45]],kW:[[1960,120],[1968,250],[1980,230],[1988,330],[1991,250],[1999,235]],kd:[[1960,0.46],[1980,0.44],[1999,0.4]]};
+const GTGRIP82=[[1960,1.3],[1966,1.45],[1970,1.66],[1972,1.76],[1976,1.84],[1982,1.94],[1988,2.0],[1992,2.04]];   // сцепление слика прототипа, без прижимной силы
 const AEROV82=83,AEROKD82=0.125;
 function aeroCls82(rc){if(!rc||!/circuit|endurance|oval|hill/.test(rc.t||''))return '';const c=rc.cls81||'';if(c==='stock')return 'stock';if(c==='open'||rc.id==='indy')return 'open';if(c==='single')return 'single';if(c==='gt')return 'gt';if(c==='touring'||c==='sedan')return 'tour';if(c)return '';
   if(typeof formulaRace==='function'&&formulaRace(rc))return 'form';return rc.t==='endurance'?'gt':'';}
@@ -29,6 +30,8 @@ function aeroF82(c,v){return c.aK82?1+c.aK82*v*v:1;}
     const oval=rc.t==='oval'||!!(trk.cfg&&trk.cfg.oval),re=()=>{const kd=c.kd,m=c.m;let v=c.vtop;for(let i=0;i<30;i++){const f=kd*v*v*v+c.crr*m*GRAV*v-c.P,df=3*kd*v*v+c.crr*m*GRAV;v=Math.max(3,v-f/df);}c.gr=c.gr.map(g=>g*v/c.vtop);c.vtop=v;};
     const pk=PK82[rc.ser81];if(pk&&y>=pk[0][0]){c.P*=tab82(pk,y);re();}
     if(k==='tour'){const m=Math.max(c.m,tab82(TOUR82.kg,y)),lim=tab82(TOUR82.kW,y)*1000;c.Iz*=m/c.m;c.m=m;c.grip=Math.min(c.grip,tab82(TOUR82.grip,y)*(e.tyre==='soft'?1.03:0.98));c.kd=Math.max(c.kd,tab82(TOUR82.kd,y));if(c.P>lim)c.P=lim*Math.pow(c.P/lim,0.25);re();}
+    // спортивные прототипы и Кан-Ам — на слике той же ширины, что у «Формулы» (в поле серии — шины машины-донора: Дайтона 1970 — 172 км/ч против 198, Фуджи 1988 — 176 против 197)
+    if(k==='gt'){c.grip=Math.max(c.grip,tab82(GTGRIP82,y)*(e.tyre==='soft'?1.03:0.98));}
     const A=aeroK82(rc,ya)*(oval&&k==='open'?0.5:1);/* крылья для овала — плоские */c.aK82=A/(AEROV82*AEROV82);c.bC82=tab82(k==='tour'||k==='stock'?BRKC82.tour:BRKC82.form,y)/BRK_CAP;
     if(A>0){const kdA=k==='open'&&oval?tab82([[1972,0.08],[1978,0.09],[1984,0.03],[1995,0]],y):AEROKD82*A,kd=c.kd+kdA,/* на суперовале крылья — плоские: сопротивление меньше */m=c.m,v0=c.vtop;let v=v0;for(let i=0;i<30;i++){const f=kd*v*v*v+c.crr*m*GRAV*v-c.P,df=3*kd*v*v+c.crr*m*GRAV;v=Math.max(3,v-f/df);}c.kd=kd;c.vtop=v;c.gr=c.gr.map(g=>g*v/v0);}
     if(k==='form'||k==='open'||k==='single'||k==='gt')c.shT82=y>=(k==='gt'?1994:k==='form'?1989:1995)?0.25:y>=1965?0.7:0.85;/* переключение: рычаг — подрулевой лепесток (1989) */}catch(err){errQuiet(err);}return c;};}
