@@ -14,7 +14,7 @@ require('./harness.js')(`{console.warn=()=>{};ERRLOG.mute=1;let ok=0,bad=0;const
     let miss=0,N=0;for(const Q of [D.L,D.R])for(let i=0;i<T.n;i++)if(Q.o[i]&&Q.o[(i+1)%T.n]){N++;if(!g.runs.some(r=>r.sd===Q.sd&&/rail|wall|tyres|bales|planks/.test(r.k)&&((i-r.i0)%T.n+T.n)%T.n<=((r.i1-r.i0)%T.n+T.n)%T.n))miss++;}CK(miss<=2+N*0.002,nm+': барьер без облика — '+miss+' из '+N);
     for(const it of g.items){if(it.k==='bridge'||it.k==='lights')continue;const sd=it.off>0?1:-1,a=Math.abs(it.off)-W,Q=sd>0?D.L:D.R;CK(a-it.d>(it.k==='marker'?0.6:Q.o[it.i]),nm+': '+it.k+' за барьером ('+a.toFixed(1)+' м, барьер '+Q.o[it.i].toFixed(1)+')');
       const p=T.pts[it.i],nn=T.N[it.i],x=p[0]+nn[0]*it.off,z=p[2]+nn[1]*it.off;let m=1e9;for(let j=0;j<T.n;j++)m=Math.min(m,Math.hypot(T.pts[j][0]-x,T.pts[j][2]-z));CK(m>W+0.6,nm+': '+it.k+' не на полотне другой ветки ('+m.toFixed(1)+' м)');
-      if(T.pit&&sd===T.pit.sd&&T.pitFlat)CK(!(T.pitFlat[it.i]>0)||it.k==='marker',nm+': '+it.k+' не в боксах');}
+      if(T.pit&&sd===T.pit.sd&&T.pitFlat)CK(!(T.pitFlat[it.i]>0)||it.k==='marker'||it.k==='stand'&&a-it.d>T.pitFlat[it.i]+9/* настоящая трибуна позади здания боксов (Индианаполис, OSM) */,nm+': '+it.k+' не в боксах');}
     CK(g.items.filter(q=>q.k==='stand').length===T.spr.flat().filter(q=>q&&q.t==='stand').length,nm+': все трибуны на месте');
     // нагрузка: граней в куске и на круг
     let mx=0,sum=0;for(let k=0;k*R3CH<T.n;k++){R3.T=T;R3.atlas=null;const S=[];for(let i=k*R3CH;i<=Math.min(T.n,(k+1)*R3CH);i++)S.push({i:i%T.n});const m=new MB();dr82Chunk(S,m);mx=Math.max(mx,m.ix.length/3);sum+=m.ix.length/3;}

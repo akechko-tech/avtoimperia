@@ -157,7 +157,7 @@ const AW_RIB={fr:['#1f3e8c','#ffffff','#c8102e'],uk:['#1f3e8c','#ffffff','#c8102
   cn:['#de2910','#ffde00','#de2910'],mo:['#046a38','#ffffff','#da291c'],kr:['#ffffff','#cd2e3a','#0047a0'],in:['#ff9933','#ffffff','#138808'],au:['#00247d','#ffffff','#c8102e'],za:['#e8762d','#ffffff','#00247d'],
   ke:['#000000','#bb0000','#006600'],ma:['#c1272d','#006233','#c1272d'],sm:['#ffffff','#5eb6e4','#ffffff'],dk:['#c8102e','#ffffff','#c8102e'],no:['#ba0c2f','#ffffff','#00205b'],sn:['#00853f','#fdef42','#e31b23']};
 // гравировка: название гонки без «такая-то выигрывает» и серии, целыми словами по ширине кубка (0.82: текст шёл через ручки и обрывался)
-function engr82(n,k){let x=String(n||'').replace(/^.*?выигрывает\s+/,'').replace(/[«»]/g,'').replace(/^(Кубок|Приз|Гонка|Победа:) /,'');if(x.length>k&&x.includes(': '))x=x.split(': ').pop();if(x.length<=k)return x;
+function engr82(n,k){let x=String(n||'').replace(/^.*?выигрывает\s+/,'').replace(/[«»!]/g,'').replace(/^(Кубок|Приз|Гонка|Победа:) /,'');if(x.length>k&&x.includes(': '))x=x.split(': ').pop();if(x.length<=k)return x;
   let r='';for(const w of x.split(' ')){if((r+' '+w).trim().length>k)break;r=(r+' '+w).trim();}return (r||x.slice(0,k)).replace(/[\s—–,(:-]+$/,'');}
 function awardSVG(a,o){o=o||{};const place=o.place||1,kind=place===1?(a.kind||'cup'):'medal',W=200,H=170,met=place===1?(kind==='targa'?['#b8863b','#8a5f23','#e9c57a']:['#dcdcdc','#8c8f94','#ffffff']):place===2?['#cfd3d8','#7f848a','#f4f6f8']:['#b57a3f','#7a4a1f','#dca06a'];
   const [m0,m1,m2]=met,rib=AW_RIB[a.c]||AW_RIB.fr,txt=esc(engr82(a.name,(o.place||1)===1&&(a.kind||'cup')!=='medal'?((a.kind||'cup')==='cup'?17:26):15)),yr=o.y||a.y||'',id=(a.id||'a').replace(/[^a-z0-9]/gi,'');

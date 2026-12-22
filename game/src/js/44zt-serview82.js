@@ -17,3 +17,11 @@ function serOff82(rc,s){if(!rc||!rc.ser81||!s||s.mode==='racer'||rc.match||rc.dx
 {const f0=vRace;vRace=function(){let h=f0.apply(this,arguments);try{const s=G,N={};if(!s||s.mode==='racer')return h;RACES.forEach(r=>{if(r.y===s.y&&serOff82(r,s))N[r.ser81]=(N[r.ser81]||0)+1;});const L=Object.keys(N);if(!L.length)return h;
     const t=`<p class="small muted" style="margin-top:6px">Не показаны этапы серий, на которые отдел не записан: ${esc(L.map(id=>`${CHAMPS[id]?CHAMPS[id].short:id} — ${N[id]}`).join(', '))}. Записаться — «Серии сезона» и «Запись в чемпионаты» ниже.</p>`;
     return h.replace('<details class="how"><summary>Как устроена запись</summary>',t+'<details class="how"><summary>Как устроена запись</summary>');}catch(e){errQuiet(e);return h;}};}
+
+/* ---------- «Дакар» 1979, 1989–1992, 1994, 1996 и 1999 годов стартовал в последние дни декабря предыдущего года и заканчивался в середине января, а стоял
+   в декабре своего года — на год позже. Теперь — в январе своего года, дни (26 декабря — 14 января) — на карточке. Остальные месяцы не трогать: сдвиг гонки на соседний
+   месяц с пометкой «(ход — …)» — решение автора 8 декабря (в месяце не больше трёх гонок, 02c-spread61.js, ТЗ 0.80, 1.3.4). */
+{let n=0;RACES.forEach(r=>{if(r.id!=='dakar'||r.m!==11)return;const P=PASS80[r.key];if(P&&P.d&&+String(P.d).slice(0,4)===r.y-1){r.m=0;r.m0=11;n++;}});if(n)RACES.sort((a,b)=>a.y-b.y||a.m-b.m);}
+/* ---------- грузовик — не донор мотора для формульной машины: на Гран-при США 1962 года Первому автозаводу предлагали «Цзефан».
+   В остальные гонки грузовики и автобусы записывают, как раньше (отзыв автора 21 ноября) ---------- */
+{const f0=raceCarsFor;raceCarsFor=function(s,rc){const L=f0.apply(this,arguments);if(!rc||!s||rc.match||rc.dx||!L.length)return L;try{const P=ser81(rc);if(!(formulaRace(rc)||P&&P.k==='formula'))return L;return L.filter(m=>isMoto(m)||!isTruck(m));}catch(e){errQuiet(e);return L;}};}

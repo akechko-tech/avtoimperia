@@ -54,8 +54,9 @@ function rfxSegX(a,b,c,d){const rx=b[0]-a[0],rz=b[1]-a[1],sx=d[0]-c[0],sz=d[1]-c
   const t=((c[0]-a[0])*sz-(c[1]-a[1])*sx)/den,u=((c[0]-a[0])*rz-(c[1]-a[1])*rx)/den;return t>=0&&t<1&&u>=0&&u<1?[t,u]:null;}
 // пересечения маршрута с самим собой в плане: встречные проходы, острый угол, одна высота
 function rfxCross(P){const n=P.length,X=[];
+  let sm=1;for(let i=0;i+1<n;i++)sm=Math.max(sm,Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]));   // 0.82: самый длинный отрезок — на сколько точек вперёд пересечения заведомо нет (карта в 20 тысяч точек считалась 8 секунд)
   for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n],li=Math.hypot(b[0]-a[0],b[1]-a[1])||1;
-    for(let j=i+RFX_GAP;j<n;j++){if(n-(j-i)<RFX_GAP)continue;const c=P[j],d=P[(j+1)%n],t=rfxSegX(a,b,c,d);if(!t)continue;
+    for(let j=i+RFX_GAP;j<n;j++){const c=P[j];{const q=Math.floor((Math.hypot(c[0]-a[0],c[1]-a[1])-2*sm)/sm);if(q>1&&j<n-1&&i<n-1){j=Math.min(j+q,n-1)-1;continue;}}if(n-(j-i)<RFX_GAP)continue;const d=P[(j+1)%n],t=rfxSegX(a,b,c,d);if(!t)continue;
       const lj=Math.hypot(d[0]-c[0],d[1]-c[1])||1,cs=((b[0]-a[0])*(d[0]-c[0])+(b[1]-a[1])*(d[1]-c[1]))/(li*lj);if(cs>-0.8)continue;
       if(Math.abs(a[2]+(b[2]-a[2])*t[0]-(c[2]+(d[2]-c[2])*t[1]))>30)continue;X.push([i,j]);}}
   return X;}

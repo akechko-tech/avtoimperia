@@ -53,6 +53,7 @@ ACT.nowGo80=function(d){const s=G,T=NOW_TIP80[d.k];if(!T)return;const a=T[1];
 ACT.ach80=function(d){if(ACH80_K[d.k])achSheet80(G,d.k);};
 
 // 8.28: кабинет трофеев — по годам или по видам (43z2-trophy80.js)
+ACT.tro82=function(d){const s=G;s.ui=s.ui||{};s.ui.tro82=s.ui.tro82||{};s.ui.tro82[d.k]=+d.v;const y=window.scrollY;render();window.scrollTo(0,y);};
 ACT.tro80=function(d){const s=G;s.ui=s.ui||{};s.ui.tro80=d.v==='k'?'k':'y';rerender();};
 
 // 8.45: наставник и справочник (32z2-tut80.js)

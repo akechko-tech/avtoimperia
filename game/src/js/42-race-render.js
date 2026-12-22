@@ -233,14 +233,14 @@ function pitHUD(){const el=document.getElementById('rPit');if(!el)return;const S
 // машины (brakeDec) с уклоном и с запасом на реакцию (0,3 с); поворот значим, если машина на своей наибольшей скорости его не держит;
 // взгляд — тем дальше, чем быстрее едем (до 420 м)
 function paceNote(F){const T=R.trk,n=T.n,st=T.step,mu0=roadMuAt(T,F.idx)*F.grip*twAll(F),mu=mu0*PACE_MU,mg=mu*GRAV,v=Math.max(0,F.vx),vt=Math.max(6,F.vtop||20);
-  const kThr=Math.max(1/420,mg/(vt*vt*0.94)),D=Math.ceil(Math.min(420,Math.max(200,60+v*6))/st),bdec=Math.max(0.8,brakeReal(F,mu0,0.8)*0.9+GRAV*(F.grade||0)*0.8),off=(F.segT||0)*st;
+  const aK=F.aK82||0,aF=1+aK*v*v*0.5;/* 82.38: прижимная сила — на скорости машина держит и тормозит сильнее */const kThr=Math.max(1/420,mg*(1+aK*vt*vt)/(vt*vt*0.94)),D=Math.ceil(Math.min(420,Math.max(200,60+v*6))/st),bdec=Math.max(0.8,brakeReal(F,mu0*aF,0.8,aF)*0.9+GRAV*(F.grade||0)*0.8),off=(F.segT||0)*st;
   // повороты впереди — по порядку; показываем тот, перед которым тормозить раньше всего (за плавной дугой может стоять шпилька:
   // раньше подсказка видела только ближний поворот, и «ТОРМОЗИ!» перед шпилькой за дугой приходило на её входе)
   // 0.82: кривизна — по сглаженной оси (как у водителя игры): излом карты на прямой Монцы показывал «70 — ТОРМОЗИ!»
   const PK=T.real&&typeof pathOf82==='function'?pathOf82(T,0).K:null;
   const BK=typeof bank82==='function'?bank82(T):null,bk0=BK?BK.F[F.idx]:1;/* 82.3: вираж с уклоном держит крепче — на знаке скорость виража */
   let seg=null,first=null,best=null;
-  const seg0=q=>q.d0*st-off,close=()=>{if(!seg)return;const vc=Math.sqrt(mg/seg.k),c=seg;seg=null;if(BK&&c.k/bk0<BK.km*0.72)return;/* овал: хвост виража и изгиб прямой — не поворот */if(vc>vt*0.97)return;
+  const seg0=q=>q.d0*st-off,close=()=>{if(!seg)return;const kq=seg.k-mg*aK*0.85,vc=kq>1e-5?Math.sqrt(mg/kq):1e3,c=seg;seg=null;if(BK&&c.k/bk0<BK.km*0.72)return;/* овал: хвост виража и изгиб прямой — не поворот */if(vc>vt*0.97)return;
     if(BK){const d=Math.max(0,seg0(c)),vr=Math.sqrt(v*v+1.5*d*Math.min(6,(F.P||0)/Math.max(1,F.m||1)/Math.max(12,v)));if(vc>vr*1.06)return;}/* 82.3: до поворота машине такой скорости не набрать — знака нет */c.vc=vc;c.dist=Math.max(0,c.d0*st-off);c.need=v>vc?(v*v-vc*vc)/(2*bdec)+v*PACE_REACT:0;c.gap=c.dist-c.need;
     if(!first)first=c;if(v>vc*1.04&&(!best||c.gap<best.gap))best=c;};
   for(let d=0;d<D;d++){let j=F.idx+d;if(T.closed)j%=n;else if(j>=n)break;const k=(PK?-PK[j]:T.K[j])*(BK?bk0/BK.F[j]:1),ak=k<0?-k:k,sg=k<0?-1:1;
@@ -262,7 +262,7 @@ function raceAssistHUD(){const me=R.me,note=document.getElementById('rNote'),gri
   const g=on&&R.t>0?me.gu||0:-1,lv=g<0?-1:Math.min(5,Math.round(g*5)),cls=g<0?'':g>0.95||me.slipR>0.16?'g3':g>0.75?'g2':'g1',gs=lv+cls;
   if(grip.dataset.s!==gs){grip.dataset.s=gs;grip.hidden=g<0;grip.className='r-grip '+cls;grip.querySelectorAll('i').forEach((el,k)=>el.classList.toggle('on',k<lv));}
   // под колёсами: покрытие и погода (скользкое — жёлтым, очень скользкое — красным)
-  const sf=document.getElementById('rSurf');if(sf&&on){const k=me.surf||'',S=SURF[k],txt=!S?'':(me.tun?'тоннель · ':'')+(me.wetRoad&&WET_N[k]?WET_N[k]:S.n),q=S?me.muNow/Math.max(0.3,me.grip):1,cl=q<0.5?'bad':q<0.72?'slip':'';
+  const sf=document.getElementById('rSurf');if(sf&&on){const k=me.surf||'',S=SURF[k],txt=!S?'':(me.tun?'тоннель · ':'')+(me.wetRoad&&WET_N[k]?WET_N[k]:S.n),q=S?me.muNow/Math.max(0.3,me.grip*(me.aF82||1)):1,cl=q<0.5?'bad':q<0.72?'slip':'';
     if(sf.dataset.s!==txt+cl){sf.dataset.s=txt+cl;sf.textContent=txt;sf.className=cl;}}}
 const WET_N={asphalt:'мокрый асфальт',concrete:'мокрый бетон',brick:'мокрый клинкер',pave:'мокрый булыжник',board:'мокрые доски',macadam:'мокрый щебень',dirt:'раскисший грунт',mount:'мокрая горная дорога',
   mud:'жидкая грязь',verge:'мокрая обочина',grass:'мокрая трава',field:'раскисшая пашня',forest:'мокрый лес',rock:'мокрые камни'};
