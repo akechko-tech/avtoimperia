@@ -34,7 +34,7 @@ function twWear(c,inc,use,spin,lock,aLat){if(!(inc>0))return;const lt=clamp(aLat
   twSync(c);}
 // проколы: у каждого колеса свой шанс (задние — чаще: на них вес и гвозди, подброшенные передними)
 function twPunctCheck(c,trk,dist){const pr0=c.punctRate*dist*(c.off?2:1)*(c.prog<trk.raceLen*0.06?0:1);
-  for(let k=0;k<4;k++){if(c.tp[k])continue;const w=c.tw[k]/100;if(w>=1&&!c.noStop82)twPunct(c,k,trk,'wear');else if(pr0>0&&Math.random()<pr0*(0.25+1.5*Math.min(1,w))*(k<2?0.21:0.29))twPunct(c,k,trk,'nail');}}
+  for(let k=0;k<4;k++){if(c.tp[k])continue;const w=c.tw[k]/100;if(w>=1&&!c.noStop82){if(Math.random()<dist/1500)twPunct(c,k,trk,'wear');}/* 0.83 (83.26): стёртая до корда лопается не сразу — ещё километр-полтора */else if(pr0>0&&Math.random()<pr0*(0.25+1.5*Math.min(1,w))*(k<2?0.21:0.29))twPunct(c,k,trk,'nail');}}
 function twPunct(c,k,trk,why){if(c.tp[k])return;const was=c.punct;c.tp[k]=1;c.tpd[k]=0;c.tpL[k]=why==='wear'?90+Math.random()*160:why==='hole'?60+Math.random()*240:260+Math.random()*560;
   c.punctN=(c.punctN||0)+1;c.punctW=k;c.punctWhy=why;
   // камень или битое стекло режет сразу два колеса одной стороны

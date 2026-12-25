@@ -477,8 +477,8 @@ const TYRE_SURF={asphalt:0.85,concrete:0.9,brick:1,pave:1.3,board:0.8,macadam:1.
 // 0.81 (81.38 п. 3): в боксы — когда не хватит до следующего круга (следующей возможности заехать), а не до финиша: при баке меньше
 // остатка гонки соперник заезжал на каждом круге — заправлялся до полного, и «до финиша не хватает» оставалось правдой.
 function pitNext81(T,rem){const L=T&&T.len>0&&T.cfg&&T.cfg.laps>1?T.len*1.15:rem;return Math.min(rem,L);}
-function fuelNeed(c,T){return c.fuelRate?Math.max(0,T.raceLen-c.prog)*c.fuelRate*0.85:0;}
-function pitAtLine(c,T){const cfg=T.cfg,rem=Math.max(0,T.raceLen-c.prog),must=!!(c.punct||c.tyre>60||c.dmg>40||c.limp||(c.fuelRate&&c.fuel<pitNext81(T,rem)*c.fuelRate*1.06+5)),slow=c.vx<Math.min(15,Math.max(2.5,(c.vtop||30)*0.5));
+function fuelNeed(c,T){return c.fuelRate?Math.max(0,T.raceLen-c.prog)*fuelPer83(c):0;}   /* 0.83 (83.16): по своему настоящему расходу, а не по «полному газу» */
+function pitAtLine(c,T){const cfg=T.cfg,rem=Math.max(0,T.raceLen-c.prog),must=!!(c.punct||c.tyre>60||c.dmg>40||c.limp||(c.fuelRate&&c.fuel<pitNext81(T,rem)*fuelPer83(c)*1.06+5)),slow=c.vx<Math.min(15,Math.max(2.5,(c.vtop||30)*0.5));
   return !!(((c.player?c.pitCall:c.wantPit)||(slow&&must))&&c.lap>0&&c.lap<cfg.laps);}
 function svcNeed(c){return {tyre:c.punct||c.tyre>20,fuel:!!c.fuelRate&&c.fuel<92,dmg:c.dmg>15||!!c.limp};}
 function svcPlan(c){const T=R.trk,need=svcNeed(c),what=[];let t=2.5;if(T.pit)return pitRoadPlan(c);/* 0.80: на кольце с боксами шины и бензин — только в пит-лейне */
@@ -738,11 +738,11 @@ function aiControl(c,trk,dt){
   // боксы: шины, топливо, повреждения или приказ команды
   // 0.26: тормозим к боксам загодя (быстрые машины на овале не успевали — и оставались без бензина); заезд засчитан и на скорости
   // 0.30: бензин — и на последнем круге: если до финиша не хватит, заезжаем (раньше на последний круг в боксы не заезжали — и сходили «без топлива»)
-  const cfg=trk.cfg,rem=Math.max(0,trk.raceLen-c.prog),nx=pitNext81(trk,rem),fuelLow=!!(c.fuelRate&&c.fuel<nx*c.fuelRate*1.06+5);c.wantPit=!!(cfg.pits&&((c.lap<cfg.laps-1&&(c.tyre+nx*c.tyreRate*1.5>97||c.dmg>55||c.pitCall||c.fixNeed>0))||(fuelLow&&c.lap<cfg.laps)));
+  const cfg=trk.cfg,rem=Math.max(0,trk.raceLen-c.prog),nx=pitNext81(trk,rem),fuelLow=!!(c.fuelRate&&c.fuel<nx*fuelPer83(c)*1.06+4);c.wantPit=!!(cfg.pits&&((c.lap<cfg.laps-1&&(planPit83(c,trk)||c.tyre+nx*c.tyreRate*1.5>97||c.dmg>55||c.pitCall||c.fixNeed>0))||(fuelLow&&c.lap<cfg.laps)));
   if(c.punct&&trk.pit&&c.lap<cfg.laps-1)c.wantPit=true;
   if(c.wantPit){const toLine=((n-c.idx)%n)*step+(trk.pit?PITL.sA:0)/* 0.80: тормозим к съезду в пит-лейн */;if(!trk.pit||(toLine>-20&&c.lap<cfg.laps-1)){
       // 0.82 (82.8): тормозить к съезду заранее, по своим тормозам и сцеплению (мокро, стёртые шины), а не полной педалью за 110 м
-      const vE=trk.pit?pitVLim(c)+6:13,va=Math.sqrt(vE*vE+2*Q.bh*0.62*Math.max(0,toLine-6));
+      const vE=trk.pit?pitEntry83(c,trk):13,va=Math.sqrt(vE*vE+2*Q.bh*0.62*Math.max(0,toLine-6));
       if(v>va*0.985){const cap=Math.min(brakeCapR(c,Q.mu,0.84),brakeCapF(c,Q.mu,0.84))*Math.sqrt(Math.max(0.04,1-Math.min(1,lat)**2));c.thr=0;c.brk=clamp((Q.bh*0.62+(v-va)*2)/(brakeDec(c,Q.mu)+0.01),0,Math.max(0.1,cap));}
       else if(v<vE-3&&toLine<40)c.thr=Math.max(c.thr,0.4);}}
   // без боксов (дорожная гонка): бензина до финиша не хватит — остановка у обочины, механик заливает бак
@@ -1132,7 +1132,8 @@ function raceTick(dt){
       if(me.npT>12){racerBackOnTrack(me,true);}
       else try{hangTick(me,T,dt);}catch(e){console.warn('hang',e);}}
     // срезать нельзя: если по трассе «продвинулись» дальше, чем проехали по полю, — назад, туда, где съехали
-    if(!me.dnf&&me.fin===null){const off=latOut(me,T)>2.5;
+    if(me.pitRail){me.offIdx=-1;me.offStill=0;}/* 0.83 (83.28): в пит-лейне «вне трассы» и «срезать нельзя» не действуют — 27 карт из 220 запирали машину навсегда */
+    else if(!me.dnf&&me.fin===null){const off=latOut(me,T)>2.5;
       if(off){if(me.offIdx<0){me.offIdx=me.idx;me.offProg=me.prog;me.offDist=0;me.offLap=me.lap;}me.offDist+=Math.abs(me.vx)*dt;
         if(me.vx>8)R.shake=Math.max(R.shake,0.06+Math.random()*0.08);
         // вылетели на другой участок трассы (петля серпантина, шпилька): ближайшая точка дороги далеко впереди
@@ -1172,12 +1173,12 @@ function nearestOnTrack(trk,x,z){const cx=Math.floor(x/30),cz=Math.floor(z/30);l
   for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const L=trk.cgrid[(cx+a)+','+(cz+b)];if(!L)continue;for(const i of L){const p=trk.pts[i],d=(p[0]-x)**2+(p[2]-z)**2;if(d<bd){bd=d;bi=i;}}}
   return bi<0?null:{i:bi,d:Math.sqrt(bd)};}
 // Вернуть машину на дорогу в точку i (там, где она съехала), с тем же кругом
-function respawnAt(c,i,lap){const T=R.trk;i=clamp(i,0,T.n-1);
+function respawnAt(c,i,lap){const T=R.trk;if(c.pitRail)pitOff83(c);i=clamp(i,0,T.n-1);
   // 0.37: точка возврата в пятне грязи или в луже — ставим за пятно (иначе машину вернут туда же, где она застряла)
   {const k=T.patchAt&&T.patchAt[i],P=k?T.patches[k-1]:null;if(P&&(P.kind==='mudhole'||P.kind==='puddle')&&i>=P.i0-2&&i<=P.i1+2)i=Math.min(T.n-1,P.i1+3);}
   c.idx=clamp(i,0,T.n-1);if(lap!==undefined)c.lap=lap;respawn(c);c.offIdx=-1;trackLocal(T,c);}
 // 0.29: «Вернуться на трассу» — туда, где машина съехала, или в последнюю точку, где она шла по дороге; отменяет зависший сервис
-function racerBackOnTrack(m,auto){const T=R.trk;if(m.svc===1){m.svc=0;m.svc1T=0;m.svcNo=R.time+4;}
+function racerBackOnTrack(m,auto){const T=R.trk;if(m.pitRail)return;/* 0.83 */if(m.svc===1){m.svc=0;m.svc1T=0;m.svcNo=R.time+4;}
   if(m.offIdx>=0)respawnAt(m,m.offIdx,m.offLap);else if(m.goodIdx>=0)respawnAt(m,m.goodIdx,m.goodLap);else respawn(m);
   m.npT=0;m.npP=m.prog;m.stuck=0;m.ghostT=Math.max(m.ghostT||0,2);rMsg(auto?'МАРШАЛЫ ВЫТОЛКНУЛИ МАШИНУ НА ДОРОГУ':'НА ТРАССЕ',auto?2.2:1);}
 function raceWaitFF(){const m=R&&R.me;if(!m||R.mode!=='drive'||m.dnf||m.fin!==null||!(R.t>0))return 1;

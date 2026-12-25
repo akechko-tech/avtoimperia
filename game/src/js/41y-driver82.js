@@ -131,4 +131,4 @@ function etaProf82(c,T){const w=R&&R.wetK||0,k='e'+c.num+'|'+Math.round(c.grip*5
   for(let i=0;i<n;i++)tm[i+1]=tm[i]+st/Math.max(2,V[i]);return C[k]=tm;}
 function eta82(c,T){const tm=etaProf82(c,T),n=T.n,L=tm[n],from=Math.max(0,c.prog),to=T.raceLen,at=x=>{const u=(T.closed?x:x+(T.startIdx||0)*T.step)/T.step,k=T.closed?Math.floor(u/n):0,i=Math.max(0,Math.min(n,u-k*n));return k*L+tm[Math.floor(i)];};
   let t=Math.max(0,at(to)-at(from))*(T.closed?1.17:1.1);/* поток, обгоны, ошибки — по замеру против живого заезда */if(from<30)t+=4;/* разгон с места */
-  if(T.pit&&c.fuelRate){const need=(to-from)*c.fuelRate-(c.fuel||0);if(need>0)t+=Math.ceil(need/90)*26;}/* заправка в боксах */return t;}
+  if(T.pit&&c.fuelRate){const need=(to-from)*fuelPer83(c)-(c.fuel||0);if(need>0)t+=Math.ceil(need/90)*14;}/* заправка в боксах */return t;}
