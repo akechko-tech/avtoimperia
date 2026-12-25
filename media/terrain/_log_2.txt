@@ -1,0 +1,18 @@
+==== terrain m83d_pescara Пескара (выгрузка дорог) 1930
+  point None -> None fallback [42.43, 14.085]
+  point None -> None fallback [42.43, 14.225]
+  point None -> None fallback [42.52, 14.225]
+  point None -> None fallback [42.52, 14.085]
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter <HTTPError 504: 'Gateway Timeout'>
+  osm nodes 269429 ways 37639
+dem Copernicus_DSM_COG_10_N42_00_E013_00_DEM (979, 147) min nan max nan
+dem Copernicus_DSM_COG_10_N42_00_E014_00_DEM (979, 1263) min nan max nan
+  elev -0.0 .. 139.4 smoothed -0.0 .. 117.4
+  places 48 forest 787 vine 1904 water 152 rivers 511 coast 5 rails 221 removed {'reservoir': 167, 'aeroway': 28, 'industrial': 226, 'motorway': 0, 'rail_after_year': 23}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+  landmarks 194 → 28 near + 6 far; cut by year {'late': 12, 'unknown': 27, 'former': 0, 'modern': 4, 'strict': 0, 'noname': 52, 'ruins': 1} [('church', 'Церковь Христа'), ('church', 'Приходская церковь св. Космы'), ('church', 'Церковь св. Тересы'), ('church', 'Церковь св. Петра'), ('church', 'Церковь св. Антония'), ('church', 'Церковь Девы'), ('wall', ''), ('wall', ''), ('lighthouse', ''), ('church', 'Святилище Мадонны'), ('lighthouse', ''), ('monastery', 'Монастырь св. Марии'), ('church', 'Церковь Девы Беата Мария Лауретана'), ('church', 'Церковь Святого Сердца')]
+  cover {1: 0.025, 2: 0.084, 3: 0.009, 4: 0.066}
+  palette {'meadow': [60, 75, 59], 'dry': [112, 108, 87], 'soil': [167, 154, 127], 'n': 4541}
+  osm81 dump 21020 ways
+  -> m83d_pescara.json 6437 KB, 4358 points, 9 segments, bridges [] rails 0 coast 2

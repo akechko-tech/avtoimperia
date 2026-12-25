@@ -1,0 +1,14 @@
+==== terrain m83d_phoenix Феникс-парк (выгрузка дорог) 1929
+  point None -> None fallback [53.345, -6.365]
+  point None -> None fallback [53.345, -6.295]
+  point None -> None fallback [53.375, -6.295]
+  point None -> None fallback [53.375, -6.365]
+  osm nodes 172423 ways 30263
+dem Copernicus_DSM_COG_10_N53_00_W007_00_DEM (763, 878) min -20.513402938842773 max 383.8687744140625
+  elev 0.6 .. 74.8 smoothed 3.4 .. 74.0
+  places 5 forest 585 vine 0 water 119 rivers 390 coast 0 rails 215 removed {'reservoir': 8, 'aeroway': 12, 'industrial': 633, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 293 → 28 near + 6 far; cut by year {'late': 10, 'unknown': 73, 'former': 2, 'modern': 0, 'strict': 0, 'noname': 32, 'ruins': 2} [('castle', 'Пороховой форт'), ('castle', 'Замок Аштаун'), ('cathedral', 'Церковь Крайст-черч'), ('cathedral', 'Собор Святого Патрика'), ('cathedral', 'Церковь Святой Марии'), ('castle', 'Замок Дримна'), ('monastery', 'Доминиканский монастырь'), ('ruins', 'Замок Кастлекнок'), ('palace', 'Дублинский замок'), ('wall', 'Стена Дублин Сити Уаллс'), ('church', 'Церковь св. Бригитты'), ('church', 'Церковь Святого Семейства'), ('church', 'Церковь св. Михаила'), ('monastery', 'Францисканский монастырь Холл')]
+  cover {1: 0.104, 2: 0.14, 3: 0.045, 4: 0.0}
+  palette {'meadow': [45, 70, 60], 'dry': [72, 87, 78], 'soil': [102, 111, 102], 'n': 2160}
+  osm81 dump 26195 ways
+  -> m83d_phoenix.json 6325 KB, 1626 points, 21 segments, bridges [] rails 0 coast 0

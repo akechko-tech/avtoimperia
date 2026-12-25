@@ -1,0 +1,15 @@
+==== terrain m83d_spa Спа, старое кольцо (выгрузка дорог) 1968
+  point None -> None fallback [50.386, 5.925]
+  point None -> None fallback [50.386, 6.045]
+  point None -> None fallback [50.452, 6.045]
+  point None -> None fallback [50.452, 5.925]
+  osm nodes 117970 ways 13144
+dem Copernicus_DSM_COG_10_N50_00_E005_00_DEM (892, 525) min nan max nan
+dem Copernicus_DSM_COG_10_N50_00_E006_00_DEM (892, 453) min nan max nan
+  elev 277.4 .. 531.4 smoothed 283.5 .. 529.5
+  places 64 forest 1423 vine 0 water 199 rivers 475 coast 0 rails 71 removed {'reservoir': 25, 'aeroway': 2, 'industrial': 37, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 67 → 28 near + 3 far; cut by year {'late': 0, 'unknown': 22, 'former': 1, 'modern': 0, 'strict': 0, 'noname': 4, 'ruins': 0} [('cathedral', 'Собор св. Петра'), ('monastery', 'Аббатство Ставело'), ('monastery', 'Монастырь св. Ремакля'), ('church', 'Церковь св. Обена'), ('church', 'Скит св. Антония'), ('church', 'Церковь св. Себастьяна'), ('church', 'Церковь св. Георгия'), ('church', 'Часовня Воскресения'), ('church', 'Протестантская церковь'), ('church', 'Часовня Капюсен'), ('manor', 'Замок Монти'), ('church', 'Церковь св. Губерта'), ('church', ''), ('church', 'Протестантская баптистская церковь')]
+  cover {1: 0.607, 2: 0.053, 3: 0.017, 4: 0.0}
+  palette {'meadow': [34, 61, 47], 'dry': [20, 41, 37], 'soil': [59, 76, 64], 'n': 3707}
+  osm81 dump 5451 ways
+  -> m83d_spa.json 2017 KB, 3213 points, 49 segments, bridges [] rails 0 coast 0
