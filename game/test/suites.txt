@@ -151,6 +151,7 @@ ussr60.js
 war23.js
 war60.js
 world18.js
+tool83.js t=300     # 0.83: 83.40 — оснастка по обещанию конструктора, вопрос, малая серия, возврат
 [sweep]
 sweep80.js t=900 MONTHS=3
 ui_sweep80.py t=600
