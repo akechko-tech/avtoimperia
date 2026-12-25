@@ -1303,3 +1303,9 @@ details.more81[open]>summary{display:none}
 #raceScreen .r-ctrl button{transition:none}
 /* 0.83 (83.35): помощник придерживает газ — точка у шкалы сцепления */
 .r-grip.tc83{box-shadow:0 0 0 2px rgba(233,196,106,.75);border-radius:8px}
+/* 0.83 (83.24): прибыль по годам */
+.fy83-m{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.fy83-m .chip{padding:5px 4px;text-align:center}.fy83-m .chip small{display:block;font-size:11px}
+#fc-finyears83 td small{display:block}
+/* 0.83 (83.23): карточка главы фирмы */
+.bon button.p,.bon button.m{font-size:11px;font-family:var(--mono);padding:4px 7px;border-radius:4px;border:1px solid;background:none;cursor:pointer}.bon .own83{outline:1px dashed currentColor;outline-offset:-2px}
+.hd83{display:grid;place-items:center}.hd83 .emb81{width:100%;aspect-ratio:1;display:grid;place-items:center;font-size:20px}
