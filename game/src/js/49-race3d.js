@@ -737,6 +737,7 @@ function r3dRender(dt){
   // следы шин
   if(R3.skid.n){const S=R3.skid;if(S.dirty){gl.bindBuffer(gl.ARRAY_BUFFER,S.mesh.vb);gl.bufferSubData(gl.ARRAY_BUFFER,0,new Uint8Array(S.mb.ab,0,S.max*4*S.mb.st));S.dirty=false;}
     P=r3dUse('decal',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());gl.depthMask(false);S.mesh.cnt=S.n*6;g3Draw(S.mesh);gl.depthMask(true);}
+  try{lineBuild83(dt);lineDraw83(E,bw,bh);}catch(e){errQuiet(e);}
   gl.disable(gl.POLYGON_OFFSET_FILL);
   gl.disable(gl.BLEND);
   // небо — за всем, где ничего не нарисовано

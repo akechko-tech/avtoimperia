@@ -1361,7 +1361,7 @@ details.more81[open]>summary{display:none}
 <div class="sheet" id="sheet" hidden><div class="panel" id="sheetBody"></div></div>
 <div class="paperwrap" id="paperWrap" hidden></div>
 <div id="raceScreen" hidden>
-  <div class="r-top"><span class="label" id="rName"></span><span class="r-clock" id="rClock"></span><div class="btns"><button class="btn sm" id="rMus" aria-label="Музыка в гонке">♪ выкл</button><button class="btn sm" id="rCam" aria-label="Сменить камеру">Вид</button><button class="btn sm" id="rTilt" aria-label="Способ руления">Руль</button><button class="btn sm" id="rNavB" aria-label="Механик: легенда трассы" hidden>🗣</button><button class="btn sm" id="rHelp" aria-label="Как ехать">?</button><button class="btn sm" id="rQuit">Выход</button></div></div>
+  <div class="r-top"><span class="label" id="rName"></span><span class="r-clock" id="rClock"></span><div class="btns"><button class="btn sm" id="rMus" aria-label="Музыка в гонке">♪ выкл</button><button class="btn sm" id="rCam" aria-label="Сменить камеру">Вид</button><button class="btn sm" id="rTilt" aria-label="Способ руления">Руль</button><button class="btn sm" id="rLine" aria-label="Идеальная траектория на дороге" hidden>Траектория</button><button class="btn sm" id="rNavB" aria-label="Механик: легенда трассы" hidden>🗣</button><button class="btn sm" id="rHelp" aria-label="Как ехать">?</button><button class="btn sm" id="rQuit">Выход</button></div></div>
   <div class="r-hud"><div>Место<b id="hPos">–</b></div><div id="hLapL">Дистанция<b id="hLap">–</b></div><div>Время<b id="hTime">0:00</b></div><div>км/ч · <span id="hGear">1</span><b id="hSpd">0</b></div></div>
   <div class="r-bars"><div>МОТОР<div class="bar"><i id="bHeat" style="width:0;background:var(--good)"></i></div></div><div><span id="hTyreL">ШИНЫ</span><div class="tyre4" id="bTyre4" title="Шины: слева вверху — переднее левое, справа внизу — заднее правое"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div><div>КУЗОВ<div class="bar"><i id="bDmg" style="width:100%;background:var(--good)"></i></div></div><div id="fuelBox">ТОПЛИВО<div class="bar fuelbar"><i id="bFuel" style="width:100%;background:var(--brass)"></i><b id="bFuelNeed"></b></div></div></div>
   <div id="rView" style="position:relative;flex:1;min-height:0;display:flex"><canvas id="rcv"></canvas><canvas id="rgl" hidden></canvas><canvas id="rMap" width="180" height="180"></canvas><div class="r-board" id="rBoard"></div><div class="r-msg" id="rMsg"></div><div class="r-pit" id="rPit" hidden></div><div class="r-cap" id="rCap"></div><div class="r-note" id="rNote" hidden><b></b><span></span></div><div class="r-grip" id="rGrip" hidden><span>СЦЕПЛЕНИЕ</span><i></i><i></i><i></i><i></i><i></i><em id="rSurf"></em></div><div class="r-tips" id="rTips" hidden></div><div class="r-film" id="rFilm" hidden></div><button class="btn primary" id="rReset" hidden>↩ Вернуться на трассу</button><button class="r-svc" id="rSvc" hidden aria-label="Сервис: шины, бензин, ремонт"><b>🔧</b><small>Сервис</small></button></div>
@@ -35373,7 +35373,7 @@ function placeScenery(trk,rnd){
       let bi=rv.i,bd=1e18;for(let k=Math.max(0,rv.i-60);k<Math.min(n,rv.i+60);k++){const d=(pts[k][0]-x)**2+(pts[k][2]-z)**2;if(d<bd){bd=d;bi=k;}}if(Math.sqrt(bd)<W/2+6)return;
       // 0.27: и не на другой ветке дороги (у серпантина река проходит под несколькими петлями — раньше тополь вставал посреди дороги)
       if(nearTrack(trk,x,z,W/2+6))return;
-      const tt=rnd()<0.5?'poplar':set.trees.includes('birch')?'birch':'elm';if(!(gridZone83(trk,bi)&&Math.hypot(x-pts[bi][0],z-pts[bi][2])<W/2+8.5))spr[bi].push({t:tt,off:0,v:Math.floor(rnd()*3),k:'W',wx:x,wz:z,rot:rnd()*6});
+      const tt=rnd()<0.5?'poplar':set.trees.includes('birch')?'birch':'elm';if(gridZone83(trk,bi)&&Math.hypot(x-pts[bi][0],z-pts[bi][2])<W/2+8.5)return;spr[bi].push({t:tt,off:0,v:Math.floor(rnd()*3),k:'W',wx:x,wz:z,rot:rnd()*6});
       addCollider(trk,x,z,SOLID[tt].r,tt,bi);});}});// 0.26: и эти деревья твёрдые
   // порталы тоннелей: скальная стена по сторонам от проёма — твёрдая
   (trk.tunnels||[]).forEach(q=>{[[q.i0,1],[q.i1,-1]].forEach(([i,dir])=>{const p=pts[i],nn=N[i],tt=trk.T[i],hw=W/2+0.6;
@@ -45146,9 +45146,9 @@ function filmSkip(){if(R&&R.film)filmEnd();}
 function filmEnd(){if(!R)return;R.film=null;if(R3.camHook===filmCam)R3.camHook=null;R3.camTarget=null;R3.cam=null;R.hold=false;R.lastT=performance.now();voiceStop();
   const el=filmEl();if(el){el.hidden=true;el.innerHTML='';el.onclick=null;}document.getElementById('raceScreen').classList.remove('filming');driveTipsAtStart();}
 /* ---------- повтор финиша: последние ~12 секунд записываются, камеры у дороги, замедление на линии ---------- */
-const RPL_HZ=15,RPL_SEC=13,RPL_F=11;
+const RPL_HZ=30,RPL_SEC=13,RPL_F=11;
 function replayRec(dt){if(!R||!R.gl||R.replay||R.film||R.t<=0||R.mode!=='drive')return;const P=R.rpl||(R.rpl={buf:new Float32Array(RPL_HZ*RPL_SEC*R.cars.length*RPL_F),n:0,head:0,acc:0,cap:RPL_HZ*RPL_SEC,times:new Float32Array(RPL_HZ*RPL_SEC)});
-  P.acc+=dt;if(P.acc<1/RPL_HZ)return;P.acc=0;const k=P.head,b=P.buf,nc=R.cars.length;
+  P.acc+=dt;if(P.acc<1/RPL_HZ-1e-4)return;P.acc=Math.min(P.acc-1/RPL_HZ,1/RPL_HZ);const k=P.head,b=P.buf,nc=R.cars.length;
   R.cars.forEach((c,ci)=>{const o=(k*nc+ci)*RPL_F;b[o]=c.x;b[o+1]=c.z;b[o+2]=c.yaw;b[o+3]=c.idx;b[o+4]=c.segT||0;b[o+5]=c.lat;b[o+6]=c.vx;b[o+7]=c.r;b[o+8]=c.delta||0;b[o+9]=c.brk||0;b[o+10]=c.slipR||0;});
   P.times[k]=R.time;P.head=(k+1)%P.cap;P.n=Math.min(P.cap,P.n+1);}
 function replayApply(tm){const P=R.rpl,nc=R.cars.length,b=P.buf;let a=-1,bb=-1;
@@ -45159,10 +45159,10 @@ function replayApply(tm){const P=R.rpl,nc=R.cars.length,b=P.buf;let a=-1,bb=-1;
 function replayStart(){const me=R&&R.me;if(!R||!R.gl||!me||!R.rpl||R.rpl.n<RPL_HZ*4||R.replay)return false;
   const P=R.rpl,t1=P.times[(P.head-1+P.cap)%P.cap],tFin=me.finT83||me.fin,t0=Math.max(P.times[(P.head-P.n+P.cap)%P.cap],tFin-9.5);
   // сохранить настоящее положение машин (итог гонки считается по нему)
-  R.rplSave=R.cars.map(c=>({x:c.x,z:c.z,yaw:c.yaw,idx:c.idx,segT:c.segT,lat:c.lat,vx:c.vx,r:c.r,delta:c.delta,brk:c.brk,slipR:c.slipR}));
+  R.rplSave=R.cars.map(c=>({x:c.x,z:c.z,yaw:c.yaw,idx:c.idx,segT:c.segT,lat:c.lat,vx:c.vx,r:c.r,delta:c.delta,brk:c.brk,slipR:c.slipR,lap:c.lap,prog:c.prog,y:c.y,gy:c.gy}));
   const T=R.trk,fi=T.finishIdx;
   // камеры: две у дороги по пути к финишу, последняя — у самой линии (замедление)
-  R.replay={t:t0,t0,t1:Math.min(t1,tFin+1.6),fin:tFin,cut:-1};R.hold=true;R3.camHook=replayCam;
+  R.replay={t:t0,t0,t1:Math.min(t1,tFin+1.6),fin:tFin,cut:-1};R.hold=true;R3.camHook=replayCam;R.cars.forEach(c=>{c.v3=null;});
   const el=filmEl();el.hidden=false;el.className='r-film replay';const pos=raceOrder().indexOf(me)+1;
   el.innerHTML=`<div class="rf-bar top"></div><div class="rf-bar bot"></div><div class="rf-rec">● ПОВТОР</div><div class="rf-card in" id="rfCard"><div class="rf-kick">${pos}-е место · ${fmtRaceTime(tFin*R.rc.km*1000/Math.max(1,R.trk.raceLen))}</div></div><button class="rf-skip" id="rfSkip">Итоги ▸▸</button>`;
   document.getElementById('raceScreen').classList.add('filming');document.getElementById('rfSkip').onclick=replayEnd;return true;}
@@ -45180,7 +45180,7 @@ function replayCam(dt,W,H){const Rp=R.replay;if(!Rp){R3.camHook=null;return;}con
   if(cut===1||!Rp.pos){const fw=[Math.sin(me.yaw),0,Math.cos(me.yaw)],rt=[fw[2],0,-fw[0]],sd=cut===1?1:(Rp.near||1);eye=[me.x+fw[0]*7+rt[0]*2.2*sd,y+0.7,me.z+fw[2]*7+rt[2]*2.2*sd];}
   else eye=Rp.pos;
   const g=fH(eye[0],eye[2])+0.5;if(eye[1]<g)eye[1]=g;
-  r3dCamSet(eye,tg,Rp.fov,W,H,0.1);R3.cam=null;}
+  rplCrane83(Rp,eye,tg,dt,W,H);R3.cam=null;}
 function replayEnd(){if(!R||!R.replay)return;R.replay=null;if(R3.camHook===replayCam)R3.camHook=null;R3.camTarget=null;
   if(R.rplSave)R.cars.forEach((c,i)=>Object.assign(c,R.rplSave[i]));
   const el=filmEl();if(el){el.hidden=true;el.innerHTML='';}document.getElementById('raceScreen').classList.remove('filming');R.hold=false;finishRace(false);}
@@ -62594,8 +62594,7 @@ function r3dCamera(dt,W,H){
   const fw=[Math.sin(cm.yaw),0,Math.cos(cm.yaw)],st=r3dCarState(F),cy=st.y!==null?st.y:F.y;
   cm.y=cm.y===null?cy:cm.y+(cy-cm.y)*Math.min(1,dt*6);
   const sp=Math.max(0,F.vx)/Math.max(10,F.vtop),tr=TERR[R3.T.terrAt(F.idx)]||TERR.dirt;
-  const SU=SURF[F.surf];cm.shake=Math.max(R.shake||0,0)*0.5+sp*0.012*(SU?SU.rough*(F.off?1.3:1):(tr.rough||1));
-  const sh=[(Math.random()-0.5)*cm.shake,(Math.random()-0.5)*cm.shake];
+  const SU=SURF[F.surf];const sh=shake83(cm,F,sp,(SU?SU.rough*(F.off?1.3:1):(tr.rough||1)),dt);/* 0.83 (83.15): плавная волна по неровности дороги, а не случайный рывок каждый кадр */
   let eye,look,near=0.3;
   if(v===2){// из кабины: глаза пилота
     const m=r3dCarMesh(F.spec3,true),e=m.eye,M=st.mat||m4(),p=[M[0]*e[0]+M[4]*e[1]+M[8]*e[2]+M[12],M[1]*e[0]+M[5]*e[1]+M[9]*e[2]+M[13],M[2]*e[0]+M[6]*e[1]+M[10]*e[2]+M[14]];
@@ -62693,6 +62692,7 @@ function r3dRender(dt){
   // следы шин
   if(R3.skid.n){const S=R3.skid;if(S.dirty){gl.bindBuffer(gl.ARRAY_BUFFER,S.mesh.vb);gl.bufferSubData(gl.ARRAY_BUFFER,0,new Uint8Array(S.mb.ab,0,S.max*4*S.mb.st));S.dirty=false;}
     P=r3dUse('decal',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());gl.depthMask(false);S.mesh.cnt=S.n*6;g3Draw(S.mesh);gl.depthMask(true);}
+  try{lineBuild83(dt);lineDraw83(E,bw,bh);}catch(e){errQuiet(e);}
   gl.disable(gl.POLYGON_OFFSET_FILL);
   gl.disable(gl.BLEND);
   // небо — за всем, где ничего не нарисовано
@@ -70507,6 +70507,88 @@ function flagTick83(){const T=R.trk;if(!T.closed||!(T.cfg.laps>1)||R.rec||R.rc.m
   for(const c of R.cars){if(c.fin!==null||c.dnf)continue;const k=Math.floor(c.prog/T.len);if(c.lk83===undefined||c.lkf83!==f){c.lk83=k;c.lkf83=f;continue;}if(k<=c.lk83||k<1)continue;const ld=T.cfg.laps-k;if(ld<1)continue;
     c.ld83=ld;c.finT83=R.time;c.fin=R.time+ld*R.time/k;if(c.player)rMsg(`ФИНИШ! ${ld} ${plural(ld,'КРУГ','КРУГА','КРУГОВ')} ПОЗАДИ`,3);else if(c.you&&R.mode!=='sim')rMsgT(`${c.drvName||c.label}: финиш, ${ld} ${plural(ld,'круг','круга','кругов')} позади`,1.6);}}
 {const f0=raceTick;raceTick=function(dt){try{if(R&&!R.done&&R.t>0)flagTick83();}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
+
+/* ================= 0.83: МАШИНА И КАМЕРА НЕ ТРЯСУТСЯ (ТЗ 83.15, пп. 2–6; пп. 1, 5 для пит-лейна — 63e-pits83.js) =================
+   Слово автора: «Машина и камера трясутся порой (пит-стоп, по завершению гонки)».
+   • Дрожь от скорости — плавная волна, её сила — неровность дороги: на асфальте, бетоне и в пит-лейне её нет; стоим — камера неподвижна.
+   • Повтор финиша: 30 записей в секунду, место и курс — гладкой кривой, точка трассы считается заново; камера — через «операторский кран».
+   • Настройка «Тряска камеры»: полная, слабая, нет. */
+const SHK83={full:1,soft:0.4,off:0};
+function shkMode83(){const v=AU.on.shake83;return SHK83[v]===undefined?'full':v;}
+function shake83(cm,F,sp,rough,dt){const K=SHK83[cm.sm83||(cm.sm83=shkMode83())],v=Math.abs(F.vx),still=v<0.4||F.pitRail,hit=Math.max(R.shake||0,0)*0.5*K,road=still||F.fm83?0:sp*0.03*Math.max(0,rough-0.95)*K;
+  cm.sr83=(cm.sr83||0)+(road-(cm.sr83||0))*Math.min(1,dt*4);cm.sw83=(cm.sw83||0)+dt*(5+Math.min(v,40)*0.2);const t=cm.sw83,a=cm.sr83+(still&&!(hit>0.02)?0:hit);cm.shake=a;
+  return [(Math.sin(t*1.7)+Math.sin(t*2.9+1.3)*0.6)*0.32*a,(Math.sin(t*2.3+0.7)+Math.sin(t*3.7+2.1)*0.6)*0.32*a];}
+// гладкая кривая через четыре записи (Катмулл — Ром)
+function cr83(a,b,c,d,u){return b+0.5*u*(c-a+u*(2*a-5*b+4*c-d+u*(3*(b-c)+d-a)));}
+replayApply=function(tm){const P=R.rpl,nc=R.cars.length,b=P.buf,T=R.trk,at=q=>(P.head-P.n+clamp(q,0,P.n-1)+P.cap*2)%P.cap;let lo=0,hi=P.n-1;while(lo<hi){const m=(lo+hi+1)>>1;if(P.times[at(m)]<=tm)lo=m;else hi=m-1;}
+  const k0=at(lo-1),k1=at(lo),k2=at(lo+1),k3=at(lo+2),t1=P.times[k1],t2=P.times[k2],u=t2>t1?clamp((tm-t1)/(t2-t1),0,1):0;
+  R.cars.forEach((c,ci)=>{const o=[k0,k1,k2,k3].map(k=>(k*nc+ci)*RPL_F),jump=Math.hypot(b[o[2]]-b[o[1]],b[o[2]+1]-b[o[1]+1])>12,g=q=>b[o[1]+q]+(b[o[2]+q]-b[o[1]+q])*(jump?0:u);
+    if(jump||Math.hypot(b[o[1]]-b[o[0]],b[o[1]+1]-b[o[0]+1])>12||Math.hypot(b[o[3]]-b[o[2]],b[o[3]+1]-b[o[2]+1])>12){c.x=g(0);c.z=g(1);c.yaw=b[o[1]+2]+(jump?0:angWrap(b[o[2]+2]-b[o[1]+2])*u);}
+    else{c.x=cr83(b[o[0]],b[o[1]],b[o[2]],b[o[3]],u);c.z=cr83(b[o[0]+1],b[o[1]+1],b[o[2]+1],b[o[3]+1],u);const y1=b[o[1]+2],y0=y1+angWrap(b[o[0]+2]-y1),y2=y1+angWrap(b[o[2]+2]-y1),y3=y2+angWrap(b[o[3]+2]-y2);c.yaw=cr83(y0,y1,y2,y3,u);}
+    c.idx=u<0.5?b[o[1]+3]:b[o[2]+3];const lap=c.lap;trackLocal(T,c);c.lap=lap;c.vx=g(6);c.r=g(7);c.delta=g(8);c.brk=g(9);c.slipR=g(10);});};
+// камера повтора: плавно, на смене плана — сразу на место; низкая камера спереди едет вместе с машиной, без её рывков
+function rplCrane83(Rp,eye,tg,dt,W,H){const S=Rp.sm83;if(!S||Rp.sc83!==Rp.cut){Rp.sc83=Rp.cut;Rp.sm83={o:[eye[0]-tg[0],eye[1]-tg[1],eye[2]-tg[2]],l:tg.slice(),e:eye.slice()};}
+  else{const k=1-Math.exp(-Math.min(dt,0.05)*9),fx=!!Rp.pos&&Rp.cut!==1;for(let q=0;q<3;q++){if(fx)S.e[q]+=(eye[q]-S.e[q])*k;else{S.o[q]+=(eye[q]-tg[q]-S.o[q])*k*0.5;}}
+    S.l[1]+=(tg[1]-S.l[1])*k;S.l[0]=tg[0];S.l[2]=tg[2];if(!fx)for(let q=0;q<3;q++)S.e[q]=S.l[q]+S.o[q];}
+  const q=Rp.sm83;r3dCamSet(q.e,q.l,Rp.fov,W,H,0.1);}
+{const f0=replayEnd;replayEnd=function(){if(R&&R.replay)R.cars.forEach(c=>{c.v3=null;});return f0.apply(this,arguments);};}
+ACT.shake83=d=>{AU.on.shake83=d.v;auApply();if(typeof R3!=='undefined'&&R3.cam)R3.cam.sm83=null;openSettings();};
+{const f0=gasSetHTML83;gasSetHTML83=function(){const m=shkMode83();return f0.apply(this,arguments)+`<div class="label" style="margin-top:14px">Тряска камеры</div><div class="btns" style="margin-top:6px">${[['full','Полная'],['soft','Слабая'],['off','Нет']].map(([k,l])=>`<button class="btn ${m===k?'primary':''}" data-act="shake83" data-v="${k}">${l}</button>`).join('')}</div>`;};}
+
+/* ================= 0.83: ИДЕАЛЬНАЯ ТРАЕКТОРИЯ НА ДОРОГЕ (ТЗ 83.14) =================
+   Слово автора: «Для среднего и ниже уровней в гонке на трассе должна быть показана идеальная траектория цветом (красное — зона торможения,
+   жёлтое — без газа, зелёная — газ). Подсветка динамичная, в зависимости от той скорости и авто, которое движется».
+   • Линия — та, по которой едут лучшие соперники (pathOf82). Цвет — расчёт хода вперёд: от нынешней скорости этой машины, с её мощностью,
+     тормозами, шинами, прижимной силой, водой и уклоном. Быстрее едешь — красное начинается раньше.
+   • Знак «ТОРМОЗИ!» слушает тот же расчёт. Красное — со штрихами поперёк, жёлтое — пунктиром: различимо и без цвета.
+   • «Юный магнат», «Лёгкая», «Норма» — включена; «Магнат», «Историк» — нет; выключатель — в меню заезда. */
+const LN83={q:0.9,bd:0.8,sec:7,minM:80,maxM:420};
+function lineOn83(){const v=AU.on.line83;return v===undefined||v===null||v===''?!!(G&&['kids','easy','normal'].includes(G.diff)):!!+v;}
+// ход вперёд: по точкам от машины — предел скорости V, цвет C (0 — газ, 1 — без газа, 2 — тормоз)
+function lineRun83(c,T){const n=T.n,st=T.step,cl=!!T.closed,P=pathOf82(T,1),RD=road82(T),BK=typeof bank82==='function'?bank82(T):null,w=R.wetK||0,v=Math.max(0,c.vx),gr=c.grip*twAll(c)*(1-clamp((c.dmg||0)-25,0,75)/75*0.12),vt=Math.max(8,c.vtop||30),aK=c.aK82||0,m=Math.max(200,c.m||900);
+  const b0=(()=>{const f=c.aF82;c.aF82=1;const r=brakeReal(c,(RD.dry[c.idx]+(RD.wet[c.idx]-RD.dry[c.idx])*w)*gr,0.86);c.aF82=f;return Math.max(1.2,r)*LN83.bd;})();
+  const look=Math.min(LN83.maxM,Math.max(LN83.minM,v*LN83.sec)),tail=Math.min(600,v*v/(2*b0)+60),N=Math.min(cl?n-1:n-1-c.idx,Math.ceil((look+tail)/st));if(N<2)return null;
+  const Vc=new Float32Array(N+1),Vb=new Float32Array(N+1),C=new Uint8Array(N+1),I=new Int32Array(N+1);
+  for(let k=0;k<=N;k++){const i=cl?(c.idx+k)%n:c.idx+k;I[k]=i;const mg=LN83.q*(RD.dry[i]+(RD.wet[i]-RD.dry[i])*w)*gr*GRAV*(BK?BK.F[i]:1),kq=P.A[i]+1e-4-mg*aK*0.8;Vc[k]=kq>1e-6?Math.min(vt,Math.sqrt(mg/kq)):vt;}
+  Vb[N]=Vc[N];for(let k=N-1;k>=0;k--)Vb[k]=Math.min(Vc[k],Math.sqrt(Vb[k+1]*Vb[k+1]+2*Math.max(0.8,b0*(1+aK*Vb[k+1]*Vb[k+1])+GRAV*RD.G[I[k]])*st));
+  let u=v;for(let k=0;k<N;k++){const g=GRAV*RD.G[I[k]],co=0.55+(c.kd||0.4)*u*u/m+g,nx=Vb[k+1];
+    if(u>nx+0.05){const need=(u*u-nx*nx)/(2*st);C[k]=need>co+0.9?2:1;u=Math.max(nx,Math.sqrt(Math.max(0,u*u-2*Math.min(need,Math.max(co,b0+g))*st)));}
+    else{const a=Math.min((RD.dry[I[k]])*gr*GRAV*0.5,(c.P||4e4)*0.9/(m*Math.max(4,u)))-(c.kd||0.4)*u*u/m-0.15-g,u2=Math.sqrt(Math.max(4,u*u+2*a*st));if(Vc[k]<vt*0.96&&u2>=nx-0.05&&u>Vc[k]*0.965){C[k]=1;u=Math.min(u,nx);}else{C[k]=0;u=Math.min(u2,nx);}}}
+  C[N]=C[N-1];
+  // одиночные точки чужого цвета — не мелькать
+  for(let k=1;k<N;k++)if(C[k]!==C[k-1]&&C[k]!==C[k+1]&&C[k]<C[k-1])C[k]=C[k-1];
+  return {N,I,C,Vb,Vc,P,look,t:R.time,idx:c.idx,v};}
+function lineNow83(c){const T=R.trk,o=c.ln83;if(o&&o.idx===c.idx&&R.time-o.t<0.12&&Math.abs(o.v-c.vx)<0.8)return o;return c.ln83=lineRun83(c,T);}
+// совет сейчас — с запасом на реакцию
+function lineAdvice83(c){const o=lineNow83(c);if(!o)return 0;const k=Math.min(o.N,Math.round(Math.max(0,c.vx)*0.12/R.trk.step));return Math.max(o.C[0],o.C[k]);}
+// знак и линия — одно мнение
+{const f0=paceNote;paceNote=function(F){const r=f0.apply(this,arguments);try{if(r&&F&&F.player&&R.mode==='drive'){const o=lineNow83(F);if(o){const k=Math.min(o.N,Math.ceil(Math.max(0,F.vx)*0.35/R.trk.step));let red=false,any=false;for(let q=0;q<=k;q++)if(o.C[q]===2)red=true;const z=Math.min(o.N,Math.ceil((r.dist+4)/R.trk.step));for(let q=0;q<=z;q++)if(o.C[q])any=true;
+      r.lvl=red?'bad':any&&F.vx>r.vc*1.04?'warn':'ok';}}}catch(e){errQuiet(e);}return r;};}
+// ---------- полоса ----------
+const LN83_COL=[[62,214,96],[250,204,52],[240,58,46]];
+function lineMix83(x){const a=Math.floor(clamp(x,0,1.999)),f=clamp(x,0,2)-a;return [0,1,2].map(q=>Math.round(LN83_COL[a][q]+(LN83_COL[a+1][q]-LN83_COL[a][q])*f));}
+function lineMesh83(){const S=R3.ln83;if(S)return S;const max=460,mb=new MB();mb.grow(max*4);mb.n=max*4;for(let q=0;q<max;q++){const a=q*4;mb.ix.push(a,a+1,a+2,a,a+2,a+3);}const o={max,mb,mesh:g3Mesh(mb,true),n:0};o.mesh.cnt=0;return R3.ln83=o;}
+function lineBuild83(dt){const c=R.me,T=R3.T;if(!c||R.mode!=='drive'||!R3.on||R.film||R.replay||!lineOn83()||c.dnf||c.fin!==null||c.pitRail||R.t<-1){if(R3.ln83)R3.ln83.n=0;return;}
+  const o=lineNow83(c),S=lineMesh83(),mb=S.mb,st=T.step,n=T.n;if(!o){S.n=0;return;}const K=T.lc83||(T.lc83={c:new Float32Array(n),t:new Float32Array(n).fill(-9)}),v=Math.max(0,c.vx);
+  const len=Math.min(o.look,(o.N-2)*st),off=(c.segT||0)*st,snow=/snow|salt|beach|sand/.test(T.cfg.terr),soft=snow||/dirt|mud|mount|macadam/.test(T.cfg.terr);let q=0,prev=null,s=2.6;
+  const pit=c.pitCall&&T.pit&&T.pl?((T.pl.sIn!==undefined?T.pl.sIn:0)):null,sd=T.pit&&T.pit.sd||1,here=T.closed?(((c.prog%T.len)+T.len)%T.len):c.prog,bl=Math.max(14,v*1.3),l0=c.lat;
+  const put=(a,b,wd,col,al,up)=>{if(q>=S.max)return;const dx=b[0]-a[0],dz=b[2]-a[2],l=Math.hypot(dx,dz)||1,sx=-dz/l*wd/2,sz=dx/l*wd/2;[[a,1],[b,1],[b,-1],[a,-1]].forEach(([p,g],k)=>{const oo=(q*4+k)*mb.st,fo=oo>>2;mb.f[fo]=p[0]+sx*g;mb.f[fo+1]=p[1]+up;mb.f[fo+2]=p[2]+sz*g;mb.b[oo+12]=0;mb.b[oo+13]=127;mb.b[oo+14]=0;mb.u[oo+16]=col[0];mb.u[oo+17]=col[1];mb.u[oo+18]=col[2];mb.u[oo+19]=Math.round(255*(k===0||k===3?al[0]:al[1]));});q++;};
+  const pt=s=>{const u=(s+off)/st,k=Math.min(o.N-1,Math.floor(u)),f=clamp(u-k,0,1),i=o.I[k],j=o.I[k+1];let la=o.P.lat[i]+(o.P.lat[j]-o.P.lat[i])*f;const e=clamp((s-1)/bl,0,1);la=l0+(la-l0)*e*e*(3-2*e);
+      if(pit!==null){const d=pit-here-s;if(d<90&&d>-40){const z=clamp((90-d)/90,0,1);la+=(sd*(T.W/2+1.5)-la)*z*z*(3-2*z);}}
+      const x=T.pts[i][0]+(T.pts[j][0]-T.pts[i][0])*f+T.N[i][0]*la,z=T.pts[i][2]+(T.pts[j][2]-T.pts[i][2])*f+T.N[i][1]*la,y=surfAt({idx:i,segT:Math.min(0.999,f)})(la)+(T.rg?roughY(T,(i+f)*st,la):0);return {p:[x,y,z],k,i};};
+  while(s<len&&q<S.max-2){const h=s<36?1.1:s<110?2.2:4.4,a=prev||pt(s),b=pt(Math.min(len,s+h)),i=a.i,tg=o.C[a.k];if(R.time-K.t[i]>1.5)K.c[i]=tg;else{const dd=R.time-K.t[i];K.c[i]+=clamp(tg-K.c[i],-dd*4.5,dd*4.5);}K.t[i]=R.time;
+    const x=K.c[i],col=lineMix83(x),fade=z=>clamp((len-z)/(len*0.35),0,1)*clamp((z-1.5)/4,0,1),A0=0.6*fade(s),A1=0.6*fade(s+h),seg=Math.floor((here+s)/2.2);
+    const hatch=x>1.5&&s<110&&seg%2===0,gap=x>0.5&&x<=1.5&&s<110&&seg%3===2;
+    if(soft&&A0>0.03)put(a.p,b.p,0.92,[18,18,20],[A0*0.55,A1*0.55],0.03);
+    if(!gap)put(a.p,b.p,0.62,hatch?[Math.min(255,col[0]+12),Math.round(col[1]*2.6),Math.round(col[2]*2.6)]:col,[A0,A1],0.045);
+    prev=b;s+=h;}
+  S.n=q;S.dirty=true;}
+function lineDraw83(E,bw,bh){const S=R3.ln83;if(!S||!S.n)return;const gl=G3.gl;if(S.dirty){gl.bindBuffer(gl.ARRAY_BUFFER,S.mesh.vb);gl.bufferSubData(gl.ARRAY_BUFFER,0,new Uint8Array(S.mb.ab,0,S.n*4*S.mb.st));S.dirty=false;}
+  const P=r3dUse('decal',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());gl.depthMask(false);S.mesh.cnt=S.n*6;g3Draw(S.mesh);gl.depthMask(true);}
+{const f0=r3dDispose;r3dDispose=function(){try{if(R3.ln83){g3Free(R3.ln83.mesh);R3.ln83=null;}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
+function lineBtn83(){const b=document.getElementById('rLine');if(!b)return;b.textContent=lineOn83()?'Траектория ✓':'Траектория';b.classList.toggle('off',!lineOn83());b.hidden=!(R&&R.mode==='drive'&&R.gl);}
+{const b=document.getElementById('rLine');if(b)b.addEventListener('click',()=>{AU.on.line83=lineOn83()?'0':'1';auApply();lineBtn83();rMsg(lineOn83()?'ТРАЕКТОРИЯ: ЗЕЛЁНЫЙ — ГАЗ, ЖЁЛТЫЙ — БЕЗ ГАЗА, КРАСНЫЙ — ТОРМОЗ':'ТРАЕКТОРИЯ СКРЫТА',2.2);});}
+{const f0=rNavUI;rNavUI=function(){const r=f0.apply(this,arguments);try{lineBtn83();}catch(e){errQuiet(e);}return r;};}
 
 /* ================= 0.80: ОДНА СЛОМАННАЯ КАРТОЧКА НЕ ЗАКРЫВАЕТ РАЗДЕЛ (ТЗ 8.18, 8.37) =================
    Каждая функция, которая строит карточку или лист (имя кончается на HTML или Card), обёрнута: если внутри ошибка, на её месте —
