@@ -116,9 +116,9 @@ function filmSkip(){if(R&&R.film)filmEnd();}
 function filmEnd(){if(!R)return;R.film=null;if(R3.camHook===filmCam)R3.camHook=null;R3.camTarget=null;R3.cam=null;R.hold=false;R.lastT=performance.now();voiceStop();
   const el=filmEl();if(el){el.hidden=true;el.innerHTML='';el.onclick=null;}document.getElementById('raceScreen').classList.remove('filming');driveTipsAtStart();}
 /* ---------- повтор финиша: последние ~12 секунд записываются, камеры у дороги, замедление на линии ---------- */
-const RPL_HZ=15,RPL_SEC=13,RPL_F=11;
+const RPL_HZ=30,RPL_SEC=13,RPL_F=11;
 function replayRec(dt){if(!R||!R.gl||R.replay||R.film||R.t<=0||R.mode!=='drive')return;const P=R.rpl||(R.rpl={buf:new Float32Array(RPL_HZ*RPL_SEC*R.cars.length*RPL_F),n:0,head:0,acc:0,cap:RPL_HZ*RPL_SEC,times:new Float32Array(RPL_HZ*RPL_SEC)});
-  P.acc+=dt;if(P.acc<1/RPL_HZ)return;P.acc=0;const k=P.head,b=P.buf,nc=R.cars.length;
+  P.acc+=dt;if(P.acc<1/RPL_HZ-1e-4)return;P.acc=Math.min(P.acc-1/RPL_HZ,1/RPL_HZ);const k=P.head,b=P.buf,nc=R.cars.length;
   R.cars.forEach((c,ci)=>{const o=(k*nc+ci)*RPL_F;b[o]=c.x;b[o+1]=c.z;b[o+2]=c.yaw;b[o+3]=c.idx;b[o+4]=c.segT||0;b[o+5]=c.lat;b[o+6]=c.vx;b[o+7]=c.r;b[o+8]=c.delta||0;b[o+9]=c.brk||0;b[o+10]=c.slipR||0;});
   P.times[k]=R.time;P.head=(k+1)%P.cap;P.n=Math.min(P.cap,P.n+1);}
 function replayApply(tm){const P=R.rpl,nc=R.cars.length,b=P.buf;let a=-1,bb=-1;
@@ -129,10 +129,10 @@ function replayApply(tm){const P=R.rpl,nc=R.cars.length,b=P.buf;let a=-1,bb=-1;
 function replayStart(){const me=R&&R.me;if(!R||!R.gl||!me||!R.rpl||R.rpl.n<RPL_HZ*4||R.replay)return false;
   const P=R.rpl,t1=P.times[(P.head-1+P.cap)%P.cap],tFin=me.finT83||me.fin,t0=Math.max(P.times[(P.head-P.n+P.cap)%P.cap],tFin-9.5);
   // сохранить настоящее положение машин (итог гонки считается по нему)
-  R.rplSave=R.cars.map(c=>({x:c.x,z:c.z,yaw:c.yaw,idx:c.idx,segT:c.segT,lat:c.lat,vx:c.vx,r:c.r,delta:c.delta,brk:c.brk,slipR:c.slipR}));
+  R.rplSave=R.cars.map(c=>({x:c.x,z:c.z,yaw:c.yaw,idx:c.idx,segT:c.segT,lat:c.lat,vx:c.vx,r:c.r,delta:c.delta,brk:c.brk,slipR:c.slipR,lap:c.lap,prog:c.prog,y:c.y,gy:c.gy}));
   const T=R.trk,fi=T.finishIdx;
   // камеры: две у дороги по пути к финишу, последняя — у самой линии (замедление)
-  R.replay={t:t0,t0,t1:Math.min(t1,tFin+1.6),fin:tFin,cut:-1};R.hold=true;R3.camHook=replayCam;
+  R.replay={t:t0,t0,t1:Math.min(t1,tFin+1.6),fin:tFin,cut:-1};R.hold=true;R3.camHook=replayCam;R.cars.forEach(c=>{c.v3=null;});
   const el=filmEl();el.hidden=false;el.className='r-film replay';const pos=raceOrder().indexOf(me)+1;
   el.innerHTML=`<div class="rf-bar top"></div><div class="rf-bar bot"></div><div class="rf-rec">● ПОВТОР</div><div class="rf-card in" id="rfCard"><div class="rf-kick">${pos}-е место · ${fmtRaceTime(tFin*R.rc.km*1000/Math.max(1,R.trk.raceLen))}</div></div><button class="rf-skip" id="rfSkip">Итоги ▸▸</button>`;
   document.getElementById('raceScreen').classList.add('filming');document.getElementById('rfSkip').onclick=replayEnd;return true;}
@@ -150,7 +150,7 @@ function replayCam(dt,W,H){const Rp=R.replay;if(!Rp){R3.camHook=null;return;}con
   if(cut===1||!Rp.pos){const fw=[Math.sin(me.yaw),0,Math.cos(me.yaw)],rt=[fw[2],0,-fw[0]],sd=cut===1?1:(Rp.near||1);eye=[me.x+fw[0]*7+rt[0]*2.2*sd,y+0.7,me.z+fw[2]*7+rt[2]*2.2*sd];}
   else eye=Rp.pos;
   const g=fH(eye[0],eye[2])+0.5;if(eye[1]<g)eye[1]=g;
-  r3dCamSet(eye,tg,Rp.fov,W,H,0.1);R3.cam=null;}
+  rplCrane83(Rp,eye,tg,dt,W,H);R3.cam=null;}
 function replayEnd(){if(!R||!R.replay)return;R.replay=null;if(R3.camHook===replayCam)R3.camHook=null;R3.camTarget=null;
   if(R.rplSave)R.cars.forEach((c,i)=>Object.assign(c,R.rplSave[i]));
   const el=filmEl();if(el){el.hidden=true;el.innerHTML='';}document.getElementById('raceScreen').classList.remove('filming');R.hold=false;finishRace(false);}

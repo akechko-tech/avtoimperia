@@ -639,8 +639,7 @@ function r3dCamera(dt,W,H){
   const fw=[Math.sin(cm.yaw),0,Math.cos(cm.yaw)],st=r3dCarState(F),cy=st.y!==null?st.y:F.y;
   cm.y=cm.y===null?cy:cm.y+(cy-cm.y)*Math.min(1,dt*6);
   const sp=Math.max(0,F.vx)/Math.max(10,F.vtop),tr=TERR[R3.T.terrAt(F.idx)]||TERR.dirt;
-  const SU=SURF[F.surf];cm.shake=Math.max(R.shake||0,0)*0.5+sp*0.012*(SU?SU.rough*(F.off?1.3:1):(tr.rough||1));
-  const sh=[(Math.random()-0.5)*cm.shake,(Math.random()-0.5)*cm.shake];
+  const SU=SURF[F.surf];const sh=shake83(cm,F,sp,(SU?SU.rough*(F.off?1.3:1):(tr.rough||1)),dt);/* 0.83 (83.15): плавная волна по неровности дороги, а не случайный рывок каждый кадр */
   let eye,look,near=0.3;
   if(v===2){// из кабины: глаза пилота
     const m=r3dCarMesh(F.spec3,true),e=m.eye,M=st.mat||m4(),p=[M[0]*e[0]+M[4]*e[1]+M[8]*e[2]+M[12],M[1]*e[0]+M[5]*e[1]+M[9]*e[2]+M[13],M[2]*e[0]+M[6]*e[1]+M[10]*e[2]+M[14]];
