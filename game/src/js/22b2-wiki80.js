@@ -61,6 +61,7 @@ Object.assign(PART_WIKI,{
   c24:["Рама (автомобиль)", "Vehicle frame"],
   c18:["Lamborghini Miura", "Lamborghini Miura"],
   c16:["", "MacPherson strut"],
+  c25:["Willys Jeep Station Wagon", "Willys Jeep Station Wagon"],
   c21:["Land Rover Range Rover", "Range Rover Classic"],
   c20:["Audi quattro", "Audi Quattro"],
   c19:["Mercedes-Benz W201", "Mercedes-Benz W201"],

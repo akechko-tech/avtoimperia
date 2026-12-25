@@ -3,7 +3,6 @@
    Стало: в США свой рынок с 1946 года (10e3-suv81.js), соперники — машины своих лет, а где рынка нет — тот, кого в этом классе покупают (Cadillac, Pontiac).
    Годы и мощности машин — по статьям Википедии о моделях; мощность — у самого ходового мотора года, насколько известно. */
 {const add=(c,k,L)=>{REF80[c]=REF80[c]||{};const o=REF80[c][k]||[],y1=o.length?o[0].y:9999;REF80[c][k]=L.filter(r=>r.y<y1).map(r=>({...r,src81:1,t:Math.max(r.t||0,0)||undefined})).concat(o);};
- const jw={d:{b:'b77'}};
  add('us','suv',[{y:1946,n:'Jeep Station Wagon',hp:63,mk:'Jeep',t:1962},{y:1954,n:'Jeep Station Wagon',hp:115,mk:'Jeep',t:1962},{y:1963,n:'Jeep Wagoneer',hp:140,mk:'Jeep',t:1968},{y:1966,n:'Ford Bronco',hp:105,mk:'Ford',t:1968,alt:{n:'International Scout 800',hp:93,mk:'International'}},{y:1969,n:'Chevrolet Blazer',hp:155,mk:'Chevrolet',t:1983,alt:{n:'International Scout II',hp:140,mk:'International'}}]);
  add('us','suvp',[{y:1945,n:'Jeep CJ-2A',hp:60,mk:'Jeep',t:1954},{y:1955,n:'Jeep CJ-5',hp:75,mk:'Jeep',t:1984},{y:1961,n:'International Scout 80',hp:93,mk:'International',t:1984}]);
  add('us','suvl',[{y:1966,n:'Jeep Super Wagoneer',hp:270,mk:'Jeep',t:1986}]);
@@ -11,10 +10,7 @@
  add('jp','suv',[{y:1951,n:'Toyota Land Cruiser',hp:85,mk:'Toyota',t:1959},{y:1960,n:'Toyota Land Cruiser 40',hp:125,mk:'Toyota',t:1981,alt:{n:'Nissan Patrol',hp:125,mk:'Nissan'}}]);
  add('ru','suv',[{y:1953,n:'ГАЗ-69',hp:55,mk:'ГАЗ',t:1976}]);add('ru','suvp',[{y:1953,n:'ГАЗ-69',hp:55,mk:'ГАЗ',t:1976}]);}
 /* мировой ряд до 1970 года: первая строка — Range Rover; на годы раньше неё — «из будущего» */
-for(const [k,L] of [['suv',[[1946,'Jeep Station Wagon',63],[1960,'Toyota Land Cruiser 40',125]]],['suvp',[[1945,'Jeep CJ-2A',60],[1955,'Jeep CJ-5',75]]],['suvl',[[1946,'Jeep Station Wagon',63],[1966,'Jeep Super Wagoneer',270]]]]){RIVAL_CAR[k]=L.filter(r=>r[0]<RIVAL_CAR[k][0][0]).map(([y,n,hp])=>[y,n,{...refWorld(()=>rivalCar('middle',y))[2],e:refEngine80(Math.min(hp,(byId(CHASSIS,'c15').max||hp)*0.9),y,null),c:'c15',b:y>=1949?'b41':refWorld(()=>rivalCar('middle',y))[2].b,rhp:hp,awd83:1}]).concat(RIVAL_CAR[k]);}
-/* полный привод на длинной раме: в каталоге до 1970 года такого узла нет (короткая рама «Виллиса» держит 80 сил), у соперника он отмечен особо */
-{const f0=offroad81;offroad81=function(md){return md&&md.awd83?0.9:f0(md);};}
-{const f0=rivalDesign;rivalDesign=function(kind,y){const d=f0(kind,y);delete d.awd83;return d;};}
+for(const [k,L] of [['suv',[[1946,'Jeep Station Wagon',63],[1960,'Toyota Land Cruiser 40',125]]],['suvp',[[1945,'Jeep CJ-2A',60],[1955,'Jeep CJ-5',75]]],['suvl',[[1946,'Jeep Station Wagon',63],[1966,'Jeep Super Wagoneer',270]]]]){RIVAL_CAR[k]=L.filter(r=>r[0]<RIVAL_CAR[k][0][0]).map(([y,n,hp])=>{const M=refWorld(()=>rivalCar('middle',y))[2],c=k==='suvp'?'c10':y>=1949?'c25':'c15',mx=byId(CHASSIS,c).max;return [y,n,{...M,e:refEngine80(Math.min(hp,mx*0.9),y,null),c,b:y>=1949?'b41':M.b,rhp:hp}];}).concat(RIVAL_CAR[k]);}
 // где своего рынка нет, покупатель сравнивает с тем, что покупают в этом классе: в «Люксе» — с Cadillac, в «Среднем» — с Pontiac
 const OUT83=Object.assign({},SUVT81_OUT,MVN82_OUT,{exo:'sport'});
 function kindMkt83(k){const o=OUT83[k];if(!o||typeof G==='undefined'||!G||!G.y)return k;try{return segAnnual(refLand(),k,G)>0?k:o;}catch(e){return k;}}

@@ -1,0 +1,20 @@
+// 0.83 (83.18, 83.31 пп. 5–7): свои узлы — потолок по году, приёмы по эпохам, честные кнопки, дно у «Дешевле», полный привод у внедорожника.   node game/test/own83.js
+require('./_sv83.js');require('./harness.js')(`{${PRE83}
+  const NM={e:'мотор',g:'коробка',c:'рама',w:'шины',k:'тормоза',b:'кузов'};
+  CK(OWN_TECH.every(t=>t.h&&t.d&&t.n)&&new Set(OWN_TECH.map(t=>t.id)).size===OWN_TECH.length,'приёмов '+OWN_TECH.length+', у каждого подпись и история');
+  for(const k of Object.keys(OWN_CAT)){const n=OWN_TECH.filter(t=>t.cat.includes(k)&&techY83(t)>=1928);CK(n.length>=4,NM[k]+': приёмов после 1928 года — '+n.length+' ('+n.map(t=>t.yh).join(', ')+')');}
+  for(const sv of ['ford-1957-06','ford-1970-03','lamborghini-1980-04']){LOAD(sv);const s=G;s.cash=1e10;s.pending=[];XP_KEYS.forEach(k=>s.xp[k]=100);if(s.rd)s.rd.active=[];
+    for(const k of Object.keys(OWN_CAT)){const bx=ownBaseList(s,k,false).filter(x=>!x.truck&&!x.heavy)[0];if(!bx)continue;const d={k,base:bx.id,tech:[],goal:'light',gl:1,into:bx.own?1:0};
+      const T2=OWN_TECH.filter(t=>techShow83(s,t,k,bx)&&!(bx.tech||[]).includes(t.id));let okT=0,oldT=[];
+      for(const t of T2){if(techY83(t)<((partRoot83(k,bx)||{}).y||0)-20)oldT.push(t.n);const x=ownBuild(s,{...d,tech:[t.id],goal:null});if(x&&Object.keys(t.eff).some(f=>bx[f]!=null&&f!=='c'&&f!=='cx'&&Math.abs(x[f]/bx[f]-1)>0.002&&((x[f]>bx[f])===(['kg','fuel','cd','punct','wear'].indexOf(f)<0))))okT++;}
+      let okG=0,lie=[];for(const g of Object.keys(OWN_GOAL)){if(!ownGoalOk(g,k))continue;for(const gl of [1,3]){const N=goalNow83(s,{...d,gl},g);if(!N.off)okG++;if(g==='cheap'&&!N.off){const P=ownPreview(s,{...d,goal:g,gl}),v=(partCost(P.x,s)/partCost(P.x0,s)-1)*100,h=parseFloat(N.t.replace(/[^0-9,]/g,'').replace(',','.'));if(Math.abs(Math.abs(v)-h)>0.6)lie.push(g+gl+' '+N.t+' а выйдет '+v.toFixed(1));}}}
+      CK(okT>0&&okG>0&&!oldT.length&&!lie.length,sv+' · '+NM[k]+' «'+bx.name+'» ('+bx.y+'): приёмов '+okT+' из '+T2.length+' дают пользу, целей '+okG+(oldT.length?' · старые: '+oldT:'')+(lie.length?' · обман: '+lie:''));}}
+  {LOAD('ford-1970-03');const s=G;s.y=1968;s.m=6;s.cash=1e10;XP_KEYS.forEach(k=>s.xp[k]=100);const k9=byId(BRAKES,'k9'),P1=ownPreview(s,{k:'k',base:'k9',tech:[],goal:'power',gl:1}),P2=ownPreview(s,{k:'k',base:'k9',tech:['abs'],goal:'power',gl:1});
+   CK(P1.x.brk>k9.brk*1.02,'1968: тормоза сильнее покупных можно: '+k9.brk+' → '+P1.x.brk);CK(P2.x.yh>=1978,'ABS в 1968 году — узел '+P2.x.yh+' года, опережение '+P2.yrs+' лет');
+   CK(ownBuild(s,{k:'k',base:'k9',tech:['hyd'],goal:'light',gl:1})&&/уже есть с завода/.test(ownPreview(s,{k:'k',base:'k9',tech:['hyd'],goal:'light',gl:1}).why),'гидравлику 1921 года дискам 1966-го не предлагают');
+   const old=BRAKES.find(b=>b.id==='k8'),rk=g=>ownPreview(s,{k:'k',base:'k8',tech:[],goal:g,gl:1}).risk,rn=ownPreview(s,{k:'k',base:'k8',tech:['propor'],goal:'power',gl:1}).risk;CK(rk('cheap')<=0.15&&rk('light')<=0.15&&rk('power')<rn,'риск: «Дешевле» '+Math.round(rk('cheap')*100)+' %, «Сильнее» '+Math.round(rk('power')*100)+' %, новый приём '+Math.round(rn*100)+' %');
+   const c1=ownPreview(s,{k:'k',base:'k8',tech:[],goal:'power',gl:1}).cost,c3=ownPreview(s,{k:'k',base:'k8',tech:[],goal:'power',gl:3}).cost;CK(c3>c1*1.15,'три шага дороже одного: '+money(c1)+' → '+money(c3));
+   // дно
+   let id='c17',L=[];s.custom=s.custom||[];for(let i=0;i<14;i++){const x=ownBuild(s,{k:'c',base:id,tech:[],goal:'cheap',gl:3});x.id='xt'+i;x.name='т';s.custom.push(x);ownSync(s);id=x.id;L.push(x.c);}const b=byId(CHASSIS,'c17');CK(L[13]>=b.c*0.2&&L[13]>=L[12]*0.97,'«Дешевле» четырнадцать раз: '+L.join(' → '));}
+  {let bad=[],n=0;for(let y=1946;y<=1999;y+=4){START1895=false;newGame('custom','us','','normal','Т',{y0:Math.min(1985,y)});G.y=y;G.m=5;for(const k of ['suvp','suv']){n++;const d=autoDesign(k,G,null,{cap:1});if(!(byId(CHASSIS,d.c)||{}).awd)bad.push(y+' '+k+' '+d.c+'/'+d.e);}}CK(bad.length<=1,'«Самая прибыльная» внедорожника — с полным приводом: '+(n-bad.length)+' из '+n+(bad.length?' · без: '+bad:''));}
+  END('own83');}`);

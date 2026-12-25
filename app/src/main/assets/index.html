@@ -3129,6 +3129,7 @@ BRAKES.push(
 CHASSIS.push(
   {id:'c17',name:'Несущий кузов с зонами смятия',y:1959,max:450,q:60,c:230,kg:250,ride:1.0,wb:2.75,cx:1.15,unit:1,note:'Mercedes-Benz W111 (1959): жёсткая клетка салона, а нос и корма сминаются и гасят удар — патент Белы Барени'},
   {id:'c24',heavy:1,name:'Рама тяжёлого грузовика',y:1962,max:600,q:46,c:420,kg:900,ride:0.75,wb:3.6,cx:1.1,note:'Под дизель в сотни сил и автопоезд в десятки тонн'},
+  {id:'c25',name:'Длинная полноприводная рама',y:1949,max:170,q:44,c:250,kg:300,ride:0.78,wb:2.65,cx:1.1,awd:1,note:'Jeep Station Wagon с приводом на четыре колеса (1949): рама семейного универсала — и та же раздаточная коробка, что у военного «Виллиса»'},/* 0.83: с 1949 по 1970 год полный привод держал только 80 сил */
   {id:'c18',name:'Среднемоторное шасси',y:1966,max:500,q:76,c:500,kg:150,ride:0.8,wb:2.5,cx:1.6,unit:1,mid:1,note:'Lamborghini Miura (1966): мотор за спиной водителя, перед задней осью — как у гоночных машин'},
   {id:'c16',name:'Несущий кузов: стойки Макферсон и передний привод',y:1969,max:160,q:62,c:120,kg:130,ride:0.97,wb:2.4,cx:0.95,unit:1,fwd:1,note:'Fiat 128 (1969) и Volkswagen Golf (1974): мотор поперёк, привод вперёд, простая подвеска — схема всех малых машин до конца века'},
   {id:'c21',name:'Полноприводное шасси на длинноходных пружинах',y:1970,max:220,q:56,c:300,kg:320,ride:0.9,wb:2.54,cx:1.2,awd:1,note:'Range Rover (1970): постоянный полный привод и пружины вместо рессор — вездеход, в котором удобно'},
@@ -18250,8 +18251,9 @@ function ownBest(s,k,x){const f=OWN_MEAS[k][0][1];return ownPeers(k,x).filter(z=
 function ownBuild(s,sp){const cat=OWN_CAT[sp.k],x0=cat&&byId(cat.arr(),sp.base);if(!x0)return null;const x={...x0};['note','wiki','own','yh','base','tech','goal','gl','art','pat','ser','cp','made'].forEach(f=>delete x[f]);
   const lk=y=>Math.max(0.5,1-0.025*Math.max(0,yf(s)-Math.max(1895,y)));x.c=x0.c*lk(x0.y);
   (sp.tech||[]).map(id=>OWN_TECH.find(t=>t.id===id)).filter(t=>t&&t.cat.includes(sp.k)).forEach((t,i)=>{const w=i===0?1:0.6;for(const f in t.eff)if(x[f]!=null)x[f]*=1+(t.eff[f]-1)*w;});
-  const G1=OWN_GOAL[sp.goal],E=G1&&G1.eff[sp.k],S=OWN_GS[clamp(sp.gl||1,1,3)];if(E)for(const f in E)if(x[f]!=null)x[f]*=1+E[f]*S;
-  for(const f in OWN_CAP)if(x[f]!=null)x[f]=Math.min(Math.max(OWN_CAP[f],x0[f]),x[f]);if(x.punct!=null)x.punct=Math.max(0.08,x.punct);
+  const G1=OWN_GOAL[sp.goal],E=G1&&G1.eff[sp.k],S=OWN_GS[clamp(sp.gl||1,1,3)]*(sp.goal==='cheap'&&typeof cheapK83==='function'?cheapK83(x0):1);if(E)for(const f in E)if(x[f]!=null)x[f]*=1+E[f]*S;
+  if(sp.goal==='cheap'&&typeof cheapFloor83==='function')x.c=Math.max(x.c,Math.min(x0.c*lk(x0.y),cheapFloor83(s,sp.k,x0)));   // 0.83 (83.31 п. 6): у «Дешевле» есть дно
+  for(const f in OWN_CAP)if(x[f]!=null)x[f]=Math.min(Math.max(typeof ownCap83==='function'?ownCap83(f,s,sp.k,x0):OWN_CAP[f],x0[f]),x[f]);if(x.punct!=null)x.punct=Math.max(0.08,x.punct);
   // оценка «качества» для сроков КБ и разработки — по главным чертам
   const gain=OWN_MEAS[sp.k].reduce((a,[n,f,dg,opt])=>opt&&opt.hide&&sp.goal!=='econ'?a:a*Math.pow(Math.max(0.2,f(x)/Math.max(1e-9,f(x0))),0.5),1);x.q=Math.max(1,Math.round((x0.q||10)*gain));
   ['hp','kg','life'].forEach(f=>{if(x[f]!=null)x[f]=Math.round(x[f]*(f==='hp'&&x[f]<20?10:1))/(f==='hp'&&x[f]<20?10:1);});x.c=Math.round(x.c);
@@ -18260,8 +18262,8 @@ function ownBuild(s,sp){const cat=OWN_CAT[sp.k],x0=cat&&byId(cat.arr(),sp.base);
   // 0.61 (снимок автора: тормоза, цель «Дешевле» — черты те же, а узел в серии +90 %): у доводки своего узла год по истории сдвигается
   // только на то, что прибавили черты. Раньше год пересчитывался заново, и узел, записанный по старой формуле, «улетал» в будущее.
   if(sp.into&&x0.own&&x0.yh!=null){const h0=ownHistYear(sp.k,x0);hist=x0.yh+Math.max(0,hist-h0);}
-  hist=Math.max(hist,ownBaseY83(x0));   // 0.83 (83.32): доработка — не раньше своей основы: кузов 1970 года становился «1934-м» — без 🔬, со слабым патентом и без наценки
-  x.own=1;x.k=sp.k;x.yh=hist;x.y=Math.max(s.y,hist);x.base=x0.id;x.tech=(sp.tech||[]).slice();x.goal=sp.goal;x.gl=sp.gl||1;return x;}
+  hist=Math.max(hist,ownBaseY83(x0),...(sp.tech||[]).map(id=>OWN_TECH.find(t=>t.id===id)).filter(t=>t&&t.yh>=1928&&t.cat.includes(sp.k)).map(t=>t.yh));   // 0.83 (83.32): доработка — не раньше своей основы: кузов 1970 года становился «1934-м» — без 🔬, со слабым патентом и без наценки
+  x.own=1;x.k=sp.k;x.yh=hist;x.y=Math.max(s.y,hist);x.base=x0.id;x.tech=(sp.tech||[]).slice();x.goal=sp.goal;x.gl=sp.gl||1;x.chN83=(x0.own&&x0.chN83||0)+(sp.goal==='cheap'?1:0);if(typeof ownMature83==='function')ownMature83(s,x,x0,sp);return x;}
 /* 0.51 (отзыв автора: «хотелось бы дорабатывать свой мотор до выпуска и дальше улучшать его характеристики, не плодя бесконечные
    недоверсии»): доводка — тот же узел. Проект меняет черты уже существующего узла: имя, патент, машины, лицензии остаются;
    у узла растёт номер доводки. Приём, уже применённый к узлу, второй раз не берётся. */
@@ -18287,9 +18289,10 @@ function ownPreview(s,sp){const x=ownBuild(s,sp);if(!x)return null;const x0=byId
   const cmp=OWN_MEAS[sp.k].filter(m=>!(m[3]&&m[3].hide)).map(([n,f,d])=>({n,d,mine:f(x),base:f(x0),best:f(best)}));
   // 0.61: цель должна давать то, что обещает — иначе проект не начать, и сказано почему
   if(!why||why==='Не хватает денег'||why==='В КБ нет свободного места для проекта'){const pc0=partCost(x0,s),pc1=partCost(x,s),E=(OWN_GOAL[sp.goal]||{eff:{}}).eff[sp.k]||{},noTech=!T2.length;
-    if(sp.goal==='cheap'&&pc1>=pc0*0.995)why=`Дешевле не выйдет: узел на ${yrs} ${plural(yrs,'год','года','лет')} впереди истории, надбавка за опережение съедает удешевление (${money(pc0)} → ${money(pc1)})`;
+    if(sp.goal==='cheap'&&pc1>=pc0*0.995)why=yrs>0?`Дешевле не выйдет: узел на ${yrs} ${plural(yrs,'год','года','лет')} впереди истории, надбавка за опережение съедает удешевление (${money(pc0)} → ${money(pc1)})`:T2.length?`Дешевле не выйдет: приём стоит дороже, чем экономия (${money(pc0)} → ${money(pc1)})`:`Дешевле уже некуда: узел и так стоит меньше покупных`;
     else if(noTech&&sp.goal!=='cheap'){const main=Object.keys(E).filter(f=>f!=='c'&&x0[f]!=null&&((E[f]>0)===(f!=='kg'&&f!=='fuel'&&f!=='punct'&&f!=='cd')||E[f]<0&&(f==='kg'||f==='fuel'||f==='punct'||f==='cd')));
       if(main.length&&main.every(f=>Math.abs(x[f]-x0[f])<=Math.abs(x0[f])*0.0015))why=`Предел эпохи: «${ownGoalName(sp.goal,sp.k).toLowerCase()}» этому узлу уже ничего не даёт`;}}
+  if(typeof techWhy83==='function')why=techWhy83(s,T2,sp.k,x0)||why;
   return {x,x0,best,yrs,need,cost,pj,why,cmp,months:Math.max(1,Math.ceil(need/Math.max(0.01,rdTotal(s)/(rdActive(s).length+1)))),rework:protoRisk({kind:'own',yrs}),risk:partRisk(x,s.y)};}
 function ownNextName(s,k){const n=ownParts(s,k).length+1,w={e:'мотор',g:'коробка',c:'рама',w:'шины',k:'тормоза',b:'кузов'}[k];return `${s.company}: ${w} №${n}`.slice(0,40);}
 function ownStart(s,sp){const P=ownPreview(s,sp);if(!P||P.why)return false;const into=ownIntoOf(s,sp);if(into&&ownIntoBusy(s,into.id))return false;P.pj.name=into?into.name:(sp.name||'').trim()||ownNextName(s,sp.k);P.pj.sp.name=P.pj.name;s.ownN=(s.ownN||0)+1;P.pj.id='own'+s.ownN;return rdBegin(s,P.pj);}
@@ -18543,7 +18546,7 @@ function xpLineHTML(s){const L=XP_KEYS.filter(k=>xpOf(s,k)>=1);return L.length?L
 function ownCardHTML(s){if(s.mode==='racer')return '';const n=ownParts(s).length+(s.aeng||[]).length;
   return `<div class="row" style="margin-top:10px;align-items:center;gap:8px"><p class="small" style="flex:1">🧪 Опыт: ${xpLineHTML(s)}${n?` · своих узлов — ${n}`:''}</p><button class="btn sm" data-act="ownOpen">Своя разработка</button></div>`;}
 // что опыт уже открывает и что откроет дальше
-function xpRowsHTML(s){return XP_KEYS.map(k=>{const v=xpOf(s,k),T2=OWN_TECH.filter(t=>t.a===k).sort((a,b)=>a.xp-b.xp),has=T2.filter(t=>v>=t.xp),nx=T2.find(t=>v<t.xp),ae=k==='eng'?Object.keys(AE_TYPE).filter(q=>AE_TYPE[q].xp>0&&v>=AE_TYPE[q].xp+20).map(q=>'авиамотор: '+AE_TYPE[q].n.toLowerCase()):[];
+function xpRowsHTML(s){return XP_KEYS.map(k=>{const v=xpOf(s,k),T2=OWN_TECH.filter(t=>t.a===k&&(techY83(t)>=s.y-45&&techY83(t)<=s.y+OWN_LIMIT)).sort((a,b)=>a.xp-b.xp),has=T2.filter(t=>v>=t.xp),nx=T2.find(t=>v<t.xp),ae=k==='eng'?Object.keys(AE_TYPE).filter(q=>AE_TYPE[q].xp>0&&v>=AE_TYPE[q].xp+20).map(q=>'авиамотор: '+AE_TYPE[q].n.toLowerCase()):[];
     return `<div class="row small" style="margin-top:6px;gap:8px"><span style="flex:1">${XP_AREA[k].ic} <b>${XP_AREA[k].n}</b> <span class="muted">· ${has.length||ae.length?'открыто: '+esc(has.map(t=>t.n.toLowerCase()).concat(ae).join(', ')):'пока ничего'}${nx?` · дальше — ${esc(nx.n.toLowerCase())} (${nx.xp})`:''}</span></span><span class="num">${Math.floor(v)}</span></div>
       <div class="bar" style="margin-top:3px"><i style="width:${Math.max(2,Math.min(100,v))}%;background:var(--brass)"></i></div>`;}).join('');}
 let ownDraft=null;
@@ -18610,7 +18613,7 @@ function openOwn(k,moto){const s=G;ownEnsure(s);
   if(!ownDraft||ownDraft.k!==k||ownDraft.moto!==!!moto){ownDraftInit(s,k,moto,fromMd&&!!isMoto(fromMd)===!!moto?fromMd[k]:null);OWN_UI.pick=false;OWN_UI.all=false;}
   const d=ownDraft,bx=d.base?byId(OWN_CAT[k].arr(),d.base):null;
   const bo=ownGet(s,d.base),into=bo&&d.into?bo:null;if(into)d.tech=d.tech.filter(t=>!(into.tech||[]).includes(t));const P=d.base?ownPreview(s,d):null;
-  const techs=OWN_TECH.filter(t=>t.cat.includes(k)),chip=(on,act,attrs,txt,dis)=>`<button class="chip${on?' on':''}" data-act="${act}" ${attrs} ${dis?'disabled':''}>${txt}</button>`;
+  const techs=OWN_TECH.filter(t=>techShow83(s,t,k,bx)),chip=(on,act,attrs,txt,dis)=>`<button class="chip${on?' on':''}" data-act="${act}" ${attrs} ${dis?'disabled':''}>${txt}</button>`;
   const step1=`<div class="row" style="margin-top:12px"><span class="small"><b>Шаг 1.</b> ${d.moto?'🏍 ':''}${OWN_CAT[k].n}</span><button class="btn sm" data-act="ownOpen">Другой тип</button></div>`;
   const step2=OWN_UI.pick||!bx?`<div class="label" style="margin-top:12px">Шаг 2. Какой узел берём за основу</div>${ownBaseRows(s,k,d.moto,d)}`
     :`<div class="row" style="margin-top:8px"><span class="small"><b>Шаг 2.</b> ${bx.own?'🧪 ':''}${esc(bx.name)}${upgL(bx.id)?' ★'+upgL(bx.id):''} <span class="muted">· ${ownNums(k,bx)}</span></span><button class="btn sm" data-act="ownPick">Другой узел</button></div>`;
@@ -18619,11 +18622,11 @@ function openOwn(k,moto){const s=G;ownEnsure(s);
     <div class="label" style="margin-top:12px">Шаг 3. Что делаем</div>
     ${bo?`<div class="chips" id="owninto">${chip(!!d.into,'ownInto','data-v="1"','Доработать этот узел<small>тот же узел: имя, патент и машины остаются</small>')}${chip(!d.into,'ownInto','data-v="0"','Новый узел на его основе<small>отдельное имя и отдельный патент</small>')}</div>`:''}
     <p class="small muted" style="margin-top:6px">Приёмы из опыта — один или два (второй даёт меньше):</p>
-    ${techs.length?`<div class="chips">${techs.map(t=>{const used=!!(into&&(into.tech||[]).includes(t.id)),ok=xpTechOk(s,t)&&!used,on=d.tech.includes(t.id)&&!used;return `<button class="chip${on?' on':''}" data-act="ownTech" data-id="${t.id}" ${ok?'':'disabled'}>${esc(t.n)}<small>${used?'уже применён к этому узлу':ok?esc(t.d):`нужен опыт: ${XP_AREA[t.a].n.toLowerCase()} ${Math.floor(xpOf(s,t.a))} из ${t.xp}`}</small></button>`;}).join('')}</div>`:'<p class="small muted" style="margin-top:4px">Для этого узла приёмов из опыта нет — только цель.</p>'}
-    <p class="small muted" style="margin-top:6px">Цель:</p><div class="chips">${Object.keys(OWN_GOAL).filter(g=>ownGoalOk(g,k)).map(g=>chip(d.goal===g,'ownGoal',`data-g="${g}"`,ownGoalName(g,k)+(ownGoalDesc(g,k)?'<small>'+ownGoalDesc(g,k)+'</small>':''))).join('')}</div>
+    ${techs.length?`<div class="chips">${techs.map(t=>{const used=!!(into&&(into.tech||[]).includes(t.id)),ok=xpTechOk(s,t)&&!used,on=d.tech.includes(t.id)&&!used;return `<button class="chip${on?' on':''}" data-act="ownTech" data-id="${t.id}" ${ok?'':'disabled'}>${esc(t.n)}<small>${used?'уже применён к этому узлу':ok?esc(t.d)+(t.yh>s.y?` · в истории — ${t.yh} год`:''):`нужен опыт: ${XP_AREA[t.a].n.toLowerCase()} ${Math.floor(xpOf(s,t.a))} из ${t.xp}`}</small></button>`;}).join('')}</div>`:'<p class="small muted" style="margin-top:4px">Для этого узла приёмов из опыта нет — только цель.</p>'}
+    <p class="small muted" style="margin-top:6px">Цель:</p><div class="chips">${Object.keys(OWN_GOAL).filter(g=>ownGoalOk(g,k)).map(g=>{const N=goalNow83(s,d,g);return chip(d.goal===g,'ownGoal',`data-g="${g}"`,ownGoalName(g,k)+(N.t?'<small>'+esc(N.t)+'</small>':''),N.off&&d.goal!==g);}).join('')}</div>
     <div class="chips">${[1,2,3].map(n=>chip(d.gl===n,'ownGl',`data-n="${n}"`,['Шаг','Два шага','Три шага'][n-1])).join('')}<span class="small muted" style="align-self:center">каждый следующий шаг даёт меньше и стоит дольше</span></div>
     ${into?`<p class="small" style="margin-top:12px">Узел: <b>${esc(into.name)}</b> — доводка №${into.rev||1}. Название не меняется.</p>`:`<label class="label" for="ownname" style="display:block;margin-top:12px">Название</label><input type="text" id="ownname" value="${esc(d.name||ownNextName(s,k))}" maxlength="40" style="margin-top:6px">`}
-    <div class="card" style="margin-top:12px;background:var(--panel2)"><div class="label">Что получится</div>${ownPreviewHTML(s,P)}</div>
+    <div class="card" style="margin-top:12px;background:var(--panel2)"><div class="label">Что получится</div>${ownPreviewHTML(s,P)}${ownGain83(s,P,d)}</div>
     ${P&&P.why?`<p class="small warn" style="margin-top:8px">${esc(P.why)}.</p>`:''}
     <button class="btn primary block" style="margin-top:12px" data-act="ownStart" ${!P||P.why?'disabled':''}>${into?'Доработать':'Начать'} · ${P?money(P.cost):''}</button>`);}
 let aeDraft=null;
@@ -22547,6 +22550,7 @@ Object.assign(PART_WIKI,{
   c24:["Рама (автомобиль)", "Vehicle frame"],
   c18:["Lamborghini Miura", "Lamborghini Miura"],
   c16:["", "MacPherson strut"],
+  c25:["Willys Jeep Station Wagon", "Willys Jeep Station Wagon"],
   c21:["Land Rover Range Rover", "Range Rover Classic"],
   c20:["Audi quattro", "Audi Quattro"],
   c19:["Mercedes-Benz W201", "Mercedes-Benz W201"],
@@ -45522,7 +45526,6 @@ function mvnMix82(c,n,t){const T=MVN82_MIX[c]&&MVN82_MIX[c][n];if(!T||!(mvnAnnua
    Стало: в США свой рынок с 1946 года (10e3-suv81.js), соперники — машины своих лет, а где рынка нет — тот, кого в этом классе покупают (Cadillac, Pontiac).
    Годы и мощности машин — по статьям Википедии о моделях; мощность — у самого ходового мотора года, насколько известно. */
 {const add=(c,k,L)=>{REF80[c]=REF80[c]||{};const o=REF80[c][k]||[],y1=o.length?o[0].y:9999;REF80[c][k]=L.filter(r=>r.y<y1).map(r=>({...r,src81:1,t:Math.max(r.t||0,0)||undefined})).concat(o);};
- const jw={d:{b:'b77'}};
  add('us','suv',[{y:1946,n:'Jeep Station Wagon',hp:63,mk:'Jeep',t:1962},{y:1954,n:'Jeep Station Wagon',hp:115,mk:'Jeep',t:1962},{y:1963,n:'Jeep Wagoneer',hp:140,mk:'Jeep',t:1968},{y:1966,n:'Ford Bronco',hp:105,mk:'Ford',t:1968,alt:{n:'International Scout 800',hp:93,mk:'International'}},{y:1969,n:'Chevrolet Blazer',hp:155,mk:'Chevrolet',t:1983,alt:{n:'International Scout II',hp:140,mk:'International'}}]);
  add('us','suvp',[{y:1945,n:'Jeep CJ-2A',hp:60,mk:'Jeep',t:1954},{y:1955,n:'Jeep CJ-5',hp:75,mk:'Jeep',t:1984},{y:1961,n:'International Scout 80',hp:93,mk:'International',t:1984}]);
  add('us','suvl',[{y:1966,n:'Jeep Super Wagoneer',hp:270,mk:'Jeep',t:1986}]);
@@ -45530,10 +45533,7 @@ function mvnMix82(c,n,t){const T=MVN82_MIX[c]&&MVN82_MIX[c][n];if(!T||!(mvnAnnua
  add('jp','suv',[{y:1951,n:'Toyota Land Cruiser',hp:85,mk:'Toyota',t:1959},{y:1960,n:'Toyota Land Cruiser 40',hp:125,mk:'Toyota',t:1981,alt:{n:'Nissan Patrol',hp:125,mk:'Nissan'}}]);
  add('ru','suv',[{y:1953,n:'ГАЗ-69',hp:55,mk:'ГАЗ',t:1976}]);add('ru','suvp',[{y:1953,n:'ГАЗ-69',hp:55,mk:'ГАЗ',t:1976}]);}
 /* мировой ряд до 1970 года: первая строка — Range Rover; на годы раньше неё — «из будущего» */
-for(const [k,L] of [['suv',[[1946,'Jeep Station Wagon',63],[1960,'Toyota Land Cruiser 40',125]]],['suvp',[[1945,'Jeep CJ-2A',60],[1955,'Jeep CJ-5',75]]],['suvl',[[1946,'Jeep Station Wagon',63],[1966,'Jeep Super Wagoneer',270]]]]){RIVAL_CAR[k]=L.filter(r=>r[0]<RIVAL_CAR[k][0][0]).map(([y,n,hp])=>[y,n,{...refWorld(()=>rivalCar('middle',y))[2],e:refEngine80(Math.min(hp,(byId(CHASSIS,'c15').max||hp)*0.9),y,null),c:'c15',b:y>=1949?'b41':refWorld(()=>rivalCar('middle',y))[2].b,rhp:hp,awd83:1}]).concat(RIVAL_CAR[k]);}
-/* полный привод на длинной раме: в каталоге до 1970 года такого узла нет (короткая рама «Виллиса» держит 80 сил), у соперника он отмечен особо */
-{const f0=offroad81;offroad81=function(md){return md&&md.awd83?0.9:f0(md);};}
-{const f0=rivalDesign;rivalDesign=function(kind,y){const d=f0(kind,y);delete d.awd83;return d;};}
+for(const [k,L] of [['suv',[[1946,'Jeep Station Wagon',63],[1960,'Toyota Land Cruiser 40',125]]],['suvp',[[1945,'Jeep CJ-2A',60],[1955,'Jeep CJ-5',75]]],['suvl',[[1946,'Jeep Station Wagon',63],[1966,'Jeep Super Wagoneer',270]]]]){RIVAL_CAR[k]=L.filter(r=>r[0]<RIVAL_CAR[k][0][0]).map(([y,n,hp])=>{const M=refWorld(()=>rivalCar('middle',y))[2],c=k==='suvp'?'c10':y>=1949?'c25':'c15',mx=byId(CHASSIS,c).max;return [y,n,{...M,e:refEngine80(Math.min(hp,mx*0.9),y,null),c,b:y>=1949?'b41':M.b,rhp:hp}];}).concat(RIVAL_CAR[k]);}
 // где своего рынка нет, покупатель сравнивает с тем, что покупают в этом классе: в «Люксе» — с Cadillac, в «Среднем» — с Pontiac
 const OUT83=Object.assign({},SUVT81_OUT,MVN82_OUT,{exo:'sport'});
 function kindMkt83(k){const o=OUT83[k];if(!o||typeof G==='undefined'||!G||!G.y)return k;try{return segAnnual(refLand(),k,G)>0?k:o;}catch(e){return k;}}
@@ -71047,6 +71047,87 @@ eqDesignHTML=function(d,s,kind){const g=kindIsTruck(kind)?'truck':kind;if(g==='t
     ${base.length?`<p class="small muted" style="margin-top:6px">В основе: ${base.map(e=>esc(e.name.toLowerCase())).join(', ')}.</p>`:''}
     ${hid.length?`<button class="btn sm" data-act="eqMore83" aria-expanded="${EQM83}" style="margin-top:8px">Обычное оснащение${onN?` · стоит ${onN}`:''} ${EQM83?'▴':'▾'}</button>${EQM83?`<div class="chips" style="margin-top:8px">${hid.map(chip).join('')}</div>`:''}`:''}`;}
 ACT.eqMore83=()=>{EQM83=!EQM83;const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;};
+
+/* ================= 0.83: СВОИ УЗЛЫ ПОСЛЕ 1930 ГОДА (ТЗ 83.18, 83.31 пп. 5–7) =================
+   Было: потолок черт из двадцатых годов, приёмы кончаются 1923 годом, «Дешевле» рискует как новинка и дешевеет без дна.
+   Стало: потолок — по году; приёмы по эпохам до 1999-го, у каждого свой год; риск — от того, что меняют; на кнопке цели — то, что выйдет.
+   Годы: сверены по источникам — усилитель тормозов 1928 (Pierce-Arrow), торсионы 1934 (Citroën), вискоза 1938, нейлон и бескамерная 1947, стеклопояс 1967,
+   турбонаддув 1962 (Oldsmobile), Motronic 1979 (BMW), фазы 1980 (Alfa Romeo), коробка с компьютером 1981 (Toyota), амортизаторы 1983 (Toyota), ABS 1978;
+   остальные — общеизвестные, отдельно не сверялись. Числа действия — оценка игры. */
+OWN_TECH.push(
+  {id:'hylift',n:'Гидравлические толкатели клапанов',cat:['e'],a:'eng',xp:25,eff:{rel:1.02,c:1.05},d:'надёжность +2 %, дороже на 5 %',h:'Cadillac V-16 (1930): клапаны не стучат и не требуют регулировки.',yh:1930,car:1},
+  {id:'mfi',n:'Впрыск топлива насосом',cat:['e'],a:'eng',xp:45,eff:{hp:1.12,fuel:0.95,c:1.3},d:'мощность +12 %, расход −5 %, дороже на 30 %',h:'Из авиации: Mercedes-Benz 300 SL (1954).',yh:1954,car:1},
+  {id:'thin',n:'Тонкостенное литьё блока',cat:['e'],a:'mass',xp:35,eff:{kg:0.88,c:0.97},d:'легче на 12 %, чуть дешевле',h:'Ford освоил тонкостенные чугунные блоки около 1960 года.',yh:1960,car:1},
+  {id:'diecast',n:'Лёгкий блок из алюминия большой серии',cat:['e'],a:'alloy',xp:40,eff:{kg:0.78,c:1.14},d:'легче на 22 %, дороже на 14 %',h:'Buick 215 (1961) — алюминиевый V8 на поток.',yh:1961,car:1},
+  {id:'turbo',n:'Турбонаддув',cat:['e'],a:'eng',xp:50,eff:{hp:1.3,fuel:1.12,rel:0.96,c:1.25,cx:1.08},d:'мощность +30 %, расход +12 %, капризнее, дороже на четверть',h:'Oldsmobile Jetfire (1962) — турбина на выпускных газах, пришла с авиамоторов и дизелей.',yh:1962,car:1},
+  {id:'belt',n:'Верхний распредвал с зубчатым ремнём',cat:['e'],a:'eng',xp:35,eff:{hp:1.08,rel:1.005,c:1.04},d:'мощность +8 %, дороже на 4 %',h:'Glas 1004 (1962): ремень вместо цепи — тихо и дёшево.',yh:1962,car:1},
+  {id:'eign',n:'Электронное зажигание',cat:['e'],a:'eng',xp:35,eff:{rel:1.015,fuel:0.97,c:1.03},d:'поломок меньше, расход −3 %',h:'Chrysler поставил электронное зажигание на всю гамму в начале 1970-х.',yh:1972},
+  {id:'v16',n:'Четыре клапана на цилиндр',cat:['e'],a:'eng',xp:45,eff:{hp:1.15,fuel:0.98,c:1.15},d:'мощность +15 %, дороже на 15 %',h:'Из гонок: Triumph Dolomite Sprint (1973) — один из первых серийных.',yh:1973},
+  {id:'ecu',n:'Компьютер управления мотором',cat:['e'],a:'eng',xp:50,eff:{hp:1.04,fuel:0.9,c:1.1},d:'расход −10 %, мощность +4 %, дороже на 10 %',h:'Bosch Motronic на BMW 732i (1979): впрыск и зажигание — в одном блоке.',yh:1979},
+  {id:'vvt',n:'Изменяемые фазы газораспределения',cat:['e'],a:'eng',xp:55,eff:{hp:1.09,fuel:0.95,c:1.1},d:'мощность +9 %, расход −5 %, дороже на 10 %',h:'Alfa Romeo Spider (1980) — первый серийный.',yh:1980},
+  {id:'gdi',n:'Прямой впрыск бензина',cat:['e'],a:'eng',xp:60,eff:{fuel:0.9,hp:1.05,c:1.12},d:'расход −10 %, мощность +5 %, дороже на 12 %',h:'Mitsubishi GDI (1996).',yh:1996,car:1},
+  {id:'sync',n:'Синхронизаторы',cat:['g'],a:'eng',xp:25,eff:{ease:1.2,relK:1.005,c:1.1},d:'переключать легче на пятую часть, дороже на 10 %',h:'Cadillac и LaSalle (1928).',yh:1928,car:1},
+  {id:'odrive',n:'Повышающая передача',cat:['g'],a:'eng',xp:30,eff:{eff:1.012,relK:1.005,c:1.12},d:'на шоссе мотор крутится тише: потерь меньше, дороже на 12 %',h:'Chrysler Airflow (1934).',yh:1934,car:1},
+  {id:'lockup',n:'Блокировка гидротрансформатора',cat:['g'],a:'eng',xp:40,eff:{eff:1.02,c:1.06},d:'потерь заметно меньше, дороже на 6 %',h:'Chrysler (1978) — ответ на нефтяной кризис.',yh:1978,car:1},
+  {id:'egear',n:'Коробка с компьютером',cat:['g'],a:'eng',xp:50,eff:{eff:1.012,ease:1.08,relK:1.005,c:1.12},d:'точнее переключения, потерь меньше, дороже на 12 %',h:'Toyota ECT (1981).',yh:1981,car:1},
+  {id:'torsion',n:'Торсионная подвеска',cat:['c'],a:'susp',xp:25,eff:{ride:1.08,kg:0.97,c:1.1},d:'ход мягче на 8 %, дороже на 10 %',h:'Citroën Traction Avant (1934).',yh:1934,car:1},
+  {id:'gasdamp',n:'Газовые амортизаторы',cat:['c'],a:'susp',xp:35,eff:{ride:1.07,c:1.06},d:'ход мягче на 7 %, дороже на 6 %',h:'Однотрубный амортизатор с газом под давлением — Bilstein для Mercedes-Benz, конец 1950-х.',yh:1957,car:1},
+  {id:'hsla',n:'Высокопрочная сталь',cat:['c','b'],a:'alloy',xp:40,eff:{kg:0.9,max:1.05,c:1.05},d:'легче на 10 %, дороже на 5 %',h:'После нефтяного кризиса, середина 1970-х: тоньше лист при той же прочности.',yh:1975,car:1},
+  {id:'multil',n:'Многорычажная задняя подвеска',cat:['c'],a:'susp',xp:50,eff:{ride:1.1,c:1.14},d:'ход мягче на 10 %, дороже на 14 %',h:'Mercedes-Benz 190 (1982).',yh:1982,car:1},
+  {id:'edamp',n:'Электронные амортизаторы',cat:['c'],a:'susp',xp:55,eff:{ride:1.08,c:1.18},d:'ход мягче на 8 %, дороже на 18 %',h:'Toyota TEMS на Soarer (1983).',yh:1983,car:1},
+  {id:'alarm',n:'Алюминиевые рычаги',cat:['c'],a:'alloy',xp:55,eff:{kg:0.88,ride:1.03,c:1.18},d:'легче на 12 %, дороже на 18 %',h:'BMW 5-й серии (1995).',yh:1995,car:1},
+  {id:'alpan',n:'Панели из алюминия',cat:['b'],a:'alloy',xp:35,eff:{kg:0.88,c:1.15},d:'легче на 12 %, дороже на 15 %',h:'Land Rover (1948): стали не хватало, а крылатый металл остался от войны.',yh:1948},
+  {id:'quiet',n:'Шумоизоляция кузова',cat:['b'],a:'mass',xp:30,eff:{comf:1.08,kg:1.03,c:1.05},d:'в салоне тише и удобнее на 8 %, тяжелее на 3 %',h:'Мастики, войлок и резиновые опоры — обычное дело у дорогих машин 1950-х.',yh:1955},
+  {id:'plast',n:'Пластиковые бамперы и детали',cat:['b'],a:'mass',xp:40,eff:{kg:0.95,cd:0.98,c:0.97},d:'легче на 5 %, чуть дешевле',h:'Renault 5 (1972).',yh:1972,car:1},
+  {id:'tunnel',n:'Доводка в аэродинамической трубе',cat:['b'],a:'aero',xp:45,eff:{cd:0.86,c:1.05},d:'сопротивление воздуха −14 %, дороже на 5 %',h:'Audi 100 (1982): стёкла заподлицо, Cx 0,30.',yh:1982,car:1},
+  {id:'servo',n:'Вакуумный усилитель тормозов',cat:['k'],a:'brake',xp:25,eff:{ease:1.22,c:1.12,kg:1.05},d:'педаль легче на пятую часть, дороже на 12 %',h:'Pierce-Arrow (1928): давит разрежение из мотора.',yh:1928,car:1},
+  {id:'selfadj',n:'Саморегулируемые колодки',cat:['k'],a:'brake',xp:25,eff:{brk:1.03,c:1.04},d:'тормозит на 3 % сильнее, без подтяжки',h:'Studebaker, вторая половина 1940-х.',yh:1947,car:1},
+  {id:'disc',n:'Дисковые тормоза',cat:['k'],a:'brake',xp:40,eff:{brk:1.12,ease:0.95,c:1.2,kg:0.95},d:'тормозит на 12 % сильнее, дороже на пятую часть',h:'Из гонок: Jaguar выиграл на дисках Ле-Ман 1953 года.',yh:1953,car:1},
+  {id:'dual',n:'Два контура тормозов',cat:['k'],a:'brake',xp:30,eff:{brk:1.03,ease:1.03,c:1.05},d:'тормоза не пропадают целиком: +3 %, дороже на 5 %',h:'Cadillac (1962).',yh:1962,car:1},
+  {id:'vent',n:'Вентилируемые диски',cat:['k'],a:'brake',xp:45,eff:{brk:1.06,c:1.1,kg:1.04},d:'не перегреваются: +6 %, дороже на 10 %',h:'Из гонок: Chevrolet Corvette (1965).',yh:1965,car:1},
+  {id:'propor',n:'Распределитель усилия по осям',cat:['k'],a:'brake',xp:40,eff:{brk:1.04,c:1.04},d:'зад не срывается: +4 %, дороже на 4 %',h:'Клапан в контуре задних колёс — к началу 1970-х обычный у машин с дисками спереди.',yh:1970,car:1},
+  {id:'abs',n:'Антиблокировочная система',cat:['k'],a:'brake',xp:55,eff:{brk:1.1,c:1.4,kg:1.12},d:'тормозит на 10 % сильнее, дороже на 40 %',h:'Bosch и Mercedes-Benz S (1978).',yh:1978,car:1,sp:'abs'},
+  {id:'fourpot',n:'Суппорты с четырьмя поршнями',cat:['k'],a:'brake',xp:50,eff:{brk:1.05,c:1.1},d:'тормозит на 5 % сильнее, дороже на 10 %',h:'Из гонок: алюминиевые суппорты Brembo у Porsche, середина 1980-х.',yh:1986,car:1},
+  {id:'brassist',n:'Помощник экстренного торможения',cat:['k'],a:'brake',xp:60,eff:{brk:1.04,ease:1.04,c:1.05},d:'дожимает педаль сам: +4 %, дороже на 5 %',h:'Mercedes-Benz (1996).',yh:1996,car:1},
+  {id:'rayon',n:'Корд из вискозы',cat:['w'],a:'brake',xp:25,eff:{life:1.2,punct:0.9,c:1.04},d:'ресурс +20 %',h:'Goodyear (1938).',yh:1938},
+  {id:'nylon',n:'Корд из нейлона',cat:['w'],a:'brake',xp:30,eff:{life:1.2,punct:0.75,c:1.06},d:'ресурс +20 %, проколов меньше на четверть',h:'Goodyear (1947): волокно авиационных шин.',yh:1947},
+  {id:'tubeless',n:'Без камеры',cat:['w'],a:'brake',xp:30,eff:{punct:0.5,kg:0.95,c:1.04},d:'проколов вдвое меньше',h:'B. F. Goodrich (1947).',yh:1947,car:1},
+  {id:'belted',n:'Пояс из стекловолокна',cat:['w'],a:'brake',xp:40,eff:{grip:1.04,life:1.25,c:1.08},d:'сцепление +4 %, ресурс +25 %, дороже на 8 %',h:'Goodyear Polyglas (1967).',yh:1967,car:1},
+  {id:'silica',n:'Смесь с кремнезёмом',cat:['w'],a:'brake',xp:55,eff:{grip:1.04,wear:0.9,c:1.05},d:'сцепление +4 % и на мокром, износ −10 %',h:'Michelin (1992).',yh:1992,car:1});
+const OWNTY83={gear:1915,tube:1914,dural:1919};
+function techY83(t){return t.yh||OWNTY83[t.id]||1900;}
+function techNew83(t){return techY83(t)>=1928;}
+function partRoot83(k,x){const A=OWN_CAT[k]&&OWN_CAT[k].arr();let n=0;while(x&&x.own&&n++<30){const b=byId(A,x.base);if(!b||b===x)break;x=b;}return x;}
+// приём уже вошёл в основу: узел каталога моложе приёма (у тормозов и шин — сразу, у остальных — через 12 лет, у приёмов до 1928 года — через 20)
+function techStale83(t,k,x0){if(!x0)return false;const r=partRoot83(k,x0),y=(r&&r.y)||1895;return y>=techY83(t)+(techNew83(t)?(k==='k'?0:12):20);}
+function techShow83(s,t,k,x0){const mo=!!(x0&&x0.moto);if(!t.cat.includes(k)||(mo&&t.car))return false;if(techNew83(t)&&techY83(t)>s.y+OWN_LIMIT)return false;return !techStale83(t,k,x0);}
+function techWhy83(s,T2,k,x0){const t=T2.find(t=>techStale83(t,k,x0));if(t)return `Приём «${t.n.toLowerCase()}» в этом узле уже есть с завода`;const u=T2.find(t=>x0&&x0.moto&&t.car);return u?`Приём «${u.n.toLowerCase()}» — для машин`:'';}
+/* потолок черт: прежний или лучшее у поставщиков этого года плюс 8 % — что больше */
+const CAPK83={rel:'e',eff:'g',relK:'g',brk:'k',ease:null,grip:'w'},CAPTOP83={rel:0.99,eff:0.985,relK:1.06,ease:1.1};
+function ownCap83(f,s,k,x0){const c0=OWN_CAP[f],y=s&&s.y||1930;if(y<1930)return c0;const ck=CAPK83[f]||k,A=OWN_CAT[ck]?OWN_CAT[ck].arr():[];let b=0;for(const z of A)if(!!z.moto===!!(x0&&x0.moto)&&(z.y||1895)<=y&&z[f]>b)b=z[f];return Math.max(c0,Math.min(CAPTOP83[f]||9,b*1.08));}
+/* «Дешевле»: каждая следующая доводка той же цели даёт меньше; дно — 60 % цены лучшей покупной детали того же рода (узел, который уже дешевле, не дорожает) */
+const CHEAPF83=0.6;
+function cheapK83(x0){return 1/(1+(x0&&x0.own&&x0.chN83||0));}
+function cheapFloor83(s,k,x0){const lk=y=>Math.max(0.5,1-0.025*Math.max(0,yf(s)-Math.max(1895,y))),f=OWN_MEAS[k][0][1],b=ownPeers(k,x0).filter(z=>!z.own&&(z.y||1895)<=s.y&&(!!z.awd===!!x0.awd)&&(!!z.diesel===!!x0.diesel)&&(!!z.heavy===!!x0.heavy)).reduce((a,z)=>!a||f(z)*Math.sqrt(1/z.c)>f(a)*Math.sqrt(1/a.c)?z:a,null);return b?b.c*lk(b.y)*CHEAPF83:0;}
+/* риск — от того, что меняют: «Дешевле» и «Легче» у обкатанного узла обкатку не сбрасывают, новая мощность — отчасти, новый приём — как у новинки */
+function ownMature83(s,x,x0,sp){const y0=x0.ym83||x0.y||1895,m=(sp.tech||[]).length?0:(sp.goal==='cheap'||sp.goal==='light')?1:0.6;if(m&&partMat(x0,s.y)>=0.8)x.ym83=m===1?Math.min(y0,s.y-4):s.y-2;else if(!m)delete x.ym83;else x.ym83=Math.max(y0,Math.min(s.y,x.y));x.refY83=s.y;}
+{const f0=partMat;partMat=function(x,Y){return x&&x.ym83?clamp((Y-x.ym83+1)/5,0,1):f0(x,Y);};}
+{const f0=partRisk;partRisk=function(x,Y){const r=f0(x,Y);return x&&x.ym83&&x.refY83!==undefined&&Y-x.refY83<2?Math.max(r,0.08):r;};}
+// цена проекта растёт с числом шагов
+{const f0=ownRdCost;ownRdCost=function(pj,s){const c=f0(pj,s),g=pj&&pj.sp&&pj.sp.gl;return g&&pj.kind==='own'?Math.max(50,Math.round(c*[0.8,0.8,1,1.2][g]/50)*50):c;};}
+// на кнопке цели — то, что выйдет при выбранном числе шагов; закрытая цель — с причиной и годом
+const GOALF83={hp:['мощность',1],rel:['надёжность',1],fuel:['расход',-1],eff:['КПД',1],relK:['надёжность',1],max:['держит',1],ride:['ход мягче',1],grip:['сцепление',1],life:['ресурс',1],brk:['сила',1],ease:['лёгкость',1],cd:['сопротивление',-1],comf:['удобство',1],kg:['вес',-1]};
+function goalNow83(s,d,g){try{const P=ownPreview(s,{...d,goal:g,tech:[]});if(!P)return {t:'',off:true};const k=d.k,E=OWN_GOAL[g].eff[k]||{},pc=v=>(v>0?'+':'−')+Math.abs(v*100).toFixed(Math.abs(v)<0.1?1:0).replace('.0','').replace('.',',')+' %',L=[];
+    if(g==='cheap'){const a=partCost(P.x0,s),b=partCost(P.x,s),v=b/a-1;return v<-0.005?{t:`цена ${pc(v)}`}:{t:'дешевле уже некуда',off:!(d.tech||[]).length};}
+    for(const f in E){if(f==='c'||P.x0[f]==null||!GOALF83[f])continue;const v=P.x[f]/P.x0[f]-1;if(Math.abs(v)>=0.002)L.push([f,v]);}
+    const good=L.filter(([f,v])=>v*GOALF83[f][1]>0);if(good.length)return {t:L.slice(0,2).map(([f,v])=>GOALF83[f][0]+' '+pc(v)).join(', ')};
+    const mf=Object.keys(E).find(f=>f!=='c'&&f!=='kg'&&OWN_CAP[f]!==undefined);let y=null;if(mf){const A=OWN_CAT[CAPK83[mf]||k].arr();y=A.filter(z=>!z.own&&!!z.moto===!!P.x0.moto&&z[mf]>P.x0[mf]*0.93&&(z.y||0)>s.y).map(z=>z.y).sort((a,b)=>a-b)[0];}
+    return {t:y?`предел эпохи · дальше — с ${y} года`:'предел эпохи',off:!(d.tech||[]).length};}catch(e){errQuiet(e);return {t:ownGoalDesc(g,d.k)};}}
+// что это даёт фирме: узел стоит на нескольких моделях
+function ownGain83(s,P,d){try{if(!P||!d.into)return '';const L=(s.models||[]).filter(m=>m.status==='prod'&&m[d.k]===d.base);if(!L.length)return '';const a=partCost(P.x0,s)-partCost(P.x,s),q=L.reduce((z,m)=>z+(m.lastMade||0),0)*12;if(!(Math.abs(a)>=1)||!q)return '';
+    return `<p class="small ${a>0?'good':'muted'}" style="margin-top:6px">Узел на ${L.length} ${plural(L.length,'модели','моделях','моделях')}: ${a>0?'экономия':'дороже на'} ${money(Math.abs(a))} с машины × ${fmtN(q)} в год = ${money(Math.round(Math.abs(a)*q))} в год.</p>`;}catch(e){errQuiet(e);return '';}}
+/* 83.31 п. 5: «Самая прибыльная» и «Передовая» для внедорожника — с полным приводом, пока он в каталоге есть */
+{const f0=autoDesign;autoDesign=function(kind,s,base,opt){const d=f0.apply(this,arguments);try{if(d&&!isTruck(d)&&(kind==='suv'||kind==='suvp'||kind==='suvl')&&!(byId(CHASSIS,d.c)||{}).awd){const e=byId(ENGINES,d.e);let b=null;for(const x of partsFor('c',s,false,d)){if(!x.awd)continue;const m={...d,c:x.id};if(overpower(m))continue;const v=classScore(m,s,s.country)/Math.pow(unitCost(m,s),0.7);if(!b||v>b.v)b={v,c:x.id};}if(b&&e){d.c=b.c;if(d.price>0)d.price=Math.round(refPrice(d,s)/10)*10;}}}catch(e){errQuiet(e);}return d;};}
 
 /* ================= 0.80: ОДНА СЛОМАННАЯ КАРТОЧКА НЕ ЗАКРЫВАЕТ РАЗДЕЛ (ТЗ 8.18, 8.37) =================
    Каждая функция, которая строит карточку или лист (имя кончается на HTML или Card), обёрнута: если внутри ошибка, на её месте —
