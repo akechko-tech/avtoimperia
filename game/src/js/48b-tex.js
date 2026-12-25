@@ -4,9 +4,9 @@
 const TX={st:0,D:null,L:{},p:null};
 // Качество картинки: «Экономно» — мельче текстуры и кадр, «HD» — по умолчанию, «Кино» — всё на максимум
 function gfxQ(){const q=AU.on&&AU.on.gq;return q==='eco'||q==='cine'?q:'hd';}
-const GQ={eco:{dpr:1.5,floor:0.6,minH:540,tex:256,shadow:1024,ms:2,post:false,veg:0.5,far:650,nrm:false,trees:0.6},
-  hd:{dpr:2,floor:0.85,minH:720,tex:512,shadow:2048,ms:4,post:true,veg:1,far:1000,nrm:true,trees:1},
-  cine:{dpr:2.6,floor:1,minH:900,tex:512,shadow:2048,ms:4,post:true,veg:1.4,far:1300,nrm:true,trees:1.25,flare:true}};
+const GQ={eco:{dpr:1.5,floor:0.6,minH:480,an:2,ff:45,s0:0.85,tex:256,shadow:1024,ms:2,post:false,veg:0.5,far:650,nrm:false,trees:0.6},
+  hd:{dpr:2,floor:0.6,minH:540,an:4,ff:90,s0:0.85,tex:512,shadow:2048,ms:4,post:true,veg:1,far:1000,nrm:true,trees:1},
+  cine:{dpr:2.6,floor:0.85,minH:800,an:8,ff:1e6,s0:1,tex:512,shadow:2048,ms:4,post:true,veg:1.4,far:1300,nrm:true,trees:1.25,flare:true}};
 function gq(){return GQ[gfxQ()];}
 // tex.js — большой файл (≈8 МБ): грузится один раз, при первой гонке (или заранее — при открытии заявки)
 function texLoad(){

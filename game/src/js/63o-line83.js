@@ -6,7 +6,11 @@
    • Знак «ТОРМОЗИ!» слушает тот же расчёт. Красное — со штрихами поперёк, жёлтое — пунктиром: различимо и без цвета.
    • «Юный магнат», «Лёгкая», «Норма» — включена; «Магнат», «Историк» — нет; выключатель — в меню заезда. */
 const LN83={q:0.9,bd:0.8,sec:7,minM:80,maxM:420};
-function lineOn83(){const v=AU.on.line83;return v===undefined||v===null||v===''?!!(G&&['kids','easy','normal'].includes(G.diff)):!!+v;}
+// 83.47 (слово автора 25 декабря: «сохрани опцию указателя в правом верхнем углу…, не только цветную полосу»): знак и полоса — по отдельности
+const HINT83=[['both','Знак и полоса'],['sign','Только знак'],['line','Только полоса'],['off','Без подсказок']];
+function hintMode83(){const v=AU.on.hint83;return HINT83.some(x=>x[0]===v)?v:G&&['kids','easy','normal'].includes(G.diff)?'both':'sign';}
+function lineOn83(){const m=hintMode83();return m==='both'||m==='line';}
+function signOn83(){const m=hintMode83();return m==='both'||m==='sign';}
 // ход вперёд: по точкам от машины — предел скорости V, цвет C (0 — газ, 1 — без газа, 2 — тормоз)
 function lineRun83(c,T){const n=T.n,st=T.step,cl=!!T.closed,P=pathOf82(T,1),RD=road82(T),BK=typeof bank82==='function'?bank82(T):null,w=R.wetK||0,v=Math.max(0,c.vx),gr=c.grip*twAll(c)*(1-clamp((c.dmg||0)-25,0,75)/75*0.12),vt=Math.max(8,c.vtop||30),aK=c.aK82||0,m=Math.max(200,c.m||900);
   const b0=(()=>{const f=c.aF82;c.aF82=1;const r=brakeReal(c,(RD.dry[c.idx]+(RD.wet[c.idx]-RD.dry[c.idx])*w)*gr,0.86);c.aF82=f;return Math.max(1.2,r)*LN83.bd;})();
@@ -25,7 +29,7 @@ function lineNow83(c){const T=R.trk,o=c.ln83;if(o&&o.idx===c.idx&&R.time-o.t<0.1
 // совет сейчас — с запасом на реакцию
 function lineAdvice83(c){const o=lineNow83(c);if(!o)return 0;const k=Math.min(o.N,Math.round(Math.max(0,c.vx)*0.12/R.trk.step));return Math.max(o.C[0],o.C[k]);}
 // знак и линия — одно мнение
-{const f0=paceNote;paceNote=function(F){const r=f0.apply(this,arguments);try{if(r&&F&&F.player&&R.mode==='drive'){const o=lineNow83(F);if(o){const k=Math.min(o.N,Math.ceil(Math.max(0,F.vx)*0.35/R.trk.step));let red=false,any=false;for(let q=0;q<=k;q++)if(o.C[q]===2)red=true;const z=Math.min(o.N,Math.ceil((r.dist+4)/R.trk.step));let mn=1e9;for(let q=0;q<=Math.min(o.N,z+Math.ceil(60/R.trk.step));q++)mn=Math.min(mn,o.Vc[q]);if(mn>r.vc*1.45)return r;/* линия спрямляет этот изгиб — у знака своё мнение */for(let q=0;q<=z;q++)if(o.C[q])any=true;
+{const f0=paceNote;paceNote=function(F){const r=f0.apply(this,arguments);try{if(r&&F&&F.player&&R.mode==='drive'&&lineOn83()){const o=lineNow83(F);if(o){const k=Math.min(o.N,Math.ceil(Math.max(0,F.vx)*0.35/R.trk.step));let red=false,any=false;for(let q=0;q<=k;q++)if(o.C[q]===2)red=true;const z=Math.min(o.N,Math.ceil((r.dist+4)/R.trk.step));let mn=1e9;for(let q=0;q<=Math.min(o.N,z+Math.ceil(60/R.trk.step));q++)mn=Math.min(mn,o.Vc[q]);if(mn>r.vc*1.45)return r;/* линия спрямляет этот изгиб — у знака своё мнение */for(let q=0;q<=z;q++)if(o.C[q])any=true;
       r.lvl=red?'bad':any&&F.vx>r.vc*1.04?'warn':'ok';}}}catch(e){errQuiet(e);}return r;};}
 // ---------- полоса ----------
 const LN83_COL=[[62,214,96],[250,204,52],[240,58,46]];
@@ -49,6 +53,20 @@ function lineBuild83(dt){const c=R.me,T=R3.T;if(!c||R.mode!=='drive'||!R3.on||R.
 function lineDraw83(E,bw,bh){const S=R3.ln83;if(!S||!S.n)return;const gl=G3.gl;if(S.dirty){gl.bindBuffer(gl.ARRAY_BUFFER,S.mesh.vb);gl.bufferSubData(gl.ARRAY_BUFFER,0,new Uint8Array(S.mb.ab,0,S.n*4*S.mb.st));S.dirty=false;}
   const P=r3dUse('decal',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());gl.depthMask(false);S.mesh.cnt=S.n*6;g3Draw(S.mesh);gl.depthMask(true);}
 {const f0=r3dDispose;r3dDispose=function(){try{if(R3.ln83){g3Free(R3.ln83.mesh);R3.ln83=null;}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
-function lineBtn83(){const b=document.getElementById('rLine');if(!b)return;b.textContent=lineOn83()?'Траектория ✓':'Траектория';b.classList.toggle('off',!lineOn83());b.hidden=!(R&&R.mode==='drive'&&R.gl);}
-{const b=document.getElementById('rLine');if(b)b.addEventListener('click',()=>{AU.on.line83=lineOn83()?'0':'1';auApply();lineBtn83();rMsg(lineOn83()?'ТРАЕКТОРИЯ: ЗЕЛЁНЫЙ — ГАЗ, ЖЁЛТЫЙ — БЕЗ ГАЗА, КРАСНЫЙ — ТОРМОЗ':'ТРАЕКТОРИЯ СКРЫТА',2.2);});}
+function lineBtn83(){const b=document.getElementById('rLine');if(!b)return;const m=hintMode83();b.innerHTML=`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 20v-8a3 3 0 0 0-3-3H6m3-3.5L5 9l4 3.5" fill="none" stroke="${m==='both'||m==='sign'?'#efe8d6':'rgba(239,232,214,.28)'}" stroke-width="2.2"/><path d="M20.5 20V5" stroke="${m==='both'||m==='line'?'#3ed660':'rgba(239,232,214,.28)'}" stroke-width="3"/></svg>`;b.classList.toggle('off',hintMode83()==='off');b.hidden=!(R&&R.mode==='drive');}
+function hintSet83(m){AU.on.hint83=m;auApply();lineBtn83();}
+{const b=document.getElementById('rLine');if(b)b.addEventListener('click',()=>{const k=HINT83.findIndex(x=>x[0]===hintMode83()),n=HINT83[(k+1)%4];hintSet83(n[0]);rMsg(({both:'ЗНАК ПОВОРОТА И ПОЛОСА НА ДОРОГЕ',sign:'ТОЛЬКО ЗНАК ПОВОРОТА',line:'ТОЛЬКО ПОЛОСА: ЗЕЛЁНЫЙ — ГАЗ, ЖЁЛТЫЙ — БЕЗ ГАЗА, КРАСНЫЙ — ТОРМОЗ',off:'БЕЗ ПОДСКАЗОК'})[n[0]],2.2);});}
 {const f0=rNavUI;rNavUI=function(){const r=f0.apply(this,arguments);try{lineBtn83();}catch(e){errQuiet(e);}return r;};}
+ACT.hint83=d=>{hintSet83(d.v);openSettings();};
+{const f0=gasSetHTML83;gasSetHTML83=function(){const m=hintMode83();return `<div class="label" style="margin-top:14px">Подсказки на трассе</div><div class="btns" style="margin-top:6px">${HINT83.map(([k,l])=>`<button class="btn ${m===k?'primary':''}" data-act="hint83" data-v="${k}">${l}</button>`).join('')}</div><p class="small muted" style="margin-top:4px">Знак — направление и скорость следующего поворота, а если повороты идут подряд — всей серии. Полоса — где газ, где сбросить, где тормозить.</p>`+f0.apply(this,arguments);};}
+// ---------- серия: повороты, идущие подряд за ближайшим ----------
+// список поворотов впереди: [направление (+1 — налево), скорость, метров до входа, метров до выхода]
+function turnsAhead83(F,max){const T=R.trk,n=T.n,st=T.step,cl=!!T.closed,P=typeof pathOf82==='function'?pathOf82(T,0).K:null,BK=typeof bank82==='function'?bank82(T):null,mu=roadMuAt(T,F.idx)*F.grip*twAll(F)*PACE_MU,mg=mu*GRAV,aK=F.aK82||0,vt=Math.max(6,F.vtop||20),kT=Math.max(1/420,mg*(1+aK*vt*vt)/(vt*vt*0.94)),D=Math.ceil(700/st),off=(F.segT||0)*st,L=[];let s=null;
+  const end=d=>{if(!s)return;const kq=s.k-mg*aK*0.85,vc=kq>1e-5?Math.sqrt(mg/kq):1e3;if(vc<vt*0.95&&(d-s.d)*st>4)L.push([s.g,vc,s.d*st-off,d*st-off]);s=null;};
+  for(let d=0;d<D&&L.length<max;d++){let j=F.idx+d;if(cl)j%=n;else if(j>=n)break;const k=(P?-P[j]:T.K[j])/(BK?BK.F[j]:1),a=Math.abs(k),g=k<0?-1:1;if(s){if(g===s.g&&a>kT*0.47){if(a>s.k)s.k=a;continue;}end(d);if(L.length>=max)break;}if(a>kT)s={g,k:a,d};}
+  return L;}
+// серия, начинающаяся знаком pn: следующие, до двух, пока между выходом и входом меньше полутора секунд хода (не меньше 45 м)
+function chain83(F,pn){const A=turnsAhead83(F,6);let i=A.findIndex(x=>x[0]===pn.dir&&Math.abs(x[2]-pn.dist)<Math.max(14,R.trk.step*2.5));if(i<0)return [];const o=[];
+  while(o.length<2&&A[i+1]&&A[i+1][2]-A[i][3]<Math.max(45,A[i][1]*1.5)){i++;o.push({dir:A[i][0],kmh:Math.max(5,Math.round(A[i][1]*3.6/5)*5)});}return o;}
+{const f0=raceAssistHUD;raceAssistHUD=function(){const r=f0.apply(this,arguments);try{const el=document.getElementById('rNote');if(!el||!el.classList)return r;el.classList.toggle('hid83',!signOn83());if(el.hidden||!signOn83()||!R.me)return r;const pn=paceNote(R.me),L=pn?chain83(R.me,pn):[],sig=L.map(x=>x.dir+'|'+x.kmh).join(',');
+      let q=el.querySelector('.nx83');if(!q&&el.insertBefore&&L.length){q=document.createElement('i');q.className='nx83';el.insertBefore(q,el.lastChild);}if(q&&q.dataset.s!==sig){q.dataset.s=sig;q.hidden=!L.length;q.innerHTML=L.map(x=>`<em>${x.dir>0?'↰':'↱'} ${x.kmh}</em>`).join('');}}catch(e){errQuiet(e);}return r;};}
