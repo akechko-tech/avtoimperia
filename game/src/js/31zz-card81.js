@@ -40,6 +40,7 @@ function compHTML81(md,s){if(!md||(md.status!=='prod'&&md.status!=='sale')||s.mo
   return `<div class="comp81">${fold('comp81','Компоненты',o?`<p class="small" style="margin-top:2px">Против <b>${rn||'соперника'}</b></p>${rows}${extra}`:'',false,sub)}</div>`;}
 // «Деньги ▸»: таблица трёх цен, нетто модели и как посчитано — отдельной складкой под «Компонентами»
 const PRICE_TRI81=priceTri80;priceTri80=function(){return '';};
+const ORIG_PL83=priceLine;/* 83.49: полный текст «как посчитано» */
 {const f0=priceLine;priceLine=function(md,s){const h=f0.apply(this,arguments);if(!h)return h;try{const m=/^\s*(<div class="pfc">[\s\S]*?<\/div><\/div>)([\s\S]*)$/.exec(h);if(!m)return h;
     const o=isOpen('money81',false),money_=o?PRICE_TRI81(md,s)+m[2].replace('<details class="how">','<details class="how" open>'):'';
     return m[1]+compHTML81(md,s)+`<div class="money81">${fold('money81','Деньги',money_,false,'в месяц по трём ценам, нетто модели, как посчитано')}</div>`;}catch(e){errQuiet(e);return h;}};}

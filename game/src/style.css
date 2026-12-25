@@ -1316,3 +1316,16 @@ details.more81[open]>summary{display:none}
 /* 0.83 (83.16 п. 6): приказы своим машинам из таблицы мест */
 .r-board div.you{pointer-events:auto;cursor:pointer}.ord83{position:absolute;left:8px;z-index:7;display:flex;flex-direction:column;gap:5px;background:rgba(5,12,22,.92);border:1px solid var(--brass);border-radius:10px;padding:8px;min-width:150px}.ord83 b{font-size:12px;color:var(--brass)}.ord83 button{min-height:38px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#efe8d6;font:inherit;font-size:13px}
 .at83{display:grid;grid-template-columns:auto 1fr 26px;gap:4px 8px;align-items:center;margin-top:6px;font-size:13px}.at83 i{height:6px;border-radius:3px;background:var(--line-soft,rgba(255,255,255,.12));overflow:hidden}.at83 i b{display:block;height:100%;background:var(--brass)}.at83 em{font-style:normal;font-family:var(--mono);text-align:right}
+
+/* 0.83 (83.49): карточка модели */
+.mc83{display:block;flex:1;min-width:0}.mc83-t{display:flex;align-items:center;gap:12px}.mc83 .mthumb{width:116px;height:66px}.mc83 .mt{flex:1;min-width:0}.mc83 .mt b{white-space:normal}.mc83 .mt em{font-style:normal;font-size:15px}
+.mcard83 .card-h .pill{display:inline-block!important;margin-top:4px}
+.q83{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:10px;text-align:left}.q83>div,.q83>*{font-size:11px;color:var(--muted);line-height:1.25;min-width:0;font-weight:400}.q83 small{display:block;font-size:10px;opacity:.8}
+.q83 b{display:block;font-family:inherit;font-size:15px;font-weight:600;color:var(--text);margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:0;text-transform:none}.q83 b.good{color:var(--good)}.q83 b.bad{color:var(--bad)}
+.mcard83 .card-h{align-items:flex-start}.mcard83 .card-h>i{margin-top:22px}
+.sec83 .fold-h{padding:12px 0 6px;font-size:15px}.sec83 .fold-b{padding-bottom:6px}
+.nd83{padding:9px 0 8px;border-bottom:1px solid var(--line-soft)}.nd83-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:13px;margin-bottom:5px}.nd83-h>span:first-child{min-width:0;color:var(--muted)}.nd83-h>span b{color:var(--text)}.nd83-h .num{flex:none;font-size:14px;font-weight:600}
+.nd83-f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}.nd83-f>span:first-child{flex:1;min-width:0}.nd83-b{display:flex;gap:6px;flex:none}.nd83-b .btn{padding:5px 9px;font-size:12px}
+.tot83 td{border-top:1px solid var(--line);font-weight:600}.fin83 th{text-align:left}
+.sp83{display:flex;align-items:flex-end;gap:3px;height:44px;margin-top:10px}.sp83 i{flex:1;background:#4f7fb0;border-radius:2px 2px 0 0}.sp83 i.on{background:var(--brass)}
+.mc83 .mt small{white-space:normal!important;overflow:visible}

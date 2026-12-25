@@ -231,6 +231,7 @@ function dutyLines(md,s){const L=Object.keys(COUNTRIES).filter(c=>c!==s.country&
 function vModels(){
   const s=G,ord={prod:0,sale:1,dev:2,off:3},many=s.models.filter(m=>m.status!=='off').length>1;
   const card=md=>{
+    /* 0.83 (83.49): минимум сверху, внутри — «Комплектация», «Финансы», «Рынок и продажи» */if(typeof mcard83==='function')try{const h=mcard83(md,s,many);if(h)return h;}catch(e){errNote(e,'карточка модели');}
     const g=segOf(md),uc=unitCost(md,s),ref=refPrice(md,s),net=md.price*(1-dMargin(s)),C=classCompare(md,s,s.country),TT=techTone(md,s),TH=isTruck(md)?truckHead(md,s):null;
     const pill=md.status==='sale'?`<span class="pill warn">Распродажа · ${fmtN(md.stock)} шт.</span>`:md.status==='prod'?'<span class="pill good">В продаже</span>':md.status==='dev'?`<span class="pill warn">Разработка · ${md.devLeft} мес.</span>`:'<span class="pill muted">Снята</span>';
     const margin=net-uc,offPer=net*((s.last&&s.last.admK)||admRate(s,s.last||{})),enter=md.fresh?' enter':'';md.fresh=0;const key='md'+md.id,open=isOpen(key,!many||md.status==='dev');

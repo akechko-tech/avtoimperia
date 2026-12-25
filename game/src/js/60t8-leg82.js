@@ -14,6 +14,7 @@ function legRaceNow82(s,rc){if(!s||!s.leg||s.leg.done||!rc)return null;
   const hit=k=>k===rc.key||k==='mr|'+rc.key,won=k=>(s.raceLog||[]).some(e=>e.key===k&&e.place===1);
   L.goals.forEach((g,i)=>{if(s.leg.st[i]||!legGoalKeys82(g).some(hit))return;
     if(legCheck(s,g,pi)){s.leg.st[i]=1;s.leg.at[i]=pi;o.st.push(i);addLog(`Сценарий: ${'★'.repeat(i+1)} взята — ${legGoalT(g)}.`,'good');try{pendingToasts.push(`${'★'.repeat(i+1)} Цель сценария взята`);}catch(_){errQuiet(_);}}
+    else if(g.k==='winRow'&&typeof winRow83==='function'){const w=winRow83(s,g.keys,g.n).best;if(w)o.part.push(`${'★'.repeat(i+1)} ${legGoalT(g)} — ${w} из ${g.n}`);}
     else if(g.k==='winAll'){const n=g.keys.filter(won).length;if(n)o.part.push(`${'★'.repeat(i+1)} ${legGoalT(g)} — ${n} из ${g.keys.length}`);}});
   const R=s.riv;if(R&&!R.done){const A=riv81Acts(s);A.forEach((a,i)=>{const X=R.acts[i];if(!X||X.st!==1||!a[5].race||!hit(a[5].race))return;
     const r=riv81Eval(s,a,i);if(!r)return;const k0=R.rope;riv81Done(s,a,i,r);const p=R.rp&&R.rp[rc.key];

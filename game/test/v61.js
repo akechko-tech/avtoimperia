@@ -37,12 +37,13 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   CK(/Максимальные продажи/.test(priceQuickHTML(s))&&/Максимальная прибыль/.test(priceQuickHTML(s)),'обе кнопки на полосе');}
 /* ---------- карточка модели и порядок разделов ---------- */
 {seed(13);BOTS_OFF=true;newGame('custom','us','','normal','Т',{y0:1924});run(10);const s=G;s.models.forEach(m=>{if(m.status==='dev'){m.status='prod';m.launched=mi(s)-3;}});run(2);
-  const md=s.models.find(m=>m.status==='prod');tab='models';setOpen('md'+md.id,true);setOpen('m'+md.id+'more',false);let h=vModels(),t=txt(h);
-  CK(/Подробнее/.test(t)&&!/Что ценят покупатели/.test(t)&&!/Себест\\./.test(t)&&/Снять с производства/.test(t),'карточка модели: сверху цена и прогноз, остальное под «Подробнее», «Снять с производства» внизу');
-  CK(h.indexOf('Подробнее')<h.indexOf('data-act="retire"'),'«Снять с производства» — ниже «Подробнее»');
-  setOpen('m'+md.id+'more',true);h=vModels();t=txt(h);CK(/Против соперников/.test(t)&&/Устройство/.test(t)&&/Себест\\./.test(t),'«Подробнее» раскрыто — соперники, устройство, себестоимость на месте');
+  const md=s.models.find(m=>m.status==='prod');tab='models';setOpen('md'+md.id,true);['cfg83','fin83','mkt83','fin83x','mkt83x'].forEach(k=>setOpen(k,false));let h=vModels(),t=txt(h);
+  /* 0.83, 83.49 (слово автора 25 декабря): минимум сверху, внутри — три раздела */
+  CK(/Комплектация/.test(t)&&/Финансы/.test(t)&&/Рынок и продажи/.test(t)&&!/Что ценят покупатели/.test(t)&&!/Скидка дилеру/.test(t)&&/Снять с производства/.test(t),'карточка модели: сверху главное, остальное — в трёх разделах, «Снять с производства» внизу');
+  CK(h.indexOf('data-k="mkt83"')<h.indexOf('data-act="retire"'),'«Снять с производства» — ниже разделов');
+  ['cfg83','fin83','mkt83'].forEach(k=>setOpen(k,true));h=vModels();t=txt(h);CK(/Что ценят покупатели/.test(t)&&/Соперник —/.test(t)&&/Себестоимость/.test(t)&&/Нетто модели/.test(t),'разделы раскрыты — соперник, узлы, себестоимость, нетто на месте');
   CK(h.indexOf('sec-priceq')>0&&h.indexOf('sec-priceq')<h.indexOf('id="mdc'+md.id+'"')&&h.indexOf('fc-planlist')>h.indexOf('id="mdc'+md.id+'"'),'«Цены всех моделей» — над моделями, «Выпуск и склад» — под ними');
-  setOpen('money81',true);h=vModels();t=txt(h);/* 0.81 (81.1-У): нетто модели — в складке «Деньги» */CK(/Нетто модели:/.test(t)&&/как посчитано/.test(t),'нетто модели — одной строкой, расчёт раскрывается');
+  setOpen('fin83x',true);h=vModels();t=txt(h);CK(/Нетто по модели в месяц/.test(t)&&/Если изменить цену/.test(t),'нетто модели — одной строкой, расчёт раскрывается');
   tab='market';const m=vMarket();const iD=m.indexOf('id="fc-dealers"'),iB=m.indexOf('id="fc-deals"'),iH=m.indexOf('id="fc-mkhome"');
   CK(iD>0&&iB>0&&iH>0&&iD<iH&&iB<iH,'«Рынок»: «Нанять дилеров» и «Купить марку» — выше таблицы продаж');
   setOpen('mkhorse',false);const m2=vMarket();CK(/Кто покупает технику для дела/.test(m2)&&!/По району/.test(txt(m2)),'«Кто покупает технику для дела» — свёрнутой строкой');
