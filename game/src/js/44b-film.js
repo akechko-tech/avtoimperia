@@ -127,7 +127,7 @@ function replayApply(tm){const P=R.rpl,nc=R.cars.length,b=P.buf;let a=-1,bb=-1;
   R.cars.forEach((c,ci)=>{const o=(a*nc+ci)*RPL_F,o2=(bb*nc+ci)*RPL_F;c.x=b[o]+(b[o2]-b[o])*u;c.z=b[o+1]+(b[o2+1]-b[o+1])*u;c.yaw=b[o+2]+angWrap(b[o2+2]-b[o+2])*u;
     c.idx=u<0.5?b[o+3]:b[o2+3];c.segT=u<0.5?b[o+4]:b[o2+4];c.lat=b[o+5]+(b[o2+5]-b[o+5])*u;c.vx=b[o+6]+(b[o2+6]-b[o+6])*u;c.r=b[o+7];c.delta=b[o+8];c.brk=b[o+9];c.slipR=b[o+10];});}
 function replayStart(){const me=R&&R.me;if(!R||!R.gl||!me||!R.rpl||R.rpl.n<RPL_HZ*4||R.replay)return false;
-  const P=R.rpl,t1=P.times[(P.head-1+P.cap)%P.cap],tFin=me.fin,t0=Math.max(P.times[(P.head-P.n+P.cap)%P.cap],tFin-9.5);
+  const P=R.rpl,t1=P.times[(P.head-1+P.cap)%P.cap],tFin=me.finT83||me.fin,t0=Math.max(P.times[(P.head-P.n+P.cap)%P.cap],tFin-9.5);
   // сохранить настоящее положение машин (итог гонки считается по нему)
   R.rplSave=R.cars.map(c=>({x:c.x,z:c.z,yaw:c.yaw,idx:c.idx,segT:c.segT,lat:c.lat,vx:c.vx,r:c.r,delta:c.delta,brk:c.brk,slipR:c.slipR}));
   const T=R.trk,fi=T.finishIdx;
