@@ -228,7 +228,7 @@ function raceTeamLearn(s,rc,all){const lv=s.rdept||0;if(lv<1)return null;const m
 function raceTeamHTML(T){const pc=x=>(Math.round(x*1000)/10).toString().replace('.',',')+'%';
   return `<div class="label" style="margin-top:14px">Гоночная команда — КБ и доводка</div>
     <p class="small good" style="margin-top:4px">🛠 КБ разбирает данные гонки: работает на ${Math.round(T.kb*100)}% быстрее ещё ${T.mo} мес.${T.pj.length?` Продвинулись: ${T.pj.map(p=>'«'+esc(p.name)+'»'+(p.own?' (детали этой машины)':'')).join(', ')}.`:''}</p>
-    ${T.md.map(o=>`<p class="small good" style="margin-top:4px">🔧 <b>«${esc(o.md.name)}»</b> доведена гонкой: поломок меньше на ${pc(o.rr[1])}${o.rr[0]>0.0005?` (было ${pc(o.rr[0])})`:''}, мощность +${pc(o.rp[1])} — у всех машин этой модели.</p>`).join('')}`;}
+    ${T.md.map(o=>`<p class="small good" style="margin-top:4px">🔧 <b>«${esc(o.md.name)}»</b> ${pc(o.rr[0])===pc(o.rr[1])&&pc(o.rp[0])===pc(o.rp[1])?`: доводка гонками на пределе — поломок меньше на ${pc(o.rr[1])}, мощность +${pc(o.rp[1])}. Дальше — новые узлы в КБ.`:`доведена гонкой: поломок меньше на ${pc(o.rr[1])}${o.rr[0]>0.0005&&pc(o.rr[0])!==pc(o.rr[1])?` (было ${pc(o.rr[0])})`:''}, мощность +${pc(o.rp[1])} — у всех машин этой модели.`}</p>`).join('')}`;}
 function raceDevLearn(s,rc,all){const out=[],byMd={};try{const T=raceTeamLearn(s,rc,all);if(T)out.team=T;}catch(e){console.warn('raceTeam',e);}
   all.filter(r=>r.you&&r.md).forEach(r=>{const md=s.models.find(m=>m.id===r.md.id);if(!md)return;
     const fails=(r.stops||[]).concat(r.dnf&&RACE_FAIL_PART[r.dnf]&&!(r.stops||[]).includes(r.dnf)?[r.dnf]:[]),fk=new Set(fails.map(w=>RACE_FAIL_PART[w]).filter(Boolean));

@@ -3611,7 +3611,7 @@ function awardSVG(a,o){o=o||{};const place=o.place||1,kind=place===1?(a.kind||'c
   return `<svg class="aw-svg" viewBox="0 0 ${W} ${H}" width="${o.w||140}" height="${Math.round((o.w||140)*H/W)}" role="img" aria-label="${esc(a.cup||'')}">${grad}${body}${eng}</svg>`;}
 // портрет вручителя: статья Википедии (фото в сборке или подгруженное), иначе — овал с инициалами
 function awardByHTML(a){const im=a.byWiki&&typeof IMG!=='undefined'&&IMG[a.byWiki],ini=(a.by||'').replace(/^(граф|барон|сэр|князь|король|кайзер|принц|лорд|генерал-губернатор|губернатор|маркиз)\s+/i,'').split(/[\s,]+/).filter(w=>w.length>1&&/^[А-ЯA-Z]/.test(w)).map(w=>w[0]).slice(0,2).join('')||'·';
-  return im?`<img class="aw-by" src="${im.src}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="aw-by aw-ini">${esc(ini)}</span>`;}
+  return im?`<img class="aw-by" src="${im.src}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;span class=&quot;aw-by aw-ini&quot;&gt;${esc(ini)}&lt;/span&gt;'">`:`<span class="aw-by aw-ini">${esc(ini)}</span>`;}
 function awardCard(a,place,o){if(!a)return '';o=o||{};place=place||1;
   return `<div class="aw-card ${place===1?'win':'pod'}"><div class="aw-pic">${awardSVG(a,{place,y:o.y||a.y,w:o.w||96})}</div><div class="aw-txt"><b>${esc(place===1?a.cup:(place===2?'Серебряная':'Бронзовая')+' медаль · '+a.cup)}</b><span class="aw-who small">${awardByHTML(a)}<span>${place===1?byVerb82(a.by,'Вручает','Вручают'):byVerb82(a.by,'Награждает','Награждают')}: ${esc(a.by||'')}</span></span>${a.note&&!o.short?`<p class="small muted">${esc(a.note)}</p>`:''}${a.music&&a.music.n?`<p class="small muted">♪ ${esc(a.music.n)}</p>`:''}</div></div>`;}
 
@@ -9322,7 +9322,7 @@ function capUseHTML(s){const L=s.last,B=L&&L.capBy,X=capMix(s);if(!B&&!X.cars&&!
   const parts=B?[['машины',B.car],['мотоциклы',B.moto],['на склад',B.stock],['заказы',B.ord],['армия',B.mil]].filter(x=>x[1]>=0.5).map(x=>`${x[0]} ${f(x[1])}`).join(' · '):'';
   const mix=[X.cars?`≈ ${fmtN(Math.round(X.cars))} ваших машин`:'',X.motos?`${X.cars?'или ':'≈ '}${fmtN(Math.round(X.motos))} ${word82(Math.round(X.motos),'мотоциклов')}`:''].filter(Boolean).join(' ');
   const per=s.models.filter(m=>m.status==='prod').map(m=>({n:m.name,u:placesOf(m,s)})).sort((a,b)=>b.u-a.u).slice(0,7).map(x=>`«${esc(x.n)}» ${placesTxt(x.u)}`).join(' · ');
-  return `${parts?`<p class="small" style="margin-top:4px">Места в прошлом месяце: ${parts}${tot>0?` (из ${f(X.cap)} ${word82(f(X.cap),'мест','g')})`:''}.</p>`:''}${mix?`<p class="small muted" style="margin-top:2px">В нынешней смеси моделей завод выпустит ${mix} в месяц.${per?` Мест на одну машину: ${per} — простая машина занимает одно место.`:''}</p>`:''}`;}
+  return `${parts?`<p class="small" style="margin-top:4px">Места в прошлом месяце: ${parts}${tot>0?Math.round(tot)>Math.round(X.cap)?` (всего ${f(tot)}; сейчас мест — ${f(X.cap)})`:` (из ${f(X.cap)} ${word82(f(X.cap),'мест','g')})`:''}.</p>`:''}${mix?`<p class="small muted" style="margin-top:2px">В нынешней смеси моделей завод выпустит ${mix} в месяц.${per?` Мест на одну машину: ${per} — простая машина занимает одно место.`:''}</p>`:''}`;}
 
 /* ================= 0.61: сеть дилеров двумя кнопками (слово автора 5 декабря 2026) =================
    «Чтобы я в каждом из меню мог нажать на клавиши, которые бы помогали оптимизировать работу по этому направлению»:
@@ -40817,7 +40817,7 @@ function raceTeamLearn(s,rc,all){const lv=s.rdept||0;if(lv<1)return null;const m
 function raceTeamHTML(T){const pc=x=>(Math.round(x*1000)/10).toString().replace('.',',')+'%';
   return `<div class="label" style="margin-top:14px">Гоночная команда — КБ и доводка</div>
     <p class="small good" style="margin-top:4px">🛠 КБ разбирает данные гонки: работает на ${Math.round(T.kb*100)}% быстрее ещё ${T.mo} мес.${T.pj.length?` Продвинулись: ${T.pj.map(p=>'«'+esc(p.name)+'»'+(p.own?' (детали этой машины)':'')).join(', ')}.`:''}</p>
-    ${T.md.map(o=>`<p class="small good" style="margin-top:4px">🔧 <b>«${esc(o.md.name)}»</b> доведена гонкой: поломок меньше на ${pc(o.rr[1])}${o.rr[0]>0.0005?` (было ${pc(o.rr[0])})`:''}, мощность +${pc(o.rp[1])} — у всех машин этой модели.</p>`).join('')}`;}
+    ${T.md.map(o=>`<p class="small good" style="margin-top:4px">🔧 <b>«${esc(o.md.name)}»</b> ${pc(o.rr[0])===pc(o.rr[1])&&pc(o.rp[0])===pc(o.rp[1])?`: доводка гонками на пределе — поломок меньше на ${pc(o.rr[1])}, мощность +${pc(o.rp[1])}. Дальше — новые узлы в КБ.`:`доведена гонкой: поломок меньше на ${pc(o.rr[1])}${o.rr[0]>0.0005&&pc(o.rr[0])!==pc(o.rr[1])?` (было ${pc(o.rr[0])})`:''}, мощность +${pc(o.rp[1])} — у всех машин этой модели.`}</p>`).join('')}`;}
 function raceDevLearn(s,rc,all){const out=[],byMd={};try{const T=raceTeamLearn(s,rc,all);if(T)out.team=T;}catch(e){console.warn('raceTeam',e);}
   all.filter(r=>r.you&&r.md).forEach(r=>{const md=s.models.find(m=>m.id===r.md.id);if(!md)return;
     const fails=(r.stops||[]).concat(r.dnf&&RACE_FAIL_PART[r.dnf]&&!(r.stops||[]).includes(r.dnf)?[r.dnf]:[]),fk=new Set(fails.map(w=>RACE_FAIL_PART[w]).filter(Boolean));
