@@ -153,7 +153,7 @@ in vec2 v_uv;
 uniform sampler2D u_tex;
 #endif
 #ifdef LEAF
-uniform sampler2D u_fol;
+uniform sampler2D u_fol;uniform vec4 u_clr;
 #endif
 uniform highp sampler2DArray u_alb,u_dat;uniform vec4 u_lay[40],u_lavg[40],u_tq;
 #ifdef CAR
@@ -191,7 +191,10 @@ void main(){
 #ifdef LEAF
   {vec4 t=texture(u_fol,v_uv);float a=t.a;
     vec2 ts=vec2(textureSize(u_fol,0)),dx=dFdx(v_uv*ts),dy=dFdy(v_uv*ts);float lod=max(0.,.5*log2(max(dot(dx,dx),dot(dy,dy))));
-    a*=1.+lod*.32;a=clamp((a-.42)/max(fwidth(a),.0001)+.5,0.,1.);if(a<.01)discard;
+    a*=1.+lod*.32;a=clamp((a-.42)/max(fwidth(a),.0001)+.5,0.,1.);
+    // 0.83 (83.1): крона между камерой и машиной и ближе 3 м от камеры — прозрачна
+    if(u_clr.w>.5){float fd=smoothstep(1.2,3.4,dist);vec3 ab=u_clr.xyz-u_cam;float L=length(ab);vec3 dr=ab/max(L,.01),ap=v_wp-u_cam;float s=dot(ap,dr),r=length(ap-dr*s);if(s>0.&&s<L+.6)fd=min(fd,smoothstep(1.3,2.9,r));if(fd<.97){if(fd<h21(floor(gl_FragCoord.xy)*.37+.5)*.9+.05)discard;a*=fd;}}
+    if(a<.01)discard;
     vec3 lc=t.rgb*v_col.rgb*2.;float sh=shadowF(v_sp),nl=dot(N,u_sun),wrap=max((nl+.45)/1.45,0.),tr=pow(max(dot(-V,u_sun),0.),4.)*.55;
     vec3 col=lc*(u_sunC*(wrap*.82+tr)*sh+mix(u_gndC,u_skyC,N.y*.5+.5)*1.1)*v_col.a;
     o=vec4(tone(fogIt(col,V,dist)),a);return;}

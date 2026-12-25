@@ -35222,6 +35222,9 @@ function solidClear(trk,o){const W=trk.W,m=W/2+0.6;if(!o.box)return !nearTrack(t
 // 0.27: сетка тел по месту (клетки 12 м): машина ищет препятствия вокруг себя, а не у «своей» точки трассы —
 // у шпильки и петли дом или стена другой ветки дороги раньше не находились, и сквозь них можно было проехать
 const CGS=12;let colStamp=0;const COL_NONE=[];
+// 0.83 (83.1): на стартовом поле (130 м до черты и 30 м за ней) ближе 8 м от кромки — ни деревьев, ни кустов, ни камней
+const GRID83={plane:1,oak:1,elm:1,poplar:1,cypress:1,olive:1,pine:1,fir:1,birch:1,palm:1,bush:1,hedge:1,rock:1,cliff:1,cactus:1,agave:1,vine:1,ftree:1};
+function gridZone83(trk,i){const s=trk.step||4,n=trk.n;let d=i-(trk.startIdx||0);if(trk.closed){d=((d%n)+n)%n;if(d>n/2)d-=n;}return d*s>=-130&&d*s<=30;}
 function colGridAdd(trk,o){const G=trk.colG||(trk.colG=new Map()),r=(o.r||0)+0.5,a0=Math.floor((o.x-r)/CGS),a1=Math.floor((o.x+r)/CGS),b0=Math.floor((o.z-r)/CGS),b1=Math.floor((o.z+r)/CGS);
   for(let a=a0;a<=a1;a++)for(let b=b0;b<=b1;b++){const k=a*100003+b;let L=G.get(k);if(!L)G.set(k,L=[]);L.push(o);}}
 function colNear(trk,x,z,rad){const G=trk.colG;if(!G)return COL_NONE;const a0=Math.floor((x-rad)/CGS),a1=Math.floor((x+rad)/CGS),b0=Math.floor((z-rad)/CGS),b1=Math.floor((z+rad)/CGS),st=++colStamp,out=[];
@@ -35273,7 +35276,7 @@ function poleLine(trk,rnd){const {n,cfg,rc}=trk,y=rc.y,h=cfg.host,S=trk.segT||ne
 function placeScenery(trk,rnd){
   const {n,W,cfg,pts,N}=trk,set=SCEN_SETS[cfg.host],spr=trk.spr;trk.town=new Uint8Array(n);for(let i=0;i<n;i++){spr.push([]);trk.bar.push(null);}
   const LMs=trk.lm=landmarksOf(trk);
-  const add=(i,t,off,v,kind,colR)=>{i=((i%n)+n)%n;const p=pts[i],nn=N[i],x=p[0]+nn[0]*off,z=p[2]+nn[1]*off;
+  const add=(i,t,off,v,kind,colR)=>{i=((i%n)+n)%n;if(GRID83[t]&&Math.abs(off)<W/2+8&&gridZone83(trk,i))return false;/* 0.83 (83.1) */const p=pts[i],nn=N[i],x=p[0]+nn[0]*off,z=p[2]+nn[1]*off;
     // 0.61 (слово автора о шпильке Монако: «начинаю раньше поворачивать… он это считает как удар в столб, хотя там столба нет»):
     // у внутренней кромки крутого поворота (радиус меньше 45 м) фонарей, столбов, знаков, телег и людей у самой дороги не ставим —
     // срезать по обочине можно, как это и делали гонщики
@@ -35364,7 +35367,7 @@ function placeScenery(trk,rnd){
     // 0.29: столбы — только там, где по эпохе шла линия (телеграф, телефон, позже электричество), с проводами до соседнего столба
     if(PL&&PL.on[i]&&i%12===PL.ph){const off=PL.side[i]*(W/2+3);if(add(i,'pole',off,PL.kind[i],'s',0.3)){const it=spr[i][spr[i].length-1];
       if(lastPole&&i-lastPole.i<=26&&lastPole.it.v===it.v&&Math.sign(lastPole.it.off)===Math.sign(off)){lastPole.it.nx=i;lastPole.it.noff=off;}lastPole={i,it};}}
-    if((tr==='mount'||cfg.uphill)&&i%10===0&&set.mount&&sg!==RSEG.serp)add(i,'cliff',(i%20===0?1:-1)*(W/2+9),0,'s',0);
+    if((tr==='mount'||cfg.uphill)&&i%10===0&&set.mount&&sg!==RSEG.serp&&!trk.real)add(i,'cliff',(i%20===0?1:-1)*(W/2+15),0,'s',0);/* 0.83 (83.1): отдельной скалы у кромки не бывает; на настоящем рельефе скалы — сам склон */
     // зрители, маршалы, фотографы — у поворотов и на старте
     if(sharp(i)&&rnd()<cfg.crowd*0.9){const sd=trk.K[i]>0?-1:1;add(i,'crowd',sd*(W/2+4+rnd()*2),Math.floor(rnd()*4),'p');if(rnd()<0.25)add(i,'marsh',sd*(W/2+2.2),Math.floor(rnd()*2),'p');if(rnd()<0.08)add(i,'photo',sd*(W/2+3),0,'p');}
     else if(rnd()<cfg.crowd*0.06)add(i,'crowd',(rnd()<0.5?-1:1)*(W/2+4),Math.floor(rnd()*4),'p');
@@ -35377,7 +35380,7 @@ function placeScenery(trk,rnd){
       let bi=rv.i,bd=1e18;for(let k=Math.max(0,rv.i-60);k<Math.min(n,rv.i+60);k++){const d=(pts[k][0]-x)**2+(pts[k][2]-z)**2;if(d<bd){bd=d;bi=k;}}if(Math.sqrt(bd)<W/2+6)return;
       // 0.27: и не на другой ветке дороги (у серпантина река проходит под несколькими петлями — раньше тополь вставал посреди дороги)
       if(nearTrack(trk,x,z,W/2+6))return;
-      const tt=rnd()<0.5?'poplar':set.trees.includes('birch')?'birch':'elm';spr[bi].push({t:tt,off:0,v:Math.floor(rnd()*3),k:'W',wx:x,wz:z,rot:rnd()*6});
+      const tt=rnd()<0.5?'poplar':set.trees.includes('birch')?'birch':'elm';if(!(gridZone83(trk,bi)&&Math.hypot(x-pts[bi][0],z-pts[bi][2])<W/2+8.5))spr[bi].push({t:tt,off:0,v:Math.floor(rnd()*3),k:'W',wx:x,wz:z,rot:rnd()*6});
       addCollider(trk,x,z,SOLID[tt].r,tt,bi);});}});// 0.26: и эти деревья твёрдые
   // порталы тоннелей: скальная стена по сторонам от проёма — твёрдая
   (trk.tunnels||[]).forEach(q=>{[[q.i0,1],[q.i1,-1]].forEach(([i,dir])=>{const p=pts[i],nn=N[i],tt=trk.T[i],hw=W/2+0.6;
@@ -45161,7 +45164,7 @@ function replayApply(tm){const P=R.rpl,nc=R.cars.length,b=P.buf;let a=-1,bb=-1;
   R.cars.forEach((c,ci)=>{const o=(a*nc+ci)*RPL_F,o2=(bb*nc+ci)*RPL_F;c.x=b[o]+(b[o2]-b[o])*u;c.z=b[o+1]+(b[o2+1]-b[o+1])*u;c.yaw=b[o+2]+angWrap(b[o2+2]-b[o+2])*u;
     c.idx=u<0.5?b[o+3]:b[o2+3];c.segT=u<0.5?b[o+4]:b[o2+4];c.lat=b[o+5]+(b[o2+5]-b[o+5])*u;c.vx=b[o+6]+(b[o2+6]-b[o+6])*u;c.r=b[o+7];c.delta=b[o+8];c.brk=b[o+9];c.slipR=b[o+10];});}
 function replayStart(){const me=R&&R.me;if(!R||!R.gl||!me||!R.rpl||R.rpl.n<RPL_HZ*4||R.replay)return false;
-  const P=R.rpl,t1=P.times[(P.head-1+P.cap)%P.cap],tFin=me.fin,t0=Math.max(P.times[(P.head-P.n+P.cap)%P.cap],tFin-9.5);
+  const P=R.rpl,t1=P.times[(P.head-1+P.cap)%P.cap],tFin=me.finT83||me.fin,t0=Math.max(P.times[(P.head-P.n+P.cap)%P.cap],tFin-9.5);
   // сохранить настоящее положение машин (итог гонки считается по нему)
   R.rplSave=R.cars.map(c=>({x:c.x,z:c.z,yaw:c.yaw,idx:c.idx,segT:c.segT,lat:c.lat,vx:c.vx,r:c.r,delta:c.delta,brk:c.brk,slipR:c.slipR}));
   const T=R.trk,fi=T.finishIdx;
@@ -61475,7 +61478,7 @@ in vec2 v_uv;
 uniform sampler2D u_tex;
 #endif
 #ifdef LEAF
-uniform sampler2D u_fol;
+uniform sampler2D u_fol;uniform vec4 u_clr;
 #endif
 uniform highp sampler2DArray u_alb,u_dat;uniform vec4 u_lay[40],u_lavg[40],u_tq;
 #ifdef CAR
@@ -61513,7 +61516,10 @@ void main(){
 #ifdef LEAF
   {vec4 t=texture(u_fol,v_uv);float a=t.a;
     vec2 ts=vec2(textureSize(u_fol,0)),dx=dFdx(v_uv*ts),dy=dFdy(v_uv*ts);float lod=max(0.,.5*log2(max(dot(dx,dx),dot(dy,dy))));
-    a*=1.+lod*.32;a=clamp((a-.42)/max(fwidth(a),.0001)+.5,0.,1.);if(a<.01)discard;
+    a*=1.+lod*.32;a=clamp((a-.42)/max(fwidth(a),.0001)+.5,0.,1.);
+    // 0.83 (83.1): крона между камерой и машиной и ближе 3 м от камеры — прозрачна
+    if(u_clr.w>.5){float fd=smoothstep(1.2,3.4,dist);vec3 ab=u_clr.xyz-u_cam;float L=length(ab);vec3 dr=ab/max(L,.01),ap=v_wp-u_cam;float s=dot(ap,dr),r=length(ap-dr*s);if(s>0.&&s<L+.6)fd=min(fd,smoothstep(1.3,2.9,r));if(fd<.97){if(fd<h21(floor(gl_FragCoord.xy)*.37+.5)*.9+.05)discard;a*=fd;}}
+    if(a<.01)discard;
     vec3 lc=t.rgb*v_col.rgb*2.;float sh=shadowF(v_sp),nl=dot(N,u_sun),wrap=max((nl+.45)/1.45,0.),tr=pow(max(dot(-V,u_sun),0.),4.)*.55;
     vec3 col=lc*(u_sunC*(wrap*.82+tr)*sh+mix(u_gndC,u_skyC,N.y*.5+.5)*1.1)*v_col.a;
     o=vec4(tone(fogIt(col,V,dist)),a);return;}
@@ -62468,7 +62474,7 @@ function r3dTile(tx,tz){const F=R3.F,TS=16,k0=tx*TS,j0=tz*TS;if(k0>=F.nx-1||j0>=
   // склоны: в горах — ели, кусты и валуны; на холмах — редкие деревья
   if(dmin<380){const pr=(F.mount?0.16:0.035)*dens;for(let j=j0;j<Math.min(F.nz-1,j0+TS);j++)for(let k=k0;k<Math.min(F.nx-1,k0+TS);k++){const q=j*F.nx+k,d=F.D[q];if(d<24||d>420||r()>pr)continue;
     const sl=Math.hypot(F.H[q+1]-F.H[q],F.H[q+F.nx]-F.H[q])/F.S;if(sl<0.12)continue;const x=F.x0+(k+r())*F.S,z=F.z0+(j+r())*F.S,y=fSample(F,F.G,x,z);if(lmNear(x,z))continue;
-    if(!tunFree(x,z)||wet(x,z))continue;if(sl>0.8&&F.mount&&r()<0.55)trees.add(pTree('rock',Math.floor(r()*3)),X3(r()*6.28,1+r()*1.6,[x,y-0.4,z]));else if(sl>0.8&&F.mount)put('bush',x,y-0.2,z,1.1+r()*0.7);else if(F.mount&&r()<0.35)put('bush',x,y-0.1,z,0.9+r()*0.6);else put(F.mount?'fir':kinds.length?kinds[Math.floor(r()*kinds.length)]:'oak',x,y-0.2,z,0.7+r()*0.5);}}
+    if(!tunFree(x,z)||wet(x,z))continue;if(sl>0.8&&F.mount&&r()<0.55)trees.add(pTree('rock',Math.floor(r()*3)),X3(r()*6.28,d<45?0.7+r()*0.35:1+r()*1.6,[x,y-0.4,z]));else if(sl>0.8&&F.mount)put('bush',x,y-0.2,z,1.1+r()*0.7);else if(F.mount&&r()<0.35)put('bush',x,y-0.1,z,0.9+r()*0.6);else put(F.mount?'fir':kinds.length?kinds[Math.floor(r()*kinds.length)]:'oak',x,y-0.2,z,0.7+r()*0.5);}}
   return {g:g3Mesh(mb),t:g3Mesh(trees),l:g3Mesh(leaf),c:[(x0+x1)/2,0,(z0+z1)/2]};}
 /* ---------- машины: модель из 46-models.js, колёса крутятся, кузов кренится ---------- */
 function r3dCarMesh(spec,near){const key=[spec.style,spec.color,spec.wheel,spec.mech?1:0,spec.b,spec.y,spec.hp===undefined?'':spec.hp,spec.strip?1:0,spec.acc||'',spec.lux?1:0,spec.mq||'',spec.num||0].join('|')+(spec.style==='moto'?'|'+[spec.me,spec.mf,spec.mt,spec.mw,spec.sd].join(','):'')+(near?'|h':'|l');let m=R3.carM.get(key);if(m)return m;
@@ -62674,7 +62680,7 @@ function r3dRender(dt){
   (R3.tuns||[]).forEach(t=>{if(t.m&&inFrustum(R3.fr,t.m.c,t.m.r))g3Draw(t.m);});
   r3dTrainTick(dt);r3dTrainDraw(E,bw,bh);if(R.dx)try{r3dDxDraw(E,bw,bh,dt);}catch(e){console.warn('dx3d',e);}if(R3.chron)try{r3dChronDraw(E,bw,bh,dt);}catch(e){console.warn('chron3d',e);R3.chron=null;}P=r3dUse('lit',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());
   // листва: карточки с прозрачностью (сглаженный край — «прозрачность в покрытие»)
-  P=r3dUse('leaf',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,G3.cache.tx.fol);gl.activeTexture(gl.TEXTURE0);
+  P=r3dUse('leaf',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,G3.cache.tx.fol);gl.activeTexture(gl.TEXTURE0);if(P.u.u_clr){const F=R.follow,on=F&&!R3.camHook&&!R.film?1:0,s=on&&r3dCarState(F);gl.uniform4f(P.u.u_clr,on?F.x:0,on?(s.y===null||s.y===undefined?F.y:s.y)+0.8:0,on?F.z:0,on);}
   gl.disable(gl.CULL_FACE);gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);vis.forEach(([,ch])=>g3Draw(ch.leaf));tiles.forEach(([,t])=>g3Draw(t.l));(R3.tuns||[]).forEach(t=>{if(t.l&&inFrustum(R3.fr,t.l.c,t.l.r))g3Draw(t.l);});gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);gl.enable(gl.CULL_FACE);
   // земля: рядом — подробная, дальше — грубая сетка и горы до горизонта
   P=r3dUse('terr',E,bw,bh);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,R3.texCM);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,R3.texSM);gl.activeTexture(gl.TEXTURE0);
@@ -70468,6 +70474,46 @@ scnPaceTick=function(dt){const S=R.scn,T=R.trk,F=S&&S.fm83;if(!F)return scnPaceT
 {const f0=raceTick;raceTick=function(dt){try{if(R&&!R.done&&R.t<0&&form83On())scnPaceTick(dt);}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
 {const f0=carStep;carStep=function(c){if(c.fm83)return;return f0.apply(this,arguments);};}
 {const f0=carsCollide;carsCollide=function(A,B){if(A&&A.fm83||B&&B.fm83)return 0;return f0.apply(this,arguments);};}
+
+/* ================= 0.83: ЧАСЫ, ПОГОДА И КОНЕЦ ГОНКИ — ПО ИСТОЧНИКУ (ТЗ 83.6; 83.17 п. 4; 83.20 п. 2; 83.36 п. 6) =================
+   Было: часы и погода — общие на все годы: «12 часов Себринга» шли 29 часов, Гран-при Италии 1968 года стартовал в 10:00,
+   в Нюрбургринге 1968 года светило солнце.
+   • Длительность: «N часов» в названии → N; иначе время победителя или средняя скорость из паспорта гонки (PASS80); нет их — прежний расчёт.
+   • Старт — из паспорта года; у этапа серии — из паспорта той же гонки; короткая таблица CLK83 — где паспорта нет.
+   • Погода — из слов паспорта: «дождь», «туман», «сначала сухо, затем дождь»; у «24 часов» — по дням и ночи.
+   • Лидер финишировал — остальных отмечают на ближайшей черте (кто в круге позади — с недобранными кругами), а не гоняют их ещё пять часов. */
+const WSC_ID83=[[/Себринга/,'sebring'],[/24 часа Дайтоны/,'daytona24'],[/24 часа Ле-Мана/,'lemans'],[/1000 км Нюрбургринга/,'nurb1000'],[/Тарга Флорио/,'targa'],[/Милле Милья/,'mille'],[/Гран-при Швеции/,'segp']];
+// [старт, длительность]: Себринг — racingsportscars.com (старт 10:00, 1968); Дайтона — Motor Sport, март 1969 (15:00); Монца 1969 — протокол 4:53:41, «около полудня»; Реймс — старт в полночь (насколько известно)
+const CLK83=[[/12 часов Себринга/,10,12],[/24 часа Дайтоны/,15,24],[/12 часов Реймса/,0,12],[/24 часа Ле-Мана/,16,24],[/1000 км Монцы/,12,0,1969,4.895],[/1000 км Монцы/,12,0]];
+const T083={'itgp-1968':15.5};   // racing-reference, Википедия: 8 сентября 1968, 15:30
+// час старта: свой паспорт → паспорт той же гонки ближайших лет (до шести)
+function t0Of83(rc){const h=x=>{const q=String(x||'').split(':').map(Number);return q[0]>=0&&q[0]<24?q[0]+(q[1]||0)/60:null;};if(T083[rc.key])return T083[rc.key];const P=pass80(rc);if(P&&P.t0)return h(P.t0);if(!['circuit','oval'].includes(rc.t))return null;
+  for(let d=1;d<=6;d++)for(const y of [rc.y-d,rc.y+d]){const Q=typeof PASS80!=='undefined'&&PASS80[rc.id+'-'+y];if(Q&&Q.t0){const v=h(Q.t0);if(v!==null)return v;}}return null;}
+function passOf83(rc){const P=pass80(rc);if(P||!rc||!rc.ser81)return P;const q=WSC_ID83.find(x=>x[0].test(rc.name||''));return q&&typeof PASS80!=='undefined'?PASS80[q[1]+'-'+rc.y]||null:null;}
+function hms83(t){const m=/^(\d+):(\d\d):(\d\d(?:\.\d+)?)/.exec(String(t||''));return m?+m[1]+(+m[2])/60+(+m[3])/3600:0;}
+function span83(rc,P){const h=raceHours82(rc);if(h)return h;if(!['circuit','oval','endurance','road'].includes(rc.t))return 0;if(P){const a=hms83(P.tm);if(a>0.3&&a<40)return a;if(P.avg>15&&(P.km||rc.km)>0){const v=(P.km||rc.km)/P.avg;if(v>0.3&&v<40)return v;}}return 0;}
+// слова паспорта → [[доля пути, небо, дождь, туман], …]; null — сказать нечего
+function wxOf83(txt,rc,span){const t=String(txt||'').toLowerCase().replace(/ё/g,'е');if(!t)return null;const day=span>=20;
+  const oval=rc.t==='oval',no=/грозил|без дожд|накануне|смыл|перенес|назначен|задерж/.test(t);
+  const sky=/солнеч|ясно|голубое|жарк/.test(t)?'clear':/пасмурн|сплошная облач|дымк|туман|холодн/.test(t)?'overcast':/облач|тепло|мягко/.test(t)?'cloudy':null,fog=/туман/.test(t)?0.55:/дымк/.test(t)?0.4:0;
+  const wet=/дожд|мокр|лив[ен]|гроз/.test(t)&&!no,K=/сильн|пролив|очень мокр|ливень/.test(t)?0.9:/небольш|легк|кратковрем|немного|временами|местами|моросит/.test(t)?0.4:0.65;
+  if(!wet){if(!sky&&!/сух/.test(t)&&!fog)return null;return [[0,sky||'cloudy',0,fog]];}
+  if(oval)return /остановили|пошел|к концу|последние/.test(t)?[[0,'overcast',0,0],[0.93,'overcast',0.5,0]]:[[0,'overcast',0,0]];
+  const dry=sky==='overcast'||!sky?'cloudy':sky,R='overcast';
+  if(day){const L=[[0,dry,0,0]],n=/ночь/.test(t),su=/воскрес/.test(t),sa=/суббот/.test(t)&&!/(сухо|тепло)[^;,]* в суббот|суббота, тепло/.test(t);if(sa)return [[0,R,K,fog],[0.36,dry,0,0]];if(n)L.push([0.22,R,K,fog]);else if(su)L.push([0.4,R,K,fog]);else return [[0,'overcast',0,0],[0.12,R,K,fog],[0.45,dry,0,0],[0.7,R,K*0.7,fog]];if(!su)L.push([0.62,dry,0,0]);return L;}
+  const late=/(к концу|в конце|под конец|заключит|на финише|поздних)/.test(t),mid=/(в середине|на половин)/.test(t),then=/(сначала|сперва)?[^;]*(сух|солнечно)[^;]*(затем|потом|позже|после)[^;]*(дожд|мокр|ливн)/.test(t)||/сначала сух|сначала солнеч/.test(t)||/солнечно, затем/.test(t);
+  const drying=/(подсых|просохл|затем сух|позже сух|потом сух|мокр[^;]*\/ ?сух|дожд[^;]*затем сух)/.test(t);
+  if(mid)return [[0,dry,0,0],[0.42,R,K,fog],[0.66,dry,0,0]];if(then)return [[0,dry,0,fog],[late?0.72:0.5,R,K,fog]];if(late&&!drying)return [[0,dry,0,fog],[0.75,R,K,fog]];
+  if(drying)return [[0,R,K,fog],[late?0.7:0.5,'cloudy',0,0]];return [[0,R,K,fog]];}
+{const f0=scnFor;scnFor=function(rc){const o=f0.apply(this,arguments);try{if(!rc||!o||rc.scn||rc.match||rc.dx||rc.rec)return o;const P=passOf83(rc),sp=span83(rc,P),C=CLK83.find(x=>x[0].test(rc.name||'')&&(!x[3]||x[3]===rc.y));
+      if(sp)o.span=sp;else if(C&&C[4])o.span=C[4];else if(C&&C[2])o.span=C[2];
+      const t0=rc.ser81?null:t0Of83(rc);if(t0!==null)o.h0=t0;else if(!pass80(rc)){if(P&&P.t0){const q=P.t0.split(':').map(Number);o.h0=q[0]+(q[1]||0)/60;}else if(C)o.h0=C[1];else if(raceHours82(rc)===6)o.h0=12;}
+      const w=P&&P.wx&&wxOf83(P.wx,rc,o.span);if(w){o.wx=w;o.named=true;o.wx83=P.wx;}else if(P&&P.wx===undefined&&/Себринга|Дайтоны/.test(rc.name||'')){o.wx=[[0,'clear',0,0]];o.named=true;}}catch(e){errQuiet(e);}return o;};}
+// финиш по флагу: лидер закончил — каждый, кто пересёк черту, закончил тоже
+function flagTick83(){const T=R.trk;if(!T.closed||!(T.cfg.laps>1)||R.rec||R.rc.match||(R.scn&&R.scn.timed))return;let f=null;for(const c of R.cars)if(c.fin!==null&&!c.ld83&&(!f||c.fin<f.fin))f=c;if(!f)return;
+  for(const c of R.cars){if(c.fin!==null||c.dnf)continue;const k=Math.floor(c.prog/T.len);if(c.lk83===undefined||c.lkf83!==f){c.lk83=k;c.lkf83=f;continue;}if(k<=c.lk83||k<1)continue;const ld=T.cfg.laps-k;if(ld<1)continue;
+    c.ld83=ld;c.finT83=R.time;c.fin=R.time+ld*R.time/k;if(c.player)rMsg(`ФИНИШ! ${ld} ${plural(ld,'КРУГ','КРУГА','КРУГОВ')} ПОЗАДИ`,3);else if(c.you&&R.mode!=='sim')rMsgT(`${c.drvName||c.label}: финиш, ${ld} ${plural(ld,'круг','круга','кругов')} позади`,1.6);}}
+{const f0=raceTick;raceTick=function(dt){try{if(R&&!R.done&&R.t>0)flagTick83();}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
 
 /* ================= 0.80: ОДНА СЛОМАННАЯ КАРТОЧКА НЕ ЗАКРЫВАЕТ РАЗДЕЛ (ТЗ 8.18, 8.37) =================
    Каждая функция, которая строит карточку или лист (имя кончается на HTML или Card), обёрнута: если внутри ошибка, на её месте —

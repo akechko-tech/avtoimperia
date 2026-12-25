@@ -204,6 +204,9 @@ function solidClear(trk,o){const W=trk.W,m=W/2+0.6;if(!o.box)return !nearTrack(t
 // 0.27: сетка тел по месту (клетки 12 м): машина ищет препятствия вокруг себя, а не у «своей» точки трассы —
 // у шпильки и петли дом или стена другой ветки дороги раньше не находились, и сквозь них можно было проехать
 const CGS=12;let colStamp=0;const COL_NONE=[];
+// 0.83 (83.1): на стартовом поле (130 м до черты и 30 м за ней) ближе 8 м от кромки — ни деревьев, ни кустов, ни камней
+const GRID83={plane:1,oak:1,elm:1,poplar:1,cypress:1,olive:1,pine:1,fir:1,birch:1,palm:1,bush:1,hedge:1,rock:1,cliff:1,cactus:1,agave:1,vine:1,ftree:1};
+function gridZone83(trk,i){const s=trk.step||4,n=trk.n;let d=i-(trk.startIdx||0);if(trk.closed){d=((d%n)+n)%n;if(d>n/2)d-=n;}return d*s>=-130&&d*s<=30;}
 function colGridAdd(trk,o){const G=trk.colG||(trk.colG=new Map()),r=(o.r||0)+0.5,a0=Math.floor((o.x-r)/CGS),a1=Math.floor((o.x+r)/CGS),b0=Math.floor((o.z-r)/CGS),b1=Math.floor((o.z+r)/CGS);
   for(let a=a0;a<=a1;a++)for(let b=b0;b<=b1;b++){const k=a*100003+b;let L=G.get(k);if(!L)G.set(k,L=[]);L.push(o);}}
 function colNear(trk,x,z,rad){const G=trk.colG;if(!G)return COL_NONE;const a0=Math.floor((x-rad)/CGS),a1=Math.floor((x+rad)/CGS),b0=Math.floor((z-rad)/CGS),b1=Math.floor((z+rad)/CGS),st=++colStamp,out=[];
@@ -255,7 +258,7 @@ function poleLine(trk,rnd){const {n,cfg,rc}=trk,y=rc.y,h=cfg.host,S=trk.segT||ne
 function placeScenery(trk,rnd){
   const {n,W,cfg,pts,N}=trk,set=SCEN_SETS[cfg.host],spr=trk.spr;trk.town=new Uint8Array(n);for(let i=0;i<n;i++){spr.push([]);trk.bar.push(null);}
   const LMs=trk.lm=landmarksOf(trk);
-  const add=(i,t,off,v,kind,colR)=>{i=((i%n)+n)%n;const p=pts[i],nn=N[i],x=p[0]+nn[0]*off,z=p[2]+nn[1]*off;
+  const add=(i,t,off,v,kind,colR)=>{i=((i%n)+n)%n;if(GRID83[t]&&Math.abs(off)<W/2+8&&gridZone83(trk,i))return false;/* 0.83 (83.1) */const p=pts[i],nn=N[i],x=p[0]+nn[0]*off,z=p[2]+nn[1]*off;
     // 0.61 (слово автора о шпильке Монако: «начинаю раньше поворачивать… он это считает как удар в столб, хотя там столба нет»):
     // у внутренней кромки крутого поворота (радиус меньше 45 м) фонарей, столбов, знаков, телег и людей у самой дороги не ставим —
     // срезать по обочине можно, как это и делали гонщики
@@ -346,7 +349,7 @@ function placeScenery(trk,rnd){
     // 0.29: столбы — только там, где по эпохе шла линия (телеграф, телефон, позже электричество), с проводами до соседнего столба
     if(PL&&PL.on[i]&&i%12===PL.ph){const off=PL.side[i]*(W/2+3);if(add(i,'pole',off,PL.kind[i],'s',0.3)){const it=spr[i][spr[i].length-1];
       if(lastPole&&i-lastPole.i<=26&&lastPole.it.v===it.v&&Math.sign(lastPole.it.off)===Math.sign(off)){lastPole.it.nx=i;lastPole.it.noff=off;}lastPole={i,it};}}
-    if((tr==='mount'||cfg.uphill)&&i%10===0&&set.mount&&sg!==RSEG.serp)add(i,'cliff',(i%20===0?1:-1)*(W/2+9),0,'s',0);
+    if((tr==='mount'||cfg.uphill)&&i%10===0&&set.mount&&sg!==RSEG.serp&&!trk.real)add(i,'cliff',(i%20===0?1:-1)*(W/2+15),0,'s',0);/* 0.83 (83.1): отдельной скалы у кромки не бывает; на настоящем рельефе скалы — сам склон */
     // зрители, маршалы, фотографы — у поворотов и на старте
     if(sharp(i)&&rnd()<cfg.crowd*0.9){const sd=trk.K[i]>0?-1:1;add(i,'crowd',sd*(W/2+4+rnd()*2),Math.floor(rnd()*4),'p');if(rnd()<0.25)add(i,'marsh',sd*(W/2+2.2),Math.floor(rnd()*2),'p');if(rnd()<0.08)add(i,'photo',sd*(W/2+3),0,'p');}
     else if(rnd()<cfg.crowd*0.06)add(i,'crowd',(rnd()<0.5?-1:1)*(W/2+4),Math.floor(rnd()*4),'p');
@@ -359,7 +362,7 @@ function placeScenery(trk,rnd){
       let bi=rv.i,bd=1e18;for(let k=Math.max(0,rv.i-60);k<Math.min(n,rv.i+60);k++){const d=(pts[k][0]-x)**2+(pts[k][2]-z)**2;if(d<bd){bd=d;bi=k;}}if(Math.sqrt(bd)<W/2+6)return;
       // 0.27: и не на другой ветке дороги (у серпантина река проходит под несколькими петлями — раньше тополь вставал посреди дороги)
       if(nearTrack(trk,x,z,W/2+6))return;
-      const tt=rnd()<0.5?'poplar':set.trees.includes('birch')?'birch':'elm';spr[bi].push({t:tt,off:0,v:Math.floor(rnd()*3),k:'W',wx:x,wz:z,rot:rnd()*6});
+      const tt=rnd()<0.5?'poplar':set.trees.includes('birch')?'birch':'elm';if(gridZone83(trk,bi)&&Math.hypot(x-pts[bi][0],z-pts[bi][2])<W/2+8.5)return;spr[bi].push({t:tt,off:0,v:Math.floor(rnd()*3),k:'W',wx:x,wz:z,rot:rnd()*6});
       addCollider(trk,x,z,SOLID[tt].r,tt,bi);});}});// 0.26: и эти деревья твёрдые
   // порталы тоннелей: скальная стена по сторонам от проёма — твёрдая
   (trk.tunnels||[]).forEach(q=>{[[q.i0,1],[q.i1,-1]].forEach(([i,dir])=>{const p=pts[i],nn=N[i],tt=trk.T[i],hw=W/2+0.6;
