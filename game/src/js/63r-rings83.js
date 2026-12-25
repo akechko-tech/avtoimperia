@@ -39,7 +39,7 @@ function raceMin83(T){const B=bends83(T);return Math.max(1,Math.round(B.sec*(T.c
     const k=v=>String(v).replace('.',','),mn=raceMin83(T);
     r.html=r.html.replace(/крутых поворотов <b>\d+<\/b>( на круге)? <span class="muted">\(кружки на схеме\)<\/span>/,(m,a)=>`поворотов${a||''}: медленных, до 100 км/ч, — <b>${B.s.length}</b>, быстрых — <b>${B.f.length}</b> · заезд — около <b>${k(mn)} мин</b>`);
     // одно число длины во всей карточке: круг карты сходится с паспортом до 4 % — пишем паспортный
-    {const pl=T.closed&&pass80(rc);if(pl&&pl.lap&&Math.abs(T.len/1000/pl.lap-1)<0.04)r.html=r.html.replace(/Круг [\d,]+ км/,'Круг '+k(Math.round(pl.lap*10)/10)+' км');}
+    {const pl=T.closed&&pass80(rc);if(pl&&pl.lap&&Math.abs(T.len/1000/pl.lap-1)<0.04)r.html=r.html.replace(/Круг [\d,]+ км/,'Круг '+k((Math.round(pl.lap*10)/10).toFixed(1))+' км');}
     // кружки — у медленных поворотов, имена — у тех, что известны
     const P=T.pts,n=T.n;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let i=0;i<n;i++){const p=P[i];x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[2]);z1=Math.max(z1,p[2]);}
     const W=320,pad=14,q=Math.min((W-2*pad)/(x1-x0||1),(W-2*pad)/(z1-z0||1)),H=Math.max(120,Math.round((z1-z0)*q+2*pad)),ox=(W-(x1-x0)*q)/2,oz=(H-(z1-z0)*q)/2,X=p=>ox+(p[0]-x0)*q,Y=p=>H-oz-(p[2]-z0)*q;

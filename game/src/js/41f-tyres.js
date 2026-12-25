@@ -58,4 +58,5 @@ function twPunctTxt(c){const L=[];for(let k=0;k<4;k++)if(c.tp[k])L.push(TW_NM[k]
 const TW_NMF=['передняя левая','передняя правая','задняя левая','задняя правая'];
 function twWorst(c){let b=0;for(let k=1;k<4;k++)if(c.tw[k]>c.tw[b])b=k;return b;}
 // скорость на спущенном колесе: 90 км/ч, на ободе — 55 (прокол — доехать можно, но не гоночным темпом)
-function flatV82(c){return Math.min((c.vtop||30)*0.45,twRimN(c)?15.3:25);}
+/* 0.83: на круге в 14–28 км до финиша на ободе — четверть часа у экрана; чем дальше финиш, тем смелее едут, у самого финиша — прежние 55 км/ч */
+function flatV82(c){const T=R&&R.trk,far=T&&T.closed&&T.len>10000?clamp((T.raceLen-(c.prog||0)-3000)/9000,0,1)*10:0;return Math.min((c.vtop||30)*0.45,(twRimN(c)?15.3:25)+far);}

@@ -32,7 +32,7 @@ const DRESS82={
     {base:0.7,k:0,mx:0.7,line:'concn',turn:'concn',clear:20,grav:0},
     {base:0.7,k:0,mx:0.7,line:'concn',turn:'concn',clear:20,grav:0}]};
 /* 83.17, Северная петля: до перестройки 1970–1971 годов лес и насыпи стоят у самой дороги, ни отбойников, ни соломы; после — отбойники вдоль всего круга и обочины пошире (Википедия) */
-const NORD_DR83={base:0,k:0,mx:0,line:'',turn:'',clear:2.2,grav:0},NORD_DR83B={base:1.6,k:0.07,mx:4,line:'rail2',turn:'rail2',clear:4,grav:0};
+const NORD_DR83={base:0,k:0,mx:0,line:'',turn:'',clear:2.2,grav:0},NORD_DR83B={base:1.8,k:0.16,mx:7,line:'rail2',turn:'rail2',clear:4,grav:0};
 // чем ударились: отскок, доля повреждений, вид удара
 const BAR82={straw:{e:0.08,d:0.3,k:'straw82',h:0.7},rail1:{e:0.18,d:0.6,k:'rail82',h:0.75},rail2:{e:0.18,d:0.6,k:'rail82',h:1},rail3:{e:0.18,d:0.55,k:'rail82',h:1.15},
   tyres:{e:0.1,d:0.35,k:'tyres82',h:1.05},tyresb:{e:0.1,d:0.3,k:'tyres82',h:1.15},wood:{e:0.12,d:0.7,k:'fence',h:1},conc:{e:0.15,d:0.9,k:'wall',h:1},concn:{e:0.15,d:0.9,k:'wall',h:1.05}};
