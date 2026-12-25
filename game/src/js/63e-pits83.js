@@ -44,7 +44,9 @@ function fuelTune83(T){if(R.fuT83||!stops83(T,R.rc))return;const L=R.cars.filter
 const PLAN83=[['split','Развести'],['calc','Все по расчёту'],['hand','Вручную']];
 function planLaps83(c,T){const L=T.cfg.laps,lf=fuelPer83(c)*T.len,out=[];if(!(lf>0)||lf*L<=103)return out;for(let k=0;k<L-1;k++)if((k+1)*lf<=93&&(L-1-k)*lf<=97)out.push(k);return out;}
 function planMake83(){if(!R||!R.trk||!R.trk.cfg||!stops83(R.trk,R.rc))return;const T=R.trk,by={},how=(G&&G.tm&&G.tm.pit83)||'split';
-  for(const c of R.cars){const F=planLaps83(c,T);c.plan83=null;if(!F.length)continue;const key=c.you?'@you':(c.name||'')+'|'+(c.priv?c.num:''),B=by[key]=by[key]||[];
+  // свои — по порядку заявки, машина игрока выбирает круг первой: так план виден ещё до старта
+  const E=(R.setup&&R.setup.entries||[]).map(e=>e.drv),ord=c=>c.you?(c.player?-1:Math.max(0,E.indexOf(c.drvId))):99;
+  for(const c of R.cars.slice().sort((a,b)=>ord(a)-ord(b))){const F=planLaps83(c,T);c.plan83=null;if(!F.length)continue;const key=c.you?'@you':(c.name||'')+'|'+(c.priv?c.num:''),B=by[key]=by[key]||[];
     if(c.you&&how==='hand')continue;
     const best=F[Math.floor(F.length/2)],hs=attr81Hash((c.drvId||c.drvName||c.label||'')+'|pit|'+(R.rc.key||'')),own=c.you?best:F[Math.floor(hs*F.length)];
     let k=c.you&&how==='calc'?best:own;if(!(c.you&&how==='calc')&&B.length){const free=F.filter(x=>!B.includes(x));if(free.length&&B.includes(k))k=free.sort((a,b)=>Math.abs(a-best)-Math.abs(b-best))[0];}
@@ -54,8 +56,12 @@ function planPit83(c,T){return c.plan83!=null&&c.lap===c.plan83&&!(c.pitN>0)&&!!
 // у каждой машины свой бокс, если ряд вмещает (в заезде два-три круга, ждать свою машину некогда)
 function plOwn83(c){const T=R&&R.trk;if(!T||!T.pl)return null;const P=T.pl;if(P.own83===undefined||P.ownN83!==R.cars.length){P.own83=R.cars.length*6.6<=P.sB1-P.sB0;P.ownN83=R.cars.length;}return P.own83?'c'+c.num+'|'+R.cars.indexOf(c):null;}
 // ---------- рука пилота ----------
+/* 83.29 п. 3: мастера боксов — только по источнику. Конкурс пит-стопов в Индианаполисе (с 1977 года): победы до 1999 года — Салливан 4, Ансер-младший 3, Мирс, Резерфорд и Вильнёв по 2,
+   Гудьир — 1 (Википедия, «Pit Stop Challenge»). Поправка — в пунктах к «заезду» и «выезду». Других подтверждённых имён не нашлось: у остальных — только расчёт. */
+const PITM83={'Дэнни Салливан':6,'Эл Ансер-младший':5,'Рик Мирс':4,'Джонни Резерфорд':4,'Жак Вильнёв':4,'Скотт Гудьир':2};
+function pitM83(n){return (PITM83[n]||0)/49;}
 function pitMan83(c){if(c.man83)return c.man83;let a=null;try{a=!globalThis.ATTR81_OFF&&carAttr81(c);}catch(e){errQuiet(e);}a=a||{brk:75,spd:75,exp:75,start:75};const q=x=>clamp((x-50)/49,0,1);
-  const e=0.5*q(a.brk)+0.25*q(a.spd)+0.25*q(a.exp),o=0.65*q(a.start)+0.35*q(a.spd);
+  const M=pitM83(c.drvName||(DRIVERS.find(d=>d.id===c.drvId)||{}).n),e=Math.min(1,0.5*q(a.brk)+0.25*q(a.spd)+0.25*q(a.exp)+M),o=Math.min(1,0.65*q(a.start)+0.35*q(a.spd)+M);
   return c.man83={dec:7.6+2.4*e,acc:4.6+2.2*o,vk:0.93+0.07*(0.5*q(a.spd)+0.5*q(a.exp)),react:0.9-0.7*q(a.start),miss:0.16*(1-q(a.exp)),in:Math.round(50+49*e),out:Math.round(50+49*o)};}
 function pitMiss83(c){c.miss83=0;const K=pitMan83(c);if(Math.random()<K.miss){c.miss83=0.6+Math.random()*0.9;if(c.player)rMsg('ПРОМАХ МИМО ОТМЕТКИ — БРИГАДА ПЕРЕБЕГАЕТ',1.4);}return c.miss83;}
 {const f0=pitDone;pitDone=function(c){const r=f0.apply(this,arguments);if(c&&R)c.go83=R.time+pitMan83(c).react;return r;};}
@@ -101,7 +107,11 @@ function autoPit83(dt){const c=R.me;if(!c||!c.apit||c.pitRail){if(c)c.ap83=0;ret
 {const f0=carsCollide;carsCollide=function(A,B){const a=A&&A.player&&A.apit?A:B&&B.player&&B.apit?B:null,d=a?a.dmg:0,r=f0.apply(this,arguments);if(a&&a.dmg>d+4)a.dmg=d+4;return r;};}
 // ---------- заявка: план боксов команды ----------
 {const f0=scnSetupHTML;scnSetupHTML=function(rc){const h=f0.apply(this,arguments);try{if(!RS||!rc||!G||G.mode==='racer')return h;const cfg=trackCfg(rc);if(!stops83({cfg},rc))return h;const v=(G.tm&&G.tm.pit83)||'split',n=RS.entries.length,L=cfg.laps,NM={split:n>1?'каждая машина — на своём круге':'на лучшем круге',calc:'все на одном, лучшем круге',hand:'зовёте сами, кнопкой'};
-    const c=`<div class="label" style="margin-top:10px">Боксы</div><div class="chips">${PLAN83.map(p=>`<button class="chip ${v===p[0]?'on':''}" data-act="pit83" data-v="${p[0]}">${p[1]}<small>${NM[p[0]]}</small></button>`).join('')}</div><p class="small muted">${L>2?`Одна остановка за заезд, в конце любого круга, кроме последнего.`:'Одна остановка — в конце первого круга.'} Она заменяет все остановки настоящей гонки.</p>`,i=h.lastIndexOf('</div>');return i<0?h+c:h.slice(0,i)+c+h.slice(i);}catch(e){errQuiet(e);return h;}};}
+    const c=`<div class="label" style="margin-top:10px">Боксы</div><div class="chips">${PLAN83.map(p=>`<button class="chip ${v===p[0]?'on':''}" data-act="pit83" data-v="${p[0]}">${p[1]}<small>${NM[p[0]]}</small></button>`).join('')}</div><p class="small muted">${L>2?`Одна остановка за заезд, в конце любого круга, кроме последнего.`:'Одна остановка — в конце первого круга.'}${(q=>q?` <b>План: ${q} круг.</b> Хватит бака на всю гонку — остановки не будет.`:'')(planView83(rc,RS.entries,L,v))} Остановка заменяет все остановки настоящей гонки.</p>`,i=h.lastIndexOf('</div>');return i<0?h+c:h.slice(0,i)+c+h.slice(i);}catch(e){errQuiet(e);return h;}};}
+// план до старта: те же круги, что и в заезде, — «Фойт — 1-й круг, Сёртис — 2-й»
+function planWho83(e){if(e.drv==='me')return 'Вы';const d=DRIVERS.find(x=>x.id===e.drv),n=d&&d.n||'';const w=n.split(' '),i=w.findIndex((x,k)=>k>0&&/^(де|ди|да|фон|ван|дер|дель|ла|ле)$/i.test(x));return i>0?w.slice(i).join(' '):w[w.length-1];}
+function planView83(rc,E,L,how){const lf=L===2?74:L<9?96/(L-1):100/(0.72*L),F=[];for(let k=0;k<L-1;k++)if((k+1)*lf<=93&&(L-1-k)*lf<=97)F.push(k);if(!F.length||how==='hand'||E.length<1)return '';const best=F[Math.floor(F.length/2)],B=[],o=E.slice().sort((a,b)=>(a.drv==='me'?0:1)-(b.drv==='me'?0:1));
+  return o.map(e=>{let k=best;if(how!=='calc'&&B.includes(k)){const f=F.filter(x=>!B.includes(x));if(f.length)k=f.sort((a,b)=>Math.abs(a-best)-Math.abs(b-best))[0];}const same=B.includes(k);B.push(k);return `${esc(planWho83(e))} — ${k+1}-й${same&&how!=='calc'?', следом':''}`;}).join(' · ');}
 ACT.pit83=d=>{G.tm=G.tm||{};G.tm.pit83=d.v;renderRaceSetup(true);};
 // ---------- надписи в пит-лейне: плашкой сверху, в ширину экрана; кнопки «Вернуться на трассу» и знаков поворота там нет ----------
 {const f0=pitHUD;pitHUD=function(){const r=f0.apply(this,arguments);try{const el=document.getElementById('rMsg'),on=!!(R&&R.me&&R.me.pitRail&&R.mode==='drive');if(el&&el.classList)el.classList.toggle('pit83',on);}catch(e){errQuiet(e);}return r;};}

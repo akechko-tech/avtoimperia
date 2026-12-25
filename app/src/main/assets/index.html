@@ -16867,8 +16867,8 @@ function lsRowHTML80(s){const c=s.country;if(c==='us')return '';const F=FIN80[c]
   return `<div class="race-item"><div class="row"><div><h3>${esc(F.sn.split(' (')[0])}</h3><p class="small muted">${i?`индекс${F.si?` ${esc(F.si)}`:''}: ${fmtN(Math.round(i))}`:'ряда индекса на эти годы нет — торговать нельзя'}${cl?' · биржа закрыта':''}</p></div><b class="num">${money(Math.round(v))}</b></div>
     ${i&&f&&!cl?`<div class="btns" style="margin-top:6px"><button class="btn sm" data-act="lot80" data-v="sbuy" data-n="${st(0.1)}" ${cash<st(0.1)?'disabled':''}>Купить · ${money(st(0.1))}</button>${own?`<button class="btn sm" data-act="lot80" data-v="ssell">Продать · ${money(Math.round(v*0.99))}</button>`:''}</div>`:''}</div>`;}
 {const f0=invHTML;invHTML=function(s){let h=f0.apply(this,arguments);try{const C=s.country!=='us'?ctrl80(s.country,yf(s)):null;
-    h=h.replace(/(<div class="label" style="margin-top:10px">Облигации · [^<]*<\/div>)/,`$1${loanRowHTML80(s)}${C?`<p class="small warn" style="margin-top:4px">Валютный контроль (${C[0]}–${C[1]>2000?'…':C[1]}): ${esc(C[2]||'вывоз капитала закрыт')}. Облигации и акции другой страны не купить; купленные раньше можно продать.</p>`:''}`);
-    h=h.replace(/(<div class="label" style="margin-top:10px">Акции · [^<]*<\/div>)/,`$1${lsRowHTML80(s)}`);if(C)h=h.replace(/<button class="btn sm" data-act="invBuy" data-k="(?:st|us)"[^>]*>[^<]*<\/button>/g,'');}catch(e){errQuiet(e);}return h;};}
+    h=h.replace(/(<div class="label" style="margin-top:10px">Облигации · [^<]*<\/div>)/,(z,a)=>`${a}${loanRowHTML80(s)}${C?`<p class="small warn" style="margin-top:4px">Валютный контроль (${C[0]}–${C[1]>2000?'…':C[1]}): ${esc(C[2]||'вывоз капитала закрыт')}. Облигации и акции другой страны не купить; купленные раньше можно продать.</p>`:''}`);
+    h=h.replace(/(<div class="label" style="margin-top:10px">Акции · [^<]*<\/div>)/,(z,a)=>a+lsRowHTML80(s));if(C)h=h.replace(/<button class="btn sm" data-act="invBuy" data-k="(?:st|us)"[^>]*>[^<]*<\/button>/g,'');}catch(e){errQuiet(e);}return h;};}
 
 /* ===== 0.80, блок 3 (ТЗ 8.34): не хватает денег — оплатить кредитом прямо с кнопки =====
    Решение автора 9 декабря: «Если не хватает наличных на что-то, здесь же оплачивать за счёт кредита, этой же кнопкой, но с
@@ -32178,7 +32178,7 @@ function showGain80(s){const c0=s.showFx&&Object.keys(s.showFx).sort((a,b)=>s.sh
     let add='';if(res)add+=`<p class="small" style="margin-top:6px">Последняя выставка — ${esc(showName(past))}: репутация <b>+${String(res.rep).replace('.',',')}</b>${res.medal?`, ${{gold:'золото',silver:'серебро',bronze:'бронза'}[res.medal]}`:''}${res.orders?`, ${fmtN(res.orders)} ${pluralT(res.orders,'заказ','заказа','заказов')}`:''}${res.dl?`, +${res.dl} ${plural(res.dl,'дилер','дилера','дилеров')}`:''}.</p>`;
     if(G2&&G2.a>G2.b+0.5)add+=`<p class="small good" style="margin-top:4px">Интерес после выставки (${COUNTRIES[G2.c].name}) ещё держится: ≈ <b>+${fmtD(G2.a-G2.b)}</b> ${plural(Math.round(G2.a-G2.b),'машина','машины','машин')} в месяц (+${Math.round((G2.a/Math.max(0.5,G2.b)-1)*100)} %) — сходит за полгода.</p>`;
     else if(G2)add+=`<p class="small muted" style="margin-top:4px">Интерес после выставки к продажам уже почти ничего не прибавляет: известность марки и так на пределе или эффект сошёл.</p>`;
-    if(add)h=h.replace(/(<\/section>\s*)$/,add+'$1');}catch(e){errQuiet(e);}return h;};}
+    if(add)h=h.replace(/(<\/section>\s*)$/,(z,a)=>add+a);}catch(e){errQuiet(e);}return h;};}
 // ---------- сборка вкладки ----------
 MK9.map['sec-mkw80']=1;MK9.map['fc-anti80']=1;MK9.net['fc-anti80']='h';MK9.net['fc-cprice80']=1;
 {const f0=vMarket;vMarket=function(){const s=G;let h=f0.apply(this,arguments);try{if(subOn(s)&&!s.plan80){const c=mk9C(s);h=(typeof antiCardHTML80==='function'&&(c==='world'||c===s.country)?antiCardHTML80(s):'')+(c==='world'?mkWorldHTML80(s):cPriceHTML80(s,c))+h;
@@ -70110,7 +70110,9 @@ function fuelTune83(T){if(R.fuT83||!stops83(T,R.rc))return;const L=R.cars.filter
 const PLAN83=[['split','Развести'],['calc','Все по расчёту'],['hand','Вручную']];
 function planLaps83(c,T){const L=T.cfg.laps,lf=fuelPer83(c)*T.len,out=[];if(!(lf>0)||lf*L<=103)return out;for(let k=0;k<L-1;k++)if((k+1)*lf<=93&&(L-1-k)*lf<=97)out.push(k);return out;}
 function planMake83(){if(!R||!R.trk||!R.trk.cfg||!stops83(R.trk,R.rc))return;const T=R.trk,by={},how=(G&&G.tm&&G.tm.pit83)||'split';
-  for(const c of R.cars){const F=planLaps83(c,T);c.plan83=null;if(!F.length)continue;const key=c.you?'@you':(c.name||'')+'|'+(c.priv?c.num:''),B=by[key]=by[key]||[];
+  // свои — по порядку заявки, машина игрока выбирает круг первой: так план виден ещё до старта
+  const E=(R.setup&&R.setup.entries||[]).map(e=>e.drv),ord=c=>c.you?(c.player?-1:Math.max(0,E.indexOf(c.drvId))):99;
+  for(const c of R.cars.slice().sort((a,b)=>ord(a)-ord(b))){const F=planLaps83(c,T);c.plan83=null;if(!F.length)continue;const key=c.you?'@you':(c.name||'')+'|'+(c.priv?c.num:''),B=by[key]=by[key]||[];
     if(c.you&&how==='hand')continue;
     const best=F[Math.floor(F.length/2)],hs=attr81Hash((c.drvId||c.drvName||c.label||'')+'|pit|'+(R.rc.key||'')),own=c.you?best:F[Math.floor(hs*F.length)];
     let k=c.you&&how==='calc'?best:own;if(!(c.you&&how==='calc')&&B.length){const free=F.filter(x=>!B.includes(x));if(free.length&&B.includes(k))k=free.sort((a,b)=>Math.abs(a-best)-Math.abs(b-best))[0];}
@@ -70120,8 +70122,12 @@ function planPit83(c,T){return c.plan83!=null&&c.lap===c.plan83&&!(c.pitN>0)&&!!
 // у каждой машины свой бокс, если ряд вмещает (в заезде два-три круга, ждать свою машину некогда)
 function plOwn83(c){const T=R&&R.trk;if(!T||!T.pl)return null;const P=T.pl;if(P.own83===undefined||P.ownN83!==R.cars.length){P.own83=R.cars.length*6.6<=P.sB1-P.sB0;P.ownN83=R.cars.length;}return P.own83?'c'+c.num+'|'+R.cars.indexOf(c):null;}
 // ---------- рука пилота ----------
+/* 83.29 п. 3: мастера боксов — только по источнику. Конкурс пит-стопов в Индианаполисе (с 1977 года): победы до 1999 года — Салливан 4, Ансер-младший 3, Мирс, Резерфорд и Вильнёв по 2,
+   Гудьир — 1 (Википедия, «Pit Stop Challenge»). Поправка — в пунктах к «заезду» и «выезду». Других подтверждённых имён не нашлось: у остальных — только расчёт. */
+const PITM83={'Дэнни Салливан':6,'Эл Ансер-младший':5,'Рик Мирс':4,'Джонни Резерфорд':4,'Жак Вильнёв':4,'Скотт Гудьир':2};
+function pitM83(n){return (PITM83[n]||0)/49;}
 function pitMan83(c){if(c.man83)return c.man83;let a=null;try{a=!globalThis.ATTR81_OFF&&carAttr81(c);}catch(e){errQuiet(e);}a=a||{brk:75,spd:75,exp:75,start:75};const q=x=>clamp((x-50)/49,0,1);
-  const e=0.5*q(a.brk)+0.25*q(a.spd)+0.25*q(a.exp),o=0.65*q(a.start)+0.35*q(a.spd);
+  const M=pitM83(c.drvName||(DRIVERS.find(d=>d.id===c.drvId)||{}).n),e=Math.min(1,0.5*q(a.brk)+0.25*q(a.spd)+0.25*q(a.exp)+M),o=Math.min(1,0.65*q(a.start)+0.35*q(a.spd)+M);
   return c.man83={dec:7.6+2.4*e,acc:4.6+2.2*o,vk:0.93+0.07*(0.5*q(a.spd)+0.5*q(a.exp)),react:0.9-0.7*q(a.start),miss:0.16*(1-q(a.exp)),in:Math.round(50+49*e),out:Math.round(50+49*o)};}
 function pitMiss83(c){c.miss83=0;const K=pitMan83(c);if(Math.random()<K.miss){c.miss83=0.6+Math.random()*0.9;if(c.player)rMsg('ПРОМАХ МИМО ОТМЕТКИ — БРИГАДА ПЕРЕБЕГАЕТ',1.4);}return c.miss83;}
 {const f0=pitDone;pitDone=function(c){const r=f0.apply(this,arguments);if(c&&R)c.go83=R.time+pitMan83(c).react;return r;};}
@@ -70167,7 +70173,11 @@ function autoPit83(dt){const c=R.me;if(!c||!c.apit||c.pitRail){if(c)c.ap83=0;ret
 {const f0=carsCollide;carsCollide=function(A,B){const a=A&&A.player&&A.apit?A:B&&B.player&&B.apit?B:null,d=a?a.dmg:0,r=f0.apply(this,arguments);if(a&&a.dmg>d+4)a.dmg=d+4;return r;};}
 // ---------- заявка: план боксов команды ----------
 {const f0=scnSetupHTML;scnSetupHTML=function(rc){const h=f0.apply(this,arguments);try{if(!RS||!rc||!G||G.mode==='racer')return h;const cfg=trackCfg(rc);if(!stops83({cfg},rc))return h;const v=(G.tm&&G.tm.pit83)||'split',n=RS.entries.length,L=cfg.laps,NM={split:n>1?'каждая машина — на своём круге':'на лучшем круге',calc:'все на одном, лучшем круге',hand:'зовёте сами, кнопкой'};
-    const c=`<div class="label" style="margin-top:10px">Боксы</div><div class="chips">${PLAN83.map(p=>`<button class="chip ${v===p[0]?'on':''}" data-act="pit83" data-v="${p[0]}">${p[1]}<small>${NM[p[0]]}</small></button>`).join('')}</div><p class="small muted">${L>2?`Одна остановка за заезд, в конце любого круга, кроме последнего.`:'Одна остановка — в конце первого круга.'} Она заменяет все остановки настоящей гонки.</p>`,i=h.lastIndexOf('</div>');return i<0?h+c:h.slice(0,i)+c+h.slice(i);}catch(e){errQuiet(e);return h;}};}
+    const c=`<div class="label" style="margin-top:10px">Боксы</div><div class="chips">${PLAN83.map(p=>`<button class="chip ${v===p[0]?'on':''}" data-act="pit83" data-v="${p[0]}">${p[1]}<small>${NM[p[0]]}</small></button>`).join('')}</div><p class="small muted">${L>2?`Одна остановка за заезд, в конце любого круга, кроме последнего.`:'Одна остановка — в конце первого круга.'}${(q=>q?` <b>План: ${q} круг.</b> Хватит бака на всю гонку — остановки не будет.`:'')(planView83(rc,RS.entries,L,v))} Остановка заменяет все остановки настоящей гонки.</p>`,i=h.lastIndexOf('</div>');return i<0?h+c:h.slice(0,i)+c+h.slice(i);}catch(e){errQuiet(e);return h;}};}
+// план до старта: те же круги, что и в заезде, — «Фойт — 1-й круг, Сёртис — 2-й»
+function planWho83(e){if(e.drv==='me')return 'Вы';const d=DRIVERS.find(x=>x.id===e.drv),n=d&&d.n||'';const w=n.split(' '),i=w.findIndex((x,k)=>k>0&&/^(де|ди|да|фон|ван|дер|дель|ла|ле)$/i.test(x));return i>0?w.slice(i).join(' '):w[w.length-1];}
+function planView83(rc,E,L,how){const lf=L===2?74:L<9?96/(L-1):100/(0.72*L),F=[];for(let k=0;k<L-1;k++)if((k+1)*lf<=93&&(L-1-k)*lf<=97)F.push(k);if(!F.length||how==='hand'||E.length<1)return '';const best=F[Math.floor(F.length/2)],B=[],o=E.slice().sort((a,b)=>(a.drv==='me'?0:1)-(b.drv==='me'?0:1));
+  return o.map(e=>{let k=best;if(how!=='calc'&&B.includes(k)){const f=F.filter(x=>!B.includes(x));if(f.length)k=f.sort((a,b)=>Math.abs(a-best)-Math.abs(b-best))[0];}const same=B.includes(k);B.push(k);return `${esc(planWho83(e))} — ${k+1}-й${same&&how!=='calc'?', следом':''}`;}).join(' · ');}
 ACT.pit83=d=>{G.tm=G.tm||{};G.tm.pit83=d.v;renderRaceSetup(true);};
 // ---------- надписи в пит-лейне: плашкой сверху, в ширину экрана; кнопки «Вернуться на трассу» и знаков поворота там нет ----------
 {const f0=pitHUD;pitHUD=function(){const r=f0.apply(this,arguments);try{const el=document.getElementById('rMsg'),on=!!(R&&R.me&&R.me.pitRail&&R.mode==='drive');if(el&&el.classList)el.classList.toggle('pit83',on);}catch(e){errQuiet(e);}return r;};}
@@ -70695,7 +70705,7 @@ let PIT83_LAST=null;
 {const f0=finishRace;finishRace=function(){try{if(R&&!R.done){const b=pitBest83();PIT83_LAST=b?{k:R.rc.key,n:b.n,t:b.t,you:b.you}:null;}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
 {const f0=openRaceResult;openRaceResult=function(){const q=lastRace&&lastRace.pit83;if(!q)return f0.apply(this,arguments);const os=openSheet;openSheet=function(h,...a){try{const i=h.indexOf('</table>');if(i>0)h=h.slice(0,i+8)+`<p class="small" style="margin-top:6px">Быстрейшие боксы: <b class="${q.you?'good':''}">${esc(q.n)}</b>, ${q.t.toFixed(1).replace('.',',')} с от съезда до выезда.</p>`+h.slice(i+8);}catch(e){errQuiet(e);}return os.call(this,h,...a);};try{return f0.apply(this,arguments);}finally{openSheet=os;}};}
 // рука пилота в боксах — по девяти параметрам (та же мерка, что в заезде)
-function pitHand83(d){try{const a=drvAttr81(d);if(!a)return null;const q=x=>clamp((x-50)/49,0,1);return {in:Math.round(50+49*(0.5*q(a.brk)+0.25*q(a.spd)+0.25*q(a.exp))),out:Math.round(50+49*(0.65*q(a.start)+0.35*q(a.spd)))};}catch(e){return null;}}
+function pitHand83(d){try{const a=drvAttr81(d);if(!a)return null;const q=x=>clamp((x-50)/49,0,1);const M=pitM83(d.n);return {in:Math.round(50+49*Math.min(1,0.5*q(a.brk)+0.25*q(a.spd)+0.25*q(a.exp)+M)),out:Math.round(50+49*Math.min(1,0.65*q(a.start)+0.35*q(a.spd)+M)),m:M>0};}catch(e){return null;}}
 // ---------- авиакомпания при плановой экономике — нельзя (решение автора 14 декабря, 83.12) ----------
 {const f0=alOpen80;alOpen80=function(s){if(s&&typeof planOn==='function'&&planOn(s))return false;return f0.apply(this,arguments);};}
 {const f0=alTick80;alTick80=function(s){if(s&&s.al80&&typeof planOn==='function'&&planOn(s)){const A=s.al80,v=Math.max(0,Math.round(A.cap||0));s.cash+=v;delete s.al80;addLog(`Авиакомпания «${A.n}» передана управлению гражданской авиации: при плановой экономике перевозит государство. Вложенное — ${money(v)} — вернулось в кассу завода.`,'hist');return;}return f0.apply(this,arguments);};}

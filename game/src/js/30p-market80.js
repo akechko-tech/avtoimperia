@@ -97,7 +97,7 @@ function showGain80(s){const c0=s.showFx&&Object.keys(s.showFx).sort((a,b)=>s.sh
     let add='';if(res)add+=`<p class="small" style="margin-top:6px">Последняя выставка — ${esc(showName(past))}: репутация <b>+${String(res.rep).replace('.',',')}</b>${res.medal?`, ${{gold:'золото',silver:'серебро',bronze:'бронза'}[res.medal]}`:''}${res.orders?`, ${fmtN(res.orders)} ${pluralT(res.orders,'заказ','заказа','заказов')}`:''}${res.dl?`, +${res.dl} ${plural(res.dl,'дилер','дилера','дилеров')}`:''}.</p>`;
     if(G2&&G2.a>G2.b+0.5)add+=`<p class="small good" style="margin-top:4px">Интерес после выставки (${COUNTRIES[G2.c].name}) ещё держится: ≈ <b>+${fmtD(G2.a-G2.b)}</b> ${plural(Math.round(G2.a-G2.b),'машина','машины','машин')} в месяц (+${Math.round((G2.a/Math.max(0.5,G2.b)-1)*100)} %) — сходит за полгода.</p>`;
     else if(G2)add+=`<p class="small muted" style="margin-top:4px">Интерес после выставки к продажам уже почти ничего не прибавляет: известность марки и так на пределе или эффект сошёл.</p>`;
-    if(add)h=h.replace(/(<\/section>\s*)$/,add+'$1');}catch(e){errQuiet(e);}return h;};}
+    if(add)h=h.replace(/(<\/section>\s*)$/,(z,a)=>add+a);}catch(e){errQuiet(e);}return h;};}
 // ---------- сборка вкладки ----------
 MK9.map['sec-mkw80']=1;MK9.map['fc-anti80']=1;MK9.net['fc-anti80']='h';MK9.net['fc-cprice80']=1;
 {const f0=vMarket;vMarket=function(){const s=G;let h=f0.apply(this,arguments);try{if(subOn(s)&&!s.plan80){const c=mk9C(s);h=(typeof antiCardHTML80==='function'&&(c==='world'||c===s.country)?antiCardHTML80(s):'')+(c==='world'?mkWorldHTML80(s):cPriceHTML80(s,c))+h;
