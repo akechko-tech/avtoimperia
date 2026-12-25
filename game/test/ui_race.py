@@ -40,7 +40,7 @@ with sync_playwright() as p:
     pg.keyboard.up('ArrowUp')
     info=pg.evaluate("R?{t:R.time,prog:R.me.prog,v:R.me.vx,lat:R.me.lat,len:R.trk.raceLen}:null")
     print('drive state',info)
-    pg.click('#rQuit');pg.wait_for_timeout(600);pg.screenshot(path=out+f'r_result_{tag}.png')
+    pg.click('#rQuit');pg.click('#rAsk83 [data-x="quit"]');pg.wait_for_timeout(600);pg.screenshot(path=out+f'r_result_{tag}.png')
     # руководитель
     pg.evaluate(f"closeSheet();closePaper();G.pending=[];delete G.raceDone['{race}'];delete G.cres['{race}'];G.season={{}};render()")
     jsclick(f'[data-act=raceSetup][data-k="{race}"]');pg.wait_for_timeout(300)

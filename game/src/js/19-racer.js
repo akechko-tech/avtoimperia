@@ -150,7 +150,7 @@ function racerRaceSheet(){const s=G,X=s.racer,rc=raceByKey(RRS.key),cfg=trackCfg
     const g=cv&&cv.getContext('2d');if(g&&img){const kk=Math.min(cv.width*0.98/img.width,cv.height*0.98/img.height),ww=img.width*kk,hh=img.height*kk;g.drawImage(img,(cv.width-ww)/2,cv.height-hh,ww,hh);}}catch(_){errQuiet(_);}}
 function racerGo(){const s=G,rc=raceByKey(RRS.key);if(!rc||R)return;const st=racerStatus(rc,s);if(!st[2])return;const cs=racerCosts(rc,s);if(s.cash<cs.total)return;
   if(!RRS.works&&!racerPrivOk(rc))return;if(!RRS.works&&!s.racer.car)return;
-  s.cash-=cs.total;const sm=racerStartMoney(rc,s);if(sm){s.cash+=sm;s.racer.earn+=sm;}
+  s.cash-=cs.total;const sm=racerStartMoney(rc,s);if(sm){s.cash+=sm;s.racer.earn+=sm;}s.ent82={key:rc.key,t:mi(s),sum:cs.total-(sm||0),sm:sm||0};
   const md=racerRaceMd(s,rc);addLog(`Заявка на «${rc.name}»: ${RRS.works?'заводская машина '+brandShort(RRS.works):'своя машина «'+md.name+'»'}${cs.total?`, взнос ${money(cs.total)}`:''}${sm?`, стартовые ${money(sm)}`:''}.`);
   const setup={rc,mode:RRS.mode,racer:1,entries:[{drv:'me',md,prep:RRS.works?aiPrep(rc):RRS.prep,tyre:RRS.tyre,gear:RRS.gear,works:RRS.works}]};
   RRS=null;closeSheet();stopAuto();save();if(typeof sess82Race==='function')sess82Race(setup);realLoad(setup.rc,()=>startRace(setup));}
