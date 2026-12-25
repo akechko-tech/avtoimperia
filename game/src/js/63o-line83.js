@@ -3,14 +3,14 @@
    жёлтое — без газа, зелёная — газ). Подсветка динамичная, в зависимости от той скорости и авто, которое движется».
    • Линия — та, по которой едут лучшие соперники (pathOf82). Цвет — расчёт хода вперёд: от нынешней скорости этой машины, с её мощностью,
      тормозами, шинами, прижимной силой, водой и уклоном. Быстрее едешь — красное начинается раньше.
-   • Знак «ТОРМОЗИ!» слушает тот же расчёт. Красное — со штрихами поперёк, жёлтое — пунктиром: различимо и без цвета.
+   • Знак «ТОРМОЗИ!» слушает тот же расчёт. Красная стрелка — с поперечной чертой, жёлтая — тонкая: различимо и без цвета.
    • «Юный магнат», «Лёгкая», «Норма» — включена; «Магнат», «Историк» — нет; выключатель — в меню заезда. */
 const LN83={q:0.9,bd:0.8,sec:7,minM:80,maxM:420};
-// 83.47 (слово автора 25 декабря: «сохрани опцию указателя в правом верхнем углу…, не только цветную полосу»): знак и полоса — по отдельности
-const HINT83=[['both','Знак и полоса'],['sign','Только знак'],['line','Только полоса'],['off','Без подсказок']];
-function hintMode83(){const v=AU.on.hint83;return HINT83.some(x=>x[0]===v)?v:G&&['kids','easy','normal'].includes(G.diff)?'both':'sign';}
-function lineOn83(){const m=hintMode83();return m==='both'||m==='line';}
-function signOn83(){const m=hintMode83();return m==='both'||m==='sign';}
+// 83.48 (слово автора 25 декабря: «в режиме то или иное и поменьше знак…, линия не сплошная, а прерывается, как указатель»): либо знак, либо стрелки
+const HINT83=[['line','Стрелки на дороге'],['sign','Знак поворота'],['off','Без подсказок']];
+function hintMode83(){const v=AU.on.hint83;return HINT83.some(x=>x[0]===v)?v:G&&['kids','easy','normal'].includes(G.diff)?'line':'sign';}
+function lineOn83(){return hintMode83()==='line';}
+function signOn83(){return hintMode83()==='sign';}
 // ход вперёд: по точкам от машины — предел скорости V, цвет C (0 — газ, 1 — без газа, 2 — тормоз)
 function lineRun83(c,T){const n=T.n,st=T.step,cl=!!T.closed,P=pathOf82(T,1),RD=road82(T),BK=typeof bank82==='function'?bank82(T):null,w=R.wetK||0,v=Math.max(0,c.vx),gr=c.grip*twAll(c)*(1-clamp((c.dmg||0)-25,0,75)/75*0.12),vt=Math.max(8,c.vtop||30),aK=c.aK82||0,m=Math.max(200,c.m||900);
   const b0=(()=>{const f=c.aF82;c.aF82=1;const r=brakeReal(c,(RD.dry[c.idx]+(RD.wet[c.idx]-RD.dry[c.idx])*w)*gr,0.86);c.aF82=f;return Math.max(1.2,r)*LN83.bd;})();
@@ -32,33 +32,36 @@ function lineAdvice83(c){const o=lineNow83(c);if(!o)return 0;const k=Math.min(o.
 {const f0=paceNote;paceNote=function(F){const r=f0.apply(this,arguments);try{if(r&&F&&F.player&&R.mode==='drive'&&lineOn83()){const o=lineNow83(F);if(o){const k=Math.min(o.N,Math.ceil(Math.max(0,F.vx)*0.35/R.trk.step));let red=false,any=false;for(let q=0;q<=k;q++)if(o.C[q]===2)red=true;const z=Math.min(o.N,Math.ceil((r.dist+4)/R.trk.step));let mn=1e9;for(let q=0;q<=Math.min(o.N,z+Math.ceil(60/R.trk.step));q++)mn=Math.min(mn,o.Vc[q]);if(mn>r.vc*1.45)return r;/* линия спрямляет этот изгиб — у знака своё мнение */for(let q=0;q<=z;q++)if(o.C[q])any=true;
       r.lvl=red?'bad':any&&F.vx>r.vc*1.04?'warn':'ok';}}}catch(e){errQuiet(e);}return r;};}
 // ---------- полоса ----------
-const LN83_COL=[[62,214,96],[250,204,52],[240,58,46]];
+const LN83_COL=[[62,214,96],[250,204,52],[255,84,60]];
 function lineMix83(x){const a=Math.floor(clamp(x,0,1.999)),f=clamp(x,0,2)-a;return [0,1,2].map(q=>Math.round(LN83_COL[a][q]+(LN83_COL[a+1][q]-LN83_COL[a][q])*f));}
 function lineMesh83(){const S=R3.ln83;if(S)return S;const max=460,mb=new MB();mb.grow(max*4);mb.n=max*4;for(let q=0;q<max;q++){const a=q*4;mb.ix.push(a,a+1,a+2,a,a+2,a+3);}const o={max,mb,mesh:g3Mesh(mb,true),n:0};o.mesh.cnt=0;return R3.ln83=o;}
 function lineBuild83(dt){const c=R.me,T=R3.T;if(!c||R.mode!=='drive'||!R3.on||R.film||R.replay||!lineOn83()||c.dnf||c.fin!==null||c.pitRail||R.t<-1){if(R3.ln83)R3.ln83.n=0;return;}
   const o=lineNow83(c),S=lineMesh83(),mb=S.mb,st=T.step,n=T.n;if(!o){S.n=0;return;}const K=T.lc83||(T.lc83={c:new Float32Array(n),t:new Float32Array(n).fill(-9)}),v=Math.max(0,c.vx);
-  const len=Math.min(o.look,(o.N-2)*st),off=(c.segT||0)*st,snow=/snow|salt|beach|sand/.test(T.cfg.terr),soft=snow||/dirt|mud|mount|macadam/.test(T.cfg.terr);let q=0,prev=null,s=2.6;
+  const len=Math.min(o.look,(o.N-2)*st),off=(c.segT||0)*st,snow=/snow|salt|beach|sand/.test(T.cfg.terr),soft=snow||/dirt|mud|mount|macadam/.test(T.cfg.terr);let q=0;const s=2.6;
   const pit=c.pitCall&&T.pit&&T.pl?((T.pl.sIn!==undefined?T.pl.sIn:0)):null,sd=T.pit&&T.pit.sd||1,here=T.closed?(((c.prog%T.len)+T.len)%T.len):c.prog,bl=Math.max(14,v*1.3),l0=c.lat;
-  const put=(a,b,wd,col,al,up)=>{if(q>=S.max)return;const dx=b[0]-a[0],dz=b[2]-a[2],l=Math.hypot(dx,dz)||1,sx=-dz/l*wd/2,sz=dx/l*wd/2;[[a,1],[b,1],[b,-1],[a,-1]].forEach(([p,g],k)=>{const oo=(q*4+k)*mb.st,fo=oo>>2;mb.f[fo]=p[0]+sx*g;mb.f[fo+1]=p[1]+up;mb.f[fo+2]=p[2]+sz*g;mb.b[oo+12]=0;mb.b[oo+13]=127;mb.b[oo+14]=0;mb.u[oo+16]=col[0];mb.u[oo+17]=col[1];mb.u[oo+18]=col[2];mb.u[oo+19]=Math.round(255*(k===0||k===3?al[0]:al[1]));});q++;};
-  const pt=s=>{const u=(s+off)/st,k=Math.min(o.N-1,Math.floor(u)),f=clamp(u-k,0,1),i=o.I[k],j=o.I[k+1];let la=o.P.lat[i]+(o.P.lat[j]-o.P.lat[i])*f;const e=clamp((s-1)/bl,0,1);la=l0+(la-l0)*e*e*(3-2*e);
+  // четырёхугольник по четырём точкам: цвет и плотность у всей стрелки одни
+  const quad=(V,col,al,up)=>{if(q>=S.max)return;for(let k=0;k<4;k++){const p=V[k],oo=(q*4+k)*mb.st,fo=oo>>2;mb.f[fo]=p[0];mb.f[fo+1]=p[1]+up;mb.f[fo+2]=p[2];mb.b[oo+12]=0;mb.b[oo+13]=127;mb.b[oo+14]=0;mb.u[oo+16]=col[0];mb.u[oo+17]=col[1];mb.u[oo+18]=col[2];mb.u[oo+19]=Math.round(255*al);}q++;};
+  const pt=(s,w)=>{const u=Math.max(0,s+off)/st,k=Math.min(o.N-1,Math.floor(u)),f=clamp(u-k,0,1),i=o.I[k],j=o.I[k+1];let la=o.P.lat[i]+(o.P.lat[j]-o.P.lat[i])*f;const e=clamp((s-1)/bl,0,1);la=l0+(la-l0)*e*e*(3-2*e);
       if(pit!==null){const d=pit-here-s;if(d<90&&d>-40){const z=clamp((90-d)/90,0,1);la+=(sd*(T.W/2+1.5)-la)*z*z*(3-2*z);}}
-      const x=T.pts[i][0]+(T.pts[j][0]-T.pts[i][0])*f+T.N[i][0]*la,z=T.pts[i][2]+(T.pts[j][2]-T.pts[i][2])*f+T.N[i][1]*la,y=surfAt({idx:i,segT:Math.min(0.999,f)})(la)+(T.rg?roughY(T,(i+f)*st,la):0);return {p:[x,y,z],k,i};};
-  while(s<len&&q<S.max-2){const h=s<36?1.1:s<110?2.2:4.4,a=prev||pt(s),b=pt(Math.min(len,s+h)),i=a.i,tg=o.C[a.k];if(R.time-K.t[i]>1.5)K.c[i]=tg;else{const dd=R.time-K.t[i];K.c[i]+=clamp(tg-K.c[i],-dd*4.5,dd*4.5);}K.t[i]=R.time;
-    const x=K.c[i],col=lineMix83(x),fade=z=>clamp((len-z)/(len*0.35),0,1)*clamp((z-1.5)/4,0,1),A0=0.6*fade(s),A1=0.6*fade(s+h),seg=Math.floor((here+s)/2.2);
-    const hatch=x>1.5&&s<110&&seg%2===0,gap=x>0.5&&x<=1.5&&s<110&&seg%3===2;
-    if(soft&&A0>0.03)put(a.p,b.p,0.92,[18,18,20],[A0*0.55,A1*0.55],0.03);
-    if(!gap)put(a.p,b.p,0.62,hatch?[Math.min(255,col[0]+12),Math.round(col[1]*2.6),Math.round(col[2]*2.6)]:col,[A0,A1],0.045);
-    prev=b;s+=h;}
+      la+=w||0;const x=T.pts[i][0]+(T.pts[j][0]-T.pts[i][0])*f+T.N[i][0]*la,z=T.pts[i][2]+(T.pts[j][2]-T.pts[i][2])*f+T.N[i][1]*la,y=surfAt({idx:i,segT:Math.min(0.999,f)})(la)+(T.rg?roughY(T,(i+f)*st,la):0);return {p:[x,y,z],k,i};};
+  // стрелка остриём вперёд: hw — половина ширины, L — длина усов, th — толщина, m — запас тёмной обводки
+  const arrow=(z,hw,L,th,col,al,up,m)=>{const A=pt(z+L+m,0).p,B=pt(z+L-th-m*1.6,0).p;for(const g of [1,-1]){const w=g*(hw+m);const c1=pt(z+m,w).p,c2=pt(z-th-m*1.6,w).p;quad(g<0?[A,c1,c2,B]:[B,c2,c1,A],col,al,up);}};/* обход — в одну сторону, иначе один ус отсекается */
+  // стрелки стоят на своих местах дороги, а не едут с машиной: через 9 м вблизи, дальше — через 18 и 36; вытянуты вдоль дороги, иначе с высоты камеры видна чёрточка
+  const G0=9;let m=Math.ceil((here+s)/G0);for(;q<S.max-8;m++){const z=m*G0-here;if(z>=len)break;const lod=z>170?4:z>75?2:1;if(m%lod)continue;
+    const a=pt(z,0),i=a.i,tg=o.C[a.k];if(R.time-K.t[i]>1.5)K.c[i]=tg;else{const dd=R.time-K.t[i];K.c[i]+=clamp(tg-K.c[i],-dd*4.5,dd*4.5);}K.t[i]=R.time;
+    const x=K.c[i],col=lineMix83(x),al=0.78*clamp((len-z)/(len*0.35),0,1)*clamp((z-1.5)/4,0,1),k=1+clamp((z-30)/140,0,1)*2.2,hw=0.75*Math.pow(k,0.72),L=2.6*k,th=(x>0.5&&x<=1.5?0.95:1.7)*k;if(al<0.02)continue;
+    if(z<95)arrow(z,hw,L,th,[14,16,18],al*(soft?0.6:0.34),0.03,0.09*k);arrow(z,hw,L,th,col,al,0.045,0);
+    if(x>1.5){const w=hw,f=z+L+0.7*k;quad([pt(f,-w).p,pt(f+0.9*k,-w).p,pt(f+0.9*k,w).p,pt(f,w).p],col,al,0.045);}}
   S.n=q;S.dirty=true;}
 function lineDraw83(E,bw,bh){const S=R3.ln83;if(!S||!S.n)return;const gl=G3.gl;if(S.dirty){gl.bindBuffer(gl.ARRAY_BUFFER,S.mesh.vb);gl.bufferSubData(gl.ARRAY_BUFFER,0,new Uint8Array(S.mb.ab,0,S.n*4*S.mb.st));S.dirty=false;}
   const P=r3dUse('decal',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());gl.depthMask(false);S.mesh.cnt=S.n*6;g3Draw(S.mesh);gl.depthMask(true);}
 {const f0=r3dDispose;r3dDispose=function(){try{if(R3.ln83){g3Free(R3.ln83.mesh);R3.ln83=null;}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
-function lineBtn83(){const b=document.getElementById('rLine');if(!b)return;const m=hintMode83();b.innerHTML=`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 20v-8a3 3 0 0 0-3-3H6m3-3.5L5 9l4 3.5" fill="none" stroke="${m==='both'||m==='sign'?'#efe8d6':'rgba(239,232,214,.28)'}" stroke-width="2.2"/><path d="M20.5 20V5" stroke="${m==='both'||m==='line'?'#3ed660':'rgba(239,232,214,.28)'}" stroke-width="3"/></svg>`;b.classList.toggle('off',hintMode83()==='off');b.hidden=!(R&&R.mode==='drive');}
+function lineBtn83(){const b=document.getElementById('rLine');if(!b)return;const m=hintMode83();b.innerHTML=`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 20v-8a3 3 0 0 0-3-3H6m3-3.5L5 9l4 3.5" fill="none" stroke="${m==='sign'?'#efe8d6':'rgba(239,232,214,.28)'}" stroke-width="2.2"/><path d="M17.5 9l3-3.2 3 3.2M17.5 15.5l3-3.2 3 3.2M17.5 22l3-3.2 3 3.2" transform="translate(-1 -1)" stroke="${m==='line'?'#3ed660':'rgba(239,232,214,.28)'}" stroke-width="2.6" fill="none"/></svg>`;b.classList.toggle('off',hintMode83()==='off');b.hidden=!(R&&R.mode==='drive');}
 function hintSet83(m){AU.on.hint83=m;auApply();lineBtn83();}
-{const b=document.getElementById('rLine');if(b)b.addEventListener('click',()=>{const k=HINT83.findIndex(x=>x[0]===hintMode83()),n=HINT83[(k+1)%4];hintSet83(n[0]);rMsg(({both:'ЗНАК ПОВОРОТА И ПОЛОСА НА ДОРОГЕ',sign:'ТОЛЬКО ЗНАК ПОВОРОТА',line:'ТОЛЬКО ПОЛОСА: ЗЕЛЁНЫЙ — ГАЗ, ЖЁЛТЫЙ — БЕЗ ГАЗА, КРАСНЫЙ — ТОРМОЗ',off:'БЕЗ ПОДСКАЗОК'})[n[0]],2.2);});}
+{const b=document.getElementById('rLine');if(b)b.addEventListener('click',()=>{const k=HINT83.findIndex(x=>x[0]===hintMode83()),n=HINT83[(k+1)%HINT83.length];hintSet83(n[0]);rMsg(({sign:'ЗНАК ПОВОРОТА',line:'СТРЕЛКИ НА ДОРОГЕ: ЗЕЛЁНЫЙ — ГАЗ, ЖЁЛТЫЙ — БЕЗ ГАЗА, КРАСНЫЙ — ТОРМОЗ',off:'БЕЗ ПОДСКАЗОК'})[n[0]],2.2);});}
 {const f0=rNavUI;rNavUI=function(){const r=f0.apply(this,arguments);try{lineBtn83();}catch(e){errQuiet(e);}return r;};}
 ACT.hint83=d=>{hintSet83(d.v);openSettings();};
-{const f0=gasSetHTML83;gasSetHTML83=function(){const m=hintMode83();return `<div class="label" style="margin-top:14px">Подсказки на трассе</div><div class="btns" style="margin-top:6px">${HINT83.map(([k,l])=>`<button class="btn ${m===k?'primary':''}" data-act="hint83" data-v="${k}">${l}</button>`).join('')}</div><p class="small muted" style="margin-top:4px">Знак — направление и скорость следующего поворота, а если повороты идут подряд — всей серии. Полоса — где газ, где сбросить, где тормозить.</p>`+f0.apply(this,arguments);};}
+{const f0=gasSetHTML83;gasSetHTML83=function(){const m=hintMode83();return `<div class="label" style="margin-top:14px">Подсказки на трассе</div><div class="btns" style="margin-top:6px">${HINT83.map(([k,l])=>`<button class="btn ${m===k?'primary':''}" data-act="hint83" data-v="${k}">${l}</button>`).join('')}</div><p class="small muted" style="margin-top:4px">Знак — направление и скорость следующего поворота, а если повороты идут подряд — всей серии. Стрелки лежат на дороге по лучшей траектории: зелёные — газ, жёлтые — без газа, красные с чертой — тормоз.</p>`+f0.apply(this,arguments);};}
 // ---------- серия: повороты, идущие подряд за ближайшим ----------
 // список поворотов впереди: [направление (+1 — налево), скорость, метров до входа, метров до выхода]
 function turnsAhead83(F,max){const T=R.trk,n=T.n,st=T.step,cl=!!T.closed,P=typeof pathOf82==='function'?pathOf82(T,0).K:null,BK=typeof bank82==='function'?bank82(T):null,mu=roadMuAt(T,F.idx)*F.grip*twAll(F)*PACE_MU,mg=mu*GRAV,aK=F.aK82||0,vt=Math.max(6,F.vtop||20),kT=Math.max(1/420,mg*(1+aK*vt*vt)/(vt*vt*0.94)),D=Math.ceil(700/st),off=(F.segT||0)*st,L=[];let s=null;

@@ -729,7 +729,7 @@ function r3dRender(dt){
   P=r3dUse('road',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());let lastKey='';r3dPatUniforms(P);r3dPotUniforms(P);
   const wet=R.wetK!==undefined?clamp(R.wetK,0,1):R3.W&&R3.W.rain?1:0;
   vis.forEach(([,ch])=>ch.roads.forEach(r=>{if(!r.m||r.key==='__chk')return;if(r.key!==lastKey){const rm=roadM(r.key);lastKey=r.key;
-    gl.uniform4f(P.u.u_rd,Math.max(0,texLi(rm.l)),T.W,R3.tile,rm.k);gl.uniform4f(P.u.u_rd2,Math.max(0,texLi(rm.v)),(r.key==='asphalt'||r.key==='concrete'&&T.dress82)&&T.rc.y>=1920?(T.dress82&&T.dress82.kind!=='road'&&T.dress82.kind!=='city'?(T.dress82.era>=2?2:0):1):0,wet,0);
+    gl.uniform4f(P.u.u_rd,Math.max(0,texLi(rm.l)),T.W,R3.tile,rm.k);gl.uniform4f(P.u.u_rd2,Math.max(0,texLi(rm.v)),(r.key==='asphalt'||r.key==='concrete'&&T.dress82)&&T.rc.y>=1920&&!(T.cfg.noln83&&!(T.dress82&&T.dress82.kind!=="road"&&T.dress82.era>=2))?(T.dress82&&T.dress82.kind!=='road'&&T.dress82.kind!=='city'?(T.dress82.era>=2?2:0):1):0,wet,0);
     if(P.u.u_rg){const q=r3dRoughU(r.key);gl.uniform4f(P.u.u_rg,q[0],q[1],q[2],q[3]);}}g3Draw(r.m);}));
   // клетчатая линия старта и финиша
   {const chk=[];vis.forEach(([,ch])=>ch.roads.forEach(r=>{if(r.key==='__chk'&&r.m)chk.push(r.m);}));if(chk.length){P=r3dUse('tex',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,R3.texFor('__chk'));gl.activeTexture(gl.TEXTURE0);chk.forEach(m=>g3Draw(m));}}

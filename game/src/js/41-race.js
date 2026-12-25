@@ -914,7 +914,7 @@ function startRace(setup){
   // 0.30: дуэль — соперник (поезд, аэроплан, рысак) и его темп по пробному заезду вашей машины
   if(rc.dx)try{dxRaceStart();}catch(e){console.warn('dx',e);R.dx=null;}
   if(rc.rec)try{recRaceStart();}catch(e){console.warn('rec',e);R.rec=null;}
-  if(setup.mode==='sim'){let f=0;const dt=1/20;while(R&&!R.done&&f<20*900){f++;R.time+=dt;R.t+=dt;raceTick(dt);}if(R&&!R.done)finishRace(false);return;}
+  if(setup.mode==='sim'){let f=0;const dt=1/20;while(R&&!R.done&&f<20*2400){f++;R.time+=dt;R.t+=dt;raceTick(dt);}if(R&&!R.done)finishRace(false);return;}
   try{raceOldFilm(false);}catch(_){errQuiet(_);}
   document.getElementById('raceScreen').hidden=false;document.getElementById('rName').textContent=`${rc.name} · ${rc.y}`;
   document.getElementById('fuelBox').style.visibility=trk.cfg.pits?'visible':'hidden';
@@ -1168,7 +1168,7 @@ function raceTick(dt){
   if(R.msgT>0)R.msgT-=dt;R.shake=Math.max(0,R.shake-dt*1.5);
 }
 // Досчитать гонку мгновенно (режим руководителя): та же физика без отрисовки
-function raceFastForward(){if(!R||R.done)return;R.ff=true;if(R.t<0)R.t=0;const dt=1/20;let f=0;while(R&&!R.done&&f<20*900){f++;R.time+=dt;R.t+=dt;raceTick(dt);}if(R&&!R.done)finishRace(false);}
+function raceFastForward(){if(!R||R.done)return;R.ff=true;if(R.t<0)R.t=0;const dt=1/20;let f=0;while(R&&!R.done&&f<20*2400){f++;R.time+=dt;R.t+=dt;raceTick(dt);}if(R&&!R.done)finishRace(false);}
 function unstick(c,T){const n=T.n;let i=c.idx+5;if(T.closed)i%=n;else i=Math.min(n-1,i);
   const busy=o=>R.cars.some(q=>q!==c&&!q.parked&&Math.abs(q.idx-i)<5&&Math.abs(q.lat-o)<2.4);const lanes=[0,-T.W/4,T.W/4];const o=lanes.find(x=>!busy(x));
   c.idx=i;respawn(c);if(o){const nn=T.N[i];c.x+=nn[0]*o;c.z+=nn[1]*o;}c.ghostT=2.5;c.st2=0;trackLocal(T,c);c.pgP=c.prog;}
