@@ -172,7 +172,7 @@ function rdCardHTML(s){const rd=s.rd,L=rdActive(s),tot=rdTotal(s),slots=rdSlots(
     ${rd.lvl<RD_MAX?`<p class="small muted" style="margin-top:6px">Уровень ${rd.lvl+1} — «${RD_LV[rd.lvl+1]}»: больше инженеров${rdSlots({rd:{lvl:rd.lvl+1}})>slots?', ещё один проект одновременно':''}${rd.lvl+1>=5&&rd.lvl<5?', улучшения до ★4':rd.lvl+1>=7&&rd.lvl<7?', улучшения до ★5':''}, прототипы дальше в будущее.${rdAhead(s,rd.lvl+1)>0?` <span class="warn">Такие бюро появились около ${RD_Y[rd.lvl+1]} года: на ${rdAhead(s,rd.lvl+1)} ${plural(rdAhead(s,rd.lvl+1),'год','года','лет')} раньше — дороже на ${Math.round((rdAheadK(rdAhead(s,rd.lvl+1))-1)*100)} % (за ступень раньше срока — не больше чем вдвое).</span>`:''}</p>${typeof rdRefHTML==='function'?rdRefHTML(s):''}`:''}${kitHTML(s,'kb')}`,`${rd.lvl}/${RD_MAX} · ${sum}`);}
 // 0.36: коротко об устройстве — в заголовке свёрнутого раздела
 function specShort(md,s){try{const p=parts(md);return [p.e&&p.e.name,p.b&&p.b.name].filter(Boolean).join(' · ');}catch(_){return '';}}
-function specLine(md,s){const p=parts(md),st=x=>upgL(x.id)?' ★'+upgL(x.id):'',eq=typeof eqLine==='function'?eqLine(md):'';return PART_KEYS.map(k=>p[k].name+st(p[k])).join(' · ')+' · '+trimName(p.t,s)+(eq?' · '+eq:'');}
+function specLine(md,s){const p=parts(md),st=x=>upgL(x.id)?' ★'+upgL(x.id):'',eq=typeof eqLine==='function'?eqLine(md):'';return PART_KEYS.map(k=>p[k].name+st(p[k])).join(' · ')+' · '+trimName(p.t,s,p.b)+(eq?' · '+eq:'');}
 // Во сколько раз машина лучше соперников класса — цветом: зелёная лучше, жёлтая наравне, красная хуже
 function techTone(md,s){const r=classScore(md,s);return {r,tone:r>=1.08?'good':r>=0.9?'warn':'bad'};}
 // Что будет при другой цене: спрос, выпуск, себестоимость при этом выпуске (экономия масштаба) и прибыль

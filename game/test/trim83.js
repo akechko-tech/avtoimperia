@@ -1,0 +1,8 @@
+// 0.83 (83.33): оснащение своего времени — в «новинках» нет давно обычного, «тент» — только у открытых; деньги и спрос прежние.   node game/test/trim83.js
+require('./_sv83.js');require('./harness.js')(`{${PRE83}
+  for(const y of [1905,1925,1950,1969,1985,1999]){newGame('custom','us','','normal','Т',{y0:Math.min(1985,Math.max(1903,y))});G.y=y;G.m=5;const s=G;for(const k of ['people','middle','lux']){const d=rivalDesign(k,y);d.eq=eqAuto(d,k,s);EQM83=false;const h=eqDesignHTML(d,s,k);
+      const L=[...h.matchAll(/data-act="eqToggle" data-v="(\\w+)"/g)].map(m=>EQ_BY[m[1]]),bad=L.filter(e=>y>e.hist[0]+EQN83&&(d.eq.includes(e.id)||!(eqWait(e,k,yf(s))>0.25)));CK(!bad.length,y+' '+k+': среди новинок нет старого — '+(L.map(e=>e.name).join(', ')||'пусто')+(bad.length?' | лишнее: '+bad.map(e=>e.name):''));
+      EQM83=true;const h2=eqDesignHTML(d,s,k),n=new Set([...h2.matchAll(/data-act="eqToggle" data-v="(\\w+)"/g)].map(m=>m[1])),av=EQUIP.filter(e=>eqAvail(s,e.id)&&!(eqGone83(e,y)&&!d.eq.includes(e.id)));CK(av.every(e=>n.has(e.id)),y+' '+k+': раскрыто — всё доступное на месте ('+n.size+')');}
+    const cl=BODIES.filter(b=>b.closed&&!b.truck&&!b.moto&&b.y<=y);CK(cl.every(b=>TRIMS.every(t=>!/тент/.test(trimName(t,s,b))||y<1905)),y+': у закрытых кузовов слова «тент» нет ('+cl.length+')');}
+  LOAD('ford-1970-03');{const s=G,d=s.models.find(m=>/Bronco/.test(m.name));EQM83=false;const h=eqDesignHTML(d,s,'suv');CK(/В основе: ветровое стекло/.test(h)&&!/цетилен/.test(h),'«Bronco S», 1970: стекло — в основе, ацетиленовых фар нет');CK(/требует закон/.test(h),'США после 1968 года: ремни и колонку требует закон');}
+  END('trim83');}`);
