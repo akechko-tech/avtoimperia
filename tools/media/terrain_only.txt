@@ -1,10 +1,4 @@
 m83r_spa50
 m83r_spa39
 m83r_spa21
-m83r_nord
-m83r_gesamt
-m83r_ards
-m83r_pescara
-m83r_phoenix
-m83r_sarthe21
-m83r_sarthe29
+m83r_sud
