@@ -1322,6 +1322,8 @@ details.more81[open]>summary{display:none}
 #raceScreen,#raceScreen *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #raceScreen .r-tips,#raceScreen .r-tips *{touch-action:pan-y}
 #raceScreen .r-ctrl button{transition:none}
+/* 0.83 (83.35): помощник придерживает газ — точка у шкалы сцепления */
+.r-grip.tc83{box-shadow:0 0 0 2px rgba(233,196,106,.75);border-radius:8px}
 </style>
 
 <div class="wrap" hidden>
@@ -7022,7 +7024,7 @@ function rdProjects(s){
 const PART_BETTER={e:(z,x)=>z.rel>=x.rel&&z.hp>=x.hp*0.9,g:(z,x)=>z.eff>=x.eff&&(z.relK||1)>=(x.relK||1),c:(z,x)=>z.max>=x.max&&z.ride>=x.ride,
   w:(z,x)=>z.grip>=x.grip&&z.life>=x.life&&!z.solid&&(!x.pit||(z.pit&&z.pit<=x.pit)),k:(z,x)=>z.brk>=x.brk,b:(z,x)=>!!z.truck===!!x.truck&&bodyKind(z)===bodyKind(x)&&!!z.closed===!!x.closed&&z.seats>=x.seats&&(z.comf||1)>=(x.comf||1)&&(z.pay||0)>=(x.pay||0)&&z.cd<=x.cd*1.1};
 function partObsolete(ck,id,s){const cat=PART_CATS.find(c=>c.k===ck),f=PART_BETTER[ck];if(!cat||!f)return false;const arr=cat.arr(),x=byId(arr,id);if(!x||s.y-Math.max(1893,x.y||1895)<8)return false;
-  return arr.some(z=>z!==x&&!!z.moto===!!x.moto&&(z.y||1895)>(x.y||1895)&&(z.y||1895)<=s.y-2&&f(z,x));}   // 0.33: мотоциклетную деталь сравниваем только с мотоциклетными
+  return arr.some(z=>z!==x&&!!z.moto===!!x.moto&&(z.y||1895)>(x.y||1895)&&(z.y||1895)<=s.y-2&&traitOk83(ck,z,x)&&f(z,x));}   // 0.33: мотоциклетную деталь сравниваем только с мотоциклетными
 // 0.22: проект КБ стоит денег сверх содержания бюро — опытные образцы, материалы, стенды и испытания.
 // Улучшение — тем дороже, чем выше ступень и дороже сама деталь; прототип будущей детали — дороже всего.
 function rdCost(pj,s){s=s||G;if(!pj||pj.kind==='study')return 0;if(pj.kind==='eq')return eqCostRD(pj,s);
@@ -7205,11 +7207,23 @@ const FIT_TRAIT={e:'perf',g:'ease',c:'comf',k:'safe',w:'safe'};
 // «устарела» для конструктора — строже, чем partObsolete у «Передовой модели»: есть другая доступная деталь, которая не хуже ни в одном
 // свойстве и не дороже (дешёвый экономичный мотор рядом с мощным дорогим — не устаревший, а другой выбор)
 const DOM_HI={e:['hp','rel'],g:['eff','ease'],c:['max','ride'],w:['grip','life'],k:['brk','ease']},DOM_LO={e:['fuel','kg'],g:[],c:['kg'],w:[],k:[]};
-function partDominated(k,x,s,mo){const cat=PART_CATS.find(c=>c.k===k),hi=DOM_HI[k],lo=DOM_LO[k];if(!cat||!hi)return false;const cx=partCost(x,s);
-  return unlockedP(cat.arr(),s,mo).some(z=>{if(z.id===x.id||!!z.solid!==!!x.solid)return false;let strict=false;for(const f of hi){if((z[f]||0)<(x[f]||0))return false;if((z[f]||0)>(x[f]||0))strict=true;}
+/* 0.83 (83.31): сравнивать подобное с подобным. Особое свойство — то, чего нет в списке черт: полный или передний привод, мотор сзади или в
+   середине, тяжёлая рама, дизель, воздушное охлаждение, ABS… Деталь без него другую с ним не «обгоняет»: полноприводное шасси было «устаревшим»
+   с 1941 года — года своего появления. Новое (моложе пяти лет, прототип) и свой узел в год доводки «устаревшими» не бывают. */
+const TRAIT83={c:['awd','fwd','rear','mid','heavy'],e:['diesel','heavy','air','rotary','hybrid','clean'],k:['abs','esp'],w:['solid','pit','disc','trk','scooter'],g:[]};
+function traitOk83(k,z,x){for(const f of TRAIT83[k]||[])if(!!x[f]&&!z[f])return false;return true;}
+function young83(x,s){return s.y-(x.y||1895)<5;}
+function partDominated(k,x,s,mo){return !!partBetter83(k,x,s,mo);}
+function partBetter83(k,x,s,mo){if(young83(x,s))return null;const cat=PART_CATS.find(c=>c.k===k),hi=DOM_HI[k],lo=DOM_LO[k];if(!cat||!hi)return null;const cx=partCost(x,s);
+  return unlockedP(cat.arr(),s,mo).find(z=>{if(z.id===x.id||!!z.solid!==!!x.solid||!traitOk83(k,z,x))return false;let strict=false;for(const f of hi){if((z[f]||0)<(x[f]||0))return false;if((z[f]||0)>(x[f]||0))strict=true;}
     for(const f of lo){if((z[f]||0)>(x[f]||0))return false;if((z[f]||0)<(x[f]||0))strict=true;}
     if(k==='e'){const a=engSmooth(z),b=engSmooth(x);if(a<b-1e-9)return false;if(a>b+1e-9)strict=true;}   // 0.60: «шестёрка» ровнее «четвёрки» — её не обогнали, если та лишь сильнее и легче
-    const cz=partCost(z,s);if(cz>cx)return false;return strict||cz<cx;});}
+    const cz=partCost(z,s);if(cz>cx)return false;return strict||cz<cx;})||null;}
+// чем именно обогнали — строкой: «есть „…“ — крепче на 120 л. с., дешевле на $90»
+function whyOld83(k,x,s,mo){const z=partBetter83(k,x,s,mo);if(!z)return 'устарело';const L=[],n=(a,b)=>Math.round(Math.abs(a-b)),pr=partCost(x,s)-partCost(z,s);
+  if(k==='c'){if(z.max>x.max)L.push(`крепче на ${n(z.max,x.max)} л. с.`);if(z.kg<x.kg)L.push(`легче на ${n(z.kg,x.kg)} кг`);}if(k==='e'){if(z.hp>x.hp)L.push(`сильнее на ${n(z.hp,x.hp)} л. с.`);if(z.kg<x.kg)L.push(`легче на ${n(z.kg,x.kg)} кг`);}
+  if(k==='k'&&z.brk>x.brk)L.push('тормозит сильнее');if(k==='w'&&z.grip>x.grip)L.push('держит лучше');if(k==='g'&&z.eff>x.eff)L.push('КПД выше');if(pr>=1)L.push(`дешевле на ${money(pr)}`);
+  return `устарело: есть «${z.name}»${L.length?' — '+L.slice(0,2).join(', '):''}`;}
 // самая крепкая из доступных рам — сколько лошадиных сил она держит (с улучшениями КБ)
 function frameTop(s,mo,md){return Math.max(0,...unlockedP(CHASSIS,s,mo).map(c=>chassisMax(c,md)));}
 function partFit(md,k,x,s){try{const t={...md,[k]:x.id},mo=isMoto(md);
@@ -17426,7 +17440,7 @@ function legacyRows80(s,tw){const C=typeof HIST_ERA_DATA!=='undefined'&&HIST_ERA
     rows.push({n:n===tw?'исторический '+n:n,c:v[9],p29:v[10],val:v[5],era:1,note:v[7]+'–'+v[8]+' · '+((COUNTRIES[v[9]]||{}).name||'мир'),L:legacyParts({peak:v[1]/LEG_HP,cum:v[0]/LEG_HP,shareYrs:v[2],abroad:v[3],firsts:v[6],techs:8,sportPts:v[4],val:v[5],rep:60,age,legend:0})});}
   rows.sort((a,b)=>b.L.total-a.L.total);const home=rows.filter(r=>r.c===s.country).slice(0,14),rest=rows.filter(r=>r.c!==s.country).slice(0,Math.max(10,30-home.length));
   return home.concat(rest);}
-function bustOf(s){return s&&s.over&&(s.bust||(s.cash<-debtLimit(s)?{t:mi(s)}:null));}
+function bustOf(s){return s&&s.over&&(s.bust||(s.cash<-debtLimit(s)||s.cash<0&&s.y<END_Y-1?{t:mi(s)}:null));}   /* 0.83: пределы долга уровней сменились — закрытая раньше срока партия с долгом остаётся закрытой */
 function legacyTitle(t){if(G&&typeof airOnly==='function'&&airOnly(G))return airLegacyTitle(t);
   {const B=bustOf(G);if(B)return [`«${G.company}» закрыта ${miDateIn(B.t)}`,`Банкротство ${miDateIn(B.t)}${B.why?': '+B.why:': долги превысили то, что готовы были ждать кредиторы'}. Марка осталась в истории такой, какой успела стать.`];}
   const me=t.me,cats=['scale','market','innov','sport','capital','brand'],norm=LEG_MAX;
@@ -18203,6 +18217,7 @@ function ownHistYear(k,x){const P=ownPeers(k,x);let Y=1885;
       if(nb>best){best=nb;py=o.y;}}
     if(yr==null){const f0=L.filter(o=>o.y<=last-15).reduce((a,o)=>Math.max(a,o.v),-1e9),g=f0>0&&best>f0?clamp(Math.pow(best/f0,1/15)-1,0.008,0.06):0.02;yr=last+Math.ceil(Math.log(v/best)/Math.log(1+g));}
     Y=Math.max(Y,yr);});return Y;}
+function ownBaseY83(x0){return x0?(x0.own&&x0.yh!=null?x0.yh:x0.y||1885):1885;}
 function ownBest(s,k,x){const f=OWN_MEAS[k][0][1];return ownPeers(k,x).filter(z=>(z.y||1895)<=s.y).reduce((a,z)=>!a||f(z)>f(a)?z:a,null);}
 // узел по заданию: основа × приёмы (второй — на 60 %) × цель; цена основы — с её нынешней скидкой за годы у поставщиков
 function ownBuild(s,sp){const cat=OWN_CAT[sp.k],x0=cat&&byId(cat.arr(),sp.base);if(!x0)return null;const x={...x0};['note','wiki','own','yh','base','tech','goal','gl','art','pat','ser','cp','made'].forEach(f=>delete x[f]);
@@ -18218,6 +18233,7 @@ function ownBuild(s,sp){const cat=OWN_CAT[sp.k],x0=cat&&byId(cat.arr(),sp.base);
   // 0.61 (снимок автора: тормоза, цель «Дешевле» — черты те же, а узел в серии +90 %): у доводки своего узла год по истории сдвигается
   // только на то, что прибавили черты. Раньше год пересчитывался заново, и узел, записанный по старой формуле, «улетал» в будущее.
   if(sp.into&&x0.own&&x0.yh!=null){const h0=ownHistYear(sp.k,x0);hist=x0.yh+Math.max(0,hist-h0);}
+  hist=Math.max(hist,ownBaseY83(x0));   // 0.83 (83.32): доработка — не раньше своей основы: кузов 1970 года становился «1934-м» — без 🔬, со слабым патентом и без наценки
   x.own=1;x.k=sp.k;x.yh=hist;x.y=Math.max(s.y,hist);x.base=x0.id;x.tech=(sp.tech||[]).slice();x.goal=sp.goal;x.gl=sp.gl||1;return x;}
 /* 0.51 (отзыв автора: «хотелось бы дорабатывать свой мотор до выпуска и дальше улучшать его характеристики, не плодя бесконечные
    недоверсии»): доводка — тот же узел. Проект меняет черты уже существующего узла: имя, патент, машины, лицензии остаются;
@@ -18256,7 +18272,7 @@ function ownArticle(s,x){const x0=byId(OWN_CAT[x.k].arr(),x.base),T2=(x.tech||[]
     +(x.yh>ownEraEnd()?`В истории до ${ownEraEnd()} года такого узла не было: по чертам он соответствует ${x.yh} году.`:yrs>0?`По чертам это ${x.yh} год: история пришла к такому узлу на ${yrs} ${plural(yrs,'год','года','лет')} позже.`:`По чертам это ${x.yh} год: в истории такие узлы уже делали — но этот ваш, и доводить его вам.`);}
 function ownDone(s,pj){const x=ownBuild(s,pj.sp);if(!x){addLog(`КБ не смогло закончить «${pj.name}»: основы больше нет.`,'bad');return;}s.custom=s.custom||[];
   {const o=ownIntoOf(s,pj.sp);if(o){ownRefine(s,o,x,pj);ownSync(s);xpAdd(s,XP_CAT[o.k],2);addLog(`КБ закончило доводку: ${o.name} — доводка №${o.rev-1}, узел тот же.`,'good');pendingToasts.push('🧪 Доводка: '+o.name);return;}}s.ownId=(s.ownId||0)+1;x.id='x'+x.k+s.ownId;x.name=pj.name;x.made={y:s.y,m:s.m};
-  x.note=`Своя разработка ${s.y} года.`;x.art=ownArticle(s,x);s.custom.push(x);ownSync(s);s.rd.upg[x.id]=Math.floor(upgL(x.base)/2);xpAdd(s,XP_CAT[x.k],3);
+  x.note=ownNote83(s,x);x.art=ownArticle(s,x);s.custom.push(x);ownSync(s);s.rd.upg[x.id]=Math.floor(upgL(x.base)/2);xpAdd(s,XP_CAT[x.k],3);
   const yrs=Math.max(0,x.yh-s.y),pc=ownPatCost(s);addLog(`КБ закончило свою разработку: ${x.name}${yrs>0?` — на ${yrs} ${plural(yrs,'год','года','лет')} раньше истории`:''}.`,'good');pendingToasts.push('🧪 Свой узел: '+x.name);
   if(yrs>0)try{recordFirst(s,'own_'+x.id,x.name,x.yh,'отрасль пришла к такому узлу',null,{noArt:1});}catch(_){errQuiet(_);}
   pushEvent({own:1,noArt:1,kicker:'КБ · своя разработка',title:`«${s.company}»: ${x.name}`,deck:yrs>0?`На ${yrs} ${plural(yrs,'год','года','лет')} раньше истории`:'Узел, которого нет у поставщиков',
@@ -32007,7 +32023,7 @@ function nowCard(s){const t=legacyTable(s),me=t.me,T=(()=>{try{return domTable(s
     return `<button class="now-r${q&&q.ok?' won':''}${o?' open':''}" data-act="nowRow" data-k="${k}" aria-expanded="${o?'true':'false'}"><span class="now-n">${NOW_ICON[k]} ${DOM_N[k]}<small>${q?nowNeed(q):''}</small></span>${sh}${rc}<span class="now-v now-p">${pts}</span></button>${det}`;}).join('');
   const a=t.place>1?t.rows[t.place-2]:null,pill=s.dom?`победа: ${domNames(s.dom.ks||[s.dom.k])} · ${s.dom.y}`:`${held.length} из ${DOM_NEED}`,rule=domRule83(s);
   return `<section class="card now-card" id="sec-dom"><div class="row"><h2>Где вы сейчас</h2><span class="pill ${s.dom?'good':held.length?'warn':'muted'}">${pill}</span></div>
-    <p class="small" style="margin-top:4px">Цель игры — превзойти настоящую историю в <b>двух категориях из шести</b>. В каждой нужно ${rule}.${T&&!T.scale.win?' Пока мировому счёту меньше десяти лет, доля считается с первого дня.':''}${T?(held.length?` Уже ваши: ${domNames(held)}.`:'')+(near&&!s.dom?` Ближе всего — ${DOM_N[near].toLowerCase()}.`:''):' Мировой счёт начнётся с первого хода.'}</p>
+    <p class="small" style="margin-top:4px">Цель игры — превзойти настоящую историю в <b>двух категориях из шести</b>. В каждой — сразу два условия: ${rule}.${T&&!T.scale.win?' Пока мировому счёту меньше десяти лет, доля считается с первого дня.':''}${T?(held.length?` Уже ваши: ${domNames(held)}.`:'')+(near&&!s.dom?` Ближе всего — ${DOM_N[near].toLowerCase()}.`:''):' Мировой счёт начнётся с первого хода.'}</p>
     <div class="now-t"><div class="now-h"><span>Категория</span><span>Доля мира<small>${domDec83(s)?'как у лучшей марки':'нужно '+need+' %'}</small></span><span>К рекорду<small>нужно 100 %</small></span><span>Очки<small>наследия</small></span></div>${rows}
       <div class="now-f"><span>Итого</span><span>${held.length} из ${DOM_NEED} ${plural(DOM_NEED,'категории','категорий','категорий')}</span><span class="now-v now-p">${fmtN(Math.round(me.total))}</span></div></div>
     <p class="small muted" style="margin-top:6px">Нажмите на строку — откуда числа. Очки наследия — общий счёт: по нему ваше место среди марок истории — <b>${t.place}-е из ${t.rows.length}</b>${a?` (впереди — ${esc(a.n)}, до неё ${fmtN(Math.max(1,Math.ceil(a.L.total-me.total)))} ${pluralT(Math.max(1,Math.ceil(a.L.total-me.total)),'очко','очка','очков')})`:''}.</p>
@@ -32826,10 +32842,11 @@ function renderDesigner(){
   // (кнопка «показать все» возвращает их с пометкой); избыточные — с пометкой «с запасом»
   /* 0.60 (отзыв автора 26 ноября: «изобрели эти двигатели, но они почему-то недоступны»): своё — прототип раньше истории и свой узел —
      не прячется никогда: если деталь не годится, она видна с причиной (и с числом: какую мощность держат ваши рамы) */
-  const FITN={low:'слабо для этого вида',old:'устарело',frame:k=>k==='e'?`нет рамы: ваши держат до ${Math.round(frameTop(s,mo,md))} л.с.`:'не выдержит мотор',sat:'с запасом'};
-  const chips=(arr,k,sub,f)=>{const all=(k==='w'&&bodyTrk(d)?unlockedTrk(s):unlockedP(arr,s,mo&&arr!==TRIMS)).filter(x=>!f||f(x)),fit=all.map(x=>arr===TRIMS||k==='b'||k==='paint'?'':partFit(md,k,x,s)),keep=x=>!!x.own||(x.y||0)>s.y,hid=all.filter((x,i)=>fit[i]&&fit[i]!=='sat'&&d[k]!==x.id&&!keep(x)).length;
-    return `<div class="chips">${all.map((x,i)=>{const ft=fit[i],bad=ft&&ft!=='sat';if(bad&&!d.all&&d[k]!==x.id&&!keep(x))return '';const tag=ft?(typeof FITN[ft]==='function'?FITN[ft](k):FITN[ft]):'';
-      return `<button class="chip ${d[k]===x.id?'on':''}${bad?' unfit':''}" data-act="pick" data-k="${k}" data-v="${x.id}">${arr===TRIMS?trimName(x,s):x.name}${upgL(x.id)?' ★'+upgL(x.id):''}${x.y>s.y?' 🔬':''}${typeof patMark==='function'?patMark(s,x):''}${tag?` <em class="ftag ${ft==='sat'?'sat':'bad'}">${tag}</em>`:''}<small>${sub(x)}</small></button>`;}).join('')}</div>${hid?`<p class="small muted" style="margin:6px 10px 0">${d.all?'Показаны все детали.':`Скрыто ${hid}: не ${plural(hid,'годится','годятся','годятся')} для этого вида техники.`} <button class="btn sm" data-act="dall">${d.all?'Только годные':'Показать все'}</button></p>`:''}`;};
+  const FITN={low:'слабо для этого вида',old:(k,x)=>whyOld83(k,x,s,mo),frame:k=>k==='e'?`нет рамы: ваши держат до ${Math.round(frameTop(s,mo,md))} л.с.`:'не выдержит мотор',sat:'с запасом'};
+  const chips=(arr,k,sub,f)=>{const all=(k==='w'&&bodyTrk(d)?unlockedTrk(s):unlockedP(arr,s,mo&&arr!==TRIMS)).filter(x=>!f||f(x)),fit=all.map(x=>arr===TRIMS||k==='b'||k==='paint'?'':partFit(md,k,x,s)),suv83=typeof suvKind83==='function'&&suvKind83(md),keep=x=>!!x.own||(x.y||0)>s.y||suv83&&k==='c'&&x.awd,hid=all.filter((x,i)=>fit[i]&&fit[i]!=='sat'&&d[k]!==x.id&&!keep(x)).length;
+    if(suv83&&k==='c'){const o=all.map((x,i)=>[x,fit[i]]).sort((a,b)=>(b[0].awd?1:0)-(a[0].awd?1:0));o.forEach((q,i)=>{all[i]=q[0];fit[i]=q[1];});}
+    return `<div class="chips">${all.map((x,i)=>{const ft=fit[i],bad=ft&&ft!=='sat';if(bad&&!d.all&&d[k]!==x.id&&!keep(x))return '';const tag=suv83&&k==='c'&&!x.awd&&!ft?'два ведущих колеса: хуже вне дорог':ft?(typeof FITN[ft]==='function'?FITN[ft](k,x):FITN[ft]):'';
+      return `<button class="chip ${d[k]===x.id?'on':''}${bad?' unfit':''}" data-act="pick" data-k="${k}" data-v="${x.id}">${arr===TRIMS?trimName(x,s):x.name}${upgL(x.id)?' ★'+upgL(x.id):''}${k==='c'&&x.awd?' 4×4':''}${x.y>s.y?` <span title="Раньше рынка: в истории — ${x.y}">🔬 ${x.y}</span>`:''}${typeof patMark==='function'?patMark(s,x):''}${tag?` <em class="ftag ${ft==='sat'?'sat':'bad'}">${tag}</em>`:''}<small>${sub(x)}</small></button>`;}).join('')}</div>${hid?`<p class="small muted" style="margin:6px 10px 0">${d.all?'Показаны все детали.':`Скрыто ${hid}: не ${plural(hid,'годится','годятся','годятся')} для этого вида техники.`} <button class="btn sm" data-act="dall">${d.all?'Только годные':'Показать все'}</button></p>`:''}`;};
   const ease=x=>x>=0.8?'лёгкая':x>=0.5?'обычная':'тяжёлая',pedal=x=>x>=0.8?'мягкая педаль':'тугая педаль',star=x=>upgL(x.id)?' ★'+upgL(x.id):'';
   const SUB={e:x=>`${Math.round(engineHp(x))} л.с. · ${x.kg} кг · расход ${Math.round(x.fuel*100)} · ${pc(x)}`,g:x=>`КПД ${Math.round(x.eff*100)}% · ${ease(x.ease)} · ${pc(x)}`,
     c:x=>`до ${Math.round(chassisMax(x))} л.с. · ${x.kg} кг · ход ${Math.round(x.ride*100)} · ${pc(x)}`,w:x=>`сцепление ${Math.round(x.grip*100)} · ресурс в гонке ${fmtN(x.life)} км · ${pc(x)}`,
@@ -32996,6 +33013,7 @@ function openSettings(){
     ${typeof auNowHTML==='function'?auNowHTML():''}
     ${G?`<div class="label" style="margin-top:14px">Помощник управляющего</div><p class="small muted" style="margin-top:4px">Каждый месяц сам ставит выгодные цены, открывает дилеров, строит цеха и склад${DIF().simple?'':', выбирает проекты КБ'} и берёт кредит, если касса в минусе. Машины${DIF().simple?' и проекты КБ':''} придумываете вы.</p><div class="btns" style="margin-top:6px"><button class="btn ${helperOn(G)?'primary':''}" data-act="helperToggle">Помощник: ${helperOn(G)?'вкл':'выкл'}</button></div>`:''}
     <div class="label" style="margin-top:14px">Руль в гонке</div><div class="btns" style="margin-top:6px">${[['keys','Кнопки ◀ ▶'],['tilt','Наклон телефона']].map(([k,l])=>`<button class="btn ${steerMode()===k?'primary':''}" data-act="ctlTilt" data-v="${k}">${l}</button>`).join('')}</div>
+    ${gasSetHTML83()}
     <div class="label" style="margin-top:14px">Ремонт в гонке</div><div class="btns" style="margin-top:6px"><button class="btn ${AU.on.repFF===false?'':'primary'}" data-act="repFF82">Время во время ремонта: ${AU.on.repFF===false?'обычное':'быстрее ×4'}</button></div>
     <div class="label" style="margin-top:14px">Графика гонок</div><div class="btns" style="margin-top:6px">${[['3d','Объёмная (3D)'],['2d','Простая — для слабых телефонов']].map(([k,l])=>`<button class="btn ${(g3Can()?gfxMode():'2d')===k?'primary':''}" data-act="gfx" data-v="${k}" ${k==='3d'&&!g3Can()?'disabled':''}>${l}</button>`).join('')}</div>${g3Can()?'':'<p class="small muted" style="margin-top:4px">На этом устройстве объёмная графика недоступна — гонки рисуются по-простому.</p>'}${g3Can()&&gfxMode()==='3d'?`<div class="label" style="margin-top:12px">Качество картинки</div><div class="btns" style="margin-top:6px">${[['eco','Экономно'],['hd','HD'],['cine','Кино']].map(([k,l])=>`<button class="btn ${gfxQ()===k?'primary':''}" data-act="gq" data-v="${k}">${l}</button>`).join('')}</div>
     <p class="small muted" style="margin-top:4px">${{eco:'Экономно — для слабых телефонов и долгой батареи: меньше травы и деревьев, текстуры попроще.',hd:'HD — чёткая картинка с фото-текстурами, тенями и травой. Подходит большинству телефонов.',cine:'Кино — максимум: больше деревьев и травы, дальше видно, блики солнца. Для мощных телефонов (Galaxy Fold 7, Xiaomi 13T и новее).'}[gfxQ()]} Если кадры начнут запаздывать, игра сама немного снизит чёткость.</p>
@@ -33615,7 +33633,7 @@ function adPol80(s){return (s&&s.adPol80)||'own';}
 function adEff80(s){if(!s||!s.models)return null;const key=mi(s)+'|'+(s.models||[]).map(m=>m.id+':'+m.price+':'+m.status).join(',');if(adEff80.k===key)return adEff80.v;
   const act=(s.models||[]).filter(m=>m.status==='prod');if(!act.length)return null;const R=adRef(s),a0=s.ad||0;let best=null,cur=null;
   try{for(const k of AD80_K){const a=Math.round(R*k/10)*10;s.ad=a;const f=brandFc(act[0],s,act[0].price),v=(f.brand||0)-a;const o={a,v,cars:f.cars||0};if(!best||v>best.v+1)best=o;}
-    s.ad=a0;const f=brandFc(act[0],s,act[0].price);cur={a:a0,v:(f.brand||0)-a0,cars:f.cars||0};}
+    s.ad=a0;const f=brandFc(act[0],s,act[0].price);cur={a:a0,v:(f.brand||0)-a0,cars:f.cars||0};if(best&&cur.v>best.v+1)best={...cur};/* 0.83: нынешний бюджет — тоже вариант */}
   catch(e){errQuiet(e);}finally{s.ad=a0;}
   const rev=(s.last&&s.last.rev)||0,mx=Math.min(R*3,Math.max((best?best.a:0)*2,rev*0.06));/* «максимальная» — до насыщения, но не больше 6 % выручки (крупные марки тратили 1–3 %) и не меньше двух эффективных */
   const v=best?{eff:best.a,effV:best.v,effCars:best.cars,max:Math.round(mx/10)*10,cur}:null;adEff80.k=key;adEff80.v=v;return v;}
@@ -35548,7 +35566,7 @@ function carStep(c,trk,dt){
   else if(brk>0.05&&v<=0.3&&!stopped){Fx=v>0.02?-brk*c.m*1.8:0;}
   else if(c.shift<=0&&v<vg*1.02){Fx=thr*pw/Math.max(v,vCr);}
   if(v<0&&brk<0.05)Fx=Math.max(Fx,c.m*2);}
-  const muR=mu*kR/kA,muF=mu*kF/kA,Fxmax=muR*Fzr*0.98*(c.trK||1);/* 0.61: trK — рекордный образец (привод и балласт под свою тягу, сжатый разгон) */let spin=0;if(pq&&c.pilLaunch>0&&Fx>0&&!c.rev)Fx*=1+PIL.launch*pq;if(Fx>Fxmax){spin=(Fx-Fxmax)/Fxmax;Fx=Fxmax+(Fx-Fxmax)*0.2;
+  const muR=mu*kR/kA,muF=mu*kF/kA,Fxmax=muR*Fzr*0.98*(c.trK||1);/* 0.61: trK — рекордный образец (привод и балласт под свою тягу, сжатый разгон) */let spin=0;if(pq&&c.pilLaunch>0&&Fx>0&&!c.rev)Fx*=1+PIL.launch*pq;if(Fx>Fxmax){spin=(Fx-Fxmax)/Fxmax;Fx=Fxmax*(1-0.22*clamp((spin-0.1)/0.9,0,1));/* 0.83 (83.35): буксующее колесо тянет хуже целого — раньше прибавляло пятую часть лишней силы */
     // 0.80: сильный пилот не срывает колёса в пробуксовку, у слабого буксующие колёса тянут хуже
     if(pq>0)spin*=1-PIL.spin*Math.min(1,pq);else if(pq<0){Fx*=1+0.05*pq*Math.min(1,spin);spin*=1-0.3*pq;}}
   // 0.37: в грязи и на раскисшем склоне колесо буксует — мотоциклист толкает машину ногами (у ранних мотоциклов — и педалями),
@@ -35807,7 +35825,7 @@ function playerControl(c,dt){
   else if(rKeys.gas&&c.vx>-0.4){c.rev=false;c.revT=0;rMsg('ВПЕРЁД',0.8);try{auSfx('shift',0.6);}catch(_){errQuiet(_);}}
   const gIn=c.rev?rKeys.brake:rKeys.gas,bIn=c.rev?rKeys.gas:rKeys.brake;
   c.thr+=clamp((gIn?1:0)-c.thr,-6*dt,4*dt);c.brk+=clamp((bIn?1:0)-c.brk,-8*dt,4*dt);/* 0.48: педаль тормоза — треть секунды до полного */
-  if(!hist&&c.slipR>0.16&&c.thr>0.4)c.thr*=0.6;
+  if(!hist&&!gasOn83(c)&&c.slipR>0.16&&c.thr>0.4)c.thr*=0.6;
   // 0.34: мотоцикл — помощь гонщику, «вшитая»: газ не срывает заднее колесо в пробуксовку (сколько держит шина с учётом наклона
   // в повороте), тормоз не блокирует колёса (как ABS) — на мощном мотоцикле и вне асфальта иначе не проехать
   // (отзыв: «45 л.с. — с газом не повернёшь, сразу разворачивает»; «на мото точно нужно ставить вшитую АБС»). Помощь — на всех
@@ -36320,13 +36338,13 @@ function crashResolve(c){const K=c.crash;c.crash=null;if(!K||c.dnf||c.fin!==null
   else{const soft=kind==='fence'||kind==='crowd'||kind==='soft'||kind==='slope';c.vx*=soft?0.3:0.08;c.vy*=0.2;c.r*=0.3;
     c.dmg=Math.min(100,c.dmg+[0,0,6,16,34][tier]+imp*(tier>=3?0.8:0.3));
     const pDnf=kids?0:(kind==='train'?clamp(0.35+imp/25,0,0.9):tier===4?clamp(0.5+(imp-18)/25,0.5,0.92):tier===3?clamp(0.1+(imp-11)/40,0.1,0.3):0)*(ai?0.3:1)+(c.dmg>90&&!kids?0.25:0);
-    const low83=c.player&&R.mode==='drive'&&imp<19.4;/* 0.83 (83.1): до 70 км/ч — помятая машина, а не травма и сход */if(tier>=3&&!kids&&!low83)crashInjury(c,tier,imp,kind);
+    const low83=c.player&&R.mode==='drive'&&imp<19.4&&kind!=='fall'&&kind!=='train';/* 0.83 (83.1): до 70 км/ч — помятая машина, а не травма и сход */if(tier>=3&&!kids&&!low83)crashInjury(c,tier,imp,kind);
     if(c.inj&&c.inj.sev>=2&&!c.dnf){c.dnf='гонщик ранен';c.thr=0;if(kind==='fall'){c.slideT=2.2;c.slideDir=Math.random()<0.5?-1:1;c.vx=0;c.vy=0;}if(c.you)rMsgT(`${who}${c.inj.txt.toUpperCase()} — СХОД`,3.4);}
     else if(!low83&&Math.random()<pDnf){c.dnf=kind==='train'?'поезд':kind==='fall'?'падение с обрыва':'авария';c.thr=0;if(kind==='fall'){c.slideT=2.2;c.slideDir=Math.random()<0.5?-1:1;c.vx=0;c.vy=0;}if(c.you)rMsgT(`${who}СХОД — ${what}`,3);}
     else if(kind==='fall'){// сорвались с обрыва: машину поднимают на дорогу верёвками и лошадьми
       const t=(30+Math.min(20,c.fallDrop||8)*2)*(mech?0.8:1)*(kids?0.5:1)*aiK;c.inWater=2;c.rescueWhy='fall';c.rescueT=t;c.rescueIdx=c.offIdx>=0?c.offIdx:c.idx;c.vx=0;c.vy=0;c.r=0;c.limp=true;c.slideT=1.8;c.slideDir=Math.random()<0.5?-1:1;
       if(c.you)rMsgT(`${who}СОРВАЛИСЬ С ОБРЫВА! Машину поднимают на дорогу — ~${Math.round(t)} с`+(c.inj&&c.inj.sev===1?' · '+c.inj.txt:''),3.2);}
-    else if(drive83(c,tier,soft,what)){}/* 0.83 (83.19): машина может ехать — едет сразу */
+    else if(drive83(c,tier,soft,what,kind)){}/* 0.83 (83.19): машина может ехать — едет сразу */
     else{const t=(tier===2?(soft?2+imp*0.15:3+(imp-7)*0.6):tier===3?10+(imp-11)*1.4:26+(imp-17)*0.9)*(kind==='train'?1.5:1)*(mech?0.7:1)*(kids?0.5:1)*aiK;
       c.stopT=Math.max(c.stopT||0,t);c.stopWhy=what;if(tier===3&&!soft&&Math.random()<0.5||tier===4)c.limp=true;
       if(c.you)rMsgT(`${who}${(tier===2?what:tier===3?'сильный '+what:'тяжёлая авария').toUpperCase()}! ${soft?'Выбираемся':mech?'Механик чинит':'Ремонт'} — ~${Math.round(t)} с`+(c.inj&&c.inj.sev===1?' · '+c.inj.txt:''),2.8);}}
@@ -69888,7 +69906,7 @@ function tool83Honest(s,md){const real=md.status==='prod'?Math.max(md.lastSold||
    • помощник сначала откладывает на смену модели, потом строит цеха;
    • на лёгких уровнях у помощника есть план года. */
 // ---------- числа уровней ----------
-{const O=JSON.parse(JSON.stringify(DIFFS)),SKIP=new Set(['helper','simple','cash','ar']),mix=(A,B,t,k)=>{const D=DIFFS[k];for(const f in A)if(!SKIP.has(f)&&typeof A[f]==='number'&&typeof B[f]==='number')D[f]=Math.round((A[f]+(B[f]-A[f])*t)*1e4)/1e4;
+{const O=JSON.parse(JSON.stringify(DIFFS)),SKIP=new Set(['helper','simple','cash','ar','race','drv','air'/* соперники на трассе и в небе — как были: их темп сверен с историей */]),mix=(A,B,t,k)=>{const D=DIFFS[k];for(const f in A)if(!SKIP.has(f)&&typeof A[f]==='number'&&typeof B[f]==='number')D[f]=Math.round((A[f]+(B[f]-A[f])*t)*1e4)/1e4;
     D.bot={iq:Math.round((A.bot.iq+(B.bot.iq-A.bot.iq)*t)*1e3)/1e3,bonus:Math.round((A.bot.bonus+(B.bot.bonus-A.bot.bonus)*t)*1e3)/1e3};};
   mix(O.kids,O.easy,0.62,'easy');mix(O.kids,O.easy,0.9,'normal');mix(O.easy,O.normal,0.1,'hard');mix(O.easy,O.normal,0.42,'hist');DIFF81.on={};}
 // внешнее управление: сколько раз, доля кредиторам, сколько долга списывают, на сколько месяцев денег
@@ -69953,12 +69971,12 @@ function fund83(s,n){const P=s.models.filter(m=>m.status==='prod'&&!m.racer);if(
    второй класс; пустое место в бюро — проект. На «Юном» запускает сам, если денег хватает с запасом, иначе предлагает. */
 function planOn83(s){return !!(s&&!s.over&&s.mode!=='racer'&&helperOn(s)&&(s.diff==='kids'||s.diff==='easy')&&!s.helper.noPlan83&&!(typeof planFirm==='function'&&planFirm(s))&&!(typeof airOnly==='function'&&airOnly(s)));}
 const PLAN83_K=['middle','people','lux','truck','sport'];
-function planPick83(s){const t=mi(s),act=s.models.filter(m=>m.status==='prod'&&!m.racer);if(s.models.some(m=>m.status==='dev'))return null;
-  const last=Math.max(0,...s.models.map(m=>m.launched||0));if(t-last<9||t-(s.plan83T||-99)<3)return null;const gap=s.diff==='kids'?24:36,pr=((s.hist&&s.hist.profit)||[]).slice(-6),avg=pr.length?pr.reduce((a,b)=>a+b,0)/pr.length:0;
+function planPick83(s){const t=mi(s),act=s.models.filter(m=>m.status==='prod'&&!m.racer);const kids=s.diff==='kids',dv=s.models.filter(m=>m.status==='dev').length;if(dv>(kids&&s.cash>(((s.last||{}).rev)||0)*2?1:0))return null;
+  const last=Math.max(0,...s.models.map(m=>m.launched||0));if(t-last<(kids?5:9)||t-(s.plan83T||-99)<3)return null;const gap=kids?21:36,pr=((s.hist&&s.hist.profit)||[]).slice(-6),avg=pr.length?pr.reduce((a,b)=>a+b,0)/pr.length:0;
   const by={};act.forEach(m=>{const k=designKind(m);if(!by[k]||(m.launched||0)>(by[k].launched||0))by[k]=m;});const main=act.slice().sort((a,b)=>(b.lastSold||0)*(b.price||0)-(a.lastSold||0)*(a.price||0))[0];
   const L=[];if(!main)L.push(s.y<1903?'middle':'people');else{const mk=designKind(main);if(t-(by[mk].launched||0)>=gap)L.push(mk);
-    if(avg>0){for(const k in by)if(k!==mk&&t-(by[k].launched||0)>=gap*1.3)L.push(k);if(Object.keys(by).length<(s.diff==='kids'?4:2)&&t-last>=12)PLAN83_K.filter(k=>!by[k]&&!(k==='truck'&&s.y<1905)&&!(k==='sport'&&s.y<1903)).slice(0,2).forEach(k=>L.push(k));}}
-  for(const k of L.slice(0,3)){let d=null,v=0;try{d=autoDesign(k,s,null,{cap:true});v=d?designValue(d,s,designRoom(s,k)):0;}catch(e){errQuiet(e);}if(!d||!(v>0))continue;
+    if(avg>0){for(const k in by)if(k!==mk&&t-(by[k].launched||0)>=gap*1.3)L.push(k);if(Object.keys(by).length<(kids?6:2)&&t-last>=(kids?5:12))(kids&&s.y>=1905?[...PLAN83_K,'van','mini']:PLAN83_K).filter(k=>!by[k]&&!(k==='truck'&&s.y<1905)&&!(k==='sport'&&s.y<1903)).slice(0,kids?3:2).forEach(k=>L.push(k));}}
+  for(const k of L.filter(k=>!s.models.some(m=>m.status==='dev'&&designKind(m)===k)).slice(0,kids?4:3)){let d=null,v=0;try{d=autoDesign(k,s,null,{cap:true});v=d?designValue(d,s,designRoom(s,k)):0;}catch(e){errQuiet(e);}if(!d||!(v>0))continue;
     const m={...d,id:-84,status:'dev'},dc=devCost(d,s),mo=devMonths(d),tc=toolingCost({...m,price:0},s);return {k,d,dc,mo,tc,old:by[k]||null};}return null;}
 function planGo83(s,P){const d=P.d,nm=(typeof brandNextName==='function'&&brandNextName(s))||('Тип '+s.nextId);if(noPay(s,devNeed(P.dc,P.mo)))return null;
   const m={id:s.nextId++,name:nm,e:d.e,g:d.g,c:d.c,k:d.k,b:d.b,t:d.t,w:d.w,eq:(d.eq||[]).slice(),paint:PAINTS[s.models.length%PAINTS.length].id,price:0,plan:'auto',status:'dev',devLeft:P.mo,devT:P.mo,launched:0,stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:0,by83:1};
@@ -70045,9 +70063,9 @@ function pitOff83(c){c.pitRail=0;c.pl81=null;c.pitT=0;c.autoPit=false;c.pitCall=
 // ---------- расход: прогноз по настоящему ----------
 // доля «полного газа» на круге этой машины: где разгон — газ, на полном ходу — сколько держит скорость, перед поворотом — почти ноль
 const FU83={road:0.42,oval:0.74};
-function fuelU83(c,T){const d=T.rc&&T.rc.t==='oval'?FU83.oval:FU83.road;try{const tm=etaProf82(c,T),n=T.n,st=T.step,P=Math.max(1e4,c.P||1e5),m=c.m||900;let s=0,k=0;const cum=new Float32Array(n+1);
-    for(let i=0;i<n;i+=2){const v=st/Math.max(1e-3,tm[i+1]-tm[i]),j=(i+2)%n,v2=st/Math.max(1e-3,tm[j+1]-tm[j]);if(!isFinite(v)||!isFinite(v2)){cum[i+1]=cum[i+2>n?n:i+2]=s;continue;}const a=(v2*v2-v*v)/(4*st),need=((c.kd||0.4)*v*v+(c.crr||0.015)*m*GRAV+m*a)*v/P,thr=clamp(a>0.15?Math.max(0.8,need):need,0,1);s+=0.06+0.94*thr*(0.4+0.6*0.85);k++;cum[i+1]=cum[i+2>n?n:i+2]=s;}
-    c.cum83=cum;return k?clamp(s/k*(T.rc&&T.rc.t==='oval'?0.8:0.62)/* поток, осторожность, раскат — по замеру живого заезда */,0.12,0.95):d;}catch(e){errQuiet(e);return d;}}
+function fuelU83(c,T){const d=T.rc&&T.rc.t==='oval'?FU83.oval:FU83.road;try{const tm=etaProf82(c,T),n=T.n,st=T.step,P=Math.max(1e4,c.P||1e5),m=c.m||900,RD=road82(T);let s=0,k=0;const cum=new Float32Array(n+1);
+    for(let i=0;i<n;i+=2){const v=st/Math.max(1e-3,tm[i+1]-tm[i]),j=(i+2)%n,v2=st/Math.max(1e-3,tm[j+1]-tm[j]);if(!isFinite(v)||!isFinite(v2)){cum[i+1]=cum[i+2>n?n:i+2]=s;continue;}const a=(v2*v2-v*v)/(4*st),need=((c.kd||0.4)*v*v+(c.crr||0.015)*m*GRAV+m*a)*v/P,grp=0.88*(RD.dry[j]||0.9)*(c.grip||1)*m*GRAV*0.55*Math.max(v,6)/P,thr=clamp(Math.min(a>0.15?Math.max(0.9,need):need,grp),0,1);/* газ не больше, чем держат задние колёса */s+=0.06+0.94*thr*(0.4+0.6*0.85);k++;cum[i+1]=cum[i+2>n?n:i+2]=s;}
+    c.cum83=cum;return k?clamp(s/k*(T.rc&&T.rc.t==='oval'?1.04:0.86)/* поток, осторожность, раскат — по замеру живого заезда */,0.12,0.95):d;}catch(e){errQuiet(e);return d;}}
 // расход на метр: до четверти круга — расчётный, дальше — свой средний
 function fuelPer83(c){if(!c.fuelRate)return 0;const T=R&&R.trk,u0=c.fu083||(c.fu083=T?fuelU83(c,T):0.5),D=c.fuD83||0,k=T?clamp(D/Math.max(200,T.len*0.6),0,1):0;return c.fuelRate*(u0*(1-k)+(D>1?c.fuF83/D/c.fuelRate:u0)*k);}
 // ---------- бак и шины на заезд ----------
@@ -70172,7 +70190,7 @@ function coastTick83(c,T,dt){const K=c.cst83;if(!K)return;if(c.fin!==null){c.cst
   const c=R&&!R.done&&R.me;if(c&&R.mode==='drive'&&c.stopT>0&&Math.abs(c.vx)<1.5&&!c.pitRail&&c.inWater!==2){const T=R.trk,W=T.W/2,al=Math.abs(c.lat||0),b=T.bar&&T.bar[c.idx],sg=(c.lat||0)<0?-1:1,lim=b&&(sg>0?b.L:b.R),to=Math.min(W+1.4,lim?lim-1.5:1e9);if(al<to-0.1){const n=T.N[c.idx],k=Math.min(1.6*dt,to-al)*sg;c.x+=n[0]*k;c.z+=n[1]*k;}}return r;};}
 // ---------- после удара ----------
 // true — машина едет дальше без вынужденной стоянки
-function drive83(c,tier,soft,what){if(!c.player||R.mode!=='drive')return false;const go=tier===2||tier===3&&c.dmg<80;c.fix83=tier>=4?45:35;if(!go)return false;
+function drive83(c,tier,soft,what,kind){if(!c.player||R.mode!=='drive')return false;const go=tier===2||tier===3&&c.dmg<80&&!/^(tree|rock|house|stand|fall|train)$/.test(kind||'');/* в дерево или дом на полном ходу — чиниться всё-таки придётся */c.fix83=tier>=4?45:35;if(!go)return false;
   if(tier===3)c.limp=c.limp||Math.random()<0.5;const T=R.trk,last=toLine83(c)<2500&&(!T.closed||c.lap>=T.cfg.laps-1),w=(tier===3?'СИЛЬНЫЙ ':'')+what.toUpperCase();
   rMsgT(soft?`${w}! ВЫБИРАЕМСЯ`:last?`${w}! ДО ФИНИША ${(toLine83(c)/1000).toFixed(1).replace('.',',')} КМ — МОЖНО ДОТЯНУТЬ`:`${w}! ЕДЕМ — РЕМОНТ ${T.pit?'В БОКСАХ':'ПО КНОПКЕ 🔧'}`,2.6);return true;}
 // финишировал накатом — в журнал фирмы и в газету итогов
@@ -70223,6 +70241,46 @@ if(typeof document!=='undefined'&&typeof window!=='undefined'&&window.addEventLi
 {const f0=startRace;startRace=function(){const r=f0.apply(this,arguments);try{TOUCH83.rects=null;if(window.AndroidTouch)AndroidTouch.on(!!(R&&R.mode==='drive'));}catch(e){errQuiet(e);}return r;};}
 {const f0=finishRace;finishRace=function(){const r=f0.apply(this,arguments);try{if(!R){TOUCH83.down={};T83_K.forEach(k=>rKeys[k]=false);if(window.AndroidTouch)AndroidTouch.on(false);TOUCH83.nat=false;TOUCH83.P.clear();}}catch(e){errQuiet(e);}return r;};}
 {const f0=errText;errText=function(id){const t=f0.apply(this,arguments);try{return id||!TOUCH83.log.length?t:t+`\n\nКасания: ${TOUCH83.nat?'от Android':'от браузера'}, отмен ${TOUCH83.log.length}\n`+TOUCH83.log.join('\n');}catch(e){return t;}};}
+
+/* ================= 0.83: ЛЁГКИЙ ПОМОЩНИК С ГАЗОМ (ТЗ 83.35) =================
+   Слово автора 22 декабря: «Очень сильно проворачиваются шины из-за мощного двигателя и невозможности регулировать степень нажатия
+   газа — добавь лёгкий АБС для очень мощных двигателей, чтобы машину не водило при нажатии газа».
+   Было: у соперников, мотоциклов и формул помощник есть, у GT40 и «Мустанга» игрока — нет: пробуксовка 7 секунд из 8, коснулся руля —
+   20° и 3,6 м вбок. К тому же буксующее колесо толкало сильнее целого (41-race.js) — исправлено.
+   Теперь помощник держит колесо на грани: небольшая пробуксовка остаётся; руль повёрнут — тяги меньше, выпрямил — плавно возвращается;
+   зад пошёл боком — газ убавляется раньше, чем машину развернуло. Молча: только значок у шкалы сцепления.
+   Полная — «Юный магнат» и «Лёгкая», лёгкая — «Норма» и «Магнат», без помощи — «Историк»; выбор в «Настройках». */
+const GAS83={full:{k:0.97,rise:3.4,yaw:1.3},light:{k:1.05,rise:4.2,yaw:0.95}};
+function gasMode83(){const m=typeof AU!=='undefined'&&AU.on&&AU.on.gas83;if(m==='full'||m==='light'||m==='off')return m;const d=(G&&G.diff)||'normal';return d==='kids'||d==='easy'?'full':d==='hist'?'off':'light';}
+function gasOn83(c){return !!(c&&c.player&&R&&R.mode==='drive'&&c.cls!=='moto'&&!c.recCar&&c.prep!==3&&gasMode83()!=='off');}
+// степень газа по месту пальца: у нижнего края кнопки — 40 %, у верхнего — полный (настройка «Плавный»)
+function gasLevel83(){if(!(AU.on.gasLin83)||!TOUCH83.down.gas)return 1;const r=touchRects83().find(q=>q.k==='gas');if(!r)return 1;for(const p of TOUCH83.P.values())if(!p.skip&&touchKey83(p.x,p.y)==='gas')return clamp(0.4+0.75*(r.y1-6-p.y)/Math.max(20,r.y1-r.y0-12),0.4,1);return 1;}
+function gasHelp83(c,dt){const M=GAS83[gasMode83()];if(!M||c.rev||c.pitRail)return;const v=Math.max(0,c.vx),mu=c.muNow||c.grip,Fzr=c.m*GRAV*c.a/c.L,vg=c.gr[c.gear-1]||10,pw=Math.max(1,c.P*(1-c.dmg/250)),q=clamp(((carAttr81(c)||{}).tyr||70)/100,0.4,1);
+  const u=Math.min(1,Math.abs(v*c.r)/(mu*GRAV+0.01)),st=Math.min(1,Math.abs(c.delta)*Math.max(4,v)*Math.max(4,v)/(c.L*mu*GRAV*1.4)),side=Math.sqrt(Math.max(0.06,1-Math.max(u,st*0.92)**2));
+  let lim=clamp(M.k*(0.96+0.05*q)*0.98*mu*Fzr*(c.trK||1)*side*Math.max(v,2.2+0.22*vg)/pw,0.05,1);const sl=c.slipR||0,s0=0.08;if(v>2.5&&sl>s0)lim*=clamp(1-(sl-s0)/0.12,0.12,1);
+  // предел падает сразу, а возвращается плавно: 0,3–0,5 с до полного газа
+  const g=c.gas83===undefined?lim:c.gas83;c.gas83=lim<g?Math.max(lim,g-12*dt):Math.min(lim,g+M.rise*(0.75+0.35*q)*dt);
+  if(c.thr>c.gas83){c.thr=c.gas83;if(rKeys.gas&&c.gas83<0.97)c.asTC=R.time+0.35;}
+  // лишнее вращение сверх поворота по рулю гасится мягко: управляемый занос остаётся
+  if(v>4&&sl>s0){const rk=v*Math.tan(c.delta)/Math.max(0.5,c.L),ex=c.r*(c.r-rk)>0?c.r-rk:0,k=M.yaw*Math.min(1,(sl-s0)*9);if(ex){c.r-=ex*Math.min(0.4,dt*9*k);c.vy*=1-Math.min(0.2,dt*4*k);}/* в ровной дуге, без лишнего вращения, помощник не вмешивается */}}
+{const f0=playerControl;playerControl=function(c,dt){const r=f0.apply(this,arguments);try{if(c&&c.player&&R&&R.mode==='drive'&&!c.apit&&!c.wait){if(c.thr>0&&rKeys.gas){const k=gasLevel83();if(c.thr>k)c.thr=k;}if(gasOn83(c))gasHelp83(c,dt);}}catch(e){errQuiet(e);}return r;};}
+function gasSetHTML83(){const m=AU.on.gas83||'',L=[['','По уровню'],['full','Полная'],['light','Лёгкая'],['off','Нет']];
+  return `<div class="label" style="margin-top:14px">Помощь с газом</div><div class="btns" style="margin-top:6px">${L.map(([k,l])=>`<button class="btn ${m===k?'primary':''}" data-act="gas83" data-v="${k}">${l}</button>`).join('')}</div><p class="small muted" style="margin-top:4px">Мощную машину не срывает в пробуксовку и не водит от газа. По уровню: «Юный магнат» и «Лёгкая» — полная, «Норма» и «Магнат» — лёгкая, «Историк» — без помощи.</p>
+    <div class="btns" style="margin-top:6px"><button class="btn ${AU.on.gasLin83?'':'primary'}" data-act="gasLin83" data-v="0">Газ: кнопка</button><button class="btn ${AU.on.gasLin83?'primary':''}" data-act="gasLin83" data-v="1">Газ: плавный — выше палец, сильнее газ</button></div>`;}
+ACT.gas83=d=>{AU.on.gas83=d.v||'';auApply();openSettings();};ACT.gasLin83=d=>{AU.on.gasLin83=d.v==='1';auApply();openSettings();};
+{const f0=raceAssistHUD;raceAssistHUD=function(){const r=f0.apply(this,arguments);try{const g=document.getElementById('rGrip'),on=!!(R&&R.me&&R.me.asTC>R.time);if(g&&g.classList)g.classList.toggle('tc83',on);
+    if(AU.on.gasLin83){const b=document.querySelector('#rCtrl .gas');if(b){const p=rKeys.gas?Math.round(gasLevel83()*100):0;if(b.dataset.lv!==String(p)){b.dataset.lv=p;b.style.boxShadow=p?`inset 0 -${Math.round(p*0.9)}px 0 rgba(255,255,255,.18)`:'';}}}}catch(e){errQuiet(e);}return r;};}
+
+/* ================= 0.83: ДЕТАЛИ — ГОД ДОРАБОТКИ И ВНЕДОРОЖНИК (ТЗ 83.31 п. 4, 83.32) ================= */
+function suvKind83(md){try{return isSuv81(md);}catch(e){try{const b=byId(BODIES,md.b);return !!b&&(b.id==='b77'||bodyRoot(b.id)==='b77');}catch(_){errQuiet(_);return false;}}}
+// «Из „Комфортабельного вездехода“ 1970 года: легче на 126 кг, дешевле на $263»
+function ownNote83(s,x){let t=`Своя разработка ${s.y} года.`;try{const cat=OWN_CAT[x.k],b=cat&&byId(cat.arr(),x.base);if(!b)return t;const L=[],n=(a,c)=>Math.round(Math.abs(a-c));
+    if(b.hp&&x.hp>b.hp)L.push(`сильнее на ${n(x.hp,b.hp)} л. с.`);if(b.kg&&x.kg<b.kg)L.push(`легче на ${n(x.kg,b.kg)} кг`);if(b.max&&x.max>b.max*1.005)L.push(`держит на ${n(x.max,b.max)} л. с. больше`);if(b.brk&&x.brk>b.brk*1.005)L.push('тормозит сильнее');if(b.grip&&x.grip>b.grip*1.005)L.push('держит дорогу лучше');
+    const d=partCost(b,s)-partCost(x,s);if(d>=1)L.push(`дешевле на ${money(d)}`);t=`${t} Из «${b.name}» ${ownBaseY83(b)} года${L.length?': '+L.slice(0,3).join(', '):''}.`;}catch(e){errQuiet(e);}return t;}
+// прежние партии: год по истории — не раньше года основы. Цена в серии не дорожает, пока узел стоит на выпускаемой модели
+function ownYearFix83(s){if(!s||s.ownY83||!Array.isArray(s.custom))return;s.ownY83=1;ownSync(s);const by=id=>s.custom.find(x=>x.id===id);
+  for(let r=0;r<4;r++)for(const x of s.custom){const cat=OWN_CAT[x.k];if(!cat)continue;const b=by(x.base)||byId(cat.arr(),x.base);if(!b||b===x)continue;const y0=ownBaseY83(b);if((x.yh||0)<y0){x.yh=y0;const used=(s.models||[]).some(m=>m.status==='prod'&&m[x.k]===x.id);if(!used&&y0>(x.y||0))x.y=y0;else if(y0>s.y)x.y83=y0;}}}
+{const m0=migrate;migrate=function(){const s=m0.apply(this,arguments);if(s&&s.mode!=='racer'){const g0=G;try{G=s;ownYearFix83(s);}catch(e){errQuiet(e);}finally{G=g0;}}return s;};}
 
 /* ================= 0.80: ОДНА СЛОМАННАЯ КАРТОЧКА НЕ ЗАКРЫВАЕТ РАЗДЕЛ (ТЗ 8.18, 8.37) =================
    Каждая функция, которая строит карточку или лист (имя кончается на HTML или Card), обёрнута: если внутри ошибка, на её месте —
@@ -70464,7 +70522,7 @@ function m83Wrap(n,f){return function(){if(!M83.on)return f.apply(this,arguments
   if(a===M83.s)k+='|s';else if(t==='string'||t==='number'||a==null||t==='boolean')k+='|'+a;else if(t==='object'&&a.id>0&&a.status&&!a.probe&&M83.ids.get(a.id)===a)k+='|m'+a.id;else return f.apply(this,arguments);}
   if(typeof REFC!=='undefined')k+='|'+REFC;let M=M83.m.get(n);if(!M)M83.m.set(n,M=new Map());if(M.has(k))return M.get(k);const v=f.apply(this,arguments);if(M83.m&&M83.on)M.set(k,v);return v;};}
 'truckRef,truckCost,truckUseSh,eraParts,techYear,weakHp,wageBase,ownTax80,segIn80,modelExtrasP,modelExtrasB,modelExtras,unitCost,charOf,matCost,segOf,firmDuP,botExports,compVol,eqU,classScore,offerPrice,econCrowd,cpi,netPer,hpTyp'.split(',')
-  .forEach(n=>{try{const f=eval(n);if(typeof f==='function')eval(n+'=m83Wrap("'+n+'",f)');}catch(e){}});
+  .forEach(n=>{try{const f=eval(n);if(typeof f==='function')eval(n+'=m83Wrap("'+n+'",f)');}catch(e){errQuiet(e);}});
 let M83_OFF=0;function m83On(s,fn){if(M83_OFF||M83.on)return fn();M83.on=1;M83.m=new Map();M83.s=s;M83.ids=new Map((s.models||[]).map(m=>[m.id,m]));try{return memo82On(s,fn);}finally{M83.on=0;M83.m=null;M83.s=null;}}
 {const f0=autoDesign;autoDesign=function(kind,s,base,opt){if(base)return f0.apply(this,arguments);const a=arguments;return m83On(s,()=>f0.apply(this,a));};
   const g0=designValue;designValue=function(md,s,R){const a=arguments;return m83On(s,()=>g0.apply(this,a));};}

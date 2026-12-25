@@ -202,7 +202,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   CK(/нужно 50 %/.test(T0)&&/нужно 100 %/.test(T0)&&/место среди марок истории/.test(T0),'в шапке — что нужно; под таблицей — место в истории');
   CK(!/В 1930 году/.test(T0)&&!/к 1929 году/.test(T0),'устаревшего «в 1930 году сравнят» нет');
   CK(!/now-d/.test(H),'пояснения свёрнуты');s.ui.now='scale';H=nowCard(s);T0=tx(H);
-  CK(/now-d/.test(H)&&/Доля мира/.test(T0)&&/л\\. с\\./.test(T0)&&/Рекорд эпохи/.test(T0)&&/Очки наследия — [0-9]+/.test(T0)&&/Что считается/.test(T0),'строка раскрыта: доля, рекорд, что считается и откуда очки — с единицами');
+  CK(/now-d/.test(H)&&/Доля мира/.test(T0)&&/л\\. с\\./.test(T0)&&/Рекорд истории/.test(T0)&&/Очки наследия — [0-9]+/.test(T0)&&/Что считается/.test(T0),'строка раскрыта: доля, рекорд, что считается и откуда очки — с единицами');
   nowToggle(s,'scale');CK(s.ui.now===null,'второе нажатие сворачивает');nowToggle(s,'brand');CK(s.ui.now==='brand','нажатие раскрывает другую');
   const P=placeCard(s);CK(/id="sec-legacy"/.test(P)&&/folded/.test(P)&&/очк/.test(tx(P)),'«Место в истории» — ниже и свёрнуто, с итогом в строке');
   setOpen('legplace',true);const P2=tx(placeCard(s));CK(/лучший итог за всю эпоху, 1895–2000/.test(P2)&&/очк\\./.test(P2),'раскрыто: сравнение с лучшим итогом марки за 1895–1960, очки с единицей');setOpen('legplace',false);
@@ -215,7 +215,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   s.dom={ks:['innov','capital'],y:s.y,m:s.m};const D=domScreenHTML(s),DT=tx(D);
   CK((D.match(/class="ds-won"/g)||[]).length===2&&/Победа: инновации и капитал/.test(DT)&&/<svg/.test(D),'экран победы: две категории крупно, с кубком');
   CK((D.match(/class="ds-r"/g)||[]).length===4&&/Остальные категории/.test(DT)&&/мира · нужно 50 %/.test(DT),'остальные четыре — ниже, с единицами и порогом');
-  CK(!/966(?! очк)/.test(DT),'рекорд по спорту — с единицей «очков»');delete s.dom;
+  CK(!/(?<!1)966(?! очк)/.test(DT),'рекорд по спорту — с единицей «очков»');delete s.dom;
   s.domLost={n:'Buick',ks:['scale','market'],y:s.y,m:s.m};CK(/Buick господствует/.test(tx(domScreenHTML(s)))&&(domScreenHTML(s).match(/class="ds-r"/g)||[]).length===6,'экран чужого господства — шесть строк');delete s.domLost;
   // 3.4: достижения — медаль и газета
   ACH_POP=[];s.achNew=[];const a0=ACH.find(a=>!s.ach[a.id]);const t0=a0.test;a0.test=()=>true;const tr0=(s.trophies||[]).length;checkAch();a0.test=t0;
@@ -368,7 +368,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   CK(W.sn[1915].co.Chevrolet[0]===50&&!W.sn[1915].co['General Motors']&&W.sn[1925].co['General Motors'][0]>450&&W.sn[1925].co.Chevrolet[0]<150,'снимки прошлых лет поделены так же; 1915 год — весь за Chevrolet');
   CK(W.co.Renault.hp===10,'независимых марок правка не касается');
   // таблица «Где вы сейчас»: рекорд — концерна, с подписью
-  s.pending=[];s.ui=s.ui||{};s.ui.now='scale';W.v=4;const H=nowCard(s).replace(/<[^>]+>/g,' ');CK(/General Motors/.test(H)&&/лучший итог концерна/.test(H)&&/Buick — с 1908/.test(H),'в таблице: рекорд эпохи — General Motors, «лучший итог концерна» и состав');
+  s.pending=[];s.ui=s.ui||{};s.ui.now='scale';W.v=4;const H=nowCard(s).replace(/<[^>]+>/g,' ');CK(/Ford, 1914–1923/.test(H)&&/лучшее десятилетие настоящей марки/.test(H),'0.83 (83.42): в таблице рекорд — Ford, 1914–1923, доля мира');
   const t=legacyTable(s);CK(t.rows.some(r=>r.n==='General Motors')&&!t.rows.some(r=>r.n==='Mercury'||r.n==='Lincoln'),'в ряду марок истории — концерн General Motors; Lincoln и Mercury отдельно не стоят');}
 // ===== решения автора 6 декабря: совместно считается только поглощение; выбывшего соперника заменяет сильнейшая свободная марка =====
 {seed(95);BOTS_OFF=false;newGame('custom','fr','Проба','normal','М');run(3);G.pending=[];const s=G,W=s.world;

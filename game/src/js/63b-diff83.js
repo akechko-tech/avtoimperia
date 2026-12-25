@@ -72,12 +72,12 @@ function fund83(s,n){const P=s.models.filter(m=>m.status==='prod'&&!m.racer);if(
    второй класс; пустое место в бюро — проект. На «Юном» запускает сам, если денег хватает с запасом, иначе предлагает. */
 function planOn83(s){return !!(s&&!s.over&&s.mode!=='racer'&&helperOn(s)&&(s.diff==='kids'||s.diff==='easy')&&!s.helper.noPlan83&&!(typeof planFirm==='function'&&planFirm(s))&&!(typeof airOnly==='function'&&airOnly(s)));}
 const PLAN83_K=['middle','people','lux','truck','sport'];
-function planPick83(s){const t=mi(s),act=s.models.filter(m=>m.status==='prod'&&!m.racer);if(s.models.some(m=>m.status==='dev'))return null;
-  const last=Math.max(0,...s.models.map(m=>m.launched||0));if(t-last<9||t-(s.plan83T||-99)<3)return null;const gap=s.diff==='kids'?24:36,pr=((s.hist&&s.hist.profit)||[]).slice(-6),avg=pr.length?pr.reduce((a,b)=>a+b,0)/pr.length:0;
+function planPick83(s){const t=mi(s),act=s.models.filter(m=>m.status==='prod'&&!m.racer);const kids=s.diff==='kids',dv=s.models.filter(m=>m.status==='dev').length;if(dv>(kids&&s.cash>(((s.last||{}).rev)||0)*2?1:0))return null;
+  const last=Math.max(0,...s.models.map(m=>m.launched||0));if(t-last<(kids?5:9)||t-(s.plan83T||-99)<3)return null;const gap=kids?21:36,pr=((s.hist&&s.hist.profit)||[]).slice(-6),avg=pr.length?pr.reduce((a,b)=>a+b,0)/pr.length:0;
   const by={};act.forEach(m=>{const k=designKind(m);if(!by[k]||(m.launched||0)>(by[k].launched||0))by[k]=m;});const main=act.slice().sort((a,b)=>(b.lastSold||0)*(b.price||0)-(a.lastSold||0)*(a.price||0))[0];
   const L=[];if(!main)L.push(s.y<1903?'middle':'people');else{const mk=designKind(main);if(t-(by[mk].launched||0)>=gap)L.push(mk);
-    if(avg>0){for(const k in by)if(k!==mk&&t-(by[k].launched||0)>=gap*1.3)L.push(k);if(Object.keys(by).length<(s.diff==='kids'?4:2)&&t-last>=12)PLAN83_K.filter(k=>!by[k]&&!(k==='truck'&&s.y<1905)&&!(k==='sport'&&s.y<1903)).slice(0,2).forEach(k=>L.push(k));}}
-  for(const k of L.slice(0,3)){let d=null,v=0;try{d=autoDesign(k,s,null,{cap:true});v=d?designValue(d,s,designRoom(s,k)):0;}catch(e){errQuiet(e);}if(!d||!(v>0))continue;
+    if(avg>0){for(const k in by)if(k!==mk&&t-(by[k].launched||0)>=gap*1.3)L.push(k);if(Object.keys(by).length<(kids?6:2)&&t-last>=(kids?5:12))(kids&&s.y>=1905?[...PLAN83_K,'van','mini']:PLAN83_K).filter(k=>!by[k]&&!(k==='truck'&&s.y<1905)&&!(k==='sport'&&s.y<1903)).slice(0,kids?3:2).forEach(k=>L.push(k));}}
+  for(const k of L.filter(k=>!s.models.some(m=>m.status==='dev'&&designKind(m)===k)).slice(0,kids?4:3)){let d=null,v=0;try{d=autoDesign(k,s,null,{cap:true});v=d?designValue(d,s,designRoom(s,k)):0;}catch(e){errQuiet(e);}if(!d||!(v>0))continue;
     const m={...d,id:-84,status:'dev'},dc=devCost(d,s),mo=devMonths(d),tc=toolingCost({...m,price:0},s);return {k,d,dc,mo,tc,old:by[k]||null};}return null;}
 function planGo83(s,P){const d=P.d,nm=(typeof brandNextName==='function'&&brandNextName(s))||('Тип '+s.nextId);if(noPay(s,devNeed(P.dc,P.mo)))return null;
   const m={id:s.nextId++,name:nm,e:d.e,g:d.g,c:d.c,k:d.k,b:d.b,t:d.t,w:d.w,eq:(d.eq||[]).slice(),paint:PAINTS[s.models.length%PAINTS.length].id,price:0,plan:'auto',status:'dev',devLeft:P.mo,devT:P.mo,launched:0,stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:0,by83:1};

@@ -17,9 +17,9 @@ function pitOff83(c){c.pitRail=0;c.pl81=null;c.pitT=0;c.autoPit=false;c.pitCall=
 // ---------- расход: прогноз по настоящему ----------
 // доля «полного газа» на круге этой машины: где разгон — газ, на полном ходу — сколько держит скорость, перед поворотом — почти ноль
 const FU83={road:0.42,oval:0.74};
-function fuelU83(c,T){const d=T.rc&&T.rc.t==='oval'?FU83.oval:FU83.road;try{const tm=etaProf82(c,T),n=T.n,st=T.step,P=Math.max(1e4,c.P||1e5),m=c.m||900;let s=0,k=0;const cum=new Float32Array(n+1);
-    for(let i=0;i<n;i+=2){const v=st/Math.max(1e-3,tm[i+1]-tm[i]),j=(i+2)%n,v2=st/Math.max(1e-3,tm[j+1]-tm[j]);if(!isFinite(v)||!isFinite(v2)){cum[i+1]=cum[i+2>n?n:i+2]=s;continue;}const a=(v2*v2-v*v)/(4*st),need=((c.kd||0.4)*v*v+(c.crr||0.015)*m*GRAV+m*a)*v/P,thr=clamp(a>0.15?Math.max(0.8,need):need,0,1);s+=0.06+0.94*thr*(0.4+0.6*0.85);k++;cum[i+1]=cum[i+2>n?n:i+2]=s;}
-    c.cum83=cum;return k?clamp(s/k*(T.rc&&T.rc.t==='oval'?0.8:0.62)/* поток, осторожность, раскат — по замеру живого заезда */,0.12,0.95):d;}catch(e){errQuiet(e);return d;}}
+function fuelU83(c,T){const d=T.rc&&T.rc.t==='oval'?FU83.oval:FU83.road;try{const tm=etaProf82(c,T),n=T.n,st=T.step,P=Math.max(1e4,c.P||1e5),m=c.m||900,RD=road82(T);let s=0,k=0;const cum=new Float32Array(n+1);
+    for(let i=0;i<n;i+=2){const v=st/Math.max(1e-3,tm[i+1]-tm[i]),j=(i+2)%n,v2=st/Math.max(1e-3,tm[j+1]-tm[j]);if(!isFinite(v)||!isFinite(v2)){cum[i+1]=cum[i+2>n?n:i+2]=s;continue;}const a=(v2*v2-v*v)/(4*st),need=((c.kd||0.4)*v*v+(c.crr||0.015)*m*GRAV+m*a)*v/P,grp=0.88*(RD.dry[j]||0.9)*(c.grip||1)*m*GRAV*0.55*Math.max(v,6)/P,thr=clamp(Math.min(a>0.15?Math.max(0.9,need):need,grp),0,1);/* газ не больше, чем держат задние колёса */s+=0.06+0.94*thr*(0.4+0.6*0.85);k++;cum[i+1]=cum[i+2>n?n:i+2]=s;}
+    c.cum83=cum;return k?clamp(s/k*(T.rc&&T.rc.t==='oval'?1.04:0.86)/* поток, осторожность, раскат — по замеру живого заезда */,0.12,0.95):d;}catch(e){errQuiet(e);return d;}}
 // расход на метр: до четверти круга — расчётный, дальше — свой средний
 function fuelPer83(c){if(!c.fuelRate)return 0;const T=R&&R.trk,u0=c.fu083||(c.fu083=T?fuelU83(c,T):0.5),D=c.fuD83||0,k=T?clamp(D/Math.max(200,T.len*0.6),0,1):0;return c.fuelRate*(u0*(1-k)+(D>1?c.fuF83/D/c.fuelRate:u0)*k);}
 // ---------- бак и шины на заезд ----------

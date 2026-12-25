@@ -35,7 +35,7 @@ function coastTick83(c,T,dt){const K=c.cst83;if(!K)return;if(c.fin!==null){c.cst
   const c=R&&!R.done&&R.me;if(c&&R.mode==='drive'&&c.stopT>0&&Math.abs(c.vx)<1.5&&!c.pitRail&&c.inWater!==2){const T=R.trk,W=T.W/2,al=Math.abs(c.lat||0),b=T.bar&&T.bar[c.idx],sg=(c.lat||0)<0?-1:1,lim=b&&(sg>0?b.L:b.R),to=Math.min(W+1.4,lim?lim-1.5:1e9);if(al<to-0.1){const n=T.N[c.idx],k=Math.min(1.6*dt,to-al)*sg;c.x+=n[0]*k;c.z+=n[1]*k;}}return r;};}
 // ---------- после удара ----------
 // true — машина едет дальше без вынужденной стоянки
-function drive83(c,tier,soft,what){if(!c.player||R.mode!=='drive')return false;const go=tier===2||tier===3&&c.dmg<80;c.fix83=tier>=4?45:35;if(!go)return false;
+function drive83(c,tier,soft,what,kind){if(!c.player||R.mode!=='drive')return false;const go=tier===2||tier===3&&c.dmg<80&&!/^(tree|rock|house|stand|fall|train)$/.test(kind||'');/* в дерево или дом на полном ходу — чиниться всё-таки придётся */c.fix83=tier>=4?45:35;if(!go)return false;
   if(tier===3)c.limp=c.limp||Math.random()<0.5;const T=R.trk,last=toLine83(c)<2500&&(!T.closed||c.lap>=T.cfg.laps-1),w=(tier===3?'СИЛЬНЫЙ ':'')+what.toUpperCase();
   rMsgT(soft?`${w}! ВЫБИРАЕМСЯ`:last?`${w}! ДО ФИНИША ${(toLine83(c)/1000).toFixed(1).replace('.',',')} КМ — МОЖНО ДОТЯНУТЬ`:`${w}! ЕДЕМ — РЕМОНТ ${T.pit?'В БОКСАХ':'ПО КНОПКЕ 🔧'}`,2.6);return true;}
 // финишировал накатом — в журнал фирмы и в газету итогов

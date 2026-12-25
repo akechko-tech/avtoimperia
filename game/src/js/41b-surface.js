@@ -100,13 +100,13 @@ function crashResolve(c){const K=c.crash;c.crash=null;if(!K||c.dnf||c.fin!==null
   else{const soft=kind==='fence'||kind==='crowd'||kind==='soft'||kind==='slope';c.vx*=soft?0.3:0.08;c.vy*=0.2;c.r*=0.3;
     c.dmg=Math.min(100,c.dmg+[0,0,6,16,34][tier]+imp*(tier>=3?0.8:0.3));
     const pDnf=kids?0:(kind==='train'?clamp(0.35+imp/25,0,0.9):tier===4?clamp(0.5+(imp-18)/25,0.5,0.92):tier===3?clamp(0.1+(imp-11)/40,0.1,0.3):0)*(ai?0.3:1)+(c.dmg>90&&!kids?0.25:0);
-    const low83=c.player&&R.mode==='drive'&&imp<19.4;/* 0.83 (83.1): до 70 км/ч — помятая машина, а не травма и сход */if(tier>=3&&!kids&&!low83)crashInjury(c,tier,imp,kind);
+    const low83=c.player&&R.mode==='drive'&&imp<19.4&&kind!=='fall'&&kind!=='train';/* 0.83 (83.1): до 70 км/ч — помятая машина, а не травма и сход */if(tier>=3&&!kids&&!low83)crashInjury(c,tier,imp,kind);
     if(c.inj&&c.inj.sev>=2&&!c.dnf){c.dnf='гонщик ранен';c.thr=0;if(kind==='fall'){c.slideT=2.2;c.slideDir=Math.random()<0.5?-1:1;c.vx=0;c.vy=0;}if(c.you)rMsgT(`${who}${c.inj.txt.toUpperCase()} — СХОД`,3.4);}
     else if(!low83&&Math.random()<pDnf){c.dnf=kind==='train'?'поезд':kind==='fall'?'падение с обрыва':'авария';c.thr=0;if(kind==='fall'){c.slideT=2.2;c.slideDir=Math.random()<0.5?-1:1;c.vx=0;c.vy=0;}if(c.you)rMsgT(`${who}СХОД — ${what}`,3);}
     else if(kind==='fall'){// сорвались с обрыва: машину поднимают на дорогу верёвками и лошадьми
       const t=(30+Math.min(20,c.fallDrop||8)*2)*(mech?0.8:1)*(kids?0.5:1)*aiK;c.inWater=2;c.rescueWhy='fall';c.rescueT=t;c.rescueIdx=c.offIdx>=0?c.offIdx:c.idx;c.vx=0;c.vy=0;c.r=0;c.limp=true;c.slideT=1.8;c.slideDir=Math.random()<0.5?-1:1;
       if(c.you)rMsgT(`${who}СОРВАЛИСЬ С ОБРЫВА! Машину поднимают на дорогу — ~${Math.round(t)} с`+(c.inj&&c.inj.sev===1?' · '+c.inj.txt:''),3.2);}
-    else if(drive83(c,tier,soft,what)){}/* 0.83 (83.19): машина может ехать — едет сразу */
+    else if(drive83(c,tier,soft,what,kind)){}/* 0.83 (83.19): машина может ехать — едет сразу */
     else{const t=(tier===2?(soft?2+imp*0.15:3+(imp-7)*0.6):tier===3?10+(imp-11)*1.4:26+(imp-17)*0.9)*(kind==='train'?1.5:1)*(mech?0.7:1)*(kids?0.5:1)*aiK;
       c.stopT=Math.max(c.stopT||0,t);c.stopWhy=what;if(tier===3&&!soft&&Math.random()<0.5||tier===4)c.limp=true;
       if(c.you)rMsgT(`${who}${(tier===2?what:tier===3?'сильный '+what:'тяжёлая авария').toUpperCase()}! ${soft?'Выбираемся':mech?'Механик чинит':'Ремонт'} — ~${Math.round(t)} с`+(c.inj&&c.inj.sev===1?' · '+c.inj.txt:''),2.8);}}

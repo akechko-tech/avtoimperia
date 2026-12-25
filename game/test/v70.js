@@ -32,7 +32,7 @@ require('./harness.js')(`{
     s.pending=[];s.y=1975;normsMonth(s,{});CK(s.pending.some(p=>/нейтрализатор/.test(p.title))&&normBlock(md,'us',s),'1975: норма в силе');normEvent(s,'norm:fit:cat');CK(!normBlock(md,'us',s),'«поставить на все модели»');
     s.norm={};s.pending=[];md.eq=md.eq.filter(x=>x!=='cat');s.helper={on:1};s.y=1975;normsMonth(s,{});CK(eqHas(md,'cat')&&!s.pending.length,'помощник ставит нужное сам, без события');
     CK(!normBlock({...md,e:'e36',eq:['sb']},'us',s)&&!normBlock({...md,e:'e39',eq:['sb']},'us',s),'мотор CVCC и дизель проходят норму 1975 года без нейтрализатора');
-    s.y=1986;s.m=0;s.pending=[];s.cafe={y:1985,n:100000,gal:100000/20};const c1=s.cash;normsMonth(s,{});CK(Math.abs((c1-s.cash)-5*75*100000)<1&&s.pending.some(p=>/Штраф/.test(p.title)),'CAFE: 20 миль на галлон при норме 27,5 — штраф $5 × 75 × 100 000');
+    s.y=1986;s.m=0;s.pending=[];s.cafe={y:1985,n:100000,gal:100000/20};const c1=s.cash;normsMonth(s,{});CK(s.cash===c1&&s.pending.some(p=>/Недобор/.test(p.title)),'CAFE (83.42): 20 миль при норме 27,5 — предупреждение на три года');for(const y of [1987,1988,1989]){s.y=y;s.pending=[];s.cafe={y:y-1,n:10,gal:10/27};normsMonth(s,{});}CK(Math.abs((c1-s.cash)-5*75*100000)<5e5&&s.pending.some(p=>/Штраф/.test(p.title)),'не закрыт за три года — штраф $5 × 75 × 100 000');
     CK(cafeStd(1977)===0&&cafeStd(1978)===18&&cafeStd(1985)===27.5&&cafeStd(1987)===26&&cafeStd(1989)===26.5&&cafeStd(1999)===27.5,'нормы CAFE по годам');
     s.y=1995;const A=adviceList({...s,pending:[]});md.eq=md.eq.filter(x=>x!=='ab'&&x!=='cat');CK(adviceList(s).some(a=>/не проходит нормы/.test(a.text)),'в «Делах» — предупреждение о модели не по нормам');}
   /* ---------- 5. соперники, новые страны, герои ---------- */

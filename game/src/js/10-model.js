@@ -134,7 +134,7 @@ function rdProjects(s){
 const PART_BETTER={e:(z,x)=>z.rel>=x.rel&&z.hp>=x.hp*0.9,g:(z,x)=>z.eff>=x.eff&&(z.relK||1)>=(x.relK||1),c:(z,x)=>z.max>=x.max&&z.ride>=x.ride,
   w:(z,x)=>z.grip>=x.grip&&z.life>=x.life&&!z.solid&&(!x.pit||(z.pit&&z.pit<=x.pit)),k:(z,x)=>z.brk>=x.brk,b:(z,x)=>!!z.truck===!!x.truck&&bodyKind(z)===bodyKind(x)&&!!z.closed===!!x.closed&&z.seats>=x.seats&&(z.comf||1)>=(x.comf||1)&&(z.pay||0)>=(x.pay||0)&&z.cd<=x.cd*1.1};
 function partObsolete(ck,id,s){const cat=PART_CATS.find(c=>c.k===ck),f=PART_BETTER[ck];if(!cat||!f)return false;const arr=cat.arr(),x=byId(arr,id);if(!x||s.y-Math.max(1893,x.y||1895)<8)return false;
-  return arr.some(z=>z!==x&&!!z.moto===!!x.moto&&(z.y||1895)>(x.y||1895)&&(z.y||1895)<=s.y-2&&f(z,x));}   // 0.33: мотоциклетную деталь сравниваем только с мотоциклетными
+  return arr.some(z=>z!==x&&!!z.moto===!!x.moto&&(z.y||1895)>(x.y||1895)&&(z.y||1895)<=s.y-2&&traitOk83(ck,z,x)&&f(z,x));}   // 0.33: мотоциклетную деталь сравниваем только с мотоциклетными
 // 0.22: проект КБ стоит денег сверх содержания бюро — опытные образцы, материалы, стенды и испытания.
 // Улучшение — тем дороже, чем выше ступень и дороже сама деталь; прототип будущей детали — дороже всего.
 function rdCost(pj,s){s=s||G;if(!pj||pj.kind==='study')return 0;if(pj.kind==='eq')return eqCostRD(pj,s);
@@ -317,11 +317,23 @@ const FIT_TRAIT={e:'perf',g:'ease',c:'comf',k:'safe',w:'safe'};
 // «устарела» для конструктора — строже, чем partObsolete у «Передовой модели»: есть другая доступная деталь, которая не хуже ни в одном
 // свойстве и не дороже (дешёвый экономичный мотор рядом с мощным дорогим — не устаревший, а другой выбор)
 const DOM_HI={e:['hp','rel'],g:['eff','ease'],c:['max','ride'],w:['grip','life'],k:['brk','ease']},DOM_LO={e:['fuel','kg'],g:[],c:['kg'],w:[],k:[]};
-function partDominated(k,x,s,mo){const cat=PART_CATS.find(c=>c.k===k),hi=DOM_HI[k],lo=DOM_LO[k];if(!cat||!hi)return false;const cx=partCost(x,s);
-  return unlockedP(cat.arr(),s,mo).some(z=>{if(z.id===x.id||!!z.solid!==!!x.solid)return false;let strict=false;for(const f of hi){if((z[f]||0)<(x[f]||0))return false;if((z[f]||0)>(x[f]||0))strict=true;}
+/* 0.83 (83.31): сравнивать подобное с подобным. Особое свойство — то, чего нет в списке черт: полный или передний привод, мотор сзади или в
+   середине, тяжёлая рама, дизель, воздушное охлаждение, ABS… Деталь без него другую с ним не «обгоняет»: полноприводное шасси было «устаревшим»
+   с 1941 года — года своего появления. Новое (моложе пяти лет, прототип) и свой узел в год доводки «устаревшими» не бывают. */
+const TRAIT83={c:['awd','fwd','rear','mid','heavy'],e:['diesel','heavy','air','rotary','hybrid','clean'],k:['abs','esp'],w:['solid','pit','disc','trk','scooter'],g:[]};
+function traitOk83(k,z,x){for(const f of TRAIT83[k]||[])if(!!x[f]&&!z[f])return false;return true;}
+function young83(x,s){return s.y-(x.y||1895)<5;}
+function partDominated(k,x,s,mo){return !!partBetter83(k,x,s,mo);}
+function partBetter83(k,x,s,mo){if(young83(x,s))return null;const cat=PART_CATS.find(c=>c.k===k),hi=DOM_HI[k],lo=DOM_LO[k];if(!cat||!hi)return null;const cx=partCost(x,s);
+  return unlockedP(cat.arr(),s,mo).find(z=>{if(z.id===x.id||!!z.solid!==!!x.solid||!traitOk83(k,z,x))return false;let strict=false;for(const f of hi){if((z[f]||0)<(x[f]||0))return false;if((z[f]||0)>(x[f]||0))strict=true;}
     for(const f of lo){if((z[f]||0)>(x[f]||0))return false;if((z[f]||0)<(x[f]||0))strict=true;}
     if(k==='e'){const a=engSmooth(z),b=engSmooth(x);if(a<b-1e-9)return false;if(a>b+1e-9)strict=true;}   // 0.60: «шестёрка» ровнее «четвёрки» — её не обогнали, если та лишь сильнее и легче
-    const cz=partCost(z,s);if(cz>cx)return false;return strict||cz<cx;});}
+    const cz=partCost(z,s);if(cz>cx)return false;return strict||cz<cx;})||null;}
+// чем именно обогнали — строкой: «есть „…“ — крепче на 120 л. с., дешевле на $90»
+function whyOld83(k,x,s,mo){const z=partBetter83(k,x,s,mo);if(!z)return 'устарело';const L=[],n=(a,b)=>Math.round(Math.abs(a-b)),pr=partCost(x,s)-partCost(z,s);
+  if(k==='c'){if(z.max>x.max)L.push(`крепче на ${n(z.max,x.max)} л. с.`);if(z.kg<x.kg)L.push(`легче на ${n(z.kg,x.kg)} кг`);}if(k==='e'){if(z.hp>x.hp)L.push(`сильнее на ${n(z.hp,x.hp)} л. с.`);if(z.kg<x.kg)L.push(`легче на ${n(z.kg,x.kg)} кг`);}
+  if(k==='k'&&z.brk>x.brk)L.push('тормозит сильнее');if(k==='w'&&z.grip>x.grip)L.push('держит лучше');if(k==='g'&&z.eff>x.eff)L.push('КПД выше');if(pr>=1)L.push(`дешевле на ${money(pr)}`);
+  return `устарело: есть «${z.name}»${L.length?' — '+L.slice(0,2).join(', '):''}`;}
 // самая крепкая из доступных рам — сколько лошадиных сил она держит (с улучшениями КБ)
 function frameTop(s,mo,md){return Math.max(0,...unlockedP(CHASSIS,s,mo).map(c=>chassisMax(c,md)));}
 function partFit(md,k,x,s){try{const t={...md,[k]:x.id},mo=isMoto(md);

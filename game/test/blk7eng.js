@@ -42,6 +42,7 @@ function manoeuvre(rc,sk,kind){const me=start(rc,{sk,wet:kind==='lock'}),T=R.trk
       if(me.slipR>0.17&&me.vx>4)slide++;if((me.lockR>0.02||me.lockF>0.02)&&me.vx>3)lock++;}
     me.dmg=0;me.dnf=null;me.crash=null;me.stopT=0;me.inWater=0;}
   quit();return kind==='lock'?lock:slide;}
+AU.on.gas83='off';/* 0.83 (83.35): без помощника с газом — сравниваем руки пилотов */
 {const rc=race('lemans',1925),A=manoeuvre(rc,0.9,'slide'),M=manoeuvre(rc,0.7,'slide'),B=manoeuvre(rc,0.5,'slide');
   ok(A<M&&M<B,'занос в одном и том же манёвре: у сильного '+A+' кадров, у среднего '+M+', у слабого '+B);
   const r6=race('gpacf',1906),a=manoeuvre(r6,0.9,'lock'),b=manoeuvre(r6,0.5,'lock');
@@ -72,7 +73,7 @@ function manoeuvre(rc,sk,kind){const me=start(rc,{sk,wet:kind==='lock'}),T=R.trk
     else if(railT>=0){outFuel=me.fuel;break;}}
   ok(sigT>=0&&/БЕНЗИН/.test(sigTxt),'бак пустеет — сигнал «В БОКСЫ!» ('+sigTxt+') на '+sigT.toFixed(0)+'-й секунде');
   ok(railT>=0&&stopped>60,'игрок увёл машину на съезд — пит-лейн ведёт её к боксу (заезд на '+railT.toFixed(0)+'-й с, стоянка '+(stopped/60).toFixed(1)+' с)');
-  ok(vMax<=PITL.vLim+0.5,'в пит-лейне (через 1,5 с после съезда и до выезда) скорость не выше ограничения: '+Math.round(vMax*3.6)+' км/ч');
+  ok(plLimit81(rc)?vMax<=PITL.vLim+0.5:vMax<=PSP83.v+0.5,'в пит-лейне ('+rc.y+' год, ограничения ещё нет — 0.83, 83.29) скорость не выше разумной: '+Math.round(vMax*3.6)+' км/ч');
   ok(outFuel>=99&&fuelIn<60&&me.pitN===1,'выехал из боксов с полным баком: '+Math.round(fuelIn)+' → '+Math.round(outFuel)+' %');
   ok(Math.abs(me.lat)<W/2&&me.vx>5&&!me.pitRail,'после боксов машина на трассе, руль снова у игрока (скорость '+Math.round(me.vx*3.6)+' км/ч)');
   // остановка на трассе с 🔧: бензина не добавляет, стёртые шины не меняет
@@ -88,7 +89,7 @@ function manoeuvre(rc,sk,kind){const me=start(rc,{sk,wet:kind==='lock'}),T=R.trk
 // поломка на кольце: не ремонт у обочины, а до боксов на неполной тяге; свой пилот в «Руковожу» и соперники — тоже через пит-лейн
 {const rc=race('lemans',1925);seedRnd(5);G.y=rc.y;G.m=rc.m;const d=DRIVERS.find(d=>d.from<=rc.y&&d.to>=rc.y);
   startRace({rc,mode:'manage',entries:[{drv:d.id,md,prep:2,tyre:'soft',gear:0}]});R.t=0;const cars=R.cars,my=cars.find(c=>c.you);let f=0,rails=0,onRoadFix=0,fixed=null;const why={};
-  {const r0=Math.random;Math.random=()=>0.99;carFailure(my);Math.random=r0;}const limp0=my.limp,fix0=my.fixNeed,stop0=my.stopT;
+  {const r0=Math.random;Math.random=()=>0.99;carFailure(my);Math.random=r0;}const limp0=my.limp,fix0=my.fixNeed,stop0=my.stopT;my.rel=1;/* второй поломки не будет: проверяем заезд */
   while(R&&!R.done&&f<20*900){f++;R.time+=1/20;R.t+=1/20;raceTick(1/20);if(!R)break;if(my.pitN===1&&fixed===null)fixed=!my.limp&&!(my.fixNeed>0);cars.forEach(c=>{if(c.pitRail)rails++;if(c.stopT>0&&!c.dnf&&/мотор|зажигание|цеп|кардан|сцепление|подшипник|рессора|подвеска|карбюратор|радиатор|клапан|коробка/.test(c.stopWhy||'')){onRoadFix++;why[c.stopWhy]=1;}});}
   ok(limp0&&fix0>0&&!(stop0>0),'поломка на кольце: у обочины не чинят — до боксов на неполной тяге (ремонта на '+fix0.toFixed(0)+' с)');
   ok(my.pitN>=1&&fixed===true&&cars.filter(c=>!c.you&&c.pitN>0).length>=cars.length*0.5&&rails>0&&onRoadFix===0,'«Руковожу»: свой пилот был в боксах '+my.pitN+' раз(а), поломку там починили, соперников через пит-лейн — '+cars.filter(c=>!c.you&&c.pitN>0).length+' из '+(cars.length-1)+', ремонтов у обочины — '+onRoadFix);
@@ -102,7 +103,7 @@ function manoeuvre(rc,sk,kind){const me=start(rc,{sk,wet:kind==='lock'}),T=R.trk
   ok(!me.punct&&me.tyre<1&&me.dmg<=22&&!me.limp&&t<60,'🔧 у обочины: все шины новые, кузов '+me.dmg+' %, поломка устранена — за '+t.toFixed(1)+' с ('+me.svcWhat+')');
   if(Math.abs(me.lat||0)>4){const v=me.vx;respawn(me);me.vx=v;}/* 0.81 · 3D: машина могла уйти с дороги до ремонта (порядок случайных чисел зависит от поля) — ставим на дорогу */rKeys.gas=true;for(let f=0;f<60*5;f++)tick(1/60);ok(me.vx>4,'после ремонта едет: '+Math.round(me.vx*3.6)+' км/ч');
   // поломки: обычная — ремонт у обочины, тяжёлая — сход (а не долгий ремонт)
-  seedRnd(11);let fix=0,out=0,maxT=0;for(let i=0;i<400;i++){me.dnf=null;me.stopT=0;me.dmg=0;me.stopLog=[];carFailure(me);if(me.dnf)out++;else if(me.stopT>0){fix++;maxT=Math.max(maxT,me.stopT);}}me.dnf=null;me.stopT=0;
+  seedRnd(11);let fix=0,out=0,maxT=0;for(let i=0;i<400;i++){me.dnf=null;me.stopT=0;me.dmg=0;me.stopLog=[];carFailure(me);if(me.dnf||me.cst83){out++;me.cst83=null;}else if(me.stopT>0){fix++;maxT=Math.max(maxT,me.stopT);}}me.dnf=null;me.stopT=0;
   ok(fix>250&&out/400>0.11&&out/400<0.22&&maxT<(T.cfg.dur||110)*0.13,'поломки своей машины на дороге: ремонт у обочины '+fix+' из 400 (не дольше '+maxT.toFixed(0)+' с), сход '+out+' (тяжёлая поломка на обочине не чинится)');
   quit();}
 console.log(bad?'ОШИБОК: '+bad+' из '+cnt:'OK: '+cnt+' из '+cnt);

@@ -37,7 +37,7 @@ auCueSrc('own_hymn_fr','music/own_hymn_fr.m4a',0.85,null,22,3);AU.on.music=false
 {const T={raceLen:3750,cfg:{laps:3,pits:true}};const car=o=>Object.assign({player:true,pitCall:false,wantPit:false,lap:1,prog:1250,vx:5,vtop:6.5,fuel:80,fuelRate:0.004,tyre:12,dmg:0,punct:false,limp:false},o);
   ok(!pitAtLine(car({}),T),'машина 1896 года (23 км/ч) на линии, бензина до финиша хватает — в боксы не зовут (раньше: медленнее 54 км/ч — стоп на каждом круге)');
   ok(!pitAtLine(car({player:false}),T),'соперник на такой же машине — тоже едет дальше');
-  ok(!pitAtLine(car({fuel:14,vx:5}),T)&&pitAtLine(car({fuel:14,vx:2.4}),T),'бензина до финиша не хватит: сбросили ход у линии — боксы; на полном ходу — мимо (долить можно «Сервисом»)');
+  ok(!pitAtLine(car({fuel:9,vx:5}),T)&&pitAtLine(car({fuel:9,vx:2.4}),T),'бензина до финиша не хватит: сбросили ход у линии — боксы; на полном ходу — мимо (долить можно «Сервисом»)');
   ok(pitAtLine(car({punct:true,vx:2}),T)&&pitAtLine(car({tyre:70,vx:2}),T)&&pitAtLine(car({dmg:55,vx:2}),T),'прокол, стёртые шины, побитый кузов — тоже повод, если сбросили ход');
   ok(pitAtLine(car({player:false,wantPit:true,vx:11}),T)&&pitAtLine(car({pitCall:true}),T),'соперник заезжает, когда решил сам; ваша команда — по приказу');
   ok(!pitAtLine(car({vtop:45,vx:16,fuel:5}),T)&&pitAtLine(car({vtop:45,vx:14,fuel:5}),T),'быстрая машина: «сбросил ход» — ниже 54 км/ч, как раньше');

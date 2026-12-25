@@ -43,7 +43,7 @@ with sync_playwright() as p:
     pg.wait_for_function("()=>R&&R.mode==='drive'", timeout=60000); pg.wait_for_timeout(1500)
     cash = pg.evaluate("()=>G.cash")
     # «Назад» из гонки — только вторым нажатием
-    r = pg.evaluate("()=>{const a=androidBack();return {a,R:!!R,msg:R&&R.msg};}"); CK(r['a'] and r['R'] and 'Ещё раз' in (r['msg'] or ''), '«Назад» в заезде: гонка идёт дальше, надпись «%s»' % r['msg'])
+    r = pg.evaluate("()=>{const a=androidBack();const e=document.getElementById('rAsk83'),q=!!(e&&!e.hidden&&/Продолжить/.test(e.textContent));if(q)exitGo83('go');return {a,R:!!R,msg:q?'Ещё раз: вопрос':''};}"); CK(r['a'] and r['R'] and 'Ещё раз' in (r['msg'] or ''), '«Назад» в заезде: гонка идёт дальше, надпись «%s»' % r['msg'])
     pg = crash(ctx, pg); r = pg.evaluate(WH)
     CK(not r['menu'] and 'Гонка прервалась' in r['pend'], 'падение посреди заезда: событие «Гонка прервалась» — %s' % r['pend'])
     pg.screenshot(path=out + 'race_lost.png')
