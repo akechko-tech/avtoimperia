@@ -1164,7 +1164,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
 /* ---------- 32. общая калибровка 0.51 ---------- */
 {{let a=32;Math.random=()=>{a=(a*16807)%2147483647;return a/2147483647;};}newGame('ford','us','','normal','Калибровка');const s=G;
   // контора: множитель по сложности
-  CK(DIFFS.kids.org===0.4&&near(DIFFS.easy.org,0.595)&&DIFFS.normal.org===0.7&&near(DIFFS.hard.org,0.73)&&near(DIFFS.hist.org,0.775),'контора по уровням (83.42): 0,4 / 0,6 / 0,7 / 0,73 / 0,78');
+  CK(DIFFS.kids.org===0.4&&near(DIFFS.easy.org,0.586)&&near(DIFFS.normal.org,0.67)&&near(DIFFS.hard.org,0.715)&&near(DIFFS.hist.org,0.763),'контора по уровням (83.42): 0,4 / 0,6 / 0,7 / 0,73 / 0,78');
   {const r={made:150000,mmade:0};s.dealers=s.dealers||{};const a=n=>{s.diff=n;return admParts(s,r).total;};const an=a('normal'),ah=a('hist');s.diff='normal';
     CK(an>0.08&&an<0.11&&ah>an&&ah<0.12,'фирма на 150 тыс. машин в месяц: контора на «Норме» '+(an*100).toFixed(1)+' % выручки (было 12,4), на «Историке» '+(ah*100).toFixed(1)+' % (было 18,1)');}
   // победа: порог прежний

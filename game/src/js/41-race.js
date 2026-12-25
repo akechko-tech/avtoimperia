@@ -554,7 +554,7 @@ function carStep(c,trk,dt){
   else if(brk>0.05&&v<=0.3&&!stopped){Fx=v>0.02?-brk*c.m*1.8:0;}
   else if(c.shift<=0&&v<vg*1.02){Fx=thr*pw/Math.max(v,vCr);}
   if(v<0&&brk<0.05)Fx=Math.max(Fx,c.m*2);}
-  const muR=mu*kR/kA,muF=mu*kF/kA,Fxmax=muR*Fzr*0.98*(c.trK||1);/* 0.61: trK — рекордный образец (привод и балласт под свою тягу, сжатый разгон) */let spin=0;if(pq&&c.pilLaunch>0&&Fx>0&&!c.rev)Fx*=1+PIL.launch*pq;if(Fx>Fxmax){spin=(Fx-Fxmax)/Fxmax;Fx=Fxmax+(Fx-Fxmax)*0.2;
+  const muR=mu*kR/kA,muF=mu*kF/kA,Fxmax=muR*Fzr*0.98*(c.trK||1);/* 0.61: trK — рекордный образец (привод и балласт под свою тягу, сжатый разгон) */let spin=0;if(pq&&c.pilLaunch>0&&Fx>0&&!c.rev)Fx*=1+PIL.launch*pq;if(Fx>Fxmax){spin=(Fx-Fxmax)/Fxmax;Fx=Fxmax*(1-0.22*clamp((spin-0.1)/0.9,0,1));/* 0.83 (83.35): буксующее колесо тянет хуже целого — раньше прибавляло пятую часть лишней силы */
     // 0.80: сильный пилот не срывает колёса в пробуксовку, у слабого буксующие колёса тянут хуже
     if(pq>0)spin*=1-PIL.spin*Math.min(1,pq);else if(pq<0){Fx*=1+0.05*pq*Math.min(1,spin);spin*=1-0.3*pq;}}
   // 0.37: в грязи и на раскисшем склоне колесо буксует — мотоциклист толкает машину ногами (у ранних мотоциклов — и педалями),
@@ -813,7 +813,7 @@ function playerControl(c,dt){
   else if(rKeys.gas&&c.vx>-0.4){c.rev=false;c.revT=0;rMsg('ВПЕРЁД',0.8);try{auSfx('shift',0.6);}catch(_){errQuiet(_);}}
   const gIn=c.rev?rKeys.brake:rKeys.gas,bIn=c.rev?rKeys.gas:rKeys.brake;
   c.thr+=clamp((gIn?1:0)-c.thr,-6*dt,4*dt);c.brk+=clamp((bIn?1:0)-c.brk,-8*dt,4*dt);/* 0.48: педаль тормоза — треть секунды до полного */
-  if(!hist&&c.slipR>0.16&&c.thr>0.4)c.thr*=0.6;
+  if(!hist&&!gasOn83(c)&&c.slipR>0.16&&c.thr>0.4)c.thr*=0.6;
   // 0.34: мотоцикл — помощь гонщику, «вшитая»: газ не срывает заднее колесо в пробуксовку (сколько держит шина с учётом наклона
   // в повороте), тормоз не блокирует колёса (как ABS) — на мощном мотоцикле и вне асфальта иначе не проехать
   // (отзыв: «45 л.с. — с газом не повернёшь, сразу разворачивает»; «на мото точно нужно ставить вшитую АБС»). Помощь — на всех

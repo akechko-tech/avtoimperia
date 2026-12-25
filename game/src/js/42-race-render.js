@@ -314,7 +314,7 @@ const rCtrl=document.getElementById('rCtrl');
 // 0.35: «Газ» — сплошной, «всё или ничего» (дозировку по высоте кнопки убрали; отзыв: «газ сплошной, не регулируемый»)
 rCtrl.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;
   const on=e=>{e.preventDefault();rKeys[k]=true;b.classList.add('down');if(b.setPointerCapture&&e.pointerId!==undefined)try{b.setPointerCapture(e.pointerId);}catch(_){errQuiet(_);}};
-  const off=()=>{rKeys[k]=false;b.classList.remove('down');};
+  const off=()=>{if(typeof touchHeld83==='function'&&touchHeld83(k))return;/* 0.83 (83.37): отмена касания — не отпускание */rKeys[k]=false;b.classList.remove('down');};
   b.addEventListener('pointerdown',on);['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,off));b.addEventListener('contextmenu',e=>e.preventDefault());});
 // Руль на экране: палец ведёт колесо (угол следует за пальцем, отпустил — руль сам медленно выпрямляется);
 // в режиме «кнопки» левая и правая половины крутят руль, пока их держат

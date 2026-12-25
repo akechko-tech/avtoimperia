@@ -17,7 +17,7 @@ const race=(id,y)=>RACES.find(r=>r.id===id&&r.y===y);
   AU.on.repFF=false;ok(raceWaitFF()===1,'«Время во время ремонта: обычное» — без ускорения');AU.on.repFF=true;
   step(60*20,0);ok(me.stopT===0,'ремонт кончился');me.thr=0;const v1=me.vx;for(let k=0;k<60*4;k++){R.t+=1/60;R.time+=1/60;me.player=false;aiControl(me,R.trk,1/60);me.player=true;raceTick(1/60);}ok(me.vx>5,'газ сразу работает: '+Math.round(me.vx*3.6)+' км/ч через 4 с');
   // не тормозит — через 10 с останавливает водитель
-  step(60*8,0);me.stopT=15;me.stopWhy='мотор';let t=0;while(Math.abs(me.vx)>1.5&&t<40){step(6,0);t+=0.1;}ok(t>9&&t<30,'не тормозим сами — водитель остановил машину через '+t.toFixed(0)+' с');finishRace(true);G.pending=[];}
+  step(60*8,0);me.stopT=15;me.stopWhy='кардан';/* 0.83 (83.19): сам водитель встаёт только при отказе, с которым ехать нельзя */let t=0;while(Math.abs(me.vx)>1.5&&t<40){step(6,0);t+=0.1;}ok(t>9&&t<30,'не тормозим сами — водитель остановил машину через '+t.toFixed(0)+' с');finishRace(true);G.pending=[];}
 // ---------- 82.32: часы ----------
 {const rc=race('lemans',1966);loadT(rc);G.y=rc.y;G.m=rc.m;best(1966);seed(7);SCN_OFF=false;startRace({rc,mode:'watch',entries:[{drv:'me',md,prep:1,tyre:'hard',gear:0}]});const T=R.trk;R.hz0=0;R.inc82=1;R.t=1;
   const at=(p,time)=>{R.time=time;R.scn.ls=undefined;R.scn.lsT=undefined;R.cars.forEach((c,i)=>{c.dnf=null;c.fin=null;c.prog=T.raceLen*(p-i*0.01);});return scnClockTxt();};

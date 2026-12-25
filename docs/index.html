@@ -1318,6 +1318,10 @@ details.more81[open]>summary{display:none}
 .r-msg{padding:0 14px;box-sizing:border-box;overflow-wrap:anywhere;text-wrap:balance}
 .r-msg.pit83,#raceScreen .r-msg.pit83{top:9%;left:12px;right:12px;font-size:17px;line-height:1.2;color:#ffd66b;background:rgba(8,16,28,.72);border-radius:10px;padding:7px 12px}
 #rAsk83{inset:auto 10px 10px 10px;max-width:440px;margin:0 auto}
+/* 0.83 (83.37): на экране гонки нет ни выделения, ни прокрутки, ни меню долгого нажатия */
+#raceScreen,#raceScreen *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#raceScreen .r-tips,#raceScreen .r-tips *{touch-action:pan-y}
+#raceScreen .r-ctrl button{transition:none}
 </style>
 
 <div class="wrap" hidden>
@@ -35676,11 +35680,12 @@ function carFailure(c){
   const yF=(R&&R.rc&&R.rc.y)||1900,chainF=(typeof isMoto==='function'&&isMoto(c.md))||yF<1915;/* 0.61: цепной привод у автомобилей ушёл к Первой мировой — в 1951 году «цепь привода» рвалась на ралли Монте-Карло; дальше — кардан, сцепление, коробка */
   const what=pick(['мотор','зажигание',chainF?'цепь привода':yF<1935?'кардан':'сцепление','подшипник',yF<1950?'рессора':'подвеска','карбюратор','радиатор',early?'цепь':'клапан',yF>=1930?'коробка передач':'мотор']);
   if(c.you)(c.stopLog||(c.stopLog=[])).push(what);   // 0.34: что ломалось — КБ узнаёт слабое место (43-season.js, raceDevLearn)
-  if(terminal){c.dnf=what;c.thr=0;if(c.you)rMsgT(`${c.drvName||c.label}: СХОД — ${what}`,2.5);}
+  if(terminal)coast83(c,what);
   // 0.80 (ТЗ 8.7): на кольце с боксами поломку чинят в боксах — машина тянет до них на неполной тяге; на дороге — у обочины, как раньше,
   // но часть поломок своей машины на обочине не починить — сход, а не долгий ремонт
   else if(R.trk.pit){c.stopN=(c.stopN||0)+1;c.limp=true;c.fixNeed=(c.fixNeed||0)+(R.trk.cfg.dur||110)*(0.05+Math.random()*0.07)*0.6*(c.fixK||1);c.stopWhy=what;if(c.you)rMsgT(`${c.player?'':(c.drvName||c.label)+': '}${what} — ${c.lap<R.trk.cfg.laps-1?'тянем до боксов':'тянем до финиша'}`,2.5);}
-  else if(c.you&&Math.random()<PITL.heavy){c.dnf=what;c.thr=0;rMsgT(`${c.drvName||c.label}: СХОД — ${what}: на обочине не починить`,2.5);}
+  else if(c.you&&Math.random()<PITL.heavy)coast83(c,what);
+  else if(last83(c)){c.stopN=(c.stopN||0)+1;c.limp=true;if(c.you)rMsgT(`${what.toUpperCase()}: МОТОР ТЯНЕТ СЛАБЕЕ — ТЯНЕМ ДО ФИНИША`,2.6);}/* 0.83 (83.43): до линии рукой подать — не встаём */
   else if(c.player&&R.mode==='drive'&&REP82_SOFT.has(what)&&Math.random()<0.6){c.stopN=(c.stopN||0)+1;c.limp=true;rMsgT(`${what.toUpperCase()}: МОТОР ТЯНЕТ СЛАБЕЕ — МОЖНО ЕХАТЬ, ЧИНИТЬ — 🔧`,3);}
   else{c.stopN=(c.stopN||0)+1;c.stopT=(R.trk.cfg.dur||110)*(0.05+Math.random()*0.07)*(c.st.mech?(c.subMech?0.8:0.6):1)*(c.fixK||1);c.stopWhy=what;c.limp=Math.random()<0.3;if(c.you)rMsgT(c.player&&R.mode==='drive'&&c.vx>1.5?`ПОЛОМКА: ${what.toUpperCase()} — ОСТАНОВИТЕСЬ У ОБОЧИНЫ`:`${c.drvName||c.label}: ${c.st.mech?'механик чинит':'ремонт на обочине'} — ${what}, ~${Math.round(c.stopT)} с`,2.8);}
 }
@@ -35741,7 +35746,8 @@ function aiControl(c,trk,dt){
   // на спущенном колесе у самого финиша — доезжаем осторожно, иначе останавливаемся менять
   if(c.punct||c.tyreSwap){if(c.flat&&!c.tyreSwap){const vF=Math.max(6,flatV82(c));c.thr=v<vF?Math.min(c.thr,v<3?0.9:0.6):0;if(v>vF+1.5)c.brk=Math.max(c.brk,Math.min(0.3,0.6*brakeCapR(c,Q.mu,0.8)));}else{c.thr=0;c.brk=v>4?Math.min(0.45,0.7*brakeCapR(c,Q.mu,0.8)*Math.sqrt(Math.max(0.05,1-Math.min(1,lat)**2))):1;/* 0.82: полный тормоз на спущенном колесе ставил машину поперёк */}}
   // 0.30: бак пуст — механик доливает из запасной канистры (их возили в машине): полминуты стоянки, бензина — до боксов; без механика (с 1925 года в Гран-при) — дольше
-  if(c.fuelRate&&c.fuel<=0&&!(c.pitT>0)&&!(c.stopT>0)&&!c.dnf){c.canN=(c.canN||0)+1;if(c.canN>3){c.dnf='кончилось топливо';if(c.you)rMsgT(`${c.drvName||c.label}: СХОД — кончилось топливо`,2.5);}
+  if(c.fuelRate&&c.fuel<=0&&!(c.pitT>0)&&!(c.stopT>0)&&!c.dnf&&!c.cst83&&coastM83(c)>rem)coast83(c,'кончилось топливо');
+  else if(c.fuelRate&&c.fuel<=0&&!(c.pitT>0)&&!(c.stopT>0)&&!c.dnf&&!c.cst83){c.canN=(c.canN||0)+1;if(c.canN>3){c.dnf='кончилось топливо';if(c.you)rMsgT(`${c.drvName||c.label}: СХОД — кончилось топливо`,2.5);}
     else{c.stopT=(R.rc&&R.rc.y>=1925&&R.rc.t!=='rally'&&R.rc.t!=='endurance'?40:24)*(c.fuelK||1);c.stopWhy='канистра';c.fuel=Math.min(100,22+rem*c.fuelRate*0.5);if(c.you&&R.mode!=='sim')rMsgT(`${c.drvName||c.label}: бензин кончился — доливают из канистры`,1.6);}}
 }
 // 0.34: разворот после заноса — как у живого гонщика: остановиться; если стоит задом наперёд — сдать назад с обратным рулём;
@@ -36086,7 +36092,7 @@ function raceTick(dt){
         // и есть что делать: прокол, шины стёрты, кузов побит или бензина не хватит до финиша. Остальное — кнопкой «Сервис»
         if(!T.pit&&pitAtLine(c,T)){c.pitT=(4+(c.fuel<60?2*(c.pfuelK||1):0)+(c.punct||c.tyre>50?c.wheelChange*0.4:0))*(parts(c.md).w.pit||1)*(c.pitK||1);if(c.player)rMsg('БОКСЫ',2);}else if(c.player&&c.lap>0&&c.lap<cfg.laps)rMsg('КРУГ '+(c.lap+1)+'/'+cfg.laps,1.2);}}
     if(c.stopT>0&&rollStop82(c,dt)){}/* 0.82 (82.30): поломка на ходу — останавливает игрок, ремонт — когда встали */
-    else if(c.stopT>0){c.stopT-=dt*(Math.abs(c.vx)<1.5?1:0.3);c.thr=0;c.brk=Math.abs(c.vx)>4?(c.player?0.35:0.22):1;if(c.stopT<=0){c.stopT=0;if(c.you)rMsgT((c.player?'':(c.drvName||c.label)+': ')+'СНОВА В ПУТИ',1);}}
+    else if(c.stopT>0){c.stopT-=dt*(Math.abs(c.vx)<1.5?1:0.3);c.thr=0;c.brk=Math.abs(c.vx)>4?(c.player?0.35:0.22):1;if(c.stopT<=0){c.stopT=0;if(c.player&&R.mode==='drive'){c.dmg=Math.max(0,c.dmg-(c.fix83||30));c.limp=false;}/* 0.83 (83.19): стоянка чинит */if(c.you)rMsgT((c.player?'':(c.drvName||c.label)+': ')+'СНОВА В ПУТИ',1);}}
     else if((c.punct&&!c.flat||c.tyreSwap)&&c.vx<1.2&&!(cfg.pits&&c.pitT>0)&&!(c.player&&R.mode==='drive')){c.fix=(c.fix||0)+dt;
       // 0.30: меняют только нужные колёса: пробитые (и совсем стёртые); износ всех — все четыре
       const L=c.tyreSwap?[0,1,2,3]:twPlan(c,false,true);if(c.fix>twTime(c,L,false)){twFix(c,L,false);c.fix=0;if(c.you)rMsgT((c.player?'':(c.drvName||c.label)+': ')+(c.tyreSwap?'НОВЫЕ ШИНЫ':L.length>1?'КОЛЁСА ЗАМЕНЕНЫ':'КОЛЕСО ЗАМЕНЕНО'),1.2);c.tyreSwap=false;}}
@@ -36115,7 +36121,7 @@ function raceTick(dt){
       const busy=me.wait||me.stopT>0||me.pitT>0||me.pitRail||me.svc===2||me.dnf||me.fin!==null||me.inWater===2||R.t<=2;
       if(busy||me.prog>me.npP+6){me.npP=me.prog;me.npT=0;}else me.npT+=dt;
       // 0.37: стоит за обочиной (после аварии, ремонт ещё не вызван) — кнопка «Вернуться на трассу» нужна и тогда
-      me.offStill=latOut(me,T)>1.2&&Math.abs(me.vx)<1.5&&!me.dnf&&me.fin===null&&R.t>2?(me.offStill||0)+dt:0;
+      me.offStill=!(me.stopT>0)&&!me.svc&&latOut(me,T)>1.2&&Math.abs(me.vx)<1.5&&!me.dnf&&me.fin===null&&R.t>2?(me.offStill||0)+dt:0;
       // без продвижения маршалы сами выталкивают машину на дорогу (время потеряно, но гонка не встаёт)
       // 0.51: упёрлись и газуем на месте — подсказка, что делать (раз на случай); маршалы выталкивают через 12 с, а не через 20
       if(R.mode==='drive'&&rKeys.gas&&!me.rev&&Math.abs(me.vx)<1&&!busy&&!me.svc){me.jamT=(me.jamT||0)+dt;if(me.jamT>2.2&&!me.jamSaid){me.jamSaid=1;rMsg('ЗАСТРЯЛИ? «ВЕРНУТЬСЯ НА ТРАССУ» ИЛИ ЗАДНИЙ ХОД: ДЕРЖИТЕ «ТОРМОЗ»',3.2);}}else{me.jamT=0;if(me.vx>4)me.jamSaid=0;}
@@ -36314,12 +36320,13 @@ function crashResolve(c){const K=c.crash;c.crash=null;if(!K||c.dnf||c.fin!==null
   else{const soft=kind==='fence'||kind==='crowd'||kind==='soft'||kind==='slope';c.vx*=soft?0.3:0.08;c.vy*=0.2;c.r*=0.3;
     c.dmg=Math.min(100,c.dmg+[0,0,6,16,34][tier]+imp*(tier>=3?0.8:0.3));
     const pDnf=kids?0:(kind==='train'?clamp(0.35+imp/25,0,0.9):tier===4?clamp(0.5+(imp-18)/25,0.5,0.92):tier===3?clamp(0.1+(imp-11)/40,0.1,0.3):0)*(ai?0.3:1)+(c.dmg>90&&!kids?0.25:0);
-    if(tier>=3&&!kids)crashInjury(c,tier,imp,kind);
+    const low83=c.player&&R.mode==='drive'&&imp<19.4;/* 0.83 (83.1): до 70 км/ч — помятая машина, а не травма и сход */if(tier>=3&&!kids&&!low83)crashInjury(c,tier,imp,kind);
     if(c.inj&&c.inj.sev>=2&&!c.dnf){c.dnf='гонщик ранен';c.thr=0;if(kind==='fall'){c.slideT=2.2;c.slideDir=Math.random()<0.5?-1:1;c.vx=0;c.vy=0;}if(c.you)rMsgT(`${who}${c.inj.txt.toUpperCase()} — СХОД`,3.4);}
-    else if(Math.random()<pDnf){c.dnf=kind==='train'?'поезд':kind==='fall'?'падение с обрыва':'авария';c.thr=0;if(kind==='fall'){c.slideT=2.2;c.slideDir=Math.random()<0.5?-1:1;c.vx=0;c.vy=0;}if(c.you)rMsgT(`${who}СХОД — ${what}`,3);}
+    else if(!low83&&Math.random()<pDnf){c.dnf=kind==='train'?'поезд':kind==='fall'?'падение с обрыва':'авария';c.thr=0;if(kind==='fall'){c.slideT=2.2;c.slideDir=Math.random()<0.5?-1:1;c.vx=0;c.vy=0;}if(c.you)rMsgT(`${who}СХОД — ${what}`,3);}
     else if(kind==='fall'){// сорвались с обрыва: машину поднимают на дорогу верёвками и лошадьми
       const t=(30+Math.min(20,c.fallDrop||8)*2)*(mech?0.8:1)*(kids?0.5:1)*aiK;c.inWater=2;c.rescueWhy='fall';c.rescueT=t;c.rescueIdx=c.offIdx>=0?c.offIdx:c.idx;c.vx=0;c.vy=0;c.r=0;c.limp=true;c.slideT=1.8;c.slideDir=Math.random()<0.5?-1:1;
       if(c.you)rMsgT(`${who}СОРВАЛИСЬ С ОБРЫВА! Машину поднимают на дорогу — ~${Math.round(t)} с`+(c.inj&&c.inj.sev===1?' · '+c.inj.txt:''),3.2);}
+    else if(drive83(c,tier,soft,what)){}/* 0.83 (83.19): машина может ехать — едет сразу */
     else{const t=(tier===2?(soft?2+imp*0.15:3+(imp-7)*0.6):tier===3?10+(imp-11)*1.4:26+(imp-17)*0.9)*(kind==='train'?1.5:1)*(mech?0.7:1)*(kids?0.5:1)*aiK;
       c.stopT=Math.max(c.stopT||0,t);c.stopWhy=what;if(tier===3&&!soft&&Math.random()<0.5||tier===4)c.limp=true;
       if(c.you)rMsgT(`${who}${(tier===2?what:tier===3?'сильный '+what:'тяжёлая авария').toUpperCase()}! ${soft?'Выбираемся':mech?'Механик чинит':'Ремонт'} — ~${Math.round(t)} с`+(c.inj&&c.inj.sev===1?' · '+c.inj.txt:''),2.8);}}
@@ -38981,7 +38988,7 @@ function pitEmptyTank(c,T,dt){if(c.stopT>0||c.svc)return;
   if(c.st&&c.st.mech&&(c.canN||0)<PITL.canMax){c.canN=(c.canN||0)+1;let d=PITL.sBox-pitS(T,c);if(d<0)d+=T.len;
     c.stopT=PITL.canT*(c.fuelK||1);c.stopWhy='канистра';c.fuel=clamp(d*c.fuelRate*1.1+3,PITL.canFuel,PITL.canMaxFuel);rMsg('БЕНЗИН КОНЧИЛСЯ — МЕХАНИК ДОЛИВАЕТ ИЗ КАНИСТРЫ. В БОКСЫ!',2.8);return;}
   c.dryT=(c.dryT||0)+dt;if(!c.drySaid){c.drySaid=1;rMsg('БАК ПУСТ! КАНИСТРЫ НЕТ — ДОКАТИТЕСЬ ДО БОКСОВ',2.6);}
-  if((c.vx<0.8&&c.dryT>1.5)||c.dryT>40){c.dnf='кончилось топливо';c.thr=0;rMsg('СХОД — КОНЧИЛОСЬ ТОПЛИВО',2.5);}}
+  if(c.vx<0.8&&c.dryT>1.5)coast83(c,'кончилось топливо');}
 
 /* ================= 0.81 · трассы, 81.Т9: ЗАЕЗД В БОКСЫ ПО КНОПКЕ, НА АВТОПИЛОТЕ =================
    Слово автора (12 декабря, видео «Индианаполис 500», 1974): «Надпись про пистолет мешает вести автомобиль и сбивает с толку.
@@ -39846,7 +39853,7 @@ const REP82_CHAS=/рессор|подвеск|колес|кардан|цеп|п�
 function rollStop82(c,dt){if(!R||R.mode!=='drive'||!c.player||!(c.stopT>0)||c.inWater===2||Math.abs(c.vx)<=1.5){if(c.roll82){c.roll82=0;c.rollT82=0;}return false;}
   if(!c.roll82){c.roll82=1;c.rollT82=0;c.rollSaid82=0;}
   if(!(c.brk>0.2))c.rollT82+=dt;
-  const chas=REP82_CHAS.test(c.stopWhy||''),stop=c.rollT82>REP82.wait;
+  const chas=REP82_CHAS.test(c.stopWhy||''),stop=c.rollT82>REP82.wait&&/кардан|цеп|подшипник|авари/.test(c.stopWhy||'');/* 0.83 (83.19): газ отнимается только при отказе, с которым ехать нельзя */
   c.thr=Math.min(c.thr,chas?(c.vx>REP82.vMax?0:0.6):/канистр|заправ/.test(c.stopWhy||'')?0:REP82.thr);
   if(stop){c.thr=0;c.brk=Math.max(c.brk,Math.abs(c.vx)>4?0.35:1);if(c.rollSaid82<2){c.rollSaid82=2;rMsg('ВОДИТЕЛЬ ОСТАНАВЛИВАЕТ МАШИНУ',2);}}
   else if(!c.rollSaid82&&R.msgT<0.2){c.rollSaid82=1;rMsg('ПОЛОМКА: '+String(c.stopWhy||'').toUpperCase()+' — ОСТАНОВИТЕСЬ У ОБОЧИНЫ',2.6);}
@@ -40380,7 +40387,7 @@ function raceHUD(){
   const bd=document.getElementById('rBoard'),bk=(R.bid||(R.bid=Math.random().toString(36).slice(2,7)))+'|'+Math.floor(R.time*2);if(bd.dataset.t!==bk){bd.dataset.t=bk;bd.innerHTML=board+markRow82();/* 0.82 (82.31): раздельный старт — отставание на отметке */bd.hidden=order.length<2;}   /* 0.61: один на трассе (рекордный заезд) — табло мест не нужно */
   raceAssistHUD();try{navTick();}catch(e){console.warn('nav',e);}
   const m=document.getElementById('rMsg');
-  m.textContent=R.t<-3?(R.scn&&R.scn.st==='lemans'?'К МАШИНАМ!':'ВНИМАНИЕ!'):R.t<0?Math.ceil(-R.t):R.t<0.8?'СТАРТ!':R.msgT>0?R.msg:F.dnf?'СХОД: '+F.dnf:F.stopT>0?'РЕМОНТ: '+F.stopWhy:(F.punct&&F.vx<1.5)?'МЕНЯЕМ КОЛЕСО…':(F.tyreSwap&&F.vx<1.5)?'МЕНЯЕМ СТЁРТЫЕ ШИНЫ…':F.pitT>0?(Math.abs(F.vx)>1.5?'В БОКСЫ — ТОРМОЗИМ…':'МЕХАНИКИ РАБОТАЮТ…'):'';
+  m.textContent=R.t<-3?(R.scn&&R.scn.st==='lemans'?'К МАШИНАМ!':'ВНИМАНИЕ!'):R.t<0?Math.ceil(-R.t):R.t<0.8?'СТАРТ!':R.msgT>0?R.msg:F.dnf?'СХОД: '+F.dnf:F.stopT>0&&!F.roll82?'РЕМОНТ: '+F.stopWhy:(F.punct&&F.vx<1.5)?'МЕНЯЕМ КОЛЕСО…':(F.tyreSwap&&F.vx<1.5)?'МЕНЯЕМ СТЁРТЫЕ ШИНЫ…':F.pitT>0?(Math.abs(F.vx)>1.5?'В БОКСЫ — ТОРМОЗИМ…':'МЕХАНИКИ РАБОТАЮТ…'):'';
   m.classList.toggle('small',m.textContent.length>14);
 }
 // Кнопка 🔧: что нужно машине; горит, когда без механика дальше плохо
@@ -40487,7 +40494,7 @@ const rCtrl=document.getElementById('rCtrl');
 // 0.35: «Газ» — сплошной, «всё или ничего» (дозировку по высоте кнопки убрали; отзыв: «газ сплошной, не регулируемый»)
 rCtrl.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;
   const on=e=>{e.preventDefault();rKeys[k]=true;b.classList.add('down');if(b.setPointerCapture&&e.pointerId!==undefined)try{b.setPointerCapture(e.pointerId);}catch(_){errQuiet(_);}};
-  const off=()=>{rKeys[k]=false;b.classList.remove('down');};
+  const off=()=>{if(typeof touchHeld83==='function'&&touchHeld83(k))return;/* 0.83 (83.37): отмена касания — не отпускание */rKeys[k]=false;b.classList.remove('down');};
   b.addEventListener('pointerdown',on);['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,off));b.addEventListener('contextmenu',e=>e.preventDefault());});
 // Руль на экране: палец ведёт колесо (угол следует за пальцем, отпустил — руль сам медленно выпрямляется);
 // в режиме «кнопки» левая и правая половины крутят руль, пока их держат
@@ -69883,7 +69890,7 @@ function tool83Honest(s,md){const real=md.status==='prod'?Math.max(md.lastSold||
 // ---------- числа уровней ----------
 {const O=JSON.parse(JSON.stringify(DIFFS)),SKIP=new Set(['helper','simple','cash','ar']),mix=(A,B,t,k)=>{const D=DIFFS[k];for(const f in A)if(!SKIP.has(f)&&typeof A[f]==='number'&&typeof B[f]==='number')D[f]=Math.round((A[f]+(B[f]-A[f])*t)*1e4)/1e4;
     D.bot={iq:Math.round((A.bot.iq+(B.bot.iq-A.bot.iq)*t)*1e3)/1e3,bonus:Math.round((A.bot.bonus+(B.bot.bonus-A.bot.bonus)*t)*1e3)/1e3};};
-  mix(O.kids,O.easy,0.65,'easy');mix(O.easy,O.normal,0,'normal');mix(O.easy,O.normal,0.2,'hard');mix(O.easy,O.normal,0.5,'hist');DIFF81.on={};}
+  mix(O.kids,O.easy,0.62,'easy');mix(O.kids,O.easy,0.9,'normal');mix(O.easy,O.normal,0.1,'hard');mix(O.easy,O.normal,0.42,'hist');DIFF81.on={};}
 // внешнее управление: сколько раз, доля кредиторам, сколько долга списывают, на сколько месяцев денег
 const LV83={kids:{lives:99,sh:0.08,wr:0.95,m:6},easy:{lives:4,sh:0.12,wr:0.85,m:5},normal:{lives:2,sh:0.2,wr:0.7,m:4},hard:{lives:1,sh:0.25,wr:0.6,m:3},hist:{lives:1,sh:0.35,wr:0.5,m:3}};
 // итог замера ботами — что обещать на экране уровня
@@ -70127,6 +70134,95 @@ ACT.pit83=d=>{G.tm=G.tm||{};G.tm.pit83=d.v;renderRaceSetup(true);};
 // ---------- надписи в пит-лейне: плашкой сверху, в ширину экрана; кнопки «Вернуться на трассу» и знаков поворота там нет ----------
 {const f0=pitHUD;pitHUD=function(){const r=f0.apply(this,arguments);try{const el=document.getElementById('rMsg'),on=!!(R&&R.me&&R.me.pitRail&&R.mode==='drive');if(el&&el.classList)el.classList.toggle('pit83',on);}catch(e){errQuiet(e);}return r;};}
 {const f0=paceNote;paceNote=function(F){if(F&&F.pitRail)return null;return f0.apply(this,arguments);};}
+
+/* ================= 0.83: НАКАТОМ К ФИНИШУ И ОДНО ПРАВИЛО ПОСЛЕ УДАРА (ТЗ 83.43, 83.19, 83.1 п. 4) =================
+   Было: «сход» ставился в миг поломки — машина пересекала линию на 160 км/ч, а финиш не засчитан; на ходу сама тормозила. После любого
+   удара — вынужденная стоянка, хотя машина может ехать; стоянка ничего не чинила.
+   Стало: • сход — когда машина встала. Пока катится: тяги нет, руль и тормоз у водителя; пересекла линию — финишировала. Для всех машин.
+   • Игра знает, хватит ли хода: «катитесь, до финиша 180 м» или «остановитесь у обочины».
+   • Не докатился до ста метров — до 1965 года (кроме «Инди»: там с 1912 года — только своим ходом) машину можно толкать: держите «Газ».
+     Брэбем в Себринге 1959 года толкал 400 ярдов и стал чемпионом; Де Пальма в 1912-м дотолкал «Мерседес», но круги не засчитали.
+   • После удара машина, которая может ехать, едет сразу: медленнее, её уводит; ремонт — в боксах или по кнопке 🔧. Стоянка чинит. */
+const COAST83={push:100,pushY:1965,pushV:1.4};
+// сколько метров машина прокатится без тяги: сопротивление дороги, воздуха, мотора и уклон впереди
+function coastM83(c){const T=R.trk,m=c.m||900,ds=8;let v2=c.vx*c.vx,s=0,i=c.idx;const crr=(c.crr0||c.crr||0.015)*1.15+(c.limp?0.004:0);
+  for(let k=0;k<400&&v2>1;k++){const j=T.closed?i%T.n:Math.min(T.n-1,i),j2=T.closed?(j+Math.max(1,Math.round(ds/T.step)))%T.n:Math.min(T.n-1,j+Math.max(1,Math.round(ds/T.step))),g=(T.pts[j2][1]-T.pts[j][1])/ds;v2-=2*ds*((c.kd||0.4)*v2/m+crr*GRAV+GRAV*g+0.12);s+=ds;i=j2;}return s;}
+function toLine83(c){return Math.max(0,R.trk.raceLen-c.prog);}
+function last83(c){const d=toLine83(c);return c.vx>3&&(d<800||coastM83(c)>d);}
+function pushOk83(rc){return !!rc&&rc.id!=='indy'&&rc.y<=COAST83.pushY;}
+// тяги больше нет: катимся
+function coast83(c,what){if(c.dnf||c.fin!==null||c.cst83)return;c.cst83={why:what,t:0,still:0,push:0};c.stopT=0;c.thr=0;c.cstN83=1;const d=toLine83(c),ok=c.vx>1&&coastM83(c)>d*1.04;
+  if(!c.you)return;const m=d>=1000?(d/1000).toFixed(1).replace('.',',')+' км':Math.max(10,Math.round(d/10)*10)+' м';
+  rMsgT(c.player&&R.mode==='drive'?(ok?`${what.toUpperCase()}: МОТОР ЗАГЛОХ — КАТИТЕСЬ, ДО ФИНИША ${m}`:`${what.toUpperCase()}: МОТОР ЗАГЛОХ — ОСТАНОВИТЕСЬ У ОБОЧИНЫ`):`${c.drvName||c.label}: ${what}, мотор заглох${ok?' — катится к финишу':''}`,3);}
+function coastEnd83(c){const K=c.cst83;c.cst83=null;c.dnf=K.why;c.thr=0;if(c.you)rMsgT(`${c.drvName||c.label}: СХОД — ${K.why}`,2.5);}
+function coastTick83(c,T,dt){const K=c.cst83;if(!K)return;if(c.fin!==null){c.cst83=null;c.rolled83=K.push?'push':'roll';return;}if(c.dnf){c.cst83=null;return;}
+  K.t+=dt;c.thr=0;const d=toLine83(c),pl=c.player&&R.mode==='drive';if(!pl&&c.lat!==undefined&&coastM83(c)>d*0.9)c.brk=Math.min(c.brk||0,0.12);
+  if(c.vx>0.7){K.still=0;return;}
+  const can=d<COAST83.push&&pushOk83(R.rc)&&latOut(c,T)<4;
+  if(can&&(pl?rKeys.gas:d<60)){if(!K.push){K.push=1;if(c.you)rMsgT('ВЫСКОЧИЛИ И ТОЛКАЕМ!',1.4);}K.still=0;c.vx=Math.max(c.vx,COAST83.pushV);c.brk=0;c.push83=1;if(pl)rMsg(`ТОЛКАЕМ: ДО ФИНИША ${Math.ceil(d)} м`,0.3);return;}
+  K.still+=dt;if(pl&&can&&!K.said){K.said=1;rMsg('ДО ФИНИША '+Math.ceil(d)+' м — ДЕРЖИТЕ «ГАЗ»: ТОЛКАЕМ',4);}
+  if(K.still>(can&&pl?7:1.2))coastEnd83(c);}
+{const f0=aiControl;aiControl=function(c){const r=f0.apply(this,arguments);if(c.cst83){c.thr=0;c.wantPit=false;}return r;};}
+{const f0=playerControl;playerControl=function(c){const r=f0.apply(this,arguments);if(c&&c.cst83)c.thr=0;return r;};}
+{const f0=carStep;carStep=function(c,trk,dt){if(c.cst83)c.thr=0;const r=f0.apply(this,arguments);
+  // помятую машину уводит в сторону — тем сильнее, чем сильнее побита
+  if(c.player&&c.dmg>45&&c.vx>8&&!c.pitRail){if(!c.bent83)c.bent83=Math.random()<0.5?-1:1;c.r+=c.bent83*(c.dmg-45)*0.0011*Math.min(1,c.vx/25)*dt*8;}return r;};}
+{const f0=raceTick;raceTick=function(dt){const r=f0.apply(this,arguments);if(R&&!R.done&&R.trk)for(const c of R.cars)if(c.cst83)try{coastTick83(c,R.trk,dt);}catch(e){errQuiet(e);c.cst83=null;}
+  // ремонт на обочине — за кромкой, а не на гоночной линии
+  const c=R&&!R.done&&R.me;if(c&&R.mode==='drive'&&c.stopT>0&&Math.abs(c.vx)<1.5&&!c.pitRail&&c.inWater!==2){const T=R.trk,W=T.W/2,al=Math.abs(c.lat||0),b=T.bar&&T.bar[c.idx],sg=(c.lat||0)<0?-1:1,lim=b&&(sg>0?b.L:b.R),to=Math.min(W+1.4,lim?lim-1.5:1e9);if(al<to-0.1){const n=T.N[c.idx],k=Math.min(1.6*dt,to-al)*sg;c.x+=n[0]*k;c.z+=n[1]*k;}}return r;};}
+// ---------- после удара ----------
+// true — машина едет дальше без вынужденной стоянки
+function drive83(c,tier,soft,what){if(!c.player||R.mode!=='drive')return false;const go=tier===2||tier===3&&c.dmg<80;c.fix83=tier>=4?45:35;if(!go)return false;
+  if(tier===3)c.limp=c.limp||Math.random()<0.5;const T=R.trk,last=toLine83(c)<2500&&(!T.closed||c.lap>=T.cfg.laps-1),w=(tier===3?'СИЛЬНЫЙ ':'')+what.toUpperCase();
+  rMsgT(soft?`${w}! ВЫБИРАЕМСЯ`:last?`${w}! ДО ФИНИША ${(toLine83(c)/1000).toFixed(1).replace('.',',')} КМ — МОЖНО ДОТЯНУТЬ`:`${w}! ЕДЕМ — РЕМОНТ ${T.pit?'В БОКСАХ':'ПО КНОПКЕ 🔧'}`,2.6);return true;}
+// финишировал накатом — в журнал фирмы и в газету итогов
+{const f0=finishRace;finishRace=function(q){let t='';try{const c=!q&&R&&R.me;if(c&&c.fin!==null&&c.rolled83&&R.mode==='drive')t=c.rolled83==='push'?`Последние метры: ${c.drvName||'пилот'} дотолкал машину до финиша.`:`${c.drvName||'Пилот'} докатился до финиша с заглохшим мотором.`;}catch(e){errQuiet(e);}const r=f0.apply(this,arguments);if(t)try{addLog(t,'good');toast(t);}catch(e){errQuiet(e);}return r;};}
+
+/* ================= 0.83: КНОПКА НАЖАТА, ПОКА НА НЕЙ ПАЛЕЦ (ТЗ 83.37 пп. 1–6, 83.2) =================
+   Покадровый разбор видео автора (8 008 кадров): было два пальца, один убрали — WebView отменял касание целиком, «Газ» гас под пальцем,
+   и управления не было до 3,9 с; на Монце 1968 года «Газ», нажатый до старта, не отвечал 13 с.
+   Теперь игра сама ведёт список пальцев и каждый кадр сверяет с ним кнопки:
+   • в приложении список приходит от Android напрямую (MainActivity, AndroidTouch) — отмена внутри WebView на него не влияет;
+   • в браузере — из событий указателя; отмена без снятия пальца — не отпускание: нажатие держится ещё 0,4 с и сверяется заново;
+   • палец, лежавший на кнопке до старта, — нажатая кнопка; с ◀ на ▶ и с «Тормоза» на «Газ» можно скользить, не отрывая;
+     промежутки между кнопками — к ближайшей. Каждая отмена — в журнал запусков. */
+const TOUCH83={P:new Map(),down:{},nat:false,log:[],keep:400,rects:null,rk:'',fr:0,lt:0};
+const T83_K=['left','right','brake','gas'];
+function touchOn83(){return !!(R&&!R.demo&&R.mode==='drive'&&typeof document!=='undefined'&&document.getElementById('raceScreen')&&!document.getElementById('raceScreen').hidden);}
+function touchRects83(){const el=document.getElementById('rCtrl');if(!el)return [];const k=innerWidth+'x'+innerHeight+'|'+(R?1:0)+'|'+el.offsetTop+'|'+el.offsetWidth;if(TOUCH83.rk===k&&TOUCH83.rects&&TOUCH83.rects.length)return TOUCH83.rects;
+  TOUCH83.rk=k;return TOUCH83.rects=[...el.querySelectorAll('button[data-k]')].map(b=>{const r=b.getBoundingClientRect();return {k:b.dataset.k,b,x0:r.left,x1:r.right,y0:r.top,y1:r.bottom};}).filter(r=>r.x1>r.x0);}
+// кнопка под точкой: сама или ближайшая, если палец в промежутке или чуть мимо
+function touchKey83(x,y){let best=null,bd=1e9;for(const r of touchRects83()){const dx=Math.max(r.x0-x,0,x-r.x1),dy=Math.max(r.y0-y,0,y-r.y1);if(dy>18||dx>26)continue;const d=dx*dx+dy*dy;if(d<bd){bd=d;best=r.k;}}return best;}
+function touchHeld83(k){return !!TOUCH83.down[k];}
+// список пальцев → кнопки. Зовут и события, и каждый кадр гонки
+function touchSync83(){const now=performance.now(),D={};if(touchOn83())for(const [id,p] of TOUCH83.P){if(p.c&&now-p.c>TOUCH83.keep){TOUCH83.P.delete(id);continue;}if(p.skip)continue;const k=touchKey83(p.x,p.y);if(k)D[k]=1;}
+  for(const k of T83_K){const was=!!TOUCH83.down[k],is=!!D[k];if(is){rKeys[k]=true;TOUCH83.down[k]=1;}else if(was){delete TOUCH83.down[k];rKeys[k]=false;}
+    if(is!==was){const r=(TOUCH83.rects||[]).find(q=>q.k===k);if(r)r.b.classList.toggle('down',is);}}}
+function touchCancel83(why){const n=TOUCH83.P.size,c=typeof SESS82!=='undefined'?SESS82.cur:null;TOUCH83.log.push(`${sess82When(Date.now())} ${why}: пальцев ${n}, кадр ${Math.round(TOUCH83.fr)} мс${R&&R.t!==undefined?', '+R.t.toFixed(1)+' с заезда':''}`);if(TOUCH83.log.length>30)TOUCH83.log.shift();if(c)c.tc=(c.tc||0)+1;}
+// от Android: «номер,x,y;…», действие (3 — отмена)
+if(typeof window!=='undefined')window.__nt=function(s,a){TOUCH83.nat=true;const now=performance.now();if(a===3){touchCancel83('отмена системой');for(const p of TOUCH83.P.values())p.c=p.c||now;touchSync83();return;}
+  const seen=new Set();String(s).split(';').forEach(q=>{if(!q)return;const v=q.split(',').map(Number),id='n'+v[0],o=TOUCH83.P.get(id);seen.add(id);if(o){o.x=v[1];o.y=v[2];o.c=0;}else TOUCH83.P.set(id,{x:v[1],y:v[2],c:0,skip:touchSkip83(v[1],v[2])});});
+  for(const id of [...TOUCH83.P.keys()])if(!seen.has(id))TOUCH83.P.delete(id);touchSync83();};
+// палец на окне поверх гонки (подсказка, вопрос, меню) — не на кнопках управления
+function touchSkip83(x,y){try{const e=document.elementFromPoint(x,y);return !!(e&&e.closest&&e.closest('.r-tips,.sheet,.paper,.r-top button,.r-mgr,#rSvc,#rReset'));}catch(e){return false;}}
+if(typeof document!=='undefined'&&typeof window!=='undefined'&&window.addEventListener){
+  const pt=e=>{if(TOUCH83.nat&&e.pointerType==='touch')return null;return 'p'+e.pointerId;};
+  window.addEventListener('pointerdown',e=>{const id=pt(e);if(!id)return;const live=touchOn83();TOUCH83.P.set(id,{x:e.clientX,y:e.clientY,c:0,skip:live&&touchSkip83(e.clientX,e.clientY)});if(live)touchSync83();},true);
+  window.addEventListener('pointermove',e=>{const id=pt(e),p=id&&TOUCH83.P.get(id);if(!p)return;p.x=e.clientX;p.y=e.clientY;p.c=0;if(touchOn83())touchSync83();},{capture:true,passive:true});
+  window.addEventListener('pointerup',e=>{const id=pt(e);if(!id)return;TOUCH83.P.delete(id);touchSync83();},true);
+  window.addEventListener('pointercancel',e=>{if(touchOn83())touchCancel83(TOUCH83.nat?'отмена в WebView (не влияет)':'отмена касания');const id=pt(e),p=id&&TOUCH83.P.get(id);if(p)p.c=performance.now();touchSync83();},true);
+  // список пальцев на экране от самого браузера: снял — значит снял, даже если pointerup потерялся
+  const lift=e=>{if(TOUCH83.nat)return;if(e.touches&&!e.touches.length&&e.type==='touchend'){for(const [id,p] of TOUCH83.P)if(id[0]==='p')TOUCH83.P.delete(id);touchSync83();}};
+  window.addEventListener('touchend',lift,{capture:true,passive:true});window.addEventListener('blur',()=>{TOUCH83.P.clear();touchSync83();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){TOUCH83.P.clear();touchSync83();}});window.addEventListener('resize',()=>{TOUCH83.rects=null;});
+  // долгое нажатие, выделение, прокрутка и масштаб на экране гонки выключены
+  const rs=document.getElementById('raceScreen');if(rs&&rs.addEventListener){['contextmenu','selectstart','dragstart','gesturestart'].forEach(t=>rs.addEventListener(t,e=>e.preventDefault()));
+    const c=document.getElementById('rCtrl');if(c&&c.addEventListener)['touchstart','touchmove'].forEach(t=>c.addEventListener(t,e=>{if(e.cancelable)e.preventDefault();},{passive:false}));}
+}
+{const f0=raceLoop;raceLoop=function(now){const t=performance.now();TOUCH83.fr=TOUCH83.lt?t-TOUCH83.lt:0;TOUCH83.lt=t;try{touchSync83();}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
+{const f0=startRace;startRace=function(){const r=f0.apply(this,arguments);try{TOUCH83.rects=null;if(window.AndroidTouch)AndroidTouch.on(!!(R&&R.mode==='drive'));}catch(e){errQuiet(e);}return r;};}
+{const f0=finishRace;finishRace=function(){const r=f0.apply(this,arguments);try{if(!R){TOUCH83.down={};T83_K.forEach(k=>rKeys[k]=false);if(window.AndroidTouch)AndroidTouch.on(false);TOUCH83.nat=false;TOUCH83.P.clear();}}catch(e){errQuiet(e);}return r;};}
+{const f0=errText;errText=function(id){const t=f0.apply(this,arguments);try{return id||!TOUCH83.log.length?t:t+`\n\nКасания: ${TOUCH83.nat?'от Android':'от браузера'}, отмен ${TOUCH83.log.length}\n`+TOUCH83.log.join('\n');}catch(e){return t;}};}
 
 /* ================= 0.80: ОДНА СЛОМАННАЯ КАРТОЧКА НЕ ЗАКРЫВАЕТ РАЗДЕЛ (ТЗ 8.18, 8.37) =================
    Каждая функция, которая строит карточку или лист (имя кончается на HTML или Card), обёрнута: если внутри ошибка, на её месте —

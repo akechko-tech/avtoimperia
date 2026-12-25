@@ -18,7 +18,7 @@ require('./_sv83.js');require('./harness.js')(`{${PRE83}
   // 4. числа уровней
   for(const k in DIFFS)CK(DIFFS[k].comp<=1&&DIFFS[k].bot.bonus<=1,DIFFS[k].name+': соперники не сильнее настоящих ('+DIFFS[k].comp+')');
   CK(['kids','easy','normal','hard','hist'].every((k,i,a)=>!i||(DIFFS[k].comp>DIFFS[a[i-1]].comp&&DIFFS[k].org>DIFFS[a[i-1]].org&&DIFFS[k].debt<DIFFS[a[i-1]].debt)),'каждый следующий уровень строже');
-  CK(Math.abs(DIFFS.easy.comp-0.678)<0.01&&Math.abs(DIFFS.hist.comp-0.81)<0.01&&DIFFS.hist.cash===0.75,'числа — по замеру');
+  CK(Math.abs(DIFFS.easy.comp-0.674)<0.01&&Math.abs(DIFFS.hist.comp-0.796)<0.01&&DIFFS.hist.cash===0.75,'числа — по замеру');
   // 5. внешнее управление
   for(const d of ['kids','easy','normal','hard','hist']){newGame('ford','us','T',d);const s=G;for(let i=0;i<8;i++){s.pending=[];step();}s.helper={on:0};const V=LV83[d];let n=0;
     for(let i=0;i<8;i++){s.pending=[];s.over=true;s.bust={t:mi(s),why:'проба'};s.pending=[{title:'Банкротство',choices:[['Итоги','final']]}];s.loan=5e6;s.cash=-3e6;s.cap=Math.max(s.cap,200);s.plantVal=1e6;if(!mgrCatch83(s))break;const e=s.pending[0];CK(!s.over&&/управляющ/.test(e.title)&&!/undefined|NaN/.test(e.text),d+': вместо закрытия — предложение');resolve('mg83:yes');n++;

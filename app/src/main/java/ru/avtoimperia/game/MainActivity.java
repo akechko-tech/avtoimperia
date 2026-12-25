@@ -6,8 +6,11 @@ import android.content.pm.ActivityInfo;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.PowerManager;
 import android.speech.tts.TextToSpeech;
+import android.view.MotionEvent;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
@@ -81,6 +84,47 @@ public class MainActivity extends Activity {
     }
 
     /** Голос диктора для кинохроники: WebView не умеет Web Speech, поэтому говорит системный синтезатор речи. */
+    // 0.83 (83.37): пальцы на экране — напрямую от Android. Отмена касания внутри WebView гасила «Газ» под пальцем до 3,9 с
+    private volatile boolean raceTouch = false;
+    private long touchSent = 0;
+
+    public class Touch {
+        @JavascriptInterface public void on(boolean v) { raceTouch = v; }
+        // нагрев: 0 — нет, 1 — лёгкий, 2 — средний, 3 и выше — сильный; −1 — система не сообщает
+        @JavascriptInterface public int thermal() {
+            if (Build.VERSION.SDK_INT < 29) return -1;
+            try {
+                PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
+                return pm == null ? -1 : pm.getCurrentThermalStatus();
+            } catch (Exception e) { return -1; }
+        }
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent e) {
+        if (raceTouch && web != null) sendTouches(e);
+        return super.dispatchTouchEvent(e);
+    }
+
+    private void sendTouches(MotionEvent e) {
+        int a = e.getActionMasked();
+        long now = e.getEventTime();
+        if (a == MotionEvent.ACTION_MOVE && now - touchSent < 24) return;
+        touchSent = now;
+        int[] at = new int[2];
+        web.getLocationInWindow(at);
+        float d = getResources().getDisplayMetrics().density;
+        int up = a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_POINTER_UP ? e.getActionIndex() : -1;
+        StringBuilder b = new StringBuilder("window.__nt&&__nt('");
+        if (a != MotionEvent.ACTION_CANCEL)
+            for (int i = 0; i < e.getPointerCount(); i++) {
+                if (i == up) continue;
+                b.append(e.getPointerId(i)).append(',').append(Math.round((e.getX(i) - at[0]) / d)).append(',').append(Math.round((e.getY(i) - at[1]) / d)).append(';');
+            }
+        b.append("',").append(a).append(')');
+        web.evaluateJavascript(b.toString(), null);
+    }
+
     public class Voice {
         @JavascriptInterface public boolean ttsReady() { return ttsOk; }
         @JavascriptInterface public void speak(String text) {
@@ -137,6 +181,7 @@ public class MainActivity extends Activity {
         } catch (Exception e) { tts = null; }
         web.addJavascriptInterface(new Voice(), "AndroidTTS");
         web.addJavascriptInterface(new Files(), "AndroidFiles");
+        web.addJavascriptInterface(new Touch(), "AndroidTouch");
         if (state != null) web.restoreState(state);
         else web.loadUrl("file:///android_asset/index.html");
         setContentView(web);

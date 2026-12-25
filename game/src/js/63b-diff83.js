@@ -7,9 +7,9 @@
    • помощник сначала откладывает на смену модели, потом строит цеха;
    • на лёгких уровнях у помощника есть план года. */
 // ---------- числа уровней ----------
-{const O=JSON.parse(JSON.stringify(DIFFS)),SKIP=new Set(['helper','simple','cash','ar']),mix=(A,B,t,k)=>{const D=DIFFS[k];for(const f in A)if(!SKIP.has(f)&&typeof A[f]==='number'&&typeof B[f]==='number')D[f]=Math.round((A[f]+(B[f]-A[f])*t)*1e4)/1e4;
+{const O=JSON.parse(JSON.stringify(DIFFS)),SKIP=new Set(['helper','simple','cash','ar','race','drv','air'/* соперники на трассе и в небе — как были: их темп сверен с историей */]),mix=(A,B,t,k)=>{const D=DIFFS[k];for(const f in A)if(!SKIP.has(f)&&typeof A[f]==='number'&&typeof B[f]==='number')D[f]=Math.round((A[f]+(B[f]-A[f])*t)*1e4)/1e4;
     D.bot={iq:Math.round((A.bot.iq+(B.bot.iq-A.bot.iq)*t)*1e3)/1e3,bonus:Math.round((A.bot.bonus+(B.bot.bonus-A.bot.bonus)*t)*1e3)/1e3};};
-  mix(O.kids,O.easy,0.65,'easy');mix(O.easy,O.normal,0,'normal');mix(O.easy,O.normal,0.2,'hard');mix(O.easy,O.normal,0.5,'hist');DIFF81.on={};}
+  mix(O.kids,O.easy,0.62,'easy');mix(O.kids,O.easy,0.9,'normal');mix(O.easy,O.normal,0.1,'hard');mix(O.easy,O.normal,0.42,'hist');DIFF81.on={};}
 // внешнее управление: сколько раз, доля кредиторам, сколько долга списывают, на сколько месяцев денег
 const LV83={kids:{lives:99,sh:0.08,wr:0.95,m:6},easy:{lives:4,sh:0.12,wr:0.85,m:5},normal:{lives:2,sh:0.2,wr:0.7,m:4},hard:{lives:1,sh:0.25,wr:0.6,m:3},hist:{lives:1,sh:0.35,wr:0.5,m:3}};
 // итог замера ботами — что обещать на экране уровня
