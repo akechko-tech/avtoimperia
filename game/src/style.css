@@ -1308,7 +1308,7 @@ details.more81[open]>summary{display:none}
 #fc-finyears83 td small{display:block}
 /* 0.83 (83.23): карточка главы фирмы */
 .bon button.p,.bon button.m{font-size:11px;font-family:var(--mono);padding:4px 7px;border-radius:4px;border:1px solid;background:none;cursor:pointer}.bon .own83{outline:1px dashed currentColor;outline-offset:-2px}
-.hd83{display:grid;place-items:center}.hd83 .emb81{width:100%;aspect-ratio:1;display:grid;place-items:center;font-size:20px}
+.hd83{display:grid;place-items:center}.hd83 .emb81{position:static;width:72%;height:auto;aspect-ratio:1;display:grid;place-items:center;font-size:20px}
 /* 0.83 (83.47): серия поворотов под главным знаком */
 .r-note.hid83{display:none}.r-note .nx83{display:flex;gap:8px;font-style:normal;border-top:1px solid rgba(255,255,255,.18);margin-top:2px;padding-top:2px}.r-note .nx83[hidden]{display:none}.r-note .nx83 em{font-style:normal;font-family:var(--display);font-size:16px;font-weight:700;white-space:nowrap;opacity:.92}
 .r-hint83{position:absolute;right:8px;top:204px;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(5,12,22,.5);display:grid;place-items:center;padding:0;cursor:pointer;z-index:4}.r-hint83[hidden]{display:none}.r-hint83.off{opacity:.6}

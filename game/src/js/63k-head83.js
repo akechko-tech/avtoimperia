@@ -61,7 +61,7 @@ function headSync83(s,quiet){if(!s||s.racer||s.brandRef||s.over||!s.pioneer)retu
   const why=fresh?HERO_PASS80[s.pioneer].leaves[1]||'уходит от дел':'';const who=h.org?`фирмой управляет ${h.n}`:`${h.n}${h.role?` — ${h.role}`:''}`;
   addLog(`👤 ${fresh?`${P.name}: ${why}. `:''}Во главе «${s.company}» теперь ${who}.`,'hist');
   try{pushEvent({kicker:'Смена во главе',own:1,title:h.org?`«${s.company}»: управляет ${h.n}`:`Во главе «${s.company}» — ${h.n}`,deck:h.role||'',text:fresh?`${P.name}: ${why}.`:`${was||'Прежний глава'} уходит. ${who.charAt(0).toUpperCase()+who.slice(1)}.`,mean:fresh?'Личные черты основателя за несколько лет сойдут к обычным, завод и классы марки остаются. Что действует сейчас — на карточке главы на «Заводе».':'Кто во главе и что это даёт — на карточке «Завода».',choices:[['Понятно','ok']]},true);}catch(e){errQuiet(e);}}
-heroLeave80=function(s){headSync83(s,false);};
+{const f0=heroLeave80;heroLeave80=function(s){if(!s||!headLeave83(s.pioneer))return f0.apply(this,arguments);headSync83(s,false);};}
 {const f0=text82Fix;text82Fix=function(s){const r=f0.apply(this,arguments);try{headSync83(s,true);}catch(e){errQuiet(e);}return r;};}
 {const f0=allTitles;allTitles=function(){const L=f0.apply(this,arguments),S=new Set(L);try{for(const h in HERO_PASS80)headList83(h).forEach(x=>x[4]&&S.add(x[4]));}catch(e){errQuiet(e);}return [...S];};}
 // ---------- портрет: свободное фото; нет — эмблема фирмы, а не лицо основателя ----------

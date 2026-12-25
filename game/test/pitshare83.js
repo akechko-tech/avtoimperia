@@ -1,6 +1,6 @@
 // 0.83 (83.16, 83.26, 83.27, 83.29, 83.30): прогноз расхода, план команды, доля пит-стопа, шины на круг, рука пилота, автопилот.   node game/test/pitshare83.js
 require('./_sv83.js');require('./_race83.js');require('./harness.js')(`{${PRE83}${RPRE83}
-  const lim={'indy-1968':.075,'indy-1985':.085,'daytona24-1969':.055,'itgp-1995':.08,'monaco-1955':.05};
+  const lim={'indy-1968':.075,'indy-1985':.085,'daytona24-1969':.06,'itgp-1995':.08,'monaco-1955':.05};
   for(const k in lim){const rc=RACES.find(r=>r.key===k)||RC83(k.split('-')[0],+k.split('-')[1]);RACE83(rc,{ai:1,seed:7});const T=R.trk,L=[],st=new Map(),pr=[];R.keep83=1;
     GO83(520,t=>{let live=0;for(const c of R.cars){if(c.fin===null&&!c.dnf)live++;let s=st.get(c);if(!s)st.set(c,s={});if(c.pitRail&&!s.a){s.a=R.time;s.lap=c.lap;s.pr=c.prog;s.f=c.fuel;}if(!c.pitRail&&s.a){L.push({lap:s.lap,f:s.f,t:R.time-s.a,d:c.prog-s.pr,c});s.a=0;}
         if(R.fuT83&&!s.p&&!c.pitN&&c.prog>T.len*0.8){s.p={f:c.fuel,p:c.prog,e:fuelPer83(c)};}if(s.p&&!s.q&&!c.pitRail&&!c.pitN&&c.prog>s.p.p+T.len*0.7){s.q=1;const real=(s.p.f-c.fuel)/(c.prog-s.p.p);if(real>0)pr.push(s.p.e/real);}

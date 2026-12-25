@@ -1329,11 +1329,14 @@ details.more81[open]>summary{display:none}
 #fc-finyears83 td small{display:block}
 /* 0.83 (83.23): карточка главы фирмы */
 .bon button.p,.bon button.m{font-size:11px;font-family:var(--mono);padding:4px 7px;border-radius:4px;border:1px solid;background:none;cursor:pointer}.bon .own83{outline:1px dashed currentColor;outline-offset:-2px}
-.hd83{display:grid;place-items:center}.hd83 .emb81{width:100%;aspect-ratio:1;display:grid;place-items:center;font-size:20px}
+.hd83{display:grid;place-items:center}.hd83 .emb81{position:static;width:72%;height:auto;aspect-ratio:1;display:grid;place-items:center;font-size:20px}
 /* 0.83 (83.47): серия поворотов под главным знаком */
 .r-note.hid83{display:none}.r-note .nx83{display:flex;gap:8px;font-style:normal;border-top:1px solid rgba(255,255,255,.18);margin-top:2px;padding-top:2px}.r-note .nx83[hidden]{display:none}.r-note .nx83 em{font-style:normal;font-family:var(--display);font-size:16px;font-weight:700;white-space:nowrap;opacity:.92}
-.r-hint83{position:absolute;right:8px;top:196px;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(5,12,22,.5);display:grid;place-items:center;padding:0;cursor:pointer;z-index:4}.r-hint83[hidden]{display:none}.r-hint83.off{opacity:.6}
+.r-hint83{position:absolute;right:8px;top:204px;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(5,12,22,.5);display:grid;place-items:center;padding:0;cursor:pointer;z-index:4}.r-hint83[hidden]{display:none}.r-hint83.off{opacity:.6}
 #raceScreen.filming .r-hint83,#raceScreen.demo .r-hint83{display:none}
+/* 0.83 (83.16 п. 6): приказы своим машинам из таблицы мест */
+.r-board div.you{pointer-events:auto;cursor:pointer}.ord83{position:absolute;left:8px;z-index:7;display:flex;flex-direction:column;gap:5px;background:rgba(5,12,22,.92);border:1px solid var(--brass);border-radius:10px;padding:8px;min-width:150px}.ord83 b{font-size:12px;color:var(--brass)}.ord83 button{min-height:38px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#efe8d6;font:inherit;font-size:13px}
+.at83{display:grid;grid-template-columns:auto 1fr 26px;gap:4px 8px;align-items:center;margin-top:6px;font-size:13px}.at83 i{height:6px;border-radius:3px;background:var(--line-soft,rgba(255,255,255,.12));overflow:hidden}.at83 i b{display:block;height:100%;background:var(--brass)}.at83 em{font-style:normal;font-family:var(--mono);text-align:right}
 </style>
 
 <div class="wrap" hidden>
@@ -70412,7 +70415,7 @@ function headSync83(s,quiet){if(!s||s.racer||s.brandRef||s.over||!s.pioneer)retu
   const why=fresh?HERO_PASS80[s.pioneer].leaves[1]||'уходит от дел':'';const who=h.org?`фирмой управляет ${h.n}`:`${h.n}${h.role?` — ${h.role}`:''}`;
   addLog(`👤 ${fresh?`${P.name}: ${why}. `:''}Во главе «${s.company}» теперь ${who}.`,'hist');
   try{pushEvent({kicker:'Смена во главе',own:1,title:h.org?`«${s.company}»: управляет ${h.n}`:`Во главе «${s.company}» — ${h.n}`,deck:h.role||'',text:fresh?`${P.name}: ${why}.`:`${was||'Прежний глава'} уходит. ${who.charAt(0).toUpperCase()+who.slice(1)}.`,mean:fresh?'Личные черты основателя за несколько лет сойдут к обычным, завод и классы марки остаются. Что действует сейчас — на карточке главы на «Заводе».':'Кто во главе и что это даёт — на карточке «Завода».',choices:[['Понятно','ok']]},true);}catch(e){errQuiet(e);}}
-heroLeave80=function(s){headSync83(s,false);};
+{const f0=heroLeave80;heroLeave80=function(s){if(!s||!headLeave83(s.pioneer))return f0.apply(this,arguments);headSync83(s,false);};}
 {const f0=text82Fix;text82Fix=function(s){const r=f0.apply(this,arguments);try{headSync83(s,true);}catch(e){errQuiet(e);}return r;};}
 {const f0=allTitles;allTitles=function(){const L=f0.apply(this,arguments),S=new Set(L);try{for(const h in HERO_PASS80)headList83(h).forEach(x=>x[4]&&S.add(x[4]));}catch(e){errQuiet(e);}return [...S];};}
 // ---------- портрет: свободное фото; нет — эмблема фирмы, а не лицо основателя ----------
@@ -70664,6 +70667,42 @@ ACT.perf83=()=>{const q=pf83Get();if(!q)return;const t=`Автоимперия, 
 // «Экономно» — в каждой гонке, где 10 секунд подряд ниже 24 кадров; включается сразу
 {const f0=startRace;startRace=function(){if(typeof FPS81!=='undefined'){FPS81.shown=false;if(G)G.fps81=0;}return f0.apply(this,arguments);};}
 {const f0=ACT.fps81;ACT.fps81=function(){const r=f0.apply(this,arguments);try{if(R3&&R3.on){R3.q83=null;r3dPostFree();}toast('Графика: экономно — уже действует');}catch(e){errQuiet(e);}return r;};}
+
+/* ================= 0.83: ПРИКАЗЫ КОМАНДЕ, ЗАНЯТЫЙ БОКС, БЫСТРЕЙШИЕ БОКСЫ (ТЗ 83.16 пп. 5–8; 83.29 пп. 2, 8); АВИАКОМПАНИЯ ПРИ ПЛАНЕ (83.12) =================
+   • Строка своей машины в таблице мест — кнопка: «В боксы», «Остаться», «Держать позиции». До радио приказ показывают табличкой со стенки:
+     он действует со следующего проезда мимо боксов. Год радио по сериям — оценка: овалы и гонки на выносливость — 1975, Гран-при — 1985.
+   • Свой бокс занят, а бака и шин хватает ещё на круг — машина команды остаётся на трассе и заезжает кругом позже.
+   • На карточке пилота — «Боксы: заезд 94 · выезд 88»; в итогах гонки — «Быстрейшие боксы». */
+function pitBusy83(c){const T=R&&R.trk;if(!T||!T.pl)return null;const s=plBox81(c,T).s;let b=null;for(const o of R.cars)if(o!==c&&o.pitRail&&!o.dnf&&Math.abs(plBox81(o,T).s-s)<1.5&&(o.pitRail===1||o.pitT>0||o.pS<=s+2)){const left=Math.max(0,o.pitT||0)+(o.pitRail===1?Math.max(0,s-o.pS)/12+4:1);if(!b||left<b.left)b={o,left};}return b;}
+// соперники и свои пилоты: бокс занят — ещё круг, если хватит бака и шин
+{const f0=pitTryEnter;pitTryEnter=function(c,T){try{if(c&&!(c.player&&R.mode==='drive')&&!c.pitCall&&!c.punct&&!(c.stopT>0)&&(c.dmg||0)<60&&c.lap<T.cfg.laps-2&&!c.stay83){const b=pitBusy83(c),lf=fuelPer83(c)*T.len;if(b&&b.left>3&&c.fuel>lf*1.12+2&&(c.tyre||0)+Math.max(8,(c.tyreRate||0)*T.len)<88){c.stay83=1;c.plan83=c.lap+1;c.wantPit=false;return false;}}
+    if(c&&c.noPit83===c.lap&&!c.punct&&!(c.fuel<fuelPer83(c)*T.len*0.4))return false;}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
+function radioY83(rc){return rc&&(rc.t==='oval'||rc.t==='endurance')?1975:1985;}
+const ORD83={pit:'В боксы',stay:'Остаться',hold:'Держать позиции',free:'Свободная езда'};
+function ordGive83(c,k){if(!c||!R)return;const T=R.trk,now=R.rc.y>=radioY83(R.rc)||!T.closed;c.ord83={k,at:now?-1:c.lap+1};const nm=(c.drvName||c.label||'').split(' ').slice(-1)[0].toUpperCase();rMsgT(`${nm}: ${ORD83[k].toUpperCase()}${now?'':' — ТАБЛИЧКОЙ, СО СЛЕДУЮЩЕГО КРУГА'}`,2);}
+function ordTick83(){if(!R||!R.team)return;for(const c of R.team){const O=c.ord83;if(!O||O.ok||c.lap<O.at)continue;O.ok=1;if(O.k==='pit'){c.pitCall=true;c.noPit83=null;}else if(O.k==='stay'){c.pitCall=false;c.noPit83=c.lap;if(c.plan83===c.lap)c.plan83=c.lap+1;}else c.hold83=O.k==='hold';}
+  for(const c of R.team)if(c.noPit83!=null&&c.noPit83<c.lap)c.noPit83=null;}
+{const f0=raceTick;raceTick=function(dt){try{if(R&&!R.done&&R.t>0)ordTick83();}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
+// «держать позиции»: за своей машиной едут, а не обгоняют её
+{const f0=aiControl;aiControl=function(c,T,dt){const r=f0.apply(this,arguments);try{if(c.hold83&&!c.player){for(const o of R.team)if(o!==c&&!o.dnf&&!o.pitRail&&o.fin===null){const g=o.prog-c.prog;if(g>0&&g<22&&c.vx>o.vx+0.3&&o.vx>12){c.thr=Math.min(c.thr,0.15);if(g<10&&c.vx>o.vx+2)c.brk=Math.max(c.brk,0.2);}}}}catch(e){errQuiet(e);}return r;};}
+// строка таблицы — кнопка
+function ordMenu83(c,y){const v=document.getElementById('rView');let m=document.getElementById('rOrd83');if(m)m.remove();if(!c||!v)return;m=document.createElement('div');m.id='rOrd83';m.className='ord83';m.style.top=Math.round(y)+'px';
+  m.innerHTML=`<b>${esc((c.drvName||c.label||'').split(' ').slice(-1)[0])}</b>${[['pit',R.trk.pit&&pitOpen(c,R.trk)],['stay',!!R.trk.pit],[c.hold83?'free':'hold',true]].filter(x=>x[1]).map(([k])=>`<button data-k="${k}">${ORD83[k]}</button>`).join('')}`;m.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ordGive83(c,b.dataset.k);m.remove();e.stopPropagation();});v.appendChild(m);setTimeout(()=>{if(m.isConnected)m.remove();},5000);}
+{const b=document.getElementById('rBoard');if(b)b.addEventListener('click',e=>{const d=e.target.closest('div.you');if(!d||!R||R.mode==='sim')return;const ps=+(d.querySelector('span')||{}).textContent-1,c=raceOrder()[ps];if(!c||!c.you||c.dnf||c.fin!==null||c===R.me&&R.mode==='drive')return;const v=document.getElementById('rView').getBoundingClientRect(),q=d.getBoundingClientRect();ordMenu83(c,q.bottom-v.top+4);});}
+// игроку: бокс занят — сказать, когда зовёт в боксы
+{const f0=svcHUD;svcHUD=function(){const r=f0.apply(this,arguments);try{const m=R&&R.me;if(m&&m.autoPit&&!m.pitRail){if(m.bz83!==m.lap){const b=pitBusy83(m);if(b&&b.left>3){m.bz83=m.lap;rMsg(`БОКС ЗАНЯТ${b.o.you?': '+(b.o.drvName||'').split(' ').slice(-1)[0].toUpperCase():''}, ЕЩЁ ОКОЛО ${Math.ceil(b.left)} С`,2.4);}}}else if(m)m.bz83=null;}catch(e){errQuiet(e);}return r;};}
+// итоги: быстрейшие боксы
+{const f0=raceResults;raceResults=function(rc,res){let q=null;try{q=PIT83_LAST&&PIT83_LAST.k===rc.key?PIT83_LAST:null;}catch(e){errQuiet(e);}const r=f0.apply(this,arguments);try{if(q&&lastRace&&lastRace.rc===rc)lastRace.pit83=q;}catch(e){errQuiet(e);}return r;};}
+let PIT83_LAST=null;
+{const f0=finishRace;finishRace=function(){try{if(R&&!R.done){const b=pitBest83();PIT83_LAST=b?{k:R.rc.key,n:b.n,t:b.t,you:b.you}:null;}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
+{const f0=openRaceResult;openRaceResult=function(){const q=lastRace&&lastRace.pit83;if(!q)return f0.apply(this,arguments);const os=openSheet;openSheet=function(h,...a){try{const i=h.indexOf('</table>');if(i>0)h=h.slice(0,i+8)+`<p class="small" style="margin-top:6px">Быстрейшие боксы: <b class="${q.you?'good':''}">${esc(q.n)}</b>, ${q.t.toFixed(1).replace('.',',')} с от съезда до выезда.</p>`+h.slice(i+8);}catch(e){errQuiet(e);}return os.call(this,h,...a);};try{return f0.apply(this,arguments);}finally{openSheet=os;}};}
+// рука пилота в боксах — по девяти параметрам (та же мерка, что в заезде)
+function pitHand83(d){try{const a=drvAttr81(d);if(!a)return null;const q=x=>clamp((x-50)/49,0,1);return {in:Math.round(50+49*(0.5*q(a.brk)+0.25*q(a.spd)+0.25*q(a.exp))),out:Math.round(50+49*(0.65*q(a.start)+0.35*q(a.spd)))};}catch(e){return null;}}
+// ---------- авиакомпания при плановой экономике — нельзя (решение автора 14 декабря, 83.12) ----------
+{const f0=alOpen80;alOpen80=function(s){if(s&&typeof planOn==='function'&&planOn(s))return false;return f0.apply(this,arguments);};}
+{const f0=alTick80;alTick80=function(s){if(s&&s.al80&&typeof planOn==='function'&&planOn(s)){const A=s.al80,v=Math.max(0,Math.round(A.cap||0));s.cash+=v;delete s.al80;addLog(`Авиакомпания «${A.n}» передана управлению гражданской авиации: при плановой экономике перевозит государство. Вложенное — ${money(v)} — вернулось в кассу завода.`,'hist');return;}return f0.apply(this,arguments);};}
+// карточка пилота: девять параметров и рука в боксах (в игре они были, на карточке — нет)
+{const f0=drvBioHTML;drvBioHTML=function(d,s){let h=f0.apply(this,arguments);try{const a=drvAttr81(d),q=pitHand83(d);if(a&&q&&typeof h==='string'){const x=`<div class="label" style="margin-top:14px">Мастерство по частям</div><div class="at83">${ATTR81.map(([k,n])=>`<span>${n}</span><i><b style="width:${a[k]}%"></b></i><em>${a[k]}</em>`).join('')}</div><p class="small" style="margin-top:6px">Боксы: заезд <b>${q.in}</b> · выезд <b>${q.out}</b></p>`,i=h.lastIndexOf('<button class="btn primary block"');h=i>0?h.slice(0,i)+x+h.slice(i):h+x;}}catch(e){errQuiet(e);}return h;};}
 
 /* ================= 0.80: ОДНА СЛОМАННАЯ КАРТОЧКА НЕ ЗАКРЫВАЕТ РАЗДЕЛ (ТЗ 8.18, 8.37) =================
    Каждая функция, которая строит карточку или лист (имя кончается на HTML или Card), обёрнута: если внутри ошибка, на её месте —
