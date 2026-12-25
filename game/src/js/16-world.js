@@ -263,10 +263,10 @@ function domTable(s){const W=s.world;if(!W||!W.v)return null;const me=worldMine(
     const mine=me[key],world=Math.max(tot[k],mine);
     // 0.51: доля — за последние десять лет (mineW из worldW); mine и world — накопленное с первого дня, для рекорда эпохи и порога «мир ещё мал»
     const mineW=win?sub(mine,B.me[i]):mine,worldW=win?Math.max(sub(tot[k],B.t[i]),mineW):world,share=worldW>0?mineW/worldW:0;
-    const ripe=world>=DOM_FLOOR[k];let hist=null;try{hist=histBest(s,k);}catch(e){console.warn('histBest',e);}
-    // в категории два условия — больше половины мира за десять лет (и больше любого соперника за те же годы) И итог с первого дня больше рекорда эпохи
-    const domOk=ripe&&share>=DOM_SHARE&&(!lead||mineW>lead.v)&&mineW>0,histOk=!hist||mine>hist.v;
-    out[k]={mine,world,mineW,worldW,flow,win,share,lead,ripe,hist,domOk,histOk,ok:domOk&&histOk,leadShare:lead?(worldW>0?lead.v/worldW:0):0,histShare:hist?(world>0?hist.v/world:0):0,histPct:hist&&hist.v>0?mine/hist.v:null};});
+    const ripe=world>=DOM_FLOOR[k],need=domNeed83(s,k),hist=histPeak83(s,k);/* 0.83 (83.42): рекорд — лучшее десятилетие настоящей марки, доля мира */
+    // в категории два условия — больше половины мира за десять лет (и больше любого соперника за те же годы) И доля больше рекорда — лучшего десятилетия настоящей марки
+    const domOk=ripe&&share>=need&&(!lead||mineW>lead.v)&&mineW>0,histOk=!hist||share>=hist.v;
+    out[k]={mine,world,mineW,worldW,flow,win,share,lead,ripe,hist,domOk,histOk,need,ok:domOk&&histOk&&domYear83(s),leadShare:lead?(worldW>0?lead.v/worldW:0):0,histShare:hist?hist.v:0,histPct:hist&&hist.v>0?share/hist.v:null};});
   return out;}
 // категории, где у вас выполнены оба условия
 function domHeld(T){return T?DOM_K.filter(k=>T[k].ok):[];}
@@ -277,9 +277,9 @@ function domBots(s){const W=s.world;if(!W||!W.v||!s.bots)return null;const me=wo
   // 0.51: как и у вас — доля за последние десять лет; рекорд эпохи — по итогу с начала
   const wv=(o,k)=>{const key=f[k],i=DOM_F.indexOf(key);return i>=0&&B?sub(o[key],cb[o.n][i]):o[key];};
   for(const o of L){if(!o.bot)continue;const got=[];
-    for(const k of DOM_K){const key=f[k],i=DOM_F.indexOf(key),win=i>=0&&!!B;if(tot[k]<DOM_FLOOR[k])continue;let hist=null;try{hist=histBest(s,k);}catch(_){errQuiet(_);}
+    for(const k of DOM_K){const key=f[k],i=DOM_F.indexOf(key),win=i>=0&&!!B;if(tot[k]<DOM_FLOOR[k])continue;const pk=PEAK83[k];
       const v=wv(o,k),mineW=win?sub(me[key],B.me[i]):me[key],worldW=win?Math.max(sub(tot[k],B.t[i]),mineW):tot[k],share=v/Math.max(1e-9,worldW);
-      if(share<DOM_SHARE||v<=mineW)continue;if(L.some(q=>q!==o&&wv(q,k)>=v))continue;if(hist&&o[key]<=hist.v)continue;got.push({k,share});}
+      if(share<DOM_SHARE||v<=mineW)continue;if(L.some(q=>q!==o&&wv(q,k)>=v))continue;if(pk&&share<pk.v)continue;got.push({k,share});}
     if(got.length>=DOM_NEED)return {n:o.n,c:o.c,ks:got.map(x=>x.k),shares:got.map(x=>x.share),k:got[0].k,share:got[0].share};}
   return null;}
 function domCheck(s){if(!s.world||!s.world.v||s.over)return;const T=domTable(s);if(!T)return;
@@ -293,17 +293,17 @@ function domCheck(s){if(!s.world||!s.world.v||s.over)return;const T=domTable(s);
   if(!s.domLost&&!s.dom){const b=domBots(s);if(b){s.domLost={k:b.k,ks:b.ks,n:b.n,y:s.y,m:s.m};domLose(s,b);}}}
 function domFmt(k,v){if(k==='brand')return fmtN(Math.round(v))+' клиентов';if(k==='market'||k==='capital')return money(v);if(k==='scale')return fmtN(Math.round(v))+' л. с.';return fmtN(Math.round(v));}
 function domNames(ks){return (ks||[]).map(k=>DOM_N[k].toLowerCase()).join(' и ');}
-function domHistTxt(k,T){return T&&T.hist?` Рекорд всей эпохи ${histEra(G).y0}–${histEra(G).y1} — ${T.hist.n}: ${domFmt(k,T.hist.v)} — остался позади.`:'';}
+function domHistTxt(k,T){return T&&T.hist?` Рекорд настоящей истории — ${T.hist.n}, ${T.hist.w}: ${pct(T.hist.v,0)} мира — остался позади.`:'';}
 function domWin(s,ks,T){const names=domNames(ks),story=ks.map(k=>DOM_STORY[k](s,T[k])+domHistTxt(k,T[k])).join('\n');
   try{celebrate('Господство!',`${names} — «${s.company}»`,'🏛','legacy');}catch(_){errQuiet(_);}
   try{trophyAdd(s,{kind:'record',title:`Господство: ${names}`,sub:`${dstr(s)} · ${ks.map(k=>Math.round(T[k].share*100)+' % мира'+(T[k].flow?' за десять лет':'')).join(', ')}`,story,key:'dom|'+ks.join('+'),pt:'Господство!'});}catch(_){errQuiet(_);}
   s.legBonus=(s.legBonus||0)+100;s.rep=clamp(s.rep+10,0,100);
   pushEvent({own:1,kicker:'Экстренный выпуск',title:`«${s.company}» господствует: ${names}`,deck:ks.map(k=>`${DOM_N[k].toLowerCase()} — ${Math.round(T[k].share*100)} % мира${T[k].flow?' за десять лет':''}${T[k].lead?` (ближайший соперник ${esc(T[k].lead.n)}, ${Math.round(T[k].leadShare*100)} %)`:''}`).join('; '),
-    text:story+`\nКак в «Цивилизации», это победа: доминирующее положение в двух из шести категорий наследия — в каждой не меньше ${Math.round(DOM_SHARE*100)} % мира за последние десять лет и больше, чем у любого соперника, а итог с первого дня компании выше рекорда всей эпохи. Можно играть дальше — до ${END_Y} года и других категорий — или подвести итог эпохи.`,
+    text:story+`\nКак в «Цивилизации», это победа: доминирующее положение в двух из шести категорий наследия — ${domRule83(s)}. Можно играть дальше — до ${END_Y} года и других категорий — или подвести итог эпохи.`,
     choices:[['Экран победы','domScreen'],['Играть дальше','ok']]},true);}
 function domLose(s,b){const names=domNames(b.ks||[b.k]);
-  pushEvent({own:1,noArt:1,kicker:'Экстренный выпуск',title:`${esc(b.n)} господствует: ${names}`,deck:`${(b.ks||[b.k]).map((k,i)=>`${DOM_N[k].toLowerCase()} — ${Math.round((b.shares?b.shares[i]:b.share)*100)} % мира${k!=='capital'?' за десять лет':''}`).join(', ')} — больше, чем у кого бы то ни было, включая «${s.company}», и больше рекорда эпохи`,
-    text:`Соперник первым занял доминирующее положение в двух категориях — «${(b.ks||[b.k]).map(k=>DOM_N[k]).join('» и «')}»: в каждой не меньше ${Math.round(DOM_SHARE*100)} % мира за последние десять лет, больше всех остальных и больше рекорда эпохи. По правилам «Цивилизации» это его победа: он отныне задаёт тон в отрасли.\nПартия не окончена: можно играть дальше — отобрать у него первенство или победить в других категориях — либо подвести итог эпохи.`,
+  pushEvent({own:1,noArt:1,kicker:'Экстренный выпуск',title:`${esc(b.n)} господствует: ${names}`,deck:`${(b.ks||[b.k]).map((k,i)=>`${DOM_N[k].toLowerCase()} — ${Math.round((b.shares?b.shares[i]:b.share)*100)} % мира${k!=='capital'?' за десять лет':''}`).join(', ')} — больше, чем у кого бы то ни было, включая «${s.company}», и больше лучшего десятилетия настоящих марок`,
+    text:`Соперник первым занял доминирующее положение в двух категориях — «${(b.ks||[b.k]).map(k=>DOM_N[k]).join('» и «')}»: в каждой не меньше ${Math.round(DOM_SHARE*100)} % мира за последние десять лет, больше всех остальных и больше лучшего десятилетия настоящих марок. По правилам «Цивилизации» это его победа: он отныне задаёт тон в отрасли.\nПартия не окончена: можно играть дальше — отобрать у него первенство или победить в других категориях — либо подвести итог эпохи.`,
     choices:[['Экран итога','domScreen'],['Играть дальше','ok']]},true);}
 const DOM_STORY={
   scale:(s,T)=>`За последние десять лет в мире продано ${fmtN(Math.round(T.worldW))} лошадиных сил в автомобилях, мотоциклах и аэропланах — и ${fmtN(Math.round(T.mineW))} из них (${pct(T.share,0)}) сошли с ваших заводов: больше, чем у любого соперника. А всего с первого дня компании — ${fmtN(Math.round(T.mine))}.`,
@@ -316,7 +316,7 @@ const DOM_STORY={
 // как считается каждая категория — одной строкой под шкалой (отзыв 0.41: «62 из 62 — как они считали?»); 0.46: у всех одна мерка
 const DOM_HOW={scale:'лошадиные силы всех проданных машин, мотоциклов и аэропланов мира',market:'выручка всех марок мира — машины, мотоциклы, аэропланы — в долларах',
   sport:'победы во всех гонках эпохи: большая гонка 6 очков, обычная 2, зачёт мотоциклов 2/1, перелёт или гонка в небе 6/2, рекорд 4',
-  innov:'первенства: кто первым в мире сделал деталь, технологию, новинку оснащения или неба, совершил перелёт — история, вы, живые соперники; мир — по каталогу игры (около ста первенств эпохи), рекорд эпохи — по таблице изобретений марок настоящей истории',
+  innov:'первенства: кто первым в мире сделал деталь, технологию, новинку оснащения или неба, совершил перелёт — история, вы, живые соперники; мир — по каталогу игры (около ста первенств эпохи)',
   capital:'стоимость компаний: марки истории и соперники — полторы годовые выручки; ваша — оценка банкиров (касса, завод, запасы, вложения, прибыль, купленные доли)',
   brand:'клиенты: сколько людей купили машину, мотоцикл или аэроплан марки — у всех одна мерка'};
 // карточка «Где вы сейчас» (nowCard) и экран итога (domScreenHTML) — в 30n-empire61.js

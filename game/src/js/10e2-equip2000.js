@@ -78,13 +78,14 @@ function normsMonth(s,r){if(s.y<1961||!s.models)return;const t=yf(s);s.norm=s.no
     if(need&&eqAvail(s,N.eq))normFitAll(s,N,'auto');}
   // CAFE: счёт по продажам в США за год, штраф — в январе
   if(s.y>=1978){s.cafe=s.cafe||{y:s.y,n:0,gal:0};const C=s.cafe;if(C.y!==s.y){if(C.n>0)cafeBill(s,C);s.cafe={y:s.y,n:0,gal:0};}
-    const here=s.country==='us'||dealerCount(s,'us')>0;if(here)s.models.forEach(md=>{const so=md.soldBy&&md.soldBy.us;if(!so||isTruck(md)||isMoto(md))return;s.cafe.n+=so;s.cafe.gal+=so/carMpg(md,s.y);});}}
+    const here=s.country==='us'||dealerCount(s,'us')>0;if(here)s.models.forEach(md=>{const so=(md.status==='prod'||md.status==='sale')&&md.soldBy&&md.soldBy.us;/* 0.83 (83.42): снятые модели не продаются */if(!so||isTruck(md)||isMoto(md))return;s.cafe.n+=so;s.cafe.gal+=so/carMpg(md,s.y);});}}
 const CAFE_STD={1978:18,1979:19,1980:20,1981:22,1982:24,1983:26,1984:27,1985:27.5,1986:26,1987:26,1988:26,1989:26.5,1990:27.5};
 function cafeStd(y){return y<1978?0:CAFE_STD[Math.min(1990,y)];}
 // расход модели, литры на 100 км: 3,5 + 7 × «расход» игры (оценка: Volkswagen Golf 1974 года — 6,6 л, Ford Taurus — 11 л, Chevrolet Impala 1965 года — 17 л)
 function carL100(md,y){return 3.5+7*charOf(md,y).fuel;}
 function carMpg(md,y){return 235.2/carL100(md,y);}
-function cafeBill(s,C){const std=cafeStd(C.y),mpg=C.n/C.gal;if(!std||mpg>=std-0.05)return;const fine=Math.round(5*Math.round((std-mpg)*10)*C.n);if(fine<=0)return;s.cash-=fine;
+function cafeBill(s,C){return cafeBill83(s,C);}
+function cafeBill82(s,C){const std=cafeStd(C.y),mpg=C.n/C.gal;if(!std||mpg>=std-0.05)return;const fine=Math.round(5*Math.round((std-mpg)*10)*C.n);if(fine<=0)return;s.cash-=fine;
   s.pending.push({kicker:'Нормы США',title:`Штраф за расход топлива: ${money(fine)}`,text:`Средний расход ваших легковых машин, проданных в США в ${C.y} году, — ${mpg.toFixed(1).replace('.',',')} мили на галлон при норме ${String(std).replace('.',',')} (${(235.2/mpg).toFixed(1).replace('.',',')} л на 100 км при норме ${(235.2/std).toFixed(1).replace('.',',')}). Штраф — $5 за каждую десятую мили на каждую из ${fmtN(C.n)} ${word82(C.n,'машин','g')}. Экономичные модели в гамме поднимают среднее.`,choices:[['Понятно','norm:skip']]});}
 function normEvent(s,key){const m=/^norm:fit:(\w+)$/.exec(key);if(m){const N=NORMS.find(x=>x.id===m[1]);if(N)normFitAll(s,N);}}
 

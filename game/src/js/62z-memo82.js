@@ -7,7 +7,7 @@ const MEMO82={on:0,m:null,s:null};
 function memo82On(s,fn){if(MEMO82.on)return fn();MEMO82.on=1;MEMO82.m=new Map();MEMO82.s=s;try{return fn();}finally{MEMO82.on=0;MEMO82.m=null;MEMO82.s=null;}}
 // ключ — имя и простые доводы; партия — та же, модель — по номеру; незнакомый довод — считаем как обычно
 function memo82Wrap(n,f){return function(){if(!MEMO82.on)return f.apply(this,arguments);let k=n;for(let i=0;i<arguments.length;i++){const a=arguments[i],t=typeof a;
-      if(a===MEMO82.s)k+='|s';else if(t==='string'||t==='number'||a==null||t==='boolean')k+='|'+a;else if(t==='object'&&a.id!=null&&a.status&&!a.probe)k+='|m'+a.id;else return f.apply(this,arguments);}
+      if(a===MEMO82.s)k+='|s';else if(t==='string'||t==='number'||a==null||t==='boolean')k+='|'+a;else if(t==='object'&&a.id!=null&&a.status&&!a.probe)k+=a.id<0?'|p'+JSON.stringify(a):'|m'+a.id;/* 0.83: у пробных моделей номер один и тот же — ключ по составу */else return f.apply(this,arguments);}
     k+='|'+(typeof REFC!=='undefined'?REFC:'')+(AD82_F.has(n)&&MEMO82.s?'|'+MEMO82.s.ad:'');const M=MEMO82.m;if(M.has(k))return M.get(k);const v=f.apply(this,arguments);if(MEMO82.m)MEMO82.m.set(k,v);return v;};}
 // не берутся: modelExtrasB, modelExtrasP, foreignCeil80, tariffOf, unitCost — от пробной цены зависят
 const MEMO82_F=['econ','households','incomeOf','affordK','appeal','reachOf','bikeReach','kappa','firmTerms','brandK','fleetOf','prefP','segAnnual','ghostShare','brandsN','compWeights','motoSplit80','mq','modelCap80','homeNew80','adEff80','truckPool','rivalRef','shipCostTo','refPrice'];

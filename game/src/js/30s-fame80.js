@@ -20,11 +20,11 @@ const NOW_TIP80={scale:['Расширить завод','capAdd','Выпуск: 
   sport:['К гонкам','tab:race','Победы: больше стартов в гонках своего класса, сильнее гоночный отдел'],innov:['К бюро','tab:models','Новинки: своя разработка и узлы раньше истории'],
   capital:['К финансам','tab:fin','Капитал: прибыль, вложения, выкуп совладельцев'],brand:['Реклама «Максимальная»','ad','Известность: реклама, выставки, рекорды']};
 function nowNear80(s){let T=null;try{T=domTable(s);}catch(e){errQuiet(e);return [];}if(!T)return [];const held=domHeld(T);
-  const prog=k=>Math.min(T[k].share/DOM_SHARE,T[k].hist&&T[k].hist.v>0?T[k].mine/T[k].hist.v:1);return DOM_K.filter(k=>!held.includes(k)&&T[k]).sort((a,b)=>prog(b)-prog(a)).slice(0,2).map(k=>({k,q:T[k],p:prog(k)}));}
+  const prog=k=>Math.min(T[k].share/T[k].need,T[k].hist?T[k].histPct:1);return DOM_K.filter(k=>!held.includes(k)&&T[k]).sort((a,b)=>prog(b)-prog(a)).slice(0,2).map(k=>({k,q:T[k],p:prog(k)}));}
 {const f0=nowCard;nowCard=function(s){const keep=DOM_K.slice();let h='';try{const N=nowNear80(s),top=N.map(x=>x.k);if(top.length){const rest=keep.filter(k=>!top.includes(k));DOM_K.splice(0,DOM_K.length,...top,...rest);}
       h=f0.apply(this,arguments);
-      if(N.length){const tip=N.map(({k,q,p})=>{const T0=NOW_TIP80[k],ns=Math.max(0,DOM_SHARE-q.share),nr=q.hist&&q.hist.v>0?Math.max(0,1-q.mine/q.hist.v):0;
-          const miss=[ns>0.001?`доля мира — ещё ${nowPct(ns)}`:'',nr>0.001?`до рекорда эпохи — ещё ${nowPct(nr)}`:''].filter(Boolean).join(', ');
+      if(N.length){const tip=N.map(({k,q,p})=>{const T0=NOW_TIP80[k],ns=Math.max(0,Math.max(q.need,q.hist?q.hist.v:0)-q.share);
+          const miss=[ns>0.001?`доля мира — ещё ${nowPct(ns)}`:''].filter(Boolean).join(', ');
           return `<div class="tip"><span class="ic">${NOW_ICON[k]}</span><p class="small"><b>${esc(DOM_N[k])}</b> — ближе всего к победе (${Math.round(p*100)} %)${miss?`: не хватает — ${miss}`:''}. ${esc(T0[2])}.</p><button class="btn sm" data-act="nowGo80" data-k="${k}">${esc(T0[0])}</button></div>`;}).join('');
         h=h.replace(/(<div class="now-t">)/,`<div class="advisor" style="margin-top:6px">${tip}</div>$1`);}}
     catch(e){errQuiet(e);if(!h)h=f0.apply(this,arguments);}finally{DOM_K.splice(0,DOM_K.length,...keep);}return h;};}
