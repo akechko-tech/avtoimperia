@@ -1329,3 +1329,5 @@ details.more81[open]>summary{display:none}
 .tot83 td{border-top:1px solid var(--line);font-weight:600}.fin83 th{text-align:left}
 .sp83{display:flex;align-items:flex-end;gap:3px;height:44px;margin-top:10px}.sp83 i{flex:1;background:#4f7fb0;border-radius:2px 2px 0 0}.sp83 i.on{background:var(--brass)}
 .mc83 .mt small{white-space:normal!important;overflow:visible}
+/* 83.50: прибыль модели — строкой под числами */
+.pf83{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:8px;padding-top:7px;border-top:1px solid var(--line-soft);font-size:12px;font-weight:400;color:var(--muted);text-align:left}.pf83 b{font-size:16px;font-weight:600;white-space:nowrap}.pf83 b.good{color:var(--good)}.pf83 b.bad{color:var(--bad)}

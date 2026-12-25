@@ -10,7 +10,7 @@ require('./harness.js')(`{
   CK(segOf({...suv,t:'t2'})==='suvl'&&segOf({...suv,t:'t0'})==='suvp'&&segOf({...suv,t:'t1'})==='suv','81.48: подкласс по отделке — «Базовая» народный, «Люкс» роскошный, иначе средний');
   CK(segAnnual('us','suvp',s)>0&&segAnnual('us','suvl',s)>0&&prefP('suvl','us',s)>3*prefP('suvp','us',s),'три подкласса: свой рынок и цена (роскошный дороже народного больше чем втрое)');
   CK(segAnnual('us','suv',s)>0&&segIn80(suv,'us',s)==='suv','США 1985: свой рынок класса');
-  const t70={...s,y:1972,m:0};CK(segAnnual('us','suv',t70)===0&&segIn80(suv,'us',t70)==='middle','США 1972 (ряда нет) — класс не отделён, внутри «Среднего»');
+  const t70={...s,y:1972,m:0};CK(segAnnual('us','suv',t70)>0&&segIn80(suv,'us',t70)==='suv','0.83: США 1972 — у внедорожника свой рынок');
   CK(segIn80(suv,'jp',s)==='middle'&&segIn80(suv,'ru',s)==='middle','Япония и СССР — без ряда долей, внутри «Среднего»');
   const s81={...s,y:1981,m:0},s79={...s,y:1979,m:0};CK(segAnnual('us','suv',s81)<segAnnual('us','suv',s79),'спад после кризиса 1979–1980 — по ряду источника');
   const m85=segAnnual('us','middle',s);CK(Math.abs(m85-segAnnual.call(null,'us','middle',{...s,y:1985}))<1,'«Средний» в США не уменьшается (внедорожники там — лёгкие грузовики)');
