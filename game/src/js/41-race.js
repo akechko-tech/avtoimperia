@@ -686,11 +686,12 @@ function carFailure(c){
   const yF=(R&&R.rc&&R.rc.y)||1900,chainF=(typeof isMoto==='function'&&isMoto(c.md))||yF<1915;/* 0.61: цепной привод у автомобилей ушёл к Первой мировой — в 1951 году «цепь привода» рвалась на ралли Монте-Карло; дальше — кардан, сцепление, коробка */
   const what=pick(['мотор','зажигание',chainF?'цепь привода':yF<1935?'кардан':'сцепление','подшипник',yF<1950?'рессора':'подвеска','карбюратор','радиатор',early?'цепь':'клапан',yF>=1930?'коробка передач':'мотор']);
   if(c.you)(c.stopLog||(c.stopLog=[])).push(what);   // 0.34: что ломалось — КБ узнаёт слабое место (43-season.js, raceDevLearn)
-  if(terminal){c.dnf=what;c.thr=0;if(c.you)rMsgT(`${c.drvName||c.label}: СХОД — ${what}`,2.5);}
+  if(terminal)coast83(c,what);
   // 0.80 (ТЗ 8.7): на кольце с боксами поломку чинят в боксах — машина тянет до них на неполной тяге; на дороге — у обочины, как раньше,
   // но часть поломок своей машины на обочине не починить — сход, а не долгий ремонт
   else if(R.trk.pit){c.stopN=(c.stopN||0)+1;c.limp=true;c.fixNeed=(c.fixNeed||0)+(R.trk.cfg.dur||110)*(0.05+Math.random()*0.07)*0.6*(c.fixK||1);c.stopWhy=what;if(c.you)rMsgT(`${c.player?'':(c.drvName||c.label)+': '}${what} — ${c.lap<R.trk.cfg.laps-1?'тянем до боксов':'тянем до финиша'}`,2.5);}
-  else if(c.you&&Math.random()<PITL.heavy){c.dnf=what;c.thr=0;rMsgT(`${c.drvName||c.label}: СХОД — ${what}: на обочине не починить`,2.5);}
+  else if(c.you&&Math.random()<PITL.heavy)coast83(c,what);
+  else if(last83(c)){c.stopN=(c.stopN||0)+1;c.limp=true;if(c.you)rMsgT(`${what.toUpperCase()}: МОТОР ТЯНЕТ СЛАБЕЕ — ТЯНЕМ ДО ФИНИША`,2.6);}/* 0.83 (83.43): до линии рукой подать — не встаём */
   else if(c.player&&R.mode==='drive'&&REP82_SOFT.has(what)&&Math.random()<0.6){c.stopN=(c.stopN||0)+1;c.limp=true;rMsgT(`${what.toUpperCase()}: МОТОР ТЯНЕТ СЛАБЕЕ — МОЖНО ЕХАТЬ, ЧИНИТЬ — 🔧`,3);}
   else{c.stopN=(c.stopN||0)+1;c.stopT=(R.trk.cfg.dur||110)*(0.05+Math.random()*0.07)*(c.st.mech?(c.subMech?0.8:0.6):1)*(c.fixK||1);c.stopWhy=what;c.limp=Math.random()<0.3;if(c.you)rMsgT(c.player&&R.mode==='drive'&&c.vx>1.5?`ПОЛОМКА: ${what.toUpperCase()} — ОСТАНОВИТЕСЬ У ОБОЧИНЫ`:`${c.drvName||c.label}: ${c.st.mech?'механик чинит':'ремонт на обочине'} — ${what}, ~${Math.round(c.stopT)} с`,2.8);}
 }
@@ -751,7 +752,8 @@ function aiControl(c,trk,dt){
   // на спущенном колесе у самого финиша — доезжаем осторожно, иначе останавливаемся менять
   if(c.punct||c.tyreSwap){if(c.flat&&!c.tyreSwap){const vF=Math.max(6,flatV82(c));c.thr=v<vF?Math.min(c.thr,v<3?0.9:0.6):0;if(v>vF+1.5)c.brk=Math.max(c.brk,Math.min(0.3,0.6*brakeCapR(c,Q.mu,0.8)));}else{c.thr=0;c.brk=v>4?Math.min(0.45,0.7*brakeCapR(c,Q.mu,0.8)*Math.sqrt(Math.max(0.05,1-Math.min(1,lat)**2))):1;/* 0.82: полный тормоз на спущенном колесе ставил машину поперёк */}}
   // 0.30: бак пуст — механик доливает из запасной канистры (их возили в машине): полминуты стоянки, бензина — до боксов; без механика (с 1925 года в Гран-при) — дольше
-  if(c.fuelRate&&c.fuel<=0&&!(c.pitT>0)&&!(c.stopT>0)&&!c.dnf){c.canN=(c.canN||0)+1;if(c.canN>3){c.dnf='кончилось топливо';if(c.you)rMsgT(`${c.drvName||c.label}: СХОД — кончилось топливо`,2.5);}
+  if(c.fuelRate&&c.fuel<=0&&!(c.pitT>0)&&!(c.stopT>0)&&!c.dnf&&!c.cst83&&coastM83(c)>rem)coast83(c,'кончилось топливо');
+  else if(c.fuelRate&&c.fuel<=0&&!(c.pitT>0)&&!(c.stopT>0)&&!c.dnf&&!c.cst83){c.canN=(c.canN||0)+1;if(c.canN>3){c.dnf='кончилось топливо';if(c.you)rMsgT(`${c.drvName||c.label}: СХОД — кончилось топливо`,2.5);}
     else{c.stopT=(R.rc&&R.rc.y>=1925&&R.rc.t!=='rally'&&R.rc.t!=='endurance'?40:24)*(c.fuelK||1);c.stopWhy='канистра';c.fuel=Math.min(100,22+rem*c.fuelRate*0.5);if(c.you&&R.mode!=='sim')rMsgT(`${c.drvName||c.label}: бензин кончился — доливают из канистры`,1.6);}}
 }
 // 0.34: разворот после заноса — как у живого гонщика: остановиться; если стоит задом наперёд — сдать назад с обратным рулём;
@@ -1096,7 +1098,7 @@ function raceTick(dt){
         // и есть что делать: прокол, шины стёрты, кузов побит или бензина не хватит до финиша. Остальное — кнопкой «Сервис»
         if(!T.pit&&pitAtLine(c,T)){c.pitT=(4+(c.fuel<60?2*(c.pfuelK||1):0)+(c.punct||c.tyre>50?c.wheelChange*0.4:0))*(parts(c.md).w.pit||1)*(c.pitK||1);if(c.player)rMsg('БОКСЫ',2);}else if(c.player&&c.lap>0&&c.lap<cfg.laps)rMsg('КРУГ '+(c.lap+1)+'/'+cfg.laps,1.2);}}
     if(c.stopT>0&&rollStop82(c,dt)){}/* 0.82 (82.30): поломка на ходу — останавливает игрок, ремонт — когда встали */
-    else if(c.stopT>0){c.stopT-=dt*(Math.abs(c.vx)<1.5?1:0.3);c.thr=0;c.brk=Math.abs(c.vx)>4?(c.player?0.35:0.22):1;if(c.stopT<=0){c.stopT=0;if(c.you)rMsgT((c.player?'':(c.drvName||c.label)+': ')+'СНОВА В ПУТИ',1);}}
+    else if(c.stopT>0){c.stopT-=dt*(Math.abs(c.vx)<1.5?1:0.3);c.thr=0;c.brk=Math.abs(c.vx)>4?(c.player?0.35:0.22):1;if(c.stopT<=0){c.stopT=0;if(c.player&&R.mode==='drive'){c.dmg=Math.max(0,c.dmg-(c.fix83||30));c.limp=false;}/* 0.83 (83.19): стоянка чинит */if(c.you)rMsgT((c.player?'':(c.drvName||c.label)+': ')+'СНОВА В ПУТИ',1);}}
     else if((c.punct&&!c.flat||c.tyreSwap)&&c.vx<1.2&&!(cfg.pits&&c.pitT>0)&&!(c.player&&R.mode==='drive')){c.fix=(c.fix||0)+dt;
       // 0.30: меняют только нужные колёса: пробитые (и совсем стёртые); износ всех — все четыре
       const L=c.tyreSwap?[0,1,2,3]:twPlan(c,false,true);if(c.fix>twTime(c,L,false)){twFix(c,L,false);c.fix=0;if(c.you)rMsgT((c.player?'':(c.drvName||c.label)+': ')+(c.tyreSwap?'НОВЫЕ ШИНЫ':L.length>1?'КОЛЁСА ЗАМЕНЕНЫ':'КОЛЕСО ЗАМЕНЕНО'),1.2);c.tyreSwap=false;}}
@@ -1125,7 +1127,7 @@ function raceTick(dt){
       const busy=me.wait||me.stopT>0||me.pitT>0||me.pitRail||me.svc===2||me.dnf||me.fin!==null||me.inWater===2||R.t<=2;
       if(busy||me.prog>me.npP+6){me.npP=me.prog;me.npT=0;}else me.npT+=dt;
       // 0.37: стоит за обочиной (после аварии, ремонт ещё не вызван) — кнопка «Вернуться на трассу» нужна и тогда
-      me.offStill=latOut(me,T)>1.2&&Math.abs(me.vx)<1.5&&!me.dnf&&me.fin===null&&R.t>2?(me.offStill||0)+dt:0;
+      me.offStill=!(me.stopT>0)&&!me.svc&&latOut(me,T)>1.2&&Math.abs(me.vx)<1.5&&!me.dnf&&me.fin===null&&R.t>2?(me.offStill||0)+dt:0;
       // без продвижения маршалы сами выталкивают машину на дорогу (время потеряно, но гонка не встаёт)
       // 0.51: упёрлись и газуем на месте — подсказка, что делать (раз на случай); маршалы выталкивают через 12 с, а не через 20
       if(R.mode==='drive'&&rKeys.gas&&!me.rev&&Math.abs(me.vx)<1&&!busy&&!me.svc){me.jamT=(me.jamT||0)+dt;if(me.jamT>2.2&&!me.jamSaid){me.jamSaid=1;rMsg('ЗАСТРЯЛИ? «ВЕРНУТЬСЯ НА ТРАССУ» ИЛИ ЗАДНИЙ ХОД: ДЕРЖИТЕ «ТОРМОЗ»',3.2);}}else{me.jamT=0;if(me.vx>4)me.jamSaid=0;}

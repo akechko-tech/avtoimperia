@@ -13,7 +13,7 @@ def CK(c, m):
     else: bad += 1; print('  FAIL', m)
 INIT = "localStorage.setItem('avt-audio',JSON.stringify({music:false,sfx:false,demo:false,gfx:'2d'}));localStorage.setItem('avt-film','9');localStorage.setItem('avt-tips3d','9')"
 def load(pg, name):
-    r = pg.evaluate("async c=>{const ok=await loadCode(c);if(!ok)return false;try{closeSheet();}catch(e){}hideMainMenu();tab='plant';shownCash=null;lastDate='';G.pending=[];render();errClear();return true;}", save_code(name))
+    r = pg.evaluate("async c=>{const ok=await loadCode(c);if(!ok)return false;try{closeSheet();}catch(e){}hideMainMenu();G.pending=(G.pending||[]).filter(e=>!(e.choices||[]).some(c=>c[1]==='tl83ok'));tab='plant';shownCash=null;lastDate='';G.pending=[];render();errClear();return true;}", save_code(name))
     pg.wait_for_timeout(300); return r
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--use-gl=angle', '--use-angle=swiftshader'])

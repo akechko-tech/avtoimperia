@@ -17,7 +17,7 @@ def page(b):
     pg.add_init_script(INIT); pg.goto(GAME_URL); pg.wait_for_timeout(700)
     return ctx, pg, errs
 def load(pg, name):
-    r = pg.evaluate("async c=>{const ok=await loadCode(c);if(!ok)return false;try{closeSheet();}catch(e){}hideMainMenu();tab='plant';shownCash=null;lastDate='';render();errClear();return true;}", save_code(name))
+    r = pg.evaluate("async c=>{const ok=await loadCode(c);if(!ok)return false;try{closeSheet();}catch(e){}hideMainMenu();G.pending=(G.pending||[]).filter(e=>!(e.choices||[]).some(c=>c[1]==='tl83ok'));tab='plant';shownCash=null;lastDate='';render();errClear();return true;}", save_code(name))
     pg.wait_for_timeout(300); return r
 VIS = "()=>[...document.getElementById('view').children].filter(e=>!e.hidden).map(e=>e.id||e.dataset.act||e.className).join(' ')"
 with sync_playwright() as p:

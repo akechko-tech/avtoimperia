@@ -89,4 +89,4 @@ function pitEmptyTank(c,T,dt){if(c.stopT>0||c.svc)return;
   if(c.st&&c.st.mech&&(c.canN||0)<PITL.canMax){c.canN=(c.canN||0)+1;let d=PITL.sBox-pitS(T,c);if(d<0)d+=T.len;
     c.stopT=PITL.canT*(c.fuelK||1);c.stopWhy='канистра';c.fuel=clamp(d*c.fuelRate*1.1+3,PITL.canFuel,PITL.canMaxFuel);rMsg('БЕНЗИН КОНЧИЛСЯ — МЕХАНИК ДОЛИВАЕТ ИЗ КАНИСТРЫ. В БОКСЫ!',2.8);return;}
   c.dryT=(c.dryT||0)+dt;if(!c.drySaid){c.drySaid=1;rMsg('БАК ПУСТ! КАНИСТРЫ НЕТ — ДОКАТИТЕСЬ ДО БОКСОВ',2.6);}
-  if((c.vx<0.8&&c.dryT>1.5)||c.dryT>40){c.dnf='кончилось топливо';c.thr=0;rMsg('СХОД — КОНЧИЛОСЬ ТОПЛИВО',2.5);}}
+  if(c.vx<0.8&&c.dryT>1.5)coast83(c,'кончилось топливо');}

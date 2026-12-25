@@ -11,7 +11,7 @@ def CK(c, m):
     else: bad += 1; print('  FAIL', m)
 INIT = "localStorage.setItem('avt-audio',JSON.stringify({music:false,sfx:false,demo:false,gfx:'2d'}));localStorage.setItem('avt-film','9');localStorage.setItem('avt-tips3d','9')"
 def load(pg, name):
-    return pg.evaluate("async c=>{const ok=await loadCode(c);if(!ok)return false;try{closeSheet();}catch(e){}hideMainMenu();tab='plant';shownCash=null;lastDate='';render();errClear();return true;}", save_code(name))
+    return pg.evaluate("async c=>{const ok=await loadCode(c);if(!ok)return false;try{closeSheet();}catch(e){}hideMainMenu();G.pending=(G.pending||[]).filter(e=>!(e.choices||[]).some(c=>c[1]==='tl83ok'));tab='plant';shownCash=null;lastDate='';render();errClear();return true;}", save_code(name))
 TABS = ['plant', 'models', 'fin', 'market', 'race', 'log']
 with sync_playwright() as p:
     b = p.chromium.launch()

@@ -1,0 +1,14 @@
+// 0.83 (83.43, 83.19, 83.1 п. 4): поломка перед финишем — накатом; сход, когда встал; толкать; после удара едет сразу; стоянка чинит.   node game/test/coast83.js
+require('./_sv83.js');require('./_race83.js');require('./harness.js')(`{${PRE83}${RPRE83}
+  const at=(rc,d,v,seed)=>{RACE83(rc,{seed:seed||5});const T=R.trk,me=R.me;R.cars=[me];R.t=30;R.time=30;if(R.scn){R.scn.greenAt=0;R.scn.st='go';}me.wait=false;me.rel=1;me.punctRate=0;me.fuel=60;const p=T.raceLen-d,lap=T.closed?Math.floor(p/T.len):0,i=T.closed?Math.floor((p-lap*T.len)/T.step)%T.n:Math.min(T.n-1,(T.startIdx||0)+Math.floor(p/T.step));me.idx=i;respawn(me);me.lap=T.closed?lap:0;trackLocal(T,me);me.lap=T.closed?lap:me.lap;me.prog=p;me.vx=v;me.gear=me.gr.length;return me;};
+  const rcs=[RACES.find(r=>r.t==='circuit'&&r.y===1927),RACES.find(r=>r.t==='circuit'&&r.y===1924),RACES.find(r=>r.id==='itgp'&&r.y===1968)].filter(Boolean);let hint=0,hintOk=0;
+  for(const rc of rcs)for(const d of [5,30,100,300]){const me=at(rc,d,45);rKeys.gas=true;const far=coastM83(me),d0=toLine83(me);coast83(me,'карбюратор');CK(!me.dnf&&me.cst83,rc.name+' '+rc.y+': за '+d+' м — ещё не сход');const said=/КАТИТЕСЬ/.test(R.msg||'');
+    let fin=null,why=null;R.keep83=1;GO83(60,()=>{const j=me.idx,T9=R.trk;me.yaw=Math.atan2(T9.T[j][0],T9.T[j][1]);me.x=T9.pts[j][0]+T9.T[j][0]*(me.segT||0)*T9.step;me.z=T9.pts[j][2]+T9.T[j][1]*(me.segT||0)*T9.step;me.r=0;me.vy=0;if(me.fin!==null){fin=me.vx;return false;}if(me.dnf){why=me.dnf;return false;}},1/30);hint++;if(said===(fin!==null))hintOk++;
+    if(d<=100)CK(fin!==null,rc.name+' '+rc.y+': за '+d+' м до линии ('+Math.round(d0)+') — финиш засчитан'+(why?', а вышло: '+why:''));rKeys.gas=false;R=null;}
+  CK(hintOk>=hint-1,'подсказка «катитесь» верна: '+hintOk+' из '+hint);
+  {const rc=rcs[0],me=at(rc,900,12);coast83(me,'мотор');let s=0;R.keep83=1;GO83(120,()=>{if(me.dnf){s=1;return false;}});CK(s===1&&me.vx<1,'далеко от линии: сход, когда встал');R=null;}
+  {const rc=rcs[0],me=at(rc,40,3);rKeys.gas=true;coast83(me,'мотор');R.keep83=1;GO83(90,()=>me.fin===null&&!me.dnf);CK(me.fin!==null,rc.y+': последние метры дотолкали');rKeys.gas=false;R=null;const ind=RC83('indy',1955);const m2=at(ind,40,3);rKeys.gas=true;coast83(m2,'мотор');R.keep83=1;GO83(30,()=>m2.fin===null&&!m2.dnf);CK(!!m2.dnf,'«Инди»: толкать нельзя');rKeys.gas=false;R=null;}
+  // удары
+  for(const kmh of [60,130,190]){const me=at(rcs[2]||rcs[0],3000,kmh/3.6);G.diff='normal';me.crash=null;crashNote(me,kmh/3.6*0.35,'curb');const v0=me.vx,imp=kmh/3.6*0.35;crashResolve(me);CK(!me.dnf||imp>19,kmh+' км/ч: не сход');const t=crashTier(imp,'curb');if(t<4)CK(!(me.stopT>0),kmh+' км/ч: газ под пальцем работает, стоянки нет');R=null;}
+  {const me=at(rcs[2]||rcs[0],3000,0.5);me.dmg=80;me.stopT=0.5;me.stopWhy='авария';R.keep83=1;GO83(3,()=>me.stopT>0);CK(me.dmg<60,'после стоянки кузов лучше: '+Math.round(100-me.dmg)+' %');R=null;}
+  END('coast83');}`);
