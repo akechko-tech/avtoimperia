@@ -49,11 +49,11 @@ function km80(x){return (Math.round(x*10)/10).toLocaleString('ru-RU');}
 // блок «Паспорт гонки» на карточке заявки и в «Как это было»
 function passHTML80(rc){const P=pass80(rc);if(!P)return '';const L=[],est=' <span class="muted">(оценка)</span>';
   const where=[P.v,P.vv?'вариант '+P.vv:'',P.pl&&P.v&&P.v.indexOf(P.pl)<0?P.pl:''].filter(Boolean).join(', ');
-  if(where)L.push(`<b>Трасса:</b> ${esc(where)}`);
+  if(where)L.push(`<b>Трасса:</b> ${esc(where.replace(/Spa-Francorchamps/,'Спа-Франкоршам').replace(/^(Autodromo Nazionale )?Monza\b/,'Монца').replace(/N[üu]rburgring/,'Нюрбургринг').replace(/^Sebring\b/,'Себринг').replace(/^Le Mans\b/,'Ле-Ман'))}`);
   const lap=P.lap&&!(P.laps===1&&P.km&&Math.abs(P.km-P.lap)<1)?(P.laps?`круг ${km80(P.lap)} км × ${P.laps} = ${km80(P.km||P.lap*P.laps)} км`:`круг ${km80(P.lap)} км`):'';
   L.push(`<b>Дистанция:</b> ${P.km?km80(P.km)+' км':rc.km.toLocaleString('ru-RU')+' км'+est}${lap&&P.laps?' — '+lap:lap?' · '+lap:''}${P.dir?` · ${P.dir==='cw'?'по часовой':'против часовой'}`:''}`);
   if(P.f)L.push(`<b>Формат:</b> ${PASS_F80[P.f]||P.f}${P.days>1?`, ${P.days} дн.`:''}`);
-  L.push(`<b>Старт:</b> ${P.st?PASS_ST80[P.st]:'—'+est}${P.t0?', в '+esc(P.t0):''}${P.iv?`, интервал ${esc(String(P.iv).replace(/\bmin(ute)?s?\b/i,'мин').replace(/\bsec(ond)?s?\b|\bs\b/i,'с'))}`:''}`);
+  if(P.st||P.t0||P.iv)L.push(`<b>Старт:</b> ${P.st?PASS_ST80[P.st]:'—'+est}${P.t0?', в '+esc(P.t0):''}${P.iv?`, интервал ${esc(String(P.iv).replace(/\bmin(ute)?s?\b/i,'мин').replace(/\bsec(ond)?s?\b|\bs\b/i,'с'))}`:''}`);
   L.push(`<b>Зачёт:</b> ${P.wb?PASS_WB80[P.wb]:'по времени'+(P.wb?'':est)}${P.ch?` · ${esc(P.ch)}`:''}`);
   const res=P.w?`${esc(P.w)}${P.car?` (${esc(P.car)})`:''}${P.tm?`, ${esc(P.tm)}`:''}${P.avg?`, ${km80(P.avg)} км/ч`:''}${P.n?` · стартовало ${P.n}${P.cl!=null?`, финишировало ${P.cl}`:''}`:''}`:'';
   if(res)L.push(`<b>Итог в истории:</b> ${res}`);
