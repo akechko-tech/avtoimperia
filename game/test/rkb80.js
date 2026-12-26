@@ -46,16 +46,16 @@ require('./harness.js')(`{
     const h=formulaCardHTML(s),t=txt(h);
     CK(RKB_U80.every(U=>t.includes(U.n))&&/Лучшие соперники 1950/.test(t)&&/Расчётный круг/.test(t),'карточка: таблица из семи узлов и сравнение с соперниками');
     CK((h.match(/data-act="rkbUp80"/g)||[]).length>=5&&/Доработать · /.test(t)&&/около [0-9]+ мес/.test(t)&&/[+][0-9]+ л[.] с[.]/.test(t),'у узлов — кнопка «Доработать»: цена, срок, что даст');
-    CK(!/Доводка [0-9] из 6/.test(t)&&/Мотор и узлы — с модели/.test(t)&&/id="sec-formula"/.test(h),'прежней строки «Доводка N из 6» нет, основа и раздел — на месте');
-    CK(/Купить узел у поставщика/.test(t)&&/Maserati/.test(t)&&/Ваши узлы — другим командам/.test(t),'карточка: покупка у поставщика и продажа узлов');
+    CK(!/Доводка [0-9] из 6/.test(t)&&/Свой гоночный/.test(t)&&/id="sec-formula"/.test(h),'прежней строки «Доводка N из 6» нет, выбор мотора и раздел — на месте');
+    CK(/Купить коробку у поставщика/.test(t)&&/Maserati/.test(t)&&/Ваши узлы — другим командам/.test(t),'карточка: покупка у поставщика и продажа узлов');
 
     /* ---------- покупка мотора и коробки ---------- */
     const rf=rkbRef80(s.y),L=rkbSupList80(s,'e'),i=L.findIndex(x=>x.n==='Maserati'),pr=rkbSupPrice80(s,L[i]),c1=s.cash,own=rkbStats80(s);
     CK(L.length>=2&&i>=0&&pr>rkbPreview80(s,'e').cost,'поставщики моторов 1950 года: '+L.map(x=>x.n).join(', ')+'; покупной дороже своей доработки');
     CK(rkbBuy80(s,'e',i)===true&&s.cash===c1-pr&&car.buy.e.who==='Maserati'&&car.buy.e.y===s.y,'мотор Maserati куплен на сезон, деньги списаны');
-    const bs=rkbStats80(s);CK(near(bs.hp,rf.hp*0.93)&&bs.fx.eKg===rf.fx.eKg&&bs.hp!==own.hp,'покупной мотор — сразу на уровне поставщика: '+Math.round(bs.hp)+' л. с. (93 % от '+Math.round(rf.hp)+'), свой давал '+Math.round(own.hp));
+    const bs=rkbStats80(s);CK(near(bs.hp,rf.hp*0.93)&&bs.fx.eKg===fbKg83(s.y)&&bs.hp!==own.hp,'покупной мотор — сразу на уровне поставщика: '+Math.round(bs.hp)+' л. с. (93 % от '+Math.round(rf.hp)+'), свой давал '+Math.round(own.hp));
     u.e=3;CK(rkbStats80(s).hp===bs.hp,'уровень своего мотора покупному не прибавляет');u.e=1;
-    CK(/Куплено: Maserati/.test(txt(formulaCardHTML(s)))&&/покупной: Maserati/.test(txt(formulaCardHTML(s))),'на карточке — покупной мотор');
+    CK(/на покупном моторе: Maserati/.test(txt(formulaCardHTML(s)))&&/покупной: Maserati/.test(txt(formulaCardHTML(s))),'на карточке — покупной мотор');
     const y0=s.y;s.y++;const nx=carStats(d,3,s.y);s.y=y0;CK(near(nx.hp/own.hp,1,0.2)&&!rkbBought80(car,'e',y0+1),'на следующий сезон покупка не действует');
     CK(rkbBuyOff80(s,'e')&&rkbStats80(s).hp===own.hp,'«вернуть свой» — снова свой мотор');
     const Lg=rkbSupList80(s,'g');CK(Lg.length>=1&&rkbBuy80(s,'g',0)&&rkbStats80(s).fx.eff>own.fx.eff,'коробка поставщика ('+Lg[0].n+'): КПД выше своей');rkbBuyOff80(s,'g');
@@ -94,7 +94,7 @@ require('./harness.js')(`{
   {let s=migrate(__S.read('lamborghini-1968-05'));G=s;const F=formulaAt(s.y);s.formula[F.id]={y:1967,m:0,lv:3};const d=formulaDonor(s),C82=Object.assign({},CEIL82);Object.assign(CEIL82,{eff:9,hp:9,grip:9,brk:9});/* 0.82: потолки узлов (ceil82.js) — отдельно, здесь — перевод сохранения */
     const st=carStats(d,3,s.y),car=formulaCar(s);Object.assign(CEIL82,C82);
     // числа — из прежнего кода (до узлов) на том же сохранении с lv=3
-    CK(st.hp<=410*1.02&&st.hp>=410*0.9&&st.kg===789&&near(st.cd,0.53715312,1e-9),/* 0.82 (82.6): потолок мощности — лучшие моторы года (1968 — 410 л. с.), доводка его не поднимает: было 447 */'Ламборгини-1968, lv=3: уровни те же, мощность — в пределах лучших моторов года ('+Math.round(st.hp)+' л. с., '+st.kg+' кг, '+Math.round(st.vmax*3.6)+' км/ч)');
+    CK(st.hp<=410*1.02&&st.hp>=410*0.9&&st.fx.car>=500&&st.fx.car<=560&&st.fx.eKg===168&&near(st.cd,0.53715312,1e-9),/* 0.82 (82.6): потолок мощности — лучшие моторы года (1968 — 410 л. с.), доводка его не поднимает: было 447 */'Ламборгини-1968, lv=3: уровни те же, мощность — в пределах лучших моторов года ('+Math.round(st.hp)+' л. с., '+st.kg+' кг, '+Math.round(st.vmax*3.6)+' км/ч)');
     CK(car.u&&car.u.e===3&&car.u.b===3&&car.u.g===0&&car.u.w===0&&car.lv===undefined&&car.lv0===3,'ступени переведены: мотор 3, кузов 3');
     CK(formulaLv(s)===6&&rkbPreview80(s,'e').lv===3,'дальше — доработка по узлам с этого места');
     const R=rkbRule80(F);CK(R.minKg===500&&st.fx.car>=500,'минимальный вес формулы 1966 года — 500 кг, машина не легче');
@@ -112,7 +112,7 @@ require('./harness.js')(`{
     s.rkbSold80={[s.y]:[{u:'e',who:'Lotus',price:1000,k:0.04}]};const s2=migrate(JSON.parse(JSON.stringify(s)));G=s2;
     CK(formulaCar(s2).u.e===4&&rkbRivalK80(s2,'Lotus',s2.y)===0.04&&carStats(formulaDonor(s2),3,s2.y).hp===carStats(d,3,s.y).hp,'после сохранения и загрузки — те же узлы и сделки');}
   {let s=migrate(__S.read('toyoda-1961-06'));G=s;const c=s.formula.f61,lv=c.lv,d=formulaDonor(s),st=carStats(d,3,s.y);
-    CK(lv===1&&c.u.e===1&&c.u.b===1,'Тоёда-1961: ступень 1 → мотор 1, кузов 1');
+    CK((lv===1||c.lv0===1)&&c.u.e===1&&c.u.b===1,'Тоёда-1961: ступень 1 → мотор 1, кузов 1');
     const o=s.formula.f54;rkbU80(o);CK(o.u.e===3&&o.u.b===3,'прежняя машина (lv=3) — тоже по узлам');
     CK(/id="sec-formula"/.test(formulaCardHTML(s))&&/Доработать/.test(formulaCardHTML(s)),'карточка открывается');}
   /* ---------- 3. месяц идёт без ошибок ---------- */

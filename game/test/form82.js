@@ -10,13 +10,14 @@ require('./harness.js')(`{
   CK(a.lap>r.lap-1,'машина 1967 года не быстрее лучших машин 1980-го: круг '+a.lap.toFixed(1)+' против '+r.lap.toFixed(1));
   {const h=formulaCardHTML(s);CK(/лучшие соперники — 5\\d\\d/.test(h)&&!/заводской гоночный кузов — /.test(h)&&/эффект земли/.test(h)&&/data-act="formRe82"/.test(h)&&!/undefined|NaN/.test(h),'карточка: соперники года, предложение новой машины');}
   // объём мотора
-  CK(car.L82&&car.L82.all&&s.log.some(l=>/переделан под формулу/.test(l.text))&&!formEngWhy82(s),'старая партия: мотор 3,5 л считается переделанным, строка в журнале');
-  const rc=RACES.find(q=>q.y===1980&&formulaRace(q));car.L82=null;
-  CK(/3,5 л/.test(formEngWhy82(s))&&!formulaOk(s,rc,d)&&formulaNeed(s,rc)&&/не допускают/.test(formulaNeedTxt(s,rc))&&!raceCarsFor(s,rc).length||formulaDonor(s).name!=='350 GT','мотор 3,5 л на Гран-при не допускают: '+formulaNeedTxt(s,rc));
-  car.base=s.models.find(m=>m.name==='350 GT').id;CK(!formulaOk(s,rc,formulaDonor(s))&&/3,5 л/.test(formEngWhy82(s)),'выбран донор 350 GT — не допускается: '+formEngWhy82(s));
+  CK(car.L82&&car.L82.all&&car.eng83==='race'&&!formEngWhy82(s),'старая партия: на машине свой гоночный мотор по формуле');
+  const rc=RACES.find(q=>q.y===1980&&formulaRace(q));car.L82=null;const GT=s.models.find(m=>m.name==='350 GT'),rd='road:'+parts(GT).e.id;   // 0.83 (83.39): объём спрашивают только у дорожного мотора
+  CK(!formEngWhy82(s),'свой гоночный мотор — всегда по формуле');car.re83=0;car.eng83=rd;
+  CK(/3,5 л/.test(formEngWhy82(s))&&!formulaOk(s,rc,d)&&formulaNeed(s,rc)&&/не допускают/.test(formulaNeedTxt(s,rc))&&!raceCarsFor(s,rc).length&&!raceCarsFor(s,rc).length,'мотор 3,5 л на Гран-при не допускают: '+formulaNeedTxt(s,rc));
+  CK(!formulaOk(s,rc,formulaDonor(s)),'дорожный мотор 350 GT — не допускается: '+formEngWhy82(s));
   s.cash=1e9;s.rd.projs=[];const A=formFitPreview82(s);CK(A&&!A.why&&A.cost>0&&/data-act="formFit82"/.test(formulaCardHTML(s)),'проект «Мотор под формулу»: '+(A&&money(A.cost)));
   ACT.formFit82();const pj=rdActive(s).find(p=>p.u==='v82');CK(!!pj,'проект начат');if(pj){rkbDone80(s,pj);CK(formulaOk(s,rc,formulaDonor(s))&&!formEngWhy82(s),'после проекта машина допущена');}
-  s.rd.projs=[];car.L82=null;const S0=rkbSupList80(s,'e',s.y);if(S0.length){car.buy={e:{n:S0[0].n,q:1,y:s.y,lv:0}};CK(!formEngWhy82(s),'с покупным мотором на сезон — допущена');car.buy=null;}car.L82={all:1};
+  s.rd.projs=[];car.L82=null;const S0=rkbSupList80(s,'e',s.y);if(S0.length){car.buy={e:{n:S0[0].n,q:1,y:s.y,lv:0}};CK(!formEngWhy82(s),'с покупным мотором на сезон — допущена');car.buy=null;}car.L82={all:1};car.re83=1;car.eng83='race';
   // поколение
   {const lap0=st().lap,B=formRePreview82(s);CK(B&&B.g.y===1977&&!B.why,'новая машина поколения «эффект земли»: '+money(B.cost));ACT.formRe82();const p=rdActive(s).find(q=>q.re82);CK(!!p,'проект новой машины начат');if(p){s.rd.projs=[];formDone(s,p);const c=formulaCar(s);CK(c.g82===1980&&c.u.e===6&&c.u.c===3&&c.u.b===0&&c.w===45&&!newGen82(s,F,c)&&st().grip>a.grip*1.03,'построена: мотор перешёл, рама — наполовину, кузов новый, победы на счету; сцепление '+a.grip.toFixed(2)+' → '+st().grip.toFixed(2));}}
   // пределы на доработку говорят почему
