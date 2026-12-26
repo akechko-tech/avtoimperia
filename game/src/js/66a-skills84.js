@@ -43,7 +43,7 @@ function atLines84(L,D){const T=[],w=k=>`${ATN84[k]} ${D[k]>=0?'+':'−'}${Math.
 function learn84(s,rc,res,me,pos,mode){const X=s.racer,L=mode==='drive'?TL84:null;TL84=null;const E=X.E84==null?.5:X.E84,fin=res.filter(r=>!r.you&&!r.dnf),S=pos&&fin.length?fin.filter(r=>r.pos>pos).length/fin.length:null;let D;atSync84(X);
   if(L&&L.t>12)D=atStep84(X,grade84(L,res,me,E,X),.09+.1*clamp(L.at||0,0,1));
   else{// расчёт без руля: опыт гонки, но почерка пилота он не показывает
-    const W=ATTR81_W[rc.t]||ATTR81_W.circuit,M={},w=rcWet81(rc);for(const k in W)M[k]=X.at[k]+(S==null?1:Math.max(-3,(S-E)*30+8))*(.6+W[k]*3);if(w>.35)M.wet=X.at.wet+9;D=atStep84(X,M,.1);}
+    const W=ATTR81_W[rc.t]||ATTR81_W.circuit,M={},w=rcWet81(rc);for(const k in W)M[k]=X.at[k]+(S==null?1:Math.max(-3,(S-E)*30+8))*(.6+W[k]*3);if(w>.35)M.wet=X.at.wet+9;D=atStep84(X,M,age84(s)<27?.21:.13);}
   X.raced=mi(s);return atLines84(L,D);}
 // без гонок навык ржавеет; с годами уходит скорость и реакция, опыт растёт
 function atMonth84(s){const X=s.racer;atSync84(X);const idle=mi(s)-(X.raced==null?mi(s)-1:X.raced),a=age84(s);if(idle>=4)ATTR81_K.forEach(k=>{if(k!=='exp')X.at[k]=Math.max(25,X.at[k]-.12);});

@@ -266,7 +266,7 @@ function racerStep(s){if(!s||s.over||s.pending.length)return false;const X=s.rac
   if(X.team&&!racerTeamObj(s)){addLog(`${brandShort(X.team.n)} больше не выставляет команду: контракт закончился.`,'hist');X.teamsBefore.push(X.team.n);X.team=null;}
   RACES.forEach(rc=>{if(rc.y===s.y&&rc.m-1===s.m&&!raceWarBlocked(rc,s)){const st=racerStatus(rc,s);if(st[2])addLog(`Открыта запись на гонку «${rc.name}» (в ${MONTHS_P[rc.m]}). Приз ${money(racePrize(rc))}.`,'hist');}});
   racerSeasonTick(s);racerNews(s);
-  if(s.cash<-Math.round(600*cpi(s))){s.over=true;s.pending.push({title:'Карьера окончена',deck:`${X.name}: долги`,text:`Деньги кончились, а долги выросли: машину забрали кредиторы. Гоночная карьера окончена в ${dstr(s)}.`,paper:true,choices:[['Итоги','rx:final']]});}
+  if(s.cash<-Math.round(600*cpi(s))&&!s.racer.tm){s.over=true;s.pending.push({title:'Карьера окончена',deck:`${X.name}: долги`,text:`Деньги кончились, а долги выросли: машину забрали кредиторы. Гоночная карьера окончена в ${dstr(s)}.`,paper:true,choices:[['Итоги','rx:final']]});}
   else if(s.y>=END_RACER){s.over=true;racerFinal(s);}
   else racerOffers(s);
   return true;}
@@ -380,7 +380,7 @@ function racerTips(s){const X=s.racer,T=[],add=(p,i,t,btn,act)=>T.push({p,i,t,bt
   if(!X.mech&&X.car&&s.cash>racerMechPay(s)*12)add(50,'🧰',`Механик рядом с гонщиком чинит поломки на трассе: машина надёжнее, ремонт в пути быстрее. ${money(racerMechPay(s))} в месяц.`,'Нанять','rxMech');
   const need=racerFoundNeed(s,'scratch');if(s.cash+racerLoanMax(s)>=need&&X.fame>=20)add(60,'🏭',`Капитала уже хватает на своё дело: мастерская и оборотные деньги — ${money(need)}. Так и Лянча в 1906 году основал свою марку, не бросая гонок.`,'Своё дело','tab:log');
   if(!X.job&&!X.team&&s.cash>=0&&s.cash<racerLiving(s)*12)add(70,'🔧','Денег мало. Место испытателя на заводе даёт жалованье и опыт: заводы ищут испытателей время от времени — соглашайтесь.');
-  if(s.cash<0)add(95,'⚠️',`Долги ${money(-s.cash)}: при долге больше ${money(Math.round(600*cpi(s)))} карьера окончится. Продайте машину или поменяйте на дешёвую.`,'В гараж','tab:models');
+  if(s.cash<0&&s.racer.tm)add(95,'⚠️',`Команда в долгах: ${money(-s.cash)}. При долге ${money(tmDebt84(s))} её заберут. Продайте машину или отпустите пилота.`,'К машинам','tab:models');else if(s.cash<0)add(95,'⚠️',`Долги ${money(-s.cash)}: при долге больше ${money(Math.round(600*cpi(s)))} карьера окончится. Продайте машину или поменяйте на дешёвую.`,'В гараж','tab:models');
   return T.sort((a,b)=>b.p-a.p);}
 function vRxMe(s){const X=s.racer,R0=RACERS[X.id]||RACERS.custom,d=DRIVERS.find(z=>z.id===X.id),L=X.last||{},tips=racerTips(s).slice(0,3);
   const net=(L.sal||0)+(L.job||0)+(L.sp||0)-(L.live||0)-(L.mech||0)-(L.gar||0)-(L.int||0);

@@ -1,10 +1,12 @@
 /* ================= 0.84, ступень 2: СВОЯ ГОНОЧНАЯ КОМАНДА — без завода ================= */
 // ТЗ — claude/tz-0.84-put-gonshchika.md. Команда живёт в том же пути гонщика и на тех же экранах: «Модели» — машины и КБ, «Финансы», «Гонки», «Империя».
 // Все цены — доли среднего приза серии (zt84): в «Формуле-3» команда стоит как подержанный грузовик, в «Формуле-1» — как завод. Оценка игры.
-const TM84={car:[.25,.6],base:[0,.5,.9,1.6,2.8],up:[0,.03,.06,.1,.16],race:.045,start:.035,age:.09,w:{e:.03,g:.012,c:.026,k:.012,w:.018,b:.03},qmax:1.08};
+const TM84={car:[.25,.6],base:[0,.5,.9,1.6,2.8],up:[0,.025,.045,.085,.15],race:.045,start:.035,age:.09,w:{e:.03,g:.012,c:.026,k:.012,w:.018,b:.03},qmax:1.08};
 const BASE84=['','Гараж и два механика','Мастерская с чертёжником','База с КБ и стендом','Завод команды с аэротрубой'];
 const ZT84=new Map();
-function zt84(s,ser,y){const k=ser+y+(s.diff||'');if(ZT84.has(k))return ZT84.get(k);jr84On();let L=ser==='f1'?RACES.filter(r=>r.y===y&&raceSer84(r)==='f1'):(SER81_BY[ser+'|'+y]||[]).filter(i=>ser81Play(SER81_R[i],i)).slice(0,12).map(i=>ser81Race(SER81_R[i],i));const v=L.length?L.reduce((a,r)=>a+racePrize(r),0)/L.length:2000*cpi(s);ZT84.set(k,v);return v;}
+function zt84(s,ser,y){const k=ser+y+(s.diff||'');if(ZT84.has(k))return ZT84.get(k);jr84On();let L=ser==='f1'?RACES.filter(r=>r.y===y&&raceSer84(r)==='f1'):(SER81_BY[ser+'|'+y]||[]).filter(i=>ser81Play(SER81_R[i],i)).slice(0,12).map(i=>ser81Race(SER81_R[i],i));const v=(L.length?L.reduce((a,r)=>a+racePrize(r),0)/L.length:2000*cpi(s))*ztN84(ser,y);ZT84.set(k,v);return v;}
+// длинный сезон (NASCAR — больше тридцати гонок) стоит дороже: машина, база и спонсор — на год, расход на старт — на гонку
+function ztN84(ser,y){return clamp((ser==='f1'?RACES.filter(r=>r.y===y&&raceSer84(r)==='f1').length:rounds84(ser,y).length)/11,.9,2.6);}
 function tm84(s){const X=s&&s.racer;return s&&s.mode==='racer'&&X&&X.tm||null;}
 function tmY84(s){return s.m>=10?s.y+1:s.y;}
 function carQ84(c,y){const a=Math.max(0,y-c.y);let q=c.q0-TM84.age*a;/* доводка стареет: соперники за зиму перенимают */for(const k in TM84.w)q+=TM84.w[k]*((c.u&&c.u[k])||0)*Math.pow(.72,a);if(c.eng&&c.eng.y>=y)q+=c.eng.d;return clamp(q,0,TM84.qmax);}
@@ -36,7 +38,7 @@ let CALC84=0;
 {const f0=calc84;calc84=function(setup){CALC84=1;try{const C=f0.apply(this,arguments);if(setup.noMe84){C.res=C.res.filter(r=>!r.you);C.res.forEach((r,i)=>r.pos=i+1);}return C;}finally{CALC84=0;}};}
 /* ---------- гонка команды: расходы, призы, отдых машины ---------- */
 function tmPay84(s,rc,res){const T=tm84(s);if(!T||raceSer84(rc)!==T.ser)return [];const Z=zt84(s,T.ser,rc.y),lines=[],Y=T.yr=T.yr||{},o=Y[rc.y]=Y[rc.y]||{st:0,w:0,pd:0,prz:0,cost:0};
-  tmGrid84(s).forEach(g=>{const r=g.me?res.find(q=>q.you):res.find(q=>q.drvId===g.d.id&&!q.you);if(!r)return;const pos=r.dnf?0:r.pos,cost=Math.round(Z*TM84.race),sm=Math.round(Z*TM84.start*(1+T.rep/100));s.cash+=sm-cost;led84(s,'tstart',sm);led84(s,'trace',-cost);o.st++;o.cost+=cost;if(pos===1)o.w++;if(pos&&pos<=3)o.pd++;
+  tmGrid84(s).forEach(g=>{const r=g.me?res.find(q=>q.you):res.find(q=>q.drvId===g.d.id&&!q.you);if(!r)return;const pos=r.dnf?0:r.pos,zn=ztN84(T.ser,rc.y),cost=Math.round(Z*TM84.race/zn),sm=Math.round(Z*TM84.start/zn*(1+T.rep/100));s.cash+=sm-cost;led84(s,'tstart',sm);led84(s,'trace',-cost);o.st++;o.cost+=cost;if(pos===1)o.w++;if(pos&&pos<=3)o.pd++;
     if(g.d){const p=Math.round(racerPrizeAt(rc,pos)*.8);if(p){s.cash+=p;led84(s,'tprize',p);o.prz+=p;}lines.push(`${g.d.n}: ${pos?pos+'-е место':'сход'}${p?`, команде ${money(p)}`:''}.`);
       g.d.sk=clamp(g.d.sk+(pos&&pos<=6?.0015:0),.5,.97);if(r.dnf==='авария'&&Math.random()<.2*injEra80(rc.y)){const mo=1+Math.floor(Math.random()*4);s.inj=s.inj||{};s.inj[g.d.id]={until:mi(s)+mo,sev:2,txt:pick(INJ_TXT[2]),race:rc.name};lines.push(`${g.d.n} ранен: лечение ${miDateTill(mi(s)+mo)}.`);}}
     else o.prz+=racerPrizeAt(rc,pos);
@@ -49,13 +51,14 @@ function tmRun84(s,rc){const T=tm84(s);if(!T||!tmGrid84(s).length)return false;c
 {const f0=racerStatus;racerStatus=function(rc,s){const T=tm84(s),d=s.raceDone[rc.key];if(d===-2)return ['Ехала команда','muted',false];if(T&&raceSer84(rc)===T.ser&&!tmMeDrives84(s)&&rc.y===s.y&&!(s.cres&&s.cres[rc.key])&&!raceWarBlocked(rc,s)){const op=s.m===rc.m||s.m===rc.m-1;return tmGrid84(s).length?[op?'Едут ваши пилоты':'Скоро',op?'good':'warn',false]:[tmCars84(s).length?'Нужен пилот':'Нужна машина','warn',false];}return f0.apply(this,arguments);};}
 {const f0=auto84;auto84=function(s){const T=tm84(s);if(T&&!tmMeDrives84(s)&&!s.racer.guest){let n=0;rounds84(T.ser,s.y).filter(rc=>rc.m===s.m&&!s.raceDone[rc.key]&&!(s.cres&&s.cres[rc.key])&&!raceWarBlocked(rc,s)).forEach(rc=>{if(tmRun84(s,rc))n++;});return n;}return f0.apply(this,arguments);};}
 /* ---------- основать, купить, продать ---------- */
-function tmSer84(s,y){return Object.keys(SR84).filter(k=>serOn84(k,y)&&seats84(k,y).length);}
+// национальные серии чужих стран не предлагаем: свой дом, большие серии и «Формулы»
+function tmSer84(s,y){const n=s.racer.nat;return Object.keys(SR84).filter(k=>serOn84(k,y)&&seats84(k,y).length&&(!SR84[k].reg||SR84[k].reg===n||s.racer.tm&&s.racer.tm.ser===k||['champ','nascar'].includes(k)));}
 function tmNew84(s,ser){const y=tmY84(s),Z=zt84(s,ser,y);return rnd84(Math.max(Z*TM84.base[1],racerLiving(s)*18));}
 function tmSell84(s,ser,y){const S=seats84(ser,y),M=new Map();S.forEach(o=>{if(!M.has(o.n)||M.get(o.n).q<o.q)M.set(o.n,o);});return [...M.values()].sort((a,b)=>b.q-a.q);}
 // какие машины продают частным командам: марки этой серии; заводскую новинку лидера не продают — только прошлогоднюю
 function carOffers84(s){const T=tm84(s);if(!T)return [];const y=tmY84(s),out=[],L=tmSell84(s,T.ser,y);L.slice(0,6).forEach(o=>{const q=o.q>=.8?o.q*.72:o.q*.9+.04;out.push({mk:o.n,y,q0:+q.toFixed(3),name:`${o.n} ${y}`,price:carPrice84(s,T.ser,y,q),t:o.q>=.8?'клиентская версия':'новая'});});
   if(serOn84(T.ser,y-1)&&L[0]){const P=tmSell84(s,T.ser,y-1)[0];if(P)out.push({mk:P.n,y:y-1,q0:+(P.q*.88).toFixed(3),name:`${P.n} ${y-1}`,price:rnd84(carPrice84(s,T.ser,y-1,P.q*.88)*.62),t:'прошлогодняя'});}return out;}
-function teamsForSale84(s){const y=tmY84(s),r=s.racer.rate||0,out=[];tmSer84(s,y).forEach(ser=>{const Z=zt84(s,ser,y);tmSell84(s,ser,y).filter(o=>o.q<=.62&&o.q>=.05).slice(-2).forEach(o=>out.push({ser,n:o.n,q:o.q,rep:o.rep,repN:o.repN,price:rnd84(Z*(1.3+3*o.q)),y}));});return out.sort((a,b)=>a.price-b.price);}
+function teamsForSale84(s){const y=tmY84(s),r=s.racer.rate||0,out=[];tmSer84(s,y).filter(k=>['f1','f2_84','f3_84','champ'].includes(k)).forEach(ser=>{const Z=zt84(s,ser,y);tmSell84(s,ser,y).filter(o=>o.q<=.62&&o.q>=.05).slice(-2).forEach(o=>out.push({ser,n:o.n,q:o.q,rep:o.rep,repN:o.repN,price:rnd84(Z*(1.3+3*o.q)),y}));});return out.sort((a,b)=>a.price-b.price);}
 function tmMake84(s,ser,n){const y=tmY84(s),X=s.racer;if(X.team){addLog(`Вы ушли из ${X.team.n}: теперь у вас своя команда.`);X.teamsBefore.push(X.team.n);}X.team=null;X.next=null;X.guest=null;X.job=null;X.offers=[];
   const T=X.tm={n,ser,y0:s.y,yS:y,cars:[],drv:[],base:1,me:1,rep:clamp(X.fame*.25+(X.rate||0)*.15,2,40),col:(COUNTRIES[X.nat]||{}).race||'#1f4e9c',col2:'#f2efe6',txt:'',nid:1,yr:{}};inject84(s);return T;}
 function tmFound84(s,ser,name){const c=tmNew84(s,ser);if(tm84(s)||s.y<Y84||s.cash<c||!serOn84(ser,tmY84(s)))return false;const n=(name||'').trim().slice(0,24)||`${s.racer.name.split(' ').pop()} Racing`;s.cash-=c;led84(s,'tbuy',-c);tmMake84(s,ser,n);addLog(`Основана гоночная команда «${n}»: ${serName84(ser,tmY84(s))}, ${money(c)}.`,'good');
@@ -81,6 +84,7 @@ function engBuy84(s,id,i){const T=tm84(s),c=T&&T.cars.find(x=>x.id===+id),o=engO
 /* ---------- база ---------- */
 function baseCost84(s){const T=tm84(s);return T&&TM84.base[T.base+1]?rnd84(zt84(s,T.ser,s.y)*(TM84.base[T.base+1]-TM84.base[T.base]*.4)):0;}
 function baseUp84(s){const T=tm84(s),c=baseCost84(s);if(!c||s.cash<c)return false;s.cash-=c;led84(s,'tbuy',-c);T.base++;addLog(`«${T.n}»: ${BASE84[T.base].toLowerCase()} — ${money(c)}.`,'good');return true;}
+function tmDebt84(s){const T=tm84(s);return T?Math.round(zt84(s,T.ser,s.y)*.35):Math.round(600*cpi(s));}
 function tmUpkeep84(s){const T=tm84(s);return T?Math.round(Math.max(zt84(s,T.ser,s.y)*TM84.up[T.base],racerLiving(s)*.6*T.base)):0;}
 /* ---------- пилоты ---------- */
 function drvRate84(sk){return clamp((sk-.58)/.37*100,0,100);}
@@ -88,14 +92,14 @@ function drvPay84(s,ser,sk){return rnd84(Math.max(racerLiving(s),zt84(s,ser,tmY8
 // идут к вам те, кому ваша команда по чину: лучшие ждут лучших машин
 function drvMarket84(s){const T=tm84(s);if(!T)return [];const y=tmY84(s),q=T.cars.length?Math.max(...T.cars.map(c=>carQ84(c,y))):.2,top=22+55*q+T.rep*.5,seen=new Set(T.drv.map(d=>d.id)),P=[];const add=(d,frm)=>{if(!d||!d.id||seen.has(d.id)||drvRetired(s,d.id))return;seen.add(d.id);const sk=d.skP83||d.sk,r=drvRate84(sk);P.push({id:d.id,n:d.n,sk,r,sal:drvPay84(s,T.ser,sk),ok:r<=top,frm});};
   (T.ser==='f1'?f1People82(y).map(x=>x):serPeople82(T.ser,y)).forEach(x=>add(x.d,x.mk));if(T.ser!=='f3_84'&&T.ser!=='lm_84')serPeople82(SR84[T.ser].reg==='us'?'lm_84':T.ser==='f2_84'?'f3_84':'f2_84',y).slice(0,8).forEach(x=>add(x.d,'молодой'));
-  const ok=P.filter(p=>p.ok).sort((a,b)=>b.sk-a.sk).slice(0,7),no=P.filter(p=>!p.ok).sort((a,b)=>a.sk-b.sk).slice(0,2);return ok.concat(no);}
+  const O=P.filter(p=>p.ok).sort((a,b)=>b.sk-a.sk),ok=O.length>8?O.slice(0,4).concat(O.slice(-4)):O,no=P.filter(p=>!p.ok).sort((a,b)=>a.sk-b.sk).slice(0,2);return ok.concat(no);}
 function drvHire84(s,id){const T=tm84(s),p=T&&drvMarket84(s).find(x=>x.id===id);if(!p||!p.ok||T.drv.length>=2)return false;const y=tmY84(s);T.drv.push({id:p.id,n:p.n,sk:p.sk,sal:p.sal,until:y});addLog(`${p.n} подписал договор с «${T.n}» до конца ${y} года: ${money(p.sal)} в месяц.`,'good');return true;}
 function drvFire84(s,id){const T=tm84(s),d=T&&T.drv.find(x=>x.id===id);if(!d)return false;const c=d.sal*2;s.cash-=c;led84(s,'tdrv',-c);T.drv=T.drv.filter(x=>x!==d);addLog(`${d.n} покинул «${T.n}», отступные ${money(c)}.`);return true;}
 /* ---------- спонсоры: по эпохе; до 1968 года в Гран-при — только поставщики, без надписей на машине ---------- */
 function txtOn84(s,y){const T=tm84(s);return !!T&&((y||s.y)>=1968||SR84[T.ser].reg==='us');}
 function tmSponOffer84(s){const T=tm84(s);if(!T||T.spon&&T.spon.y>=s.y||s.pending.length)return false;const y=s.y,big=txtOn84(s),Z=zt84(s,T.ser,y),Y=T.yr[y-1]||T.yr[y]||{},f=clamp(T.rep/100+(Y.w||0)*.08+(Y.pd||0)*.03,0.03,1);
-  const L=big?SPON_LIST80.filter(x=>x[0]<=y&&(!x[1]||x[1]===s.racer.nat||y>=1968)).map(x=>[x[2],'титульный спонсор']).concat(SP84.filter(x=>x[2]<=y&&x[3]>=y).map(x=>[x[0],x[1]])):SP84.filter(x=>x[2]<=y&&x[3]>=y&&/масло|бензин|шины|свечи/.test(x[1])).map(x=>[x[0],x[1]]);if(!L.length)return false;
-  const p=pick(L),k=big?.5+(y>=1980?4.2:2.2)*f:.18+.5*f,sum=rnd84(Z*k*(.85+Math.random()*.3)),st=Math.max(3,Math.round(rounds84(T.ser,y).length*.7));T.spOff={n:p[0],what:p[1],sum,st,y,big:big?1:0};
+  const L=big?SPON_LIST80.filter(x=>x[0]<=y&&(!x[1]||x[1]===s.racer.nat||y>=1968)).map(x=>[x[2],'титульный спонсор']).concat(SP84.filter(x=>x[2]<=y&&x[3]>=y).map(x=>[x[0],x[1]])):SP84.filter(x=>x[2]<=y&&x[3]>=y&&/масло|бензин|шины|свечи/.test(x[1])).map(x=>[x[0],x[1]]);if(!L.length)return false;const left=rounds84(T.ser,y).filter(r=>r.m>=s.m).length;if(left<3)return false;
+  const p=pick(L),k=big?.5+(y>=1980?4.2:2.2)*f:.18+.5*f,sum=rnd84(Z*k*(.85+Math.random()*.3)),st=Math.max(2,Math.round(left*.7)),has=(T.yr[y]||{}).st||0;T.spOff={n:p[0],what:p[1],sum,st:st+has,y,big:big?1:0};
   pushEvent({kicker:'Спонсор',own:1,title:`${p[0]} хочет поддержать «${T.n}»`,deck:`${money(sum)} в год · не меньше ${st} ${word82(st,'стартов','g')}`,text:big?`Имя ${p[0]} встанет на борт машин. Деньги приходят каждый месяц. Не наберёте ${st} ${word82(st,'стартов','g')} — спонсор уйдёт, а вы останетесь без него и в следующем году.`:`Фирма ${p[0]} (${p[1]}) платит за то, что вы ездите на её изделиях. Надписей на машинах Гран-при до 1968 года нет — таковы правила.`,choices:[['Подписать','rx:t84:spok'],['Отказаться','rx:t84:no']]},true);return true;}
 /* ---------- заказы частников: ваши машины и узлы ---------- */
 const PRIVT84=['Écurie Bonnier','Scuderia Centro','Rob Walker','Team Gunston','Écurie Francorchamps','Midland Racing','Scuderia Italia','North Star Racing','Team Surtees','Bernard White Racing'];
@@ -114,7 +118,7 @@ function tmAfter84(s){const T=tm84(s);if(!T)return;if(T.proj&&--T.proj.left<=0){
     if(T.serNext&&serOn84(T.serNext,s.y))T.ser=T.serNext;T.serNext='';TMP84T={k:'',e:null};inject84(s);}
   if(s.pending.length||s.over)return;if((s.m<=2||Math.random()<.12)&&!(T.spon&&T.spon.y===s.y)&&T.spWait!==s.y&&mi(s)-(T.spT??-99)>=3){T.spT=mi(s);if(tmSponOffer84(s))return;}tmOrder84(s);}
 {const f0=racerOffers;racerOffers=function(s){if(!tm84(s))return f0.apply(this,arguments);if(s.pending.length||s.over)return;spons84(s);};}
-{const f0=racerStep;racerStep=function(s){const ok=s&&!s.over&&!s.pending.length&&tm84(s);if(ok)s.racer.last84=null;const r=f0.apply(this,arguments);try{if(ok&&tm84(s)&&!s.over){tmMonth84(s);tmAfter84(s);if(!s.over&&s.cash<0&&s.cash<-zt84(s,s.racer.tm.ser,s.y)*.8){const T=s.racer.tm;tmClose84(s);pushEvent({kicker:'Долги',own:1,title:`«${T.n}» закрывается`,deck:`Осталось ${money(s.cash)}`,text:'Деньги кончились: машины и базу забрали за долги. Вы — снова просто гонщик. Сёртис и Хилл тоже начинали с одной машины.',choices:[['Искать место','ok']]},true);}}}catch(e){console.warn('team84',e);}return r;};}
+{const f0=racerStep;racerStep=function(s){const ok=s&&!s.over&&!s.pending.length&&tm84(s);if(ok)s.racer.last84=null;const r=f0.apply(this,arguments);try{if(ok&&tm84(s)&&!s.over){tmMonth84(s);tmAfter84(s);if(!s.over&&s.cash<-tmDebt84(s)){const T=s.racer.tm;tmClose84(s);s.cash=Math.max(s.cash,-Math.round(300*cpi(s)));pushEvent({kicker:'Долги',own:1,title:`«${T.n}» закрывается`,deck:`Осталось ${money(s.cash)}`,text:'Деньги кончились: машины и базу забрали за долги. Вы — снова просто гонщик. Сёртис и Хилл тоже начинали с одной машины.',choices:[['Искать место','ok']]},true);}}}catch(e){console.warn('team84',e);}return r;};}
 // год: итог сезона команды — в общую таблицу карьеры
 {const f0=year84;year84=function(s,y){const T=tm84(s);if(T){const X=s.racer,had=X.team;X.team=Object.assign({ser:T.ser,n:T.n,y0:y,yTo:s.y,q:T.cars.length?Math.max(...T.cars.map(c=>carQ84(c,y))):0,c:X.nat,rep:'—',mate:''});try{const t=table84(s,T.ser,y).some(r=>r.me);if(t)f0.apply(this,arguments);else{X.y84=y;Object.keys(s.tb84||{}).forEach(k=>{if(+k.split('|')[1]<s.y-1)delete s.tb84[k];});}}finally{X.team=had||null;}inject84(s);return;}return f0.apply(this,arguments);};}
 {const f0=inject84;inject84=function(s){const T=tm84(s);if(T){jr84On();s.reg81=s.reg81||{};[s.y,s.y+1].forEach(y=>{if(SER81_DEF[T.ser])(s.reg81[y]=s.reg81[y]||{})[T.ser]=1;});}return f0.apply(this,arguments);};}
