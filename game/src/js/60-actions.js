@@ -211,10 +211,10 @@ const ACT={
   // 0.38: новая игра — направление → страна → герой (31-sheets.js: openNewGame); старые действия ngPath/ngBack оставлены для проверок
   pion:d=>{const top=sb.scrollTop;ngKeep();ngSetHero(draft,d.v==='custom'?'custom':'pio',d.v);openNewGame();sb.scrollTop=top;},
   rpick:d=>{const top=sb.scrollTop;ngKeep();ngSetHero(draft,'racer',d.v==='custom'?'rcustom':d.v);openNewGame();sb.scrollTop=top;},
-  country:d=>{const top=sb.scrollTop;ngKeep();draft.country=d.v;if(!ngHeroOk(draft))ngSetHero(draft,'custom','custom');openNewGame();sb.scrollTop=top;},
+  country:d=>{const top=sb.scrollTop;ngKeep();draft.country=d.v;if(!ngHeroOk(draft))ngSetHero(draft,draft.dir==='race'?'racer':'custom',draft.dir==='race'?'rcustom':'custom');openNewGame();sb.scrollTop=top;},
   diff:d=>{const top=sb.scrollTop;draft.diff=d.v;ngKeep();openNewGame();sb.scrollTop=top;},
   ngbots:d=>{const top=sb.scrollTop;draft.bots=d.v;ngKeep();openNewGame();sb.scrollTop=top;},/* 0.41: соперники живые / по истории */
-  ngDir:d=>{ngKeep();draft.dir=d.v;if(!ngHeroOk(draft))ngSetHero(draft,'custom','custom');openNewGame();},
+  ngDir:d=>{ngKeep();draft.dir=d.v;if(!ngHeroOk(draft))ngSetHero(draft,draft.dir==='race'?'racer':'custom',draft.dir==='race'?'rcustom':'custom');openNewGame();},
   ngPath:d=>{ngKeep();const v=d.v;draft.dir=v==='moto'?'moto':v==='air'?'air':'car';if(v==='racer')ngSetHero(draft,'racer','rcustom');else if(!ngHeroOk(draft)||draft.hero.kind==='racer')ngSetHero(draft,'custom','custom');openNewGame();sb.scrollTop=0;},
   ngBack:()=>{ngKeep();openNewGame();sb.scrollTop=0;},
   rcountry:d=>{const top=sb.scrollTop;ngKeep();draft.country=d.v;openNewGame();sb.scrollTop=top;},

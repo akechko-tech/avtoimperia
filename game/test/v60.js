@@ -4,7 +4,7 @@ require('./harness.js')(`
 let ok=0,bad=0;const CK=(c,m)=>{if(c)ok++;else{bad++;console.log("FAIL",m);}};
 const seed=k=>{let a=k;Math.random=()=>{a=(a*16807)%2147483647;return a/2147483647;};};
 /* ---------- 1. год конца и рекорд эпохи ---------- */
-CK(END_Y===2000&&ERA_END===END_Y&&END_RACER===1930,'партия идёт до '+END_Y+' года; путь гонщика пока до '+END_RACER);
+CK(END_Y===2000&&ERA_END===END_Y&&END_RACER===2000,'партия идёт до '+END_Y+' года; путь гонщика — до '+END_RACER);
 {const E=histEra();CK(E===HIST_ERA_DATA&&E.y0===1895&&E.y1===2000,'рекорд эпохи из сборки — за 1895–'+E.y1);
   CK(E.best.scale.v>1e9&&E.best.market.v>3e10&&E.best.sport.v>0&&E.best.innov.v>0,'рекорд эпохи вырос вместе с эпохой: масштаб '+Math.round(E.best.scale.v/1e6)+' млн л. с. ('+E.best.scale.n+')');}
 /* ---------- 2. 1930 год — не конец ---------- */

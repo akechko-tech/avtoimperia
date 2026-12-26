@@ -170,9 +170,9 @@ function racerResults(rc,res,mode,info){const s=G,X=s.racer;info=info||{};
   s.cash+=mine+sp;X.earn+=mine+sp;if(me)me.prize=mine+sp;
   X.starts++;if(pos===1)X.wins++;if(pos&&pos<=3)X.pods++;
   // слава: победа в большой гонке — на всю Европу; сход по поломке славы не отнимает
-  const f0=X.fame,df=pos===1?(major?14:7):pos===2?(major?7:3.5):pos===3?(major?5:2.5):pos?(major?2:1):0;X.fame=clamp(X.fame+df,0,100);
+  const f0=X.fame,df=(pos===1?(major?14:7):pos===2?(major?7:3.5):pos===3?(major?5:2.5):pos?(major?2:1):0)*(typeof fameK84==='function'?fameK84(s,rc):1);X.fame=clamp(X.fame+df,0,100);
   // мастерство растёт со стартами (быстрее — с хорошими результатами), но не выше природного предела
-  const sk0=X.sk;X.sk=Math.min(X.pk,X.sk+(X.pk-X.sk)*(0.05+(pos?0.015:0)+(pos===1?0.025:0)));
+  const sk0=X.sk;/* 0.84: способности — по езде, 66a-skills84.js (learn84) */
   // своя машина: износ после гонки
   let dmgTxt='';if(!works&&X.car&&me){const d=Math.max(4,(me.dmg||0)*0.6+rc.km/180);X.car.cond=Math.max(5,(X.car.cond||100)-d);dmgTxt=`Машина после гонки — ${Math.round(X.car.cond)}% (ремонт ${money(racerRepairCost(s))}).`;}
   s.raceDone[rc.key]=pos||-1;
@@ -186,7 +186,8 @@ function racerResults(rc,res,mode,info){const s=G,X=s.racer;info=info||{};
   if(deal&&deal===X.team){X.team.n0=(X.team.n0||0)+1;if(pos===1)X.team.until=Math.max(X.team.until,mi(s)+12);}
   const lines=[];if(mine)lines.push(`Призовые: ${money(mine)}${deal?` (${Math.round(deal.sh*100)}% приза завода${pos===1&&deal.bonus?` + премия ${money(deal.bonus)}`:''})`:''}.`);
   if(sp)lines.push(`Спонсоры: ${money(sp)}.`);if(df)lines.push(`Слава: ${Math.round(f0)} → ${Math.round(X.fame)}.`);
-  if(X.sk>sk0+0.0005)lines.push(`Мастерство: ${Math.round(sk0*100)} → ${Math.round(X.sk*100)}.`);if(dmgTxt)lines.push(dmgTxt);
+  if(typeof res84==='function')try{res84(s,rc,res,me,pos,lines);}catch(e){console.warn('res84',e);}/* 0.84 */
+  if(Math.round(sk0*100)!==Math.round(X.sk*100))lines.push(`Мастерство: ${Math.round(sk0*100)} → ${Math.round(X.sk*100)}.`);if(dmgTxt)lines.push(dmgTxt);
   addLog(`«${rc.name}»: ${pos?pos+'-е место':'сход'}${works?` за ${me.works}`:''}${mine+sp?`, заработано ${money(mine+sp)}`:''}.`,pos===1?'good':pos?'':'bad');
   // после подиума в большой гонке заводы присматриваются к гонщику
   if(pos&&pos<=3)X.hot=mi(s)+2;
@@ -254,20 +255,18 @@ function racerStep(s){if(!s||s.over||s.pending.length)return false;const X=s.rac
   const live=racerLiving(s),mech=X.mech?racerMechPay(s):0,gar=racerGarage(s),int=Math.round((s.loan||0)*loanRate(s)/12),sal=X.team?X.team.sal:0,job=X.job&&!X.team?X.job.sal:0,sp=(X.spons||[]).reduce((a,o)=>a+o.pay,0);
   s.cash+=sal+job+sp-live-mech-gar-int;X.last={sal,job,sp,live,mech,gar,int};
   // за рулём каждый день: испытатель учится быстрее, заводской гонщик — на тестах команды
-  if(X.job||X.team)X.sk=Math.min(X.pk,X.sk+(X.pk-X.sk)*(X.job?0.012:0.006));
+  if(X.job||X.team)X.sk=Math.max(X.sk,Math.min(X.pk,X.sk+(X.pk-X.sk)*(X.job?0.006:0.002)));
   if(X.car){X.car.val=Math.round(X.car.val*0.992);}
   if(X.team&&t>=X.team.until){addLog(`Контракт с ${X.team.n} закончился.`,'hist');X.teamsBefore.push(X.team.n);X.team=null;}
   X.spons=(X.spons||[]).filter(o=>{if(o.until>t)return true;addLog(`Контракт со спонсором ${o.n} закончился.`);return false;});
   X.fame=Math.max(0,X.fame*0.994-0.03);
-  // мастерство с годами: после 16 сезонов — медленный спад
-  if(s.m===0&&s.y-X.start.y>=16)X.sk=Math.max(0.5,X.sk-0.008);
   const H=s.hist;H.cash.push(Math.round(s.cash));for(const k2 in H)if(H[k2].length>420)H[k2].shift();
   s.m++;if(s.m>11){s.m=0;s.y++;racerYear(s);}
   if(X.job&&!racerJobObj(s)){addLog(`${brandShort(X.job.n)} закрыл гоночный отдел: место испытателя закончилось.`,'hist');X.job=null;}
   if(X.team&&!racerTeamObj(s)){addLog(`${brandShort(X.team.n)} больше не выставляет команду: контракт закончился.`,'hist');X.teamsBefore.push(X.team.n);X.team=null;}
   RACES.forEach(rc=>{if(rc.y===s.y&&rc.m-1===s.m&&!raceWarBlocked(rc,s)){const st=racerStatus(rc,s);if(st[2])addLog(`Открыта запись на гонку «${rc.name}» (в ${MONTHS_P[rc.m]}). Приз ${money(racePrize(rc))}.`,'hist');}});
   racerSeasonTick(s);racerNews(s);
-  if(s.cash<-Math.round(600*cpi(s))){s.over=true;s.pending.push({title:'Карьера окончена',deck:`${X.name}: долги`,text:`Деньги кончились, а долги выросли: машину забрали кредиторы. Гоночная карьера окончена в ${dstr(s)}.`,paper:true,choices:[['Итоги','rx:final']]});}
+  if(s.cash<-Math.round(600*cpi(s))&&!s.racer.tm){s.over=true;s.pending.push({title:'Карьера окончена',deck:`${X.name}: долги`,text:`Деньги кончились, а долги выросли: машину забрали кредиторы. Гоночная карьера окончена в ${dstr(s)}.`,paper:true,choices:[['Итоги','rx:final']]});}
   else if(s.y>=END_RACER){s.over=true;racerFinal(s);}
   else racerOffers(s);
   return true;}
@@ -282,7 +281,7 @@ function racerYear(s){const y=s.y-1,X=s.racer;let D=null;try{D=dchFinish(s,y);}c
   if(s.dch)Object.keys(s.dch).forEach(k=>{if(+k<s.y-2)delete s.dch[k];});}
 // Война: гонки в Европе отменены (в Америке — до апреля 1917 года)
 function racerNews(s){const X=s.racer,t=mi(s);if(s.pending.length)return;
-  if(s.y===1914&&s.m===7&&!s.seen.rxWar){s.seen.rxWar=1;if(X.team&&X.team.c!=='us'){addLog(`Контракт с ${X.team.n} прерван: завод перешёл на военные заказы.`,'hist');X.teamsBefore.push(X.team.n);X.team=null;}pushEvent({kicker:'Война!',title:'В Европе война: гонок не будет',deck:'Заводы переходят на военные заказы',text:`Германия объявила войну России и Франции, Британия вступила в войну. Гонки в Европе отменены до мира, гоночные отделы заводов строят авиамоторы и грузовики. ${X.nat==='us'?'В Америке гонки продолжаются — Индианаполис и дощатые треки ждут.':'Гонщики уходят в авиацию и автороты; в Америке гонки продолжаются — туда уехали Де Пальма, Ресту и Буайо-младший.'}`,choices:[['Ясно','ok']]},true);}
+  if(s.y===1914&&s.m===7&&!s.seen.rxWar){s.seen.rxWar=1;if(X.team&&X.team.c!=='us'){addLog(`Контракт с ${X.team.n} прерван: завод перешёл на военные заказы.`,'hist');X.teamsBefore.push(X.team.n);X.team=null;}pushEvent({kicker:'Война!',title:'В Европе война: гонок не будет',deck:'Заводы переходят на военные заказы',text:`Германия объявила войну России и Франции, Британия вступила в войну. Гонки в Европе отменены до мира, гоночные отделы заводов строят авиамоторы и грузовики. ${X.nat==='us'?'В Америке гонки продолжаются — Индианаполис и дощатые треки ждут.':'Гонщики уходят в авиацию и автороты; в Америке гонки продолжаются — туда уехали Де Пальма, Ресту и Буайо-младший.'}`,choices:X.nat==='us'?[['Ясно','ok']]:[['Жить дальше','ok'],['Дождаться мира: 1919 год','rx:peace']]},true);}
   if(s.y===1918&&s.m===10&&!s.seen.rxPeace){s.seen.rxPeace=1;pushEvent({kicker:'Мир',title:'Перемирие: гонки вернутся',deck:'Первые послевоенные гонки — в 1919 году',text:'Война окончена. Заводы возвращаются к машинам, клубы готовят гонки: Тарга Флорио и Индианаполис — уже в 1919 году.',choices:[['Отлично','ok']]},true);}}
 /* ---------- гараж: покупка, ремонт, продажа, механик ---------- */
 function racerBuy(i){const s=G,X=s.racer,o=racerCarOffers(s)[+i];if(!o)return;const sell=racerCarValue(s);if(s.cash+sell<o.val){toast('Не хватает денег');return;}
@@ -381,7 +380,7 @@ function racerTips(s){const X=s.racer,T=[],add=(p,i,t,btn,act)=>T.push({p,i,t,bt
   if(!X.mech&&X.car&&s.cash>racerMechPay(s)*12)add(50,'🧰',`Механик рядом с гонщиком чинит поломки на трассе: машина надёжнее, ремонт в пути быстрее. ${money(racerMechPay(s))} в месяц.`,'Нанять','rxMech');
   const need=racerFoundNeed(s,'scratch');if(s.cash+racerLoanMax(s)>=need&&X.fame>=20)add(60,'🏭',`Капитала уже хватает на своё дело: мастерская и оборотные деньги — ${money(need)}. Так и Лянча в 1906 году основал свою марку, не бросая гонок.`,'Своё дело','tab:log');
   if(!X.job&&!X.team&&s.cash>=0&&s.cash<racerLiving(s)*12)add(70,'🔧','Денег мало. Место испытателя на заводе даёт жалованье и опыт: заводы ищут испытателей время от времени — соглашайтесь.');
-  if(s.cash<0)add(95,'⚠️',`Долги ${money(-s.cash)}: при долге больше ${money(Math.round(600*cpi(s)))} карьера окончится. Продайте машину или поменяйте на дешёвую.`,'В гараж','tab:models');
+  if(s.cash<0&&s.racer.tm)add(95,'⚠️',`Команда в долгах: ${money(-s.cash)}. При долге ${money(tmDebt84(s))} её заберут. Продайте машину или отпустите пилота.`,'К машинам','tab:models');else if(s.cash<0)add(95,'⚠️',`Долги ${money(-s.cash)}: при долге больше ${money(Math.round(600*cpi(s)))} карьера окончится. Продайте машину или поменяйте на дешёвую.`,'В гараж','tab:models');
   return T.sort((a,b)=>b.p-a.p);}
 function vRxMe(s){const X=s.racer,R0=RACERS[X.id]||RACERS.custom,d=DRIVERS.find(z=>z.id===X.id),L=X.last||{},tips=racerTips(s).slice(0,3);
   const net=(L.sal||0)+(L.job||0)+(L.sp||0)-(L.live||0)-(L.mech||0)-(L.gar||0)-(L.int||0);
