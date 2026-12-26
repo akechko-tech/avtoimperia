@@ -85,7 +85,7 @@ function r3dMaps(T,F,W){
   // 0.80 (8.50 п. 6): автодром в парке (Монца) — старый парк вокруг всей трассы, полей нет
   if(cfg.park)for(let i=0;i<T.n;i+=10){const p=T.pts[i],nn=T.N[i];[1,-1].forEach(sd=>{const o=sd*(T.W/2+26+rnd()*30),x=p[0]+nn[0]*o,z=p[2]+nn[1]*o,r=24+rnd()*20;R3.forest.push([x,z,r]);
     const blob=(g,c0,c1)=>{const gr=g.createRadialGradient(X(x),Z(z),0,X(x),Z(z),r*kx*1.1);gr.addColorStop(0,c0);gr.addColorStop(0.75,c0);gr.addColorStop(1,c1);g.fillStyle=gr;g.beginPath();g.arc(X(x),Z(z),r*kx*1.1,0,7);g.fill();};
-    blob(gF,'rgba(255,255,255,.9)','rgba(255,255,255,0)');blob(gA,'rgba(130,130,130,.6)','rgba(130,130,130,0)');});}
+    blob(gF,cfg.host==='itn'?'rgba(255,255,255,.12)':/* 0.83 (83.9): королевский парк — трава под деревьями */'rgba(255,255,255,.9)','rgba(255,255,255,0)');blob(gA,'rgba(130,130,130,.6)','rgba(130,130,130,0)');});}
   (T.seg||[]).forEach(sg=>{if(sg.type!==RSEG.forest&&sg.type!==RSEG.serp)return;for(let i=sg.i0;i<=sg.i1;i+=12){const p=T.pts[i],nn=T.N[i];[1,-1].forEach(sd=>{if(sg.type===RSEG.serp&&rnd()<0.5)return;const o=sd*(T.W/2+42+rnd()*25),x=p[0]+nn[0]*o,z=p[2]+nn[1]*o,r=30+rnd()*22;R3.forest.push([x,z,r]);
     const blob=(g,c0,c1)=>{const gr=g.createRadialGradient(X(x),Z(z),0,X(x),Z(z),r*kx*1.1);gr.addColorStop(0,c0);gr.addColorStop(0.75,c0);gr.addColorStop(1,c1);g.fillStyle=gr;g.beginPath();g.arc(X(x),Z(z),r*kx*1.1,0,7);g.fill();};
     blob(gF,'rgba(255,255,255,.9)','rgba(255,255,255,0)');blob(gA,'rgba(130,130,130,.6)','rgba(130,130,130,0)');});}});
