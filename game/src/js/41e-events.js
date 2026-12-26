@@ -247,7 +247,7 @@ function evcTick(dt){const G=R.trk&&R.trk.evc;if(!G||!R3.evcN)return;const T=R.t
   if(dirty&&!R3.peopleDirty&&typeof r3dPeoplePatch==='function')r3dPeoplePatch(R3.evcN);}
 
 /* ---------- 4. по пути: настоящие приметы и города — подпись, когда их видно ---------- */
-function scnLmTick(){const T=R.trk,F=R.follow,S=R.scn;if(!F||!S||R.film||R.mode==='sim')return;if(R.time-(S.capT??-99)<7)return;
+function scnLmTick(){const T=R.trk,F=R.follow,S=R.scn;if(!F||!S||R.film||R.mode==='sim'||R.msgT>0&&R.msg)return;if(R.time-(S.capT??-99)<7)return;
   if(!S.lmL){S.lmL=[];const add=(i,name,lbl,far)=>{if(name)S.lmL.push({i,name,lbl,done:0,far:far||0});};
     (T.lm||[]).forEach(q=>{const nm=q.t==='rlm'?(q.far?'':q.name):(typeof LM_NAME!=='undefined'?LM_NAME[q.t]:'');if(!nm||Math.abs(q.off)>460)return;add(q.i,nm,q.off>0?'СЛЕВА':q.off<0?'СПРАВА':'ВПЕРЕДИ');});
     (T.seg||[]).forEach(s=>{if((s.type===RSEG.town||s.type===RSEG.village)&&T.real&&s.cap&&/:/.test(s.cap)){const nm=s.cap.split(':')[0].trim();if(nm&&nm.length<40)add(s.i0,nm,s.type===RSEG.town?'ГОРОД':'СЕЛО',1);}});}

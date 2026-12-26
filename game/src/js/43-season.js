@@ -217,7 +217,7 @@ function raceTeamLearn(s,rc,all){const lv=s.rdept||0;if(lv<1)return null;const m
   const k=Math.min(0.24,0.04*lv),mo=Math.round(clamp(2+len*2,3,6));s.rd.raceK=Math.max(k,(s.rd.raceUntil||0)>mi(s)?s.rd.raceK||0:0);s.rd.raceUntil=Math.max(s.rd.raceUntil||0,mi(s)+mo);out.kb=k;out.mo=mo;
   // проекты по деталям машин, которые ехали: прибавка — как ½–2 месяца работы (длинная гонка — больше; детали той машины — вдвое)
   const used=new Set();mine.forEach(r=>{const md=s.models.find(m=>m.id===r.md.id);if(md)PART_KEYS.forEach(q=>used.add(md[q]));});
-  if(mi(s)-(s.rd.racePjT??-99)>=2){s.rd.racePjT=mi(s);rdActive(s).forEach(pj=>{if(pj.kind==='study')return;const own=used.has(pj.id),add=rdPtsOf(s,pj)*len*(own?0.35:0.1)*(0.6+0.1*lv);if(add<0.05)return;pj.prog=Math.min(pj.need-0.01,(pj.prog||0)+add);out.pj.push({name:pj.name,add,own});});}
+  if(mi(s)-(s.rd.racePjT??-99)>=2){s.rd.racePjT=mi(s);rdActive(s).forEach(pj=>{if(pj.kind==='study')return;const P83=partById(pj.id);if(P83&&(mine.every(r=>!!isMoto(r.md)!==!!P83.moto)||P83.y&&P83.y<rc.y-20))return;/* 0.83 (83.46): польза гонки — узлам того же вида техники и нынешнего уровня */const own=used.has(pj.id),add=rdPtsOf(s,pj)*len*(own?0.35:0.1)*(0.6+0.1*lv);if(add<0.05)return;pj.prog=Math.min(pj.need-0.01,(pj.prog||0)+add);out.pj.push({name:pj.name,add,own});});}
   // модели-участницы: доводка по итогам гонки (сошли по поломке — узнали больше)
   const seen=new Set();mine.forEach(r=>{const md=s.models.find(m=>m.id===r.md.id);if(!md||seen.has(md.id))return;seen.add(md.id);
     const fails=(r.stops||[]).length+(r.dnf?1:0),dr=(0.01+0.004*lv)*len*(1+0.5*Math.min(2,fails)),dp=(0.001+0.0005*lv)*len,r0=md.rr||0,p0=md.rp||0;

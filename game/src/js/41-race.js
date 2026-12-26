@@ -855,7 +855,7 @@ function playerControl(c,dt){
 /* ---------- гонка: старт, такт, финиш ---------- */
 let R=null,rRaf=0;
 function rMsg(t,dur=1.6){if(R&&R.mode!=='sim'){R.msg=t;R.msgT=dur;}}
-function rMsgT(t,dur){if(R&&R.mode!=='sim'){R.msg=t;R.msgT=dur;}}
+function rMsgT(t,dur){if(R&&R.mode!=='sim'){R.msg=t;R.msgT=dur;try{const e=document.getElementById('rCap');if(e&&e.classList)e.classList.remove('on');}catch(_){errQuiet(_);}}}   // 0.83 (83.46): одна надпись за раз — сообщение гонки убирает титр места
 function dnfTarget(y,t){if(y>=1925&&typeof dnfPair82==='function'){const p=dnfPair82(y,t),s=p[0]+p[1];return ['road','rally','endurance'].includes(t)?s/2:s/0.97;}/* 0.82: по протоколам эпохи (41z-outcome82.js); расчёт умножает дорожные, ралли и «на выносливость» вдвое */const base=y<1900?0.5:y<1906?0.45:y<1912?0.38:y<1920?0.32:y<1925?0.27:0.2;return base*({road:1.15,rally:1.2,endurance:1.3,hill:0.4,sprint:0.3,oval:1,circuit:1}[t]||1);}
 // Параметры износа машины на конкретной гонке: шины, проколы, топливо
 function wearSetup(c,trk,rc){
