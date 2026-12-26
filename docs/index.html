@@ -71844,7 +71844,7 @@ function jr84On(){if(JR84)return;JR84=1;const add=r=>{const i=SER81_R.length;SER
   for(let y=1950;y<=1999;y++){
     const gp=RACES.filter(r=>r.y===y&&!r.ser81&&f1Is82(r)).sort((a,b)=>a.m-b.m).map(r=>({r,id:realIdOf(r)})).filter(o=>o.id&&!/США|Аргентин|Мексик|Бразил|Канад|Япон|Австрал|ЮАР|Южн|Африк|Марокк|Запад|Детройт|Лонг-Бич|Индианаполис/.test(o.r.name)&&!['us','ca','mx','br','ar','jp','au','za'].includes(hostOf82(o.r)));
     gp.slice(0,8).forEach(o=>{const r=o.r,nm=String(r.name).replace(/^Гран-при /,'');add(['f3_84',y,r.m,12,`Гран-при ${nm} — гонка поддержки`,'','',hostOf82(r),'circuit',y<1964?80:100,'','',0,0,0,o.id,0]);});
-    gp.slice(0,8).forEach(o=>{const r=o.r,nm=String(r.name).replace(/^Гран-при /,'');add(['f2_84',y,r.m,5,`${nm} — трасса Гран-при`,'','',hostOf82(r),'circuit',200,'','',0,0,0,o.id,0]);});
+    gp.slice(0,8).forEach(o=>{const r=o.r,nm=String(r.name).replace(/^Гран-при /,'');add(['f2_84',y,r.m,5,`трасса Гран-при ${nm}`,'','',hostOf82(r),'circuit',200,'','',0,0,0,o.id,0]);});
     const seen=new Set();let n=0;(SER81_BY['nascar|'+y]||[]).forEach(i=>{const r=SER81_R[i];if(n>=9||!r[15]||seen.has(r[15])||!(r[9]>0))return;seen.add(r[15]);n++;add(['lm_84',y,r[2],Math.max(1,r[3]-1),r[5]||r[4],r[5]||'',r[6]||'','us','oval',Math.max(80,Math.round(r[9]*.45)),'','',0,0,r[14]||0,r[15],r[16]||0]);});}}
 // в игре магната этих серий нет
 {const f0=ser81Avail;ser81Avail=function(){const L=f0.apply(this,arguments);return Array.isArray(L)?L.filter(x=>!GEN84[typeof x==='string'?x:x&&x.id]):L;};}
