@@ -188,7 +188,7 @@ const ACT={
   formUp:d=>{if(!formUpStart(G))toast('Доводку начать нельзя');rerender();flushToasts();},
   formBase:d=>{const c=formulaCar(G);if(c){c.base=+d.v;rerender();}},
   nowRow:d=>{nowToggle(G,d.k);rerender();},
-  achOpen:()=>{achPopHide();tab='log';try{if(typeof subSet==='function')subSet(G,'log','emp');}catch(_){errQuiet(_);}setOpen('trophies',true);render();setTimeout(()=>{const e=document.getElementById('sec-trophies')||document.getElementById('fc-trophies');if(e)e.scrollIntoView({block:'start'});},60);},
+  achOpen:()=>{achPopHide();tab='log';try{if(typeof subSet==='function')subSet(G,'log','emp');}catch(_){errQuiet(_);}setOpen('trophies',true);render();setTimeout(()=>{const e=subGo('sec-trophies')||document.getElementById('fc-trophies');if(e)e.scrollIntoView({block:'start'});},60);},
   fame:()=>openFame(),
   about:()=>openAbout(),
   founder:()=>openFounder(),

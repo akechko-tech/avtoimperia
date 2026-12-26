@@ -83,7 +83,7 @@ with sync_playwright() as p:
     # хроника по частям
     js(RESET); js("tab='log';subSet(G,'log','film');render()"); pg.wait_for_timeout(300)
     h = js("({n:document.querySelectorAll('#fc-log ul.log li').length,all:G.log.length,more:!!document.querySelector('[data-act=logMore]')})")
-    ok(h['n'] == 15 and h['all'] > 15 and h['more'], 'хроника: показаны последние 15 записей из %d, остальное — по кнопке' % h['all'])
+    ok(h['n'] == 10 and h['all'] > 10 and h['more'], 'хроника: показаны последние 10 записей из %d, остальное — по кнопке' % h['all'])
     js(TAP, '[data-act=logMore]'); pg.wait_for_timeout(300)
     ok(js("document.querySelectorAll('#fc-log ul.log li').length") == min(215, h['all']), '«Показать ещё» добавляет 200 записей')
     ok(not errs, 'ошибок на странице нет' + (': ' + ' | '.join(errs[:3]) if errs else ''))

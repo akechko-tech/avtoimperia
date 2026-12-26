@@ -100,7 +100,7 @@ function rkbLap80(st){const g=9.81,m=st.kg,mu=0.75*st.grip,R=60,arc=Math.PI*R/2,
   let v=vc,t=0;for(let x=0;x<L;x+=dx){const a=Math.min(mu*g*0.56,(st.P/Math.max(v,3.5)-st.kd*v*v-st.crr*m*g)/m),vf=Math.sqrt(Math.max(9,v*v+2*a*dx)),vb=Math.sqrt(vc*vc+2*dB*Math.max(0,L-x-dx));
     const v1=Math.min(vf,vb);t+=dx/((v+v1)/2);v=v1;}
   return 8*(t+arc/vc);}
-function rkbLapTxt80(t){const mn=Math.floor(t/60),sc=t-mn*60;return mn+':'+(sc<10?'0':'')+sc.toFixed(1).replace('.',',');}
+function rkbLapTxt80(t){t=Math.round(t*10)/10;/* 0.83: 119,97 с — это 2:00,0, а не 1:60,0 */const mn=Math.floor(t/60),sc=t-mn*60;return mn+':'+(sc<10?'0':'')+sc.toFixed(1).replace('.',',');}
 // числа машины игрока: модель-донор (основа узлов) + уровни узлов
 function rkbStats80(s,y){y=y||s.y;const d=formulaDonor(s,y);if(!d||!formulaCar(s,y))return null;const st=carStats(d,3,y);st.lap=rkbLap80(st);return st;}
 function rkbWith80(s,k,dl,fn){const car=formulaCar(s),u=rkbU80(car),was=u[k]||0;u[k]=was+dl;try{return fn();}finally{u[k]=was;}}

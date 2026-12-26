@@ -592,6 +592,8 @@ table.dch .linkbtn{font:inherit;color:inherit;text-decoration:underline dotted;t
 .rf-card{position:absolute;left:6%;right:6%;bottom:14%;z-index:2;text-align:left;opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .8s ease;text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
 .r-film.loading .rf-card{top:34%;bottom:auto;text-align:center;opacity:1;transform:none}
 .rf-card.in{opacity:1;transform:none}
+/* 0.83 (83.9): титры — на тёмной плашке: читаются поверх толпы и неба */
+.r-film:not(.loading) .rf-card.in{padding:12px 14px;border-radius:12px;background:linear-gradient(90deg,rgba(6,8,14,.74),rgba(6,8,14,.46))}
 .rf-mapw{max-width:min(460px,78vw);margin-bottom:8px;border-radius:4px;overflow:hidden;box-shadow:0 6px 28px rgba(0,0,0,.6);filter:sepia(.18)}
 .rf-mapw svg{display:block;width:100%;height:auto}
 .rf-kick{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#e2c47a}
@@ -769,9 +771,11 @@ button.link{background:none;border:0;padding:0;margin:0;color:var(--accent,#f0c7
 .menu-in{display:flex;flex-direction:column;min-height:calc(100vh - 40px)}
 .menu-gap{flex:1;min-height:12px}
 .menu-titlebox{text-align:center;margin-top:10px}
+/* 0.83 (83.10): название — на своей подложке: читается на любом кадре заставки */
+#menuScreen.live .menu-titlebox{padding:12px 10px 14px;margin-left:-6px;margin-right:-6px;border-radius:16px;background:radial-gradient(120% 130% at 50% 45%,rgba(8,14,26,.78) 0%,rgba(8,14,26,.62) 55%,rgba(8,14,26,0) 100%)}
 .menu-kick{font-family:var(--mono);font-size:12px;letter-spacing:.42em;color:#e2c47a;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .menu-title{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(28px,10.2vw,56px);white-space:nowrap;letter-spacing:.03em;text-transform:uppercase;margin:6px 0 0;
-  background:linear-gradient(180deg,#fff3cf 0%,#e2c47a 45%,#a8782e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px rgba(0,0,0,.75))}
+  background:linear-gradient(180deg,#fff3cf 0%,#e2c47a 45%,#a8782e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}
 .menu-sub{text-align:center;color:#e9dfc8;margin:4px 0 0;font-family:'Old Standard TT',Georgia,serif;font-style:italic;font-size:15px;letter-spacing:.02em;text-shadow:0 1px 8px rgba(0,0,0,.9)}
 .menu-cap{text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e2c47a;opacity:.9;margin:0 0 10px;text-shadow:0 1px 8px rgba(0,0,0,.9)}
 .menu-cap b{color:#f4ecd8;font-weight:500}
@@ -1233,7 +1237,9 @@ details.how{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}det
 h2.f81-h,h3.f81-h,.label.f81-h{display:flex;align-items:center;gap:8px}
 .f81-h>.f81-i{font-style:normal;color:var(--brass);font-size:15px;margin-left:auto;padding-left:6px;flex:none;font-family:var(--sans);letter-spacing:0}
 div.f81-h.row{position:relative;padding-right:26px;flex-wrap:wrap;gap:2px 10px}div.f81-h.row>.f81-i{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0;padding:0}#view div.f81-h.row>*{min-width:min-content}#view div.f81-h.row>b{white-space:nowrap}
-.f81.folded>:not(.f81-h){display:none!important}
+.f81.folded>:not(.f81-h):not(.sum83){display:none!important}
+.f81:not(.folded)>.sum83{display:none}
+.rest83{margin-top:10px}.rest83>.fold-h{width:100%}
 .f81.folded{padding-top:12px;padding-bottom:12px}
 .f81-t{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.02em;text-transform:uppercase;color:var(--text)}
 .f81-all{display:flex;gap:6px;justify-content:flex-end;margin:0 0 8px}
@@ -13874,7 +13880,7 @@ function resolve(key){
   if(key==='mil'){s.military=true;addLog('Военный контракт подписан.');const ev=s.pending[0];if(ev&&ev.world==='war')worldResolve(s,'w:war:mil');}
   if(/^w:/.test(key))worldResolve(s,key);
   if(/^cc:/.test(key))chanceResolve(s,key);if(key==='brandGo'){try{tab='market';}catch(_){errQuiet(_);}}
-  if(key==='formula:open'){try{tab='race';setTimeout(()=>{const e=document.getElementById('sec-formula');if(e)e.scrollIntoView();},80);}catch(_){errQuiet(_);}}   // 0.61: «К машине» из газеты о формульной машине
+  if(key==='formula:open'){try{tab='race';setTimeout(()=>{const e=subGo('sec-formula');if(e)e.scrollIntoView();},80);}catch(_){errQuiet(_);}}   // 0.61: «К машине» из газеты о формульной машине
   if(/^go:/.test(key)){try{tab=key.slice(3);if(typeof uiLine!=='undefined')uiLine='car';window.scrollTo(0,0);}catch(_){errQuiet(_);}}
   if(/^ma:/.test(key)&&maResolve(s,key))return;
   if(/^ru:/.test(key)&&ruResolve(s,key))return;
@@ -30703,7 +30709,7 @@ function vPlant(){
   ${s.pioneer!=='custom'?`<section class="card" style="display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center"><button class="pion-link" data-act="founder" style="width:64px" aria-label="Об основателе">${portraitHTML(s.pioneer)}</button><div><h3>${P.name} <button class="btn sm" data-act="founder">О нём ▸</button></h3><div class="bon">${P.plus.map(x=>`<span class="p">${x}</span>`).join('')}${P.minus.map(x=>`<span class="m">${x}</span>`).join('')}</div></div></section>`:''}
   <section class="card"><div class="row"><span class="label">Касса по месяцам</span><span class="small muted num">${money(s.cash)}</span></div>${spark(s.hist.cash)}</section>
   ${foldCard('cap',true,'<h2>Мощности</h2>',`
-    <div class="row" style="margin-top:8px"><div><h3>${lineOn(s,'car')?`<span class="num">${fmtN(Math.round(cap))}</span> ${word82(Math.round(cap),'машин')} в месяц`:`≈ <span class="num">${fmtN(Math.round(mcapUnits(s)))}</span> ${word82(Math.round(mcapUnits(s)),'мотоциклов')} в месяц`}</h3><p class="small muted">${s.shifts>1?'Две смены':'Одна смена'} · ${lineOn(s,'car')?'простая машина в пересчёте':'места в цехах'}${motoVis(s)&&lineOn(s,'car')?` · мотоцикл занимает место в ${fmtN(Math.round(1/Math.max(0.02,motoCx(s)*motoCxK(s))))} раз меньше машины`:''}${building?` · строится ещё ${fmtN(Math.round(building*techMul(s,'cap')*(s.shifts>1?1.85:1)))}`:''}</p></div><span class="num ${util>0.95?'warn':''}">${Math.round(util*100)}%</span></div>
+    <div class="row" style="margin-top:8px"><div><h3>${lineOn(s,'car')?(typeof capHead83==='function'?capHead83(s,cap):`<span class="num">${fmtN(Math.round(cap))}</span> ${word82(Math.round(cap),'машин')} в месяц`):`≈ <span class="num">${fmtN(Math.round(mcapUnits(s)))}</span> ${word82(Math.round(mcapUnits(s)),'мотоциклов')} в месяц`}</h3><p class="small muted">${s.shifts>1?'Две смены':'Одна смена'} · ${lineOn(s,'car')?'простая машина в пересчёте':'места в цехах'}${motoVis(s)&&lineOn(s,'car')?` · мотоцикл занимает место в ${fmtN(Math.round(1/Math.max(0.02,motoCx(s)*motoCxK(s))))} раз меньше машины`:''}${building?` · строится ещё ${fmtN(Math.round(building*techMul(s,'cap')*(s.shifts>1?1.85:1)))}`:''}</p></div><span class="num ${util>0.95?'warn':''}">${Math.round(util*100)}%</span></div>
     <div class="bar" style="margin-top:6px"><i style="width:${util*100}%;background:var(--brass)"></i></div>
     <p class="small muted" style="margin-top:4px">Загрузка в прошлом месяце. Сложные модели занимают больше места на линии.</p>${capUseHTML(s)}
     <div class="btns" style="margin-top:10px"><button class="btn" data-act="capAdd" data-n="${addQ}" ${noPay(s,addQ*cu)?'disabled':''} ${crAttr(s,addQ*cu)}>+25% · ${money(addQ*cu)}</button><button class="btn" data-act="capAdd" data-n="${addH}" ${noPay(s,addH*cu)?'disabled':''} ${crAttr(s,addH*cu)}>Удвоить · ${money(addH*cu)}</button>${s.cap>3?`<button class="btn sm" data-act="capSell">Продать 20%</button>`:''}</div>
@@ -31073,7 +31079,7 @@ function vLog(){
   const sold=G.soldTo&&G.over&&G.y<1930?`<section class="card"><span class="label">Компания продана</span><h2 style="margin-top:2px">Начать с другой марки</h2><p class="small" style="margin-top:4px">За «${esc(G.soldTo.co)}» вы получили ${money(G.soldTo.mine)}. Купите действующую марку — с заводами, дилерами и машинами — и ведите её до 1930 года.</p><button class="btn primary block" style="margin-top:8px" data-act="rbOpen">Выбрать марку</button></section>`:'';
   return sold+`${nowCard(G)}${boardCard(G)}${titlesCard(G)}${placeCard(G)}${trophyCabinetCard(G)}${sagaCard(G)}${digestCard(G)}${showPolCard(G)}${papers?foldCard('papers',false,'<h2>Газетный архив</h2>',papers,last?`${G.papers.length} ${plural(G.papers.length,'выпуск','выпуска','выпусков')} · последний: ${esc(last.title)}`:''):''}${reelsCard(G)}
   ${foldCard('ach',false,`<h2>Достижения</h2><span class="num muted">${got}/${ACH.length}</span>`,`<div class="ach">${ACH.map(a=>`<div class="${G.ach[a.id]?'got':''}"><b>${a.name}</b>${a.desc}${G.ach[a.id]?' · '+G.ach[a.id]:''}</div>`).join('')}</div>`,`получено ${got} из ${ACH.length}`)}
-  ${foldCard('log',true,'<h2>Хроника</h2>',(()=>{const N=(G.ui&&G.ui.logN)||15,L=G.log.slice().reverse();return `<ul class="log" style="margin-top:6px">${L.slice(0,N).map(l=>`<li class="${l.kind}"><time>${l.d}</time><p>${esc(l.text)}</p></li>`).join('')}</ul>${L.length>N?`<button class="btn block" style="margin-top:8px" data-act="logMore">Показать ещё · осталось ${fmtN(L.length-N)}</button>`:''}`;})(),G.log.length?esc(G.log[G.log.length-1].d+': '+G.log[G.log.length-1].text):'')}`;
+  ${foldCard('log',true,'<h2>Хроника</h2>',(()=>{const N=(G.ui&&G.ui.logN)||10,L=G.log.slice().reverse();return `<ul class="log" style="margin-top:6px">${L.slice(0,N).map(l=>`<li class="${l.kind}"><time>${l.d}</time><p>${esc(l.text)}</p></li>`).join('')}</ul>${L.length>N?`<button class="btn block" style="margin-top:8px" data-act="logMore">Показать ещё · осталось ${fmtN(L.length-N)}</button>`:''}`;})(),G.log.length?esc(G.log[G.log.length-1].d+': '+G.log[G.log.length-1].text):'')}`;
 }
 let shownCash=null,cashRaf=0,lastDate='';
 // касса в шапке: от $10 млн — коротко («$22,1 млн», «$1,25 млрд»), чтобы шапка помещалась на узком экране
@@ -33640,18 +33646,20 @@ function demo81IsMoto(c){try{return c&&(c.cls==='moto'||(c.md&&isMoto(c.md)));}c
    эталоны года (AIR_RIVAL), полёт по кругу — как у соперников в небе (flKinStep). Оружия и боя нет. */
 const SKY81=[
   {place:'reims',t:1909.6,m:7,n:'Большая авиационная неделя в Реймсе',roles:[['race',1909],['sport',1909],['sport',1907.5],['sport',1910],['race',1910]],mood:'evening',crowd:1},
-  {place:'monaco',t:1914.3,m:3,n:'Кубок Шнейдера в Монако',roles:[['race',1913],['race',1912],['sea',1913]],mood:'clear'},
-  {place:'venice',t:1927.85,m:8,n:'Кубок Шнейдера в Венеции',roles:[['race',1927],['race',1925],['race',1923]],mood:'clear'},
-  {place:'england',t:1931.7,m:8,n:'Кубок Шнейдера: Солент',roles:[['race',1929],['race',1927],['race',1929]],mood:'morning'},
+  {place:'monaco',t:1914.3,m:3,n:'Кубок Шнейдера в Монако',sea:1,roles:[['race',1913],['race',1912],['sea',1913]],mood:'clear'},
+  {place:'venice',t:1927.85,m:8,n:'Кубок Шнейдера в Венеции',sea:1,roles:[['race',1927],['race',1925],['race',1923]],mood:'clear'},
+  {place:'cowes',t:1931.7,m:8,n:'Кубок Шнейдера: Солент',sea:1,roles:[['race',1929],['race',1927],['race',1929]],mood:'morning'},
   {place:'meet',t:1936.5,m:6,n:'Авиасалон: парад машин',roles:[['pax',1936.5],['mail',1929],['sport',1925],['train',1937],['pax',1933.3]],mood:'evening',crowd:1},
   {place:'bay_us',t:1959,m:5,n:'Реактивные лайнеры',roles:[['pax',1958.8],['pax',1953.3],['pax',1947.3]],mood:'clear'}];
 const SKY81_PAINT=['#b7bcc0','#a8261d','#2e4a7a','#d8b13a','#3f6b3a','#e8e2d0'];
 function sky81Pick(n){return SKY81[((n%SKY81.length)+SKY81.length)%SKY81.length];}
 // аэропланы сцены: эталоны года по ролям, у каждого своя окраска и скорость
-function sky81Fleet(sc){return sc.roles.map(([role,t],i)=>{const md={...airRefMd(role,t),paint:SKY81_PAINT[i%SKY81_PAINT.length]};let v=90;try{v=airStats(md,sc.t).v||v;}catch(e){errQuiet(e);}
+function sky81Fleet(sc){return sc.roles.map(([role,t],i)=>{const md={...airRefMd(role,t),paint:SKY81_PAINT[i%SKY81_PAINT.length]};if(sc.sea&&md.f!=='fw')md.g='g4';   /* гонка гидропланов: колёс нет */ let v=90;try{v=airStats(md,sc.t).v||v;}catch(e){errQuiet(e);}
   return {md,v,name:md.name};});}
 // круг между пилонами: эллипс вокруг поля, высота — над землёй
-function sky81Course(R1,R2,n){const P=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;P.push([Math.sin(a)*R1+250,Math.cos(a)*R2]);}return P;}
+function sky81Course(R1,R2,n,C){const P=[];C=C||[250,0];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;P.push([Math.sin(a)*R1+C[0],Math.cos(a)*R2+C[1]]);}return P;}
+// 0.83 (83.10): гидросамолёты — над водой: ближайшее к берегу место, где под всем кругом море
+function sky81Sea(R1,R2){let best=null,bs=-1;for(let r=0;r<=6000;r+=300)for(let q=0;q<12;q++){const a=q/12*Math.PI*2,C=[Math.sin(a)*r,Math.cos(a)*r],P=sky81Course(R1,R2,16,C).concat(sky81Course(R1*.5,R2*.5,8,C),[C]),w=P.filter(p=>fwHgt(FW.S,p[0],p[1])<=0.2).length/P.length;if(w>bs+.01){bs=w;best=C;}if(w>=.999)return C;if(!r)break;}return bs>.6?best:null;}
 function sky81Start(){if(DEMO.on||!demoWanted())return false;const sc=sky81Pick(Math.floor(DEMO.n/4));
   const cv=document.getElementById('rgl'),scr=document.getElementById('raceScreen');if(!cv||!scr)return false;
   let ok=false;try{ok=g3Init(cv);}catch(e){ok=false;}if(!ok)return false;
@@ -33659,10 +33667,10 @@ function sky81Start(){if(DEMO.on||!demoWanted())return false;const sc=sky81Pick(
   try{FL.wx=null;}catch(_){errQuiet(_);}
   texPrepare(sc.mood,res=>{const S=DEMO.sky81;if(!S||S.sc!==sc)return;if(!res){sky81Fail('нет фото-материалов');return;}demoStage('build');
     setTimeout(()=>{const S=DEMO.sky81;if(!S||S.sc!==sc)return;
-      try{fwBuild(sc.place,{y:sc.t,m:sc.m,A:[0,0],B:null,sea:false,objs:[],mood:sc.mood,seed:Math.floor(sc.t)});
+      try{fwBuild(sc.place,{y:sc.t,m:sc.m,A:[0,0],B:null,sea:!!sc.sea,objs:[],mood:sc.mood,seed:Math.floor(sc.t)});
         FW.objOpt={stands:!!sc.crowd,crowd:sc.crowd?600:0,parked:[],c:''};FW.sunAz=1.9+(hashStr(sc.place+sc.t)%100)/100*1.2;FW.loading=true;
         fwPrepare(sc.mood);FWR.sky=G3.cache.tx&&G3.cache.tx.sky[sc.mood];FWR.postOn=!!(G3.postOK&&gq().post&&!(AU.on&&AU.on.post===false));FWR.scale=1;FWR.lowQ=false;
-        const gy=(x,z)=>Math.max(0,fwHgt(FW.S,x,z)),F=sky81Fleet(sc),wp=sky81Course(1150,560,10);
+        const gy=(x,z)=>Math.max(0,fwHgt(FW.S,x,z)),F=sky81Fleet(sc),wp=S.wp=sky81Course(1150,560,10,S.C=sc.sea?sky81Sea(1150,560):null);
         S.P=F.map((x,i)=>{const a=wp[(i*3)%wp.length],alt=gy(a[0],a[1])+55+i*22;
           const k=flKin({p:[a[0],alt,a[1]],psi:Math.PI/2+i*0.6,V:Math.max(18,x.v*0.82/3.6),alt,wp,i:(i*3+1)%wp.length,R:150,bm:0.6,md:x.md,name:x.name});
           k.mesh=air3dMesh(x.md,sc.t,'');return k;});
@@ -33685,7 +33693,7 @@ function sky81Loop(now){const S=DEMO.sky81;if(!S||!DEMO.on){DEMO.raf=0;return;}D
 // камера: сзади за аэропланом, с земли у пилона, сбоку рядом, сверху — смена плана каждые 6–8 секунд
 function sky81Cam(dt){const S=DEMO.sky81,cv=G3.cv,asp=Math.max(0.3,((cv&&cv.clientWidth)||1)/((cv&&cv.clientHeight)||1));let vf=asp<1?2*Math.atan(Math.tan(0.55)/asp):0.9;
   S.cutT-=dt;if(S.cutT<=0||!S.car){S.cut=(S.cut+1)%4;S.cutT=6+Math.random()*2.5;S.car=S.P[Math.floor(Math.random()*S.P.length)];S.ce=null;
-    if(S.cut===1&&S.car){const x=Math.random()*250,z=(Math.random()-0.5)*200;S.pos=[x,Math.max(0,fwHgt(FW.S,x,z))+6,z];}}   /* зритель на лётном поле в середине круга: деревьев нет */
+    if(S.cut===1&&S.car){const C0=S.C||[0,0],x=C0[0]+Math.random()*250,z=C0[1]+(Math.random()-0.5)*200;S.pos=[x,Math.max(0,fwHgt(FW.S,x,z))+6,z];}}   /* зритель на лётном поле в середине круга: деревьев нет */
   const k=S.car;if(!k)return {eye:[0,60,-300],fw:[0,0,1],up:[0,1,0],rt:[1,0,0],fov:vf,near:0.5,mb:0,cock:false};
   const ax=flKinAxes(k),sp=(k.mesh&&k.mesh.span)||10;let eye,look=k.p;
   if(S.cut===0){const D=clamp(sp*1.3+6,10,40),tg=[k.p[0]-ax.fw[0]*D,k.p[1]+D*0.26,k.p[2]-ax.fw[2]*D];if(!S.ce)S.ce=tg.slice();const q=1-Math.exp(-dt*4);for(let i=0;i<3;i++)S.ce[i]+=(tg[i]-S.ce[i])*q;eye=S.ce;
@@ -33901,7 +33909,7 @@ function renderRaceSetup(keepScroll){
   const entryHTML=(e,i)=>{
     const md=cars.find(m=>m.id===e.car),st=carStats(md,e.prep,rc.y),d=drvObj(e.drv),c=entryCost(rc,e,s);
     const who=e.drv==='me'?'Вы — '+meName(s):d?d.n:'пилот не выбран';
-    if(RS.open!==i)return `<div class="entry"><canvas class="rs-car" data-i="${i}" width="132" height="116"></canvas><div class="grow"><b>№${i+1} · ${esc(who)}</b><small>«${esc(md.name)}» · ${prepOf(md,e.prep).name.toLowerCase()} · ${e.tyre==='soft'?'мягкие':'жёсткие'} шины</small><small>${statsLine(st)}</small></div><div class="col"><button class="btn sm" data-act="rEntry" data-i="${i}">Изменить</button>${n>1?`<button class="btn sm" data-act="rDel" data-i="${i}">Убрать</button>`:''}</div></div>`;
+    if(RS.open!==i)return `<div class="entry"><canvas class="rs-car" data-i="${i}" width="132" height="116"></canvas><div class="grow"><b>№${i+1} · ${esc(who)}</b><small>«${esc(e.prep===3&&typeof entryLabel==='function'?entryLabel(s,rc,e,md):md.name)}» · ${prepOf(md,e.prep).name.toLowerCase()} · ${e.tyre==='soft'?'мягкие':'жёсткие'} шины</small><small>${statsLine(st)}</small></div><div class="col"><button class="btn sm" data-act="rEntry" data-i="${i}">Изменить</button>${n>1?`<button class="btn sm" data-act="rDel" data-i="${i}">Убрать</button>`:''}</div></div>`;
     const taken=RS.entries.filter((x,j)=>j!==i).map(x=>x.drv),life=tyreLife(md,rc,e),fc=finishChance(st,rc,s);
     const own=(s.drivers||[]).filter(id=>!taken.includes(id)).map(id=>DRIVERS.find(x=>x.id===id)).filter(Boolean);
     const pool=availDrivers(s).filter(x=>!taken.includes(x.id)).sort((a,b)=>b.sk-a.sk);
@@ -33928,9 +33936,9 @@ function renderRaceSetup(keepScroll){
             <div class="btns" style="margin-top:6px"><button class="btn sm" data-act="rTeam">К команде: нанять пилота</button>${n>1?`<button class="btn sm" data-act="rDel" data-i="${i}">Снять этот экипаж</button>`:''}</div></div>`:'');})()}
       ${d&&d.id?`<div class="row" style="margin-top:6px;gap:10px;justify-content:flex-start">${drvPhoto(d)}<p class="small muted" style="flex:1">${esc(drvNote82(d,G.y))} <button class="linkbtn" data-act="drvBio" data-k="${d.id}">История ▸</button></p></div>`:''}
       ${e.drv==='me'&&(PIO_RACE[s.pioneer]||{}).note?`<p class="small muted" style="margin-top:6px">${esc(PIONEERS[s.pioneer].name)} за рулём: ${esc(PIO_RACE[s.pioneer].note)}${pioRacer(s)?'':' Опытный пилот проедет быстрее — а в режиме «за рулём» его машину ведёте вы.'}</p>`:''}
-      ${e.prep===3&&typeof formulaCar==='function'&&formulaCar(s,rc.y)?`<div class="carbox" style="margin-top:10px">${carArt(md,{prep:3,y:rc.y,num:i+1})}</div><p class="small" style="margin-top:4px">🏎 В заявке — формульная машина <b>${esc(formulaName(s,formulaAt(rc.y)))}</b>: одноместная, открытые колёса${formulaLv(s,rc.y)?`, доводок ${formulaLv(s,rc.y)}`:''}. Ниже выбирается модель, с которой взяты мотор и узлы.</p>`:''}
-      <div class="label" style="margin-top:10px">${e.prep===3&&!isMoto(md)?'Мотор и узлы — с модели':canMoto&&canCar?'Машина или мотоцикл':isMoto(md)?'Мотоцикл':'Машина'}</div><div class="chips">${cars.map(m=>{const x=carStats(m,e.prep,rc.y);return `<button class="chip ${m.id===md.id?'on':''}" data-act="rset" data-i="${i}" data-k="car" data-v="${m.id}">${esc(m.name)}<small>${Math.round(x.hp)} л.с. · ${Math.round(x.vmax*3.6)} км/ч</small></button>`;}).join('')}</div>
-      <div class="label" style="margin-top:10px">Подготовка</div><div class="chips">${PREP.map(p=>{const ok=prepAllowed(p.id,s,rc,md),q=prepOf(md,p.id);return `<button class="chip ${e.prep===p.id?'on':''}" data-act="rset" data-i="${i}" data-k="prep" data-v="${p.id}" ${ok?'':'disabled'}>${q.name}<small>${ok?(p.cost?money(prepCost(rc,p.id,s,md)):'бесплатно'):isTruck(md)&&p.id===2?'грузовику гоночный кузов не поставить':p.id===3?(typeof formulaRace==='function'&&formulaRace(rc)?(formulaCar(s,rc.y)?'нужна легковая модель и гоночная мастерская':'машины под эту формулу нет — «Гонки» → «Формульная машина»'):'только для Гран-при'):'нужна гоночная мастерская'} · ${p.id===1&&cfg.night?'без тента и крыльев; фары остаются — в гонке ночь':q.desc}</small></button>`;}).join('')}</div>
+      ${e.prep===3&&typeof formulaCar==='function'&&formulaCar(s,rc.y)?`<div class="carbox" style="margin-top:10px">${carArt(md,{prep:3,y:rc.y,num:i+1})}</div><p class="small" style="margin-top:4px">🏎 В заявке — формульная машина <b>${esc(formulaName(s,formulaAt(rc.y)))}</b>: одноместная, открытые колёса${formulaLv(s,rc.y)?`, доводок ${formulaLv(s,rc.y)}`:''}. Мотор — ${esc((((st.fb83||{}).n)||'свой').replace(/^Свой/,'свой'))}; сменить — «Гонки» → «Формульная машина».</p>`:''}
+      ${e.prep===3&&!isMoto(md)&&typeof fbRace83==='function'&&fbRace83(s,rc)&&!cars.some(isMoto)?'':`<div class="label" style="margin-top:10px">${canMoto&&canCar?'Машина или мотоцикл':isMoto(md)?'Мотоцикл':'Машина'}</div><div class="chips">${cars.map(m=>{const x=carStats(m,e.prep,rc.y);return `<button class="chip ${m.id===md.id?'on':''}" data-act="rset" data-i="${i}" data-k="car" data-v="${m.id}">${esc(m.name)}<small>${Math.round(x.hp)} л.с. · ${Math.round(x.vmax*3.6)} км/ч</small></button>`;}).join('')}</div>`}
+      <div class="label" style="margin-top:10px">Подготовка</div><div class="chips">${PREP.map(p=>{const ok=prepAllowed(p.id,s,rc,md),q=prepOf(md,p.id);return `<button class="chip ${e.prep===p.id?'on':''}" data-act="rset" data-i="${i}" data-k="prep" data-v="${p.id}" ${ok?'':'disabled'}>${q.name}<small>${ok?(p.cost?money(prepCost(rc,p.id,s,md)):'бесплатно'):p.id<3&&!isMoto(md)&&typeof formulaMust==='function'&&formulaMust(rc,md)?'в эту гонку — только формульная машина':isTruck(md)&&p.id===2?'грузовику гоночный кузов не поставить':p.id===3?(typeof formulaRace==='function'&&formulaRace(rc)?(formulaCar(s,rc.y)?'нужна легковая модель и гоночная мастерская':'машины под эту формулу нет — «Гонки» → «Формульная машина»'):'только для Гран-при'):'нужна гоночная мастерская'} · ${p.id===1&&cfg.night?'без тента и крыльев; фары остаются — в гонке ночь':q.desc}</small></button>`;}).join('')}</div>
       <div class="label" style="margin-top:10px">Шины</div><div class="chips"><button class="chip ${e.tyre==='soft'?'on':''}" data-act="rset" data-i="${i}" data-k="tyre" data-v="soft">Мягкие<small>цепко держат, быстро стираются</small></button><button class="chip ${e.tyre==='hard'?'on':''}" data-act="rset" data-i="${i}" data-k="tyre" data-v="hard">Жёсткие<small>живут дольше, чаще скользят</small></button></div>
       <div class="label" style="margin-top:10px">Передачи</div><div class="chips">${[[-1,'Короткие','разгон, повороты и горы'],[0,'Средние','на всё'],[1,'Длинные','прямые, овалы, спринт']].map(g=>`<button class="chip ${e.gear===g[0]?'on':''}" data-act="rset" data-i="${i}" data-k="gear" data-v="${g[0]}">${g[1]}<small>${g[2]}</small></button>`).join('')}</div>
       <p class="small muted" style="margin-top:8px">Экипаж: взнос ${money(c.fee)}${c.prep?` · подготовка ${money(c.prep)}`:''}${c.hire?` · пилот ${money(c.hire)}`:''}</p>
@@ -34001,7 +34009,7 @@ Object.assign(RACE_ACT,{
     e[k]=k==='drv'?d.v:k==='tyre'?d.v:+d.v;if(k==='drv'&&d.v==='me')RS.mode='drive';renderRaceSetup(true);},
   rAdd:d=>{const rc=raceByKey(RS.key);if(!rc||rc.match)return;const R=raceRule(rc),TC=teamCount(G,RS.entries),kind=d&&d.k==='moto'?'moto':'car';
     if(kind==='moto'?TC.m>=R.motos:TC.c>=R.cars)return;const e=defaultEntry(G,rc,RS.entries.map(x=>x.drv),kind);if(!e.car)return;RS.entries.push(e);RS.open=RS.entries.length-1;renderRaceSetup(true);},
-  rTeam:()=>{closeSheet();tab='race';try{if(typeof subSet==='function')subSet(G,'race','team');}catch(e){errQuiet(e);}TEAM_FREE=true;render();try{const el=document.getElementById('sec-team');if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'});}catch(e){errQuiet(e);}},   // 0.80 (8.38, п. 4): из заявки — к команде, нанять пилота
+  rTeam:()=>{closeSheet();tab='race';try{if(typeof subSet==='function')subSet(G,'race','team');}catch(e){errQuiet(e);}TEAM_FREE=true;render();try{const el=subGo('sec-team');if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'});}catch(e){errQuiet(e);}},   // 0.80 (8.38, п. 4): из заявки — к команде, нанять пилота
   rDel:d=>{if(RS.entries.length<=1)return;RS.entries.splice(+d.i,1);RS.open=Math.min(RS.open,RS.entries.length-1);renderRaceSetup(true);},
   rMode:d=>{RS.mode=d.v;renderRaceSetup(true);},
   raceGo:()=>{const s=G,rc=raceByKey(RS.key);if(!rc||R)return;if(typeof formulaMust==='function')RS.entries.forEach(e=>{const md=s.models.find(m=>m.id===e.car);if(formulaMust(rc,md))e.prep=3;});const tot=setupTotal(rc,s);if(noPay(s,tot.total)||RS.entries.some(e=>!e.drv))return;
@@ -34397,7 +34405,7 @@ function realPlan(trk){const R=trk.real,D=R.d,S=trk.segT,list=trk.seg,n=trk.n,a=
 // Приметы для заставки: что впереди на этом куске настоящей карты
 // 0.22: приметы настоящей карты (соборы, замки, дворцы, мельницы, маяки, стены…) — в координатах игры, с поворотом модели.
 // Стены и акведуки, которые пересекают дорогу, режутся у полотна (дорога идёт сквозь ворота).
-function realMarks(trk){const R=trk.real,D=R.d,P=trk.pts,n=trk.n,W=trk.W,host=trk.cfg.host,out=[];
+function realMarks(trk){const R=trk.real,D=R.d,P=trk.pts,n=trk.n,W=trk.W,host=hostC83(trk.cfg.host),out=[];
   const near=(x,z)=>{let bi=0,bd=1e18;for(let k=0;k<n;k++){const d=(P[k][0]-x)**2+(P[k][2]-z)**2;if(d<bd){bd=d;bi=k;}}return [bi,Math.sqrt(bd)];};
   const add=(o,x,z)=>{const [i,d]=near(x,z);if(!o.line&&d>4200)return;const nn=trk.N[i],off=(x-P[i][0])*nn[0]+(z-P[i][2])*nn[1];
     let a=0;if(!o.line){const ux=Math.cos(o.r||0),uz=Math.sin(o.r||0);a=Math.atan2(ux,uz);
@@ -34929,7 +34937,9 @@ function landmarksOf(trk){const real=!!(trk.real&&trk.real.d&&trk.real.d.lm&&typ
 // в США к 1930 году — лишь к каждой десятой ферме, в России — после плана ГОЭЛРО. Так что в 1907 году столбы у дороги — телеграф,
 // и не везде: линия идёт кусками по 1–3 км и держится одной стороны; на серпантинах, в городах (провода на домах), на пляже — без них.
 // v: 0 — телеграф (две траверсы, 6 изоляторов), 1 — американский телефон (много проводов), 2 — линия электропередачи (3 провода, 1920-е)
-function poleLine(trk,rnd){const {n,cfg,rc}=trk,y=rc.y,h=cfg.host,S=trk.segT||new Uint8Array(n);
+// 0.83 (83.9): набор декораций может быть местным (Монца — 'itn', порт Монако — 'mcn'), а столбы, ограды, погода и люди — своей страны
+const HOSTC83={itn:'it',mcn:'mc'};function hostC83(h){return HOSTC83[h]||h;}
+function poleLine(trk,rnd){const {n,cfg,rc}=trk,y=rc.y,h=hostC83(cfg.host),S=trk.segT||new Uint8Array(n);
   if(cfg.oval||cfg.sprint||rc.track==='board'||cfg.terr==='beach'||cfg.terr==='sand')return null;
   let p=y<1900?0.32:y<1910?0.42:y<1920?0.52:0.62;
   if(h==='us')p=Math.min(0.85,p+0.25);else if(['ru','other','cn','ly'].includes(h))p*=0.5;else if(['it','es'].includes(h))p*=0.8;
@@ -34967,7 +34977,7 @@ function placeScenery(trk,rnd){
   trk._add=add;try{scnPlan(trk);}catch(e){console.warn('scnPlan',e);trk.evx=[];trk.evc=[];}
   const townAt=i=>cfg.town&&!cfg.oval&&S[i]===RSEG.town;
   // ограды у сёл и полей — как принято в стране
-  const fenceT={uk:'hedge',ie:'wall',fr:'wall',it:'wall',es:'wall',mc:'wall',ly:'wall',ru:'fence_ru',other:'fence_ru'}[cfg.host]||'fence';
+  const fenceT={uk:'hedge',ie:'wall',fr:'wall',it:'wall',es:'wall',mc:'wall',ly:'wall',ru:'fence_ru',other:'fence_ru'}[hostC83(cfg.host)]||'fence';
   const forestT=(set.mount||cfg.terr==='mount'||cfg.uphill)?['fir','fir','pine','birch']:set.trees.filter(t=>t!=='palm'&&t!=='olive'&&t!=='cactus');
   let alley=0,church=0,lastPole=null;const PL=trk.cfg&&trk.cfg.park?null:poleLine(trk,mulberry32(hashStr('poles|'+trk.rc.key)));/* 0.80 (8.50 п. 6): автодром в парке — без телеграфных столбов */
   for(let i=0;i<n;i++){
@@ -35541,7 +35551,7 @@ function playerControl(c,dt){
 /* ---------- гонка: старт, такт, финиш ---------- */
 let R=null,rRaf=0;
 function rMsg(t,dur=1.6){if(R&&R.mode!=='sim'){R.msg=t;R.msgT=dur;}}
-function rMsgT(t,dur){if(R&&R.mode!=='sim'){R.msg=t;R.msgT=dur;}}
+function rMsgT(t,dur){if(R&&R.mode!=='sim'){R.msg=t;R.msgT=dur;try{const e=document.getElementById('rCap');if(e&&e.classList)e.classList.remove('on');}catch(_){errQuiet(_);}}}   // 0.83 (83.46): одна надпись за раз — сообщение гонки убирает титр места
 function dnfTarget(y,t){if(y>=1925&&typeof dnfPair82==='function'){const p=dnfPair82(y,t),s=p[0]+p[1];return ['road','rally','endurance'].includes(t)?s/2:s/0.97;}/* 0.82: по протоколам эпохи (41z-outcome82.js); расчёт умножает дорожные, ралли и «на выносливость» вдвое */const base=y<1900?0.5:y<1906?0.45:y<1912?0.38:y<1920?0.32:y<1925?0.27:0.2;return base*({road:1.15,rally:1.2,endurance:1.3,hill:0.4,sprint:0.3,oval:1,circuit:1}[t]||1);}
 // Параметры износа машины на конкретной гонке: шины, проколы, топливо
 function wearSetup(c,trk,rc){
@@ -36770,7 +36780,7 @@ function evcTick(dt){const G=R.trk&&R.trk.evc;if(!G||!R3.evcN)return;const T=R.t
   if(dirty&&!R3.peopleDirty&&typeof r3dPeoplePatch==='function')r3dPeoplePatch(R3.evcN);}
 
 /* ---------- 4. по пути: настоящие приметы и города — подпись, когда их видно ---------- */
-function scnLmTick(){const T=R.trk,F=R.follow,S=R.scn;if(!F||!S||R.film||R.mode==='sim')return;if(R.time-(S.capT??-99)<7)return;
+function scnLmTick(){const T=R.trk,F=R.follow,S=R.scn;if(!F||!S||R.film||R.mode==='sim'||R.msgT>0&&R.msg)return;if(R.time-(S.capT??-99)<7)return;
   if(!S.lmL){S.lmL=[];const add=(i,name,lbl,far)=>{if(name)S.lmL.push({i,name,lbl,done:0,far:far||0});};
     (T.lm||[]).forEach(q=>{const nm=q.t==='rlm'?(q.far?'':q.name):(typeof LM_NAME!=='undefined'?LM_NAME[q.t]:'');if(!nm||Math.abs(q.off)>460)return;add(q.i,nm,q.off>0?'СЛЕВА':q.off<0?'СПРАВА':'ВПЕРЕДИ');});
     (T.seg||[]).forEach(s=>{if((s.type===RSEG.town||s.type===RSEG.village)&&T.real&&s.cap&&/:/.test(s.cap)){const nm=s.cap.split(':')[0].trim();if(nm&&nm.length<40)add(s.i0,nm,s.type===RSEG.town?'ГОРОД':'СЕЛО',1);}});}
@@ -39683,7 +39693,7 @@ const ROAD82=/^(nurb|spa|sarthe|gueux|targa|avus|lasarte|tripoli|ards|comminges|
 function era82(y){return y<1930?0:y<1966?1:y<1972?2:y<1990?3:4;}
 // вид трассы для оборудования; null — дорога как есть (дорожные гонки, ралли, подъёмы, рекорды, дощатые треки, Бруклендс)
 function kind82(T){const rc=T.rc,c=T.cfg;if(!rc||!T.closed&&!(T.real&&(rc.t==='circuit'||rc.t==='endurance'))||rc.rec||rc.dx)return null;if(rc.track==='board'||rc.track==='brooklands'||c.terr==='beach'||c.terr==='salt'||c.terr==='snow')return null;if(c.oval)return rc.y>=1930?'oval':null;
-  if(rc.t!=='circuit'&&rc.t!=='endurance')return null;const id=T.real&&T.real.d?T.real.d.id||'':'';if(CITY82.test(id)||rc.track==='monaco')return 'city';if(id){if(/^m83r_(nord|gesamt|sud)$/.test(id))return 'auto';/* 83.17: гоночная трасса в лесу, а не деревенская дорога */if(/^m81c_spa$|^m81c_charade$/.test(id))return rc.y>=1979?'auto':'road';if(rc.y<1930)return /monza|montlhery|miramas|sitges|solitude0/.test(id)?'auto':'road';/* до 1930 года автодромов единицы — остальное дороги */return ROAD82.test(id)?'road':'auto';}
+  if(rc.t!=='circuit'&&rc.t!=='endurance')return null;const id=T.real&&T.real.d?T.real.d.id||'':'';if(CITY82.test(id)||rc.track==='monaco')return 'city';if(id){if(/^m83r_(nord|gesamt|sud|monza\d\d)$/.test(id))return "auto";/* 83.17: гоночная трасса в лесу, а не деревенская дорога */if(/^m81c_spa$|^m81c_charade$/.test(id))return rc.y>=1979?'auto':'road';if(rc.y<1930)return /monza|montlhery|miramas|sitges|solitude0/.test(id)?'auto':'road';/* до 1930 года автодромов единицы — остальное дороги */return ROAD82.test(id)?'road':'auto';}
   return rc.y>=1950?'auto':'road';}
 // скорость машины эпохи по точкам круга, м/с: сцепление и тормоза года, наибольшая — года
 function vRef82(T){const y=T.rc.y,g=GRAV*(y<1960?0.8:y<1972?1.1:y<1980?1.6:2.1),vm=(y<1950?230:y<1966?260:300)/3.6,n=T.n,K=new Float32Array(n),V=new Float32Array(n);
@@ -40469,7 +40479,7 @@ function raceTeamLearn(s,rc,all){const lv=s.rdept||0;if(lv<1)return null;const m
   const k=Math.min(0.24,0.04*lv),mo=Math.round(clamp(2+len*2,3,6));s.rd.raceK=Math.max(k,(s.rd.raceUntil||0)>mi(s)?s.rd.raceK||0:0);s.rd.raceUntil=Math.max(s.rd.raceUntil||0,mi(s)+mo);out.kb=k;out.mo=mo;
   // проекты по деталям машин, которые ехали: прибавка — как ½–2 месяца работы (длинная гонка — больше; детали той машины — вдвое)
   const used=new Set();mine.forEach(r=>{const md=s.models.find(m=>m.id===r.md.id);if(md)PART_KEYS.forEach(q=>used.add(md[q]));});
-  if(mi(s)-(s.rd.racePjT??-99)>=2){s.rd.racePjT=mi(s);rdActive(s).forEach(pj=>{if(pj.kind==='study')return;const own=used.has(pj.id),add=rdPtsOf(s,pj)*len*(own?0.35:0.1)*(0.6+0.1*lv);if(add<0.05)return;pj.prog=Math.min(pj.need-0.01,(pj.prog||0)+add);out.pj.push({name:pj.name,add,own});});}
+  if(mi(s)-(s.rd.racePjT??-99)>=2){s.rd.racePjT=mi(s);rdActive(s).forEach(pj=>{if(pj.kind==='study')return;const P83=partById(pj.id);if(P83&&(mine.every(r=>!!isMoto(r.md)!==!!P83.moto)||P83.y&&P83.y<rc.y-20))return;/* 0.83 (83.46): польза гонки — узлам того же вида техники и нынешнего уровня */const own=used.has(pj.id),add=rdPtsOf(s,pj)*len*(own?0.35:0.1)*(0.6+0.1*lv);if(add<0.05)return;pj.prog=Math.min(pj.need-0.01,(pj.prog||0)+add);out.pj.push({name:pj.name,add,own});});}
   // модели-участницы: доводка по итогам гонки (сошли по поломке — узнали больше)
   const seen=new Set();mine.forEach(r=>{const md=s.models.find(m=>m.id===r.md.id);if(!md||seen.has(md.id))return;seen.add(md.id);
     const fails=(r.stops||[]).length+(r.dnf?1:0),dr=(0.01+0.004*lv)*len*(1+0.5*Math.min(2,fails)),dp=(0.001+0.0005*lv)*len,r0=md.rr||0,p0=md.rp||0;
@@ -43520,13 +43530,13 @@ function formUpDone(s,pj){const c=s.formula&&s.formula[pj.f],F=FORMULAS.find(x=>
   const d=formulaDonor(s),st=d?carStats(d,3,s.y):null;addLog(`Формульная машина ${formulaName(s,F)}: доводка ${c.lv} из ${FORM_LV_MAX}${st?` — ${Math.round(st.hp)} л. с., ${Math.round(st.vmax*3.6)} км/ч`:''}.`,'good');pendingToasts.push('🏎 Доводка формульной машины');}
 function formRdCost(pj,s){s=s||G;return Math.max(Math.round(ownRdCost(pj,s)*2/50)*50,Math.round(bizRev(s)*0.004/50)*50);}
 function formPreview(s,id){const F=FORMULAS.find(x=>x.id===id);if(!F)return null;const pj={kind:'form',id:'form-'+F.id,ck:'c',cat:'Формульная машина',name:'Формульная машина: '+F.n,need:20,yrs:0,pc:3000*cpi(s),f:F.id},cost=rdCost(pj,s);
-  let why='';if((s.rdept||0)<2)why='нужна заводская гоночная команда (гоночный отдел 2-й ступени)';else if(!s.models.some(m=>!isMoto(m)&&!isTruck(m)&&(m.status==='prod'||m.status==='sale')))why='нужна своя легковая модель в серии — мотор и узлы берут с неё';
+  let why='';if((s.rdept||0)<2)why='нужна заводская гоночная команда (гоночный отдел 2-й ступени)';
   else if(rdActive(s).length>=rdSlots(s))why='бюро занято — освободите место для проекта';else if(noPay(s,cost))why='не хватает '+money(cost-s.cash);
   return {F,pj,cost,mo:Math.max(1,Math.ceil(pj.need/Math.max(0.1,rdPoints(s)))),why};}
 function formStart(s,id){const P=formPreview(s,id);if(!P||P.why||formBusy(s,id)||(s.formula&&s.formula[id]))return false;return rdBegin(s,P.pj);}
 function formDone(s,pj){const F=FORMULAS.find(x=>x.id===pj.f);if(!F)return;s.formula=s.formula||{};s.formula[F.id]={y:s.y,m:s.m};try{xpAdd(s,'eng',4);xpAdd(s,'aero',3);}catch(_){errQuiet(_);}
   addLog(`КБ построило формульную машину под формулу «${F.n.replace(/[«»]/g,'')}».`,'good');
-  pushEvent({own:1,kicker:'КБ',title:'Формульная машина готова',deck:`Формула Гран-при: ${F.d}`,text:`Из опытного цеха «${s.company}» выкатили одноместную машину с открытыми колёсами — под формулу Гран-при ${F.y} года (${F.d}).\nНа Гран-при${F.y>=1947?' и этапах чемпионата мира':''} она встаёт в заявку сама — подготовка «Формульная машина»; мотор и узлы берёт с вашей серийной модели. Смотреть и доводить её — «Гонки» → «Формульная машина». Машина годится, пока формула в силе.`,choices:[['К машине','formula:open'],['Понятно','ok']]},true);}
+  pushEvent({own:1,kicker:'КБ',title:'Формульная машина готова',deck:`Формула Гран-при: ${F.d}`,text:`Из опытного цеха «${s.company}» выкатили одноместную машину с открытыми колёсами — под формулу Гран-при ${F.y} года (${F.d}).\nНа Гран-при${F.y>=1947?' и этапах чемпионата мира':''} она встаёт в заявку сама — подготовка «Формульная машина»; рама, коробка, тормоза и мотор — свои, гоночные. Смотреть и доводить её — «Гонки» → «Формульная машина». Машина годится, пока формула в силе.`,choices:[['К машине','formula:open'],['Понятно','ok']]},true);}
 // смена формулы: прежняя машина больше не допускается
 function formulaTick(s){if(!s||s.m!==0)return;const F=FORMULAS.find(x=>x.y===s.y);if(!F)return;const had=FORMULAS.some(x=>x.y<F.y&&s.formula&&s.formula[x.id]),has=s.formula&&s.formula[F.id];
   if(had&&!has){const P82=formPreview(s,F.id);pushEvent({own:1,noArt:1,kicker:'Гран-при',title:'Новая формула Гран-при',deck:F.d,text:`С ${F.y} года Гран-при идут по новой формуле: ${F.d}. Прежняя формульная машина «${s.company}» к гонкам больше не допускается — нужна новая, это проект КБ${P82?`: ${money(P82.cost)}, около ${P82.mo} мес.`:''}${P82&&P82.why?` Сейчас начать нельзя: ${P82.why}.`:''}`,choices:[...(P82&&!P82.why&&!formBusy(s,F.id)?[[`Построить новую · ${money(P82.cost)}`,'of82:form:go']]:[]),['Позже','ok']]},true);}}
@@ -43686,7 +43696,7 @@ function rkbLap80(st){const g=9.81,m=st.kg,mu=0.75*st.grip,R=60,arc=Math.PI*R/2,
   let v=vc,t=0;for(let x=0;x<L;x+=dx){const a=Math.min(mu*g*0.56,(st.P/Math.max(v,3.5)-st.kd*v*v-st.crr*m*g)/m),vf=Math.sqrt(Math.max(9,v*v+2*a*dx)),vb=Math.sqrt(vc*vc+2*dB*Math.max(0,L-x-dx));
     const v1=Math.min(vf,vb);t+=dx/((v+v1)/2);v=v1;}
   return 8*(t+arc/vc);}
-function rkbLapTxt80(t){const mn=Math.floor(t/60),sc=t-mn*60;return mn+':'+(sc<10?'0':'')+sc.toFixed(1).replace('.',',');}
+function rkbLapTxt80(t){t=Math.round(t*10)/10;/* 0.83: 119,97 с — это 2:00,0, а не 1:60,0 */const mn=Math.floor(t/60),sc=t-mn*60;return mn+':'+(sc<10?'0':'')+sc.toFixed(1).replace('.',',');}
 // числа машины игрока: модель-донор (основа узлов) + уровни узлов
 function rkbStats80(s,y){y=y||s.y;const d=formulaDonor(s,y);if(!d||!formulaCar(s,y))return null;const st=carStats(d,3,y);st.lap=rkbLap80(st);return st;}
 function rkbWith80(s,k,dl,fn){const car=formulaCar(s),u=rkbU80(car),was=u[k]||0;u[k]=was+dl;try{return fn();}finally{u[k]=was;}}
@@ -43886,12 +43896,12 @@ function indyCar81(s,y){const F=indyF81At(y),c=s&&s.formula;return F&&c&&c[F.id]
 {const f0=formPreview;formPreview=function(s,id){const F=INDYF81.find(x=>x.id===id);if(!F)return f0.apply(this,arguments);
   const pj={kind:'form',id:'form-'+F.id,ck:'c',cat:'Формульная машина',name:F.n+' для «Инди»',need:20,yrs:0,pc:3000*cpi(s),f:F.id},cost=rdCost(pj,s);
   let why='';if(s.y<F.y-2||s.y>F.y1)why=`правила «Инди» ${F.y}–${F.y1} годов`;else if((s.rdept||0)<2)why='нужна заводская гоночная команда (гоночный отдел 2-й ступени)';
-  else if(!s.models.some(m=>!isMoto(m)&&!isTruck(m)&&(m.status==='prod'||m.status==='sale')))why='нужна своя легковая модель в серии — мотор и узлы берут с неё';
+  
   else if(rdActive(s).length>=rdSlots(s))why='бюро занято — освободите место для проекта';else if(noPay(s,cost))why='не хватает '+money(cost-s.cash);
   return {F,pj,cost,mo:Math.max(1,Math.ceil(pj.need/Math.max(0.1,rdPoints(s)))),why};};}
 {const f0=formDone;formDone=function(s,pj){const F=INDYF81.find(x=>x.id===pj.f);if(!F)return f0.apply(this,arguments);s.formula=s.formula||{};s.formula[F.id]={y:s.y,m:s.m};
   try{xpAdd(s,'eng',3);xpAdd(s,'aero',2);}catch(_){errQuiet(_);}addLog(`КБ построило машину для «Инди» — ${F.n} (${F.y}–${F.y1}).`,'good');
-  pushEvent({own:1,kicker:'КБ',title:'Машина для «Инди» готова',deck:F.d,text:`Из опытного цеха «${s.company}» выкатили одноместную машину по правилам «Индианаполиса 500» ${F.y}–${F.y1} годов: ${F.d}.\nНа «Инди» и этапах чемпионата США она встаёт в заявку подготовкой «Формульная машина»; мотор и узлы берёт с вашей серийной модели.`,choices:[['Понятно','ok']]},true);};}
+  pushEvent({own:1,kicker:'КБ',title:'Машина для «Инди» готова',deck:F.d,text:`Из опытного цеха «${s.company}» выкатили одноместную машину по правилам «Индианаполиса 500» ${F.y}–${F.y1} годов: ${F.d}.\nНа «Инди» и этапах чемпионата США она встаёт в заявку подготовкой «Формульная машина»; рама, коробка, тормоза и мотор — свои, гоночные.`,choices:[['Понятно','ok']]},true);};}
 {const f0=formulaCardHTML;formulaCardHTML=function(s){const h=f0.apply(this,arguments);try{if(!s||s.mode==='racer'||s.y<INDYF81[0].y-2)return h;
     const L=INDYF81.filter(F=>s.y>=F.y-2&&s.y<=F.y1);if(!L.length)return h;
     const row=F=>{const have=s.formula&&s.formula[F.id],B=formBusy(s,F.id),P=have||B?null:formPreview(s,F.id),soon=F.y>s.y;
@@ -43963,7 +43973,7 @@ const FTOP82={};function formTop82(y){if(FTOP82[y])return FTOP82[y];try{const st
 /* ---------- карточка ---------- */
 function formNoteHTML82(s){const F=formulaAt(s.y),car=formulaCar(s),d=car?formulaDonor(s):null;if(!car||!d)return '';const E=formEng82(s,d),A=formFitPreview82(s),B=formRePreview82(s);let h='';
   if(E&&!A)h+=`<p class="small muted" style="margin-top:6px">Мотор: ${rkbBought80(car,'e',s.y)?'покупной, по формуле':`${lt82(E.L)}${E.bad?`, для формульной машины — ${lt82(E.lim)}`:''} — по формуле`}.</p>`;
-  if(A)h+=`<div class="tech-row"><p class="small bad">На Гран-при не допускают: ${esc(A.E.why)}.</p><button class="btn sm ${A.why?'':'primary'}" data-act="formFit82" ${A.why?'disabled':''}>${A.big?'Построить гоночный мотор':'Уменьшить объём'} до ${lt82(A.E.lim)} · ${money(A.cost)}, ${A.mo} мес.</button>${A.why?`<p class="small warn">${esc(capFirst80(A.why))}.</p>`:''}<p class="small muted">Или купить мотор на сезон — ниже, в узлах.</p></div>`;
+  if(A)h+=`<div class="tech-row"><p class="small bad">На Гран-при не допускают: ${esc(A.E.why)}.</p><button class="btn sm ${A.why?'':'primary'}" data-act="formFit82" ${A.why?'disabled':''}>${'Уменьшить объём'} до ${lt82(A.E.lim)} · ${money(A.cost)}, ${A.mo} мес.</button>${A.why?`<p class="small warn">${esc(capFirst80(A.why))}.</p>`:''}<p class="small muted">Или купить мотор на сезон — ниже, в узлах.</p></div>`;
   if(B)h+=`<div class="tech-row"><p class="small warn">Машина ${carGen82(car)} года — без новинки «${esc(B.g.n.replace(/[«»]/g,''))}» (${B.g.y}): в поворотах она отстаёт, и доводка этого не заменит.</p><button class="btn sm ${B.why?'':'primary'}" data-act="formRe82" ${B.why?'disabled':''}>Новая машина ${s.y} года · ${money(B.cost)}, ${B.mo} мес.</button>${B.why?`<p class="small warn">${esc(capFirst80(B.why))}.</p>`:''}</div>`;return h;}
 {const a0=adviceList;const w=function(s){const L=a0.apply(this,arguments);try{if(s.mode!=='racer'&&(s.rdept||0)>=2&&formulaCar(s)){const A=formFitPreview82(s),B=formRePreview82(s);
       if(A&&!A.why)L.push({p:70,icon:'🏎',text:`Формульную машину не допустят: ${A.E.why}.`,btn:`Мотор под формулу · ${money(A.cost)}`,tab:'race',run:()=>{rdBegin(s,A.pj);return 'sec-formula';}});
@@ -46446,12 +46456,12 @@ SER81.macau81=[{y0:1974,y1:1974,k:'formula',d:MACF81[0].d,gp:[]},{y0:1976,y1:198
 {const f0=formPreview;formPreview=function(s,id){const F=MACF81.find(x=>x.id===id);if(!F)return f0.apply(this,arguments);
   const pj={kind:'form',id:'form-'+F.id,ck:'c',cat:'Формульная машина',name:F.n+' для Макао',need:16,yrs:0,pc:2000*cpi(s),f:F.id},cost=rdCost(pj,s);
   let why='';if(s.y<F.y-2||s.y>F.y1)why=`правила Макао ${F.y}–${F.y1} годов`;else if((s.rdept||0)<2)why='нужна заводская гоночная команда (гоночный отдел 2-й ступени)';
-  else if(!s.models.some(m=>!isMoto(m)&&!isTruck(m)&&(m.status==='prod'||m.status==='sale')))why='нужна своя легковая модель в серии — мотор и узлы берут с неё';
+  
   else if(rdActive(s).length>=rdSlots(s))why='бюро занято — освободите место для проекта';else if(noPay(s,cost))why='не хватает '+money(cost-s.cash);
   return {F,pj,cost,mo:Math.max(1,Math.ceil(pj.need/Math.max(0.1,rdPoints(s)))),why};};}
 {const f0=formDone;formDone=function(s,pj){const F=MACF81.find(x=>x.id===pj.f);if(!F)return f0.apply(this,arguments);s.formula=s.formula||{};s.formula[F.id]={y:s.y,m:s.m};
   try{xpAdd(s,'eng',2);xpAdd(s,'aero',2);}catch(_){errQuiet(_);}addLog(`КБ построило машину для Гран-при Макао — ${F.n} (${F.y}–${F.y1}).`,'good');
-  pushEvent({own:1,kicker:'КБ',title:'Машина для Макао готова',deck:F.d,text:`Из опытного цеха «${s.company}» выкатили одноместную машину по правилам Гран-при Макао ${F.y}–${F.y1} годов: ${F.d}.\nНа Гран-при Макао она встаёт в заявку подготовкой «Формульная машина»; мотор и узлы берёт с вашей серийной модели.`,choices:[['Понятно','ok']]},true);};}
+  pushEvent({own:1,kicker:'КБ',title:'Машина для Макао готова',deck:F.d,text:`Из опытного цеха «${s.company}» выкатили одноместную машину по правилам Гран-при Макао ${F.y}–${F.y1} годов: ${F.d}.\nНа Гран-при Макао она встаёт в заявку подготовкой «Формульная машина»; рама, коробка, тормоза и мотор — свои, гоночные.`,choices:[['Понятно','ok']]},true);};}
 {const f0=formulaCardHTML;formulaCardHTML=function(s){const h=f0.apply(this,arguments);try{if(!s||s.mode==='racer'||s.y<MACF81[0].y-2)return h;
     const L=MACF81.filter(F=>s.y>=F.y-2&&s.y<=F.y1);if(!L.length)return h;
     const row=F=>{const have=s.formula&&s.formula[F.id],B=formBusy(s,F.id),P=have||B?null:formPreview(s,F.id),soon=F.y>s.y;
@@ -59388,8 +59398,8 @@ function box82(X,C){C=box82Own(X.S,C);const {M,S,hi,y}=X,col=S.color||'#a8231f',
     hw:hwf,ys:ysf,ym:z=>yt(z)-0.085,yt,arches:[[zF,r,r+0.045],[zR,r,r+0.045]],cut:{z0:zRb,z1:zWb,s:0.52},extraZ:[zWt,zRt,-0.3+iz,z0+0.012,z1-0.012],bulk:[[zWb,'#111112',-1]].concat(C.hatch?[]:[[Math.max(-1.3+iz-(four?0.12:0),zRb+0.14),'#111112',1]]),inner:{z0:Math.max(-1.32+iz-(four?0.12:0),zRb+0.14),z1:zWb-0.04,c:C.black?'#2a2b2e':'#5a2a26'},floor:{xin:0.5}});
   const lin=C.black?'#3a3b3e':'#d8d2c2',pn={c:roofC,m:'paint',in:0.012,ic:lin,im:'cloth'},zg=C.hatch?zRb+0.2*(zRt-zRb):zRt-0.72,plast=C.bu==='plast';if(plast)C.bu='body';
   if(C.hatch){const zb=zRb+0.06,[bx,by]=Sh.sec(zb,0.45);mFace(M,[[-bx*0.94,by-0.02,zb],[bx*0.94,by-0.02,zb],[bx*0.94,by-0.04,zR+0.5],[-bx*0.94,by-0.04,zR+0.5]],'#1a1b1c','matte',[0,by-1,zb]);}/* полка багажника */
-  const Hs=b81House(M,Sh,{s0:0.52,zRb,zRt,zWt,zWb,yR,tum:C.tum||0.8,ru:3.2,uS:0.64,rc:C.rc||0.15,bow:0.018,rearPow:notch?0.92:C.hatch?0.96:0.86,frontPow:0.9,rear:notch?'notch':'fast',qRear:C.long?0.42:0.3,zB:four||C.long||C.black||C.bp?[zB].concat(four&&zRt>zB-0.95?[]:[]):[],bpil:C.black?blk:roofC,col,roof:roofC,frame:roofC,belt:chr,beltM:chm,cpil:roofC,drip:chr,lin,glass:'#4a5e68',
-    cls:(z,u)=>C.hatch&&z<zRt?(u<0.4?null:u>0.46&&z>zg&&z<zRt-(zRt-zRb)*0.12?{c:'#4a5e68',m:'glass',two:true}:pn):notch||z>=zRt-0.03?null:u>0.43&&(z<zg||u<0.62)?pn:null});
+  const Hs=b81House(M,Sh,{s0:0.52,zRb,zRt,zWt,zWb,yR,tum:C.tum||0.8,ru:3.2,uS:0.64,rc:C.rc||0.15,bow:0.018,rearPow:notch?0.92:C.hatch?0.96:0.86,frontPow:0.9,rear:notch?'notch':'fast',qRear:C.long?0.42:0.3,zB:four||C.long||C.black||C.bp?[zB].concat(C.wag?[zB-0.88]:[]):[],bpil:C.black?blk:roofC,col,roof:roofC,frame:roofC,belt:chr,beltM:chm,cpil:roofC,drip:chr,lin,glass:'#4a5e68',
+    cls:(z,u)=>C.hatch&&z<zRt?(u<0.4?(C.wag?pn:null):u>0.46&&z>zg&&z<zRt-(zRt-zRb)*0.12?{c:'#4a5e68',m:'glass',two:true}:pn):notch||z>=zRt-0.03?null:u>0.43&&(z<zg||u<0.62)?pn:null});
   b81Frames(M,Hs,{zRb:notch?zRb:Math.max(zRb,zg),zRt,zWt,zWb,uS:0.64,rear:notch?'notch':'fast'},{col:chr,mat:chm,r:0.006});b81Wipers(M,Hs,zWb-0.13,C.black?blk:bright);
   W.forEach(w=>b81Wheel(X,w[0],w[1],w[2],w[3],w[4],w[5],wn));[[zF,r,r+0.045],[zR,r,r+0.045]].forEach(a=>b81ArchLip(M,Sh,a,col,C.flare?0.03:0.012,{out:C.flare?0.03:0.008}));
   const nF=(x,yy)=>Sh.end(x,yy,true),tF=(x,yy)=>Sh.end(x,yy,false),top=(u,v)=>Sh.top(u,v),
@@ -59547,6 +59557,162 @@ const LGK82={h80_tata_353:'luxoff80',h80_tata_355:'luxoff80',h80_tata_356:'luxof
 // полка панели приборов до лобового стекла — у всех кузовов на b81Shell (раньше между панелью и стеклом зияла чёрная щель)
 {const w=(f0,late)=>function(M,X,o){const r=f0.apply(this,arguments);try{const H=B81SHL;if(MLOD===1&&H&&H.M===M&&o&&H.zWb-0.03>o.zf+0.2)b81Cowl(M,H.Sh,o.zf+0.2,o.ytop-0.042,H.zWb-0.008,Math.min(o.hw*1.06,H.Sh.hw(H.zWb)-0.05),late||!/^#/.test(o.col||'')?(o.col||'#16171a'):shade(o.col,-0.08));}catch(e){errQuiet(e);}return r;};
   b81Dash50=w(b81Dash50,0);b81Dash70=w(b81Dash70,1);b81Dash90=w(b81Dash90,1);}
+
+/* ===== 0.83 · 3D (83.21): внедорожник 1946–1999 =====
+   Автор: «Некрасивая 3D-модель бездорожника, как лего, сделай реалистичную». Было: до 1970 года кузов b77 рисовал старый строитель (короб без фар и дверей), позже — низкая машина с резиновой лентой поперёк колёс.
+   Вид suv83 — один строитель на все годы: высокий прямой кузов на раме, почти отвесное лобовое стекло, плоский капот, круглые фары в панели решётки, рамки стёкол,
+   наружные петли, водосток, глубокие арки, шина с высоким профилем, рама, мосты и рессоры снизу, запаска на корме.
+   Четыре эпохи (1960-е, 1970-е, 1980-е, 1990-е), три уровня отделки (S.tl: 0 — «Народный», 1 — «Средний», 2 — «Роскошный»), полный привод (S.awd) — посадка выше и мосты видны.
+   Точных копий и эмблем нет: общие черты машин своих лет. Легенды — как были (46m9-off80.js, 46n7-hatch82.js). */
+const SUV83=[
+  {len:4.16,w:0.865,hgt:1.80,wb:2.44,r:0.375,belt:1.13,nose:1.06,hood:0.98,rk:0.2,tum:0.95,rc:0.13,n:5.6,lamp:'round',grl:'panel',bu:'chrome',doors:2,spare:1},
+  {len:4.42,w:0.885,hgt:1.79,wb:2.54,r:0.378,belt:1.15,nose:1.07,hood:1.02,rk:0.3,tum:0.93,rc:0.12,n:6.2,lamp:'round',grl:'wide',bu:'steel',doors:2,spare:0},
+  {len:4.5,w:0.895,hgt:1.79,wb:2.6,r:0.382,belt:1.15,nose:1.06,hood:1.02,rk:0.38,tum:0.92,rc:0.12,n:6.6,lamp:'rect',grl:'wide',bu:'black',doors:4,spare:0,flare:1},
+  {len:4.62,w:0.915,hgt:1.78,wb:2.72,r:0.385,belt:1.12,nose:1.01,hood:1.04,rk:0.52,tum:0.9,rc:0.17,n:4.2,lamp:'wrap',grl:'soft',bu:'body',doors:4,spare:0,flare:1}];
+function suv83P(S){const y=S.y||1965,E=y<1970?0:y<1980?1:y<1990?2:3,P=Object.assign({E},SUV83[E]),h=String(S.key||'').length+(S.hp||0);
+  const g={bars:'wide',mesh:'mesh',split:'split',shield:'panel',slot:'slot'}[String(S.bs||'').split('+')[0]];if(g&&!(E===0&&g==='wide'))P.grl=g;
+  P.tl=S.tl===undefined?1:S.tl;P.awd=S.awd===undefined?1:S.awd;if(P.tl===2&&E>0)P.doors=4;if(P.tl===0){P.doors=E<3?2:4;}
+  if(P.doors===4&&E===0){P.len+=0.34;P.wb+=0.3;}P.lift=P.awd?0:-0.07;P.h83=h;return P;}
+B81_KINDS.suv83=function(X){const {M,S,hi}=X,C=suv83P(S),E=C.E,tl=C.tl,col=S.color||'#7a3b2a',blk='#141517',bright='#d6dadf',dl=C.lift,four=C.doors===4,race=!!S.num,
+  bl=(typeof us6lum==='function'?us6lum(col):0.4)>0.72,roofC=E===0?(tl===0?col:bl?'#3b3f48':'#ecebe4'):tl===2&&E<3?(bl?'#3b3f48':shade(col,-0.35)):col,
+  tr=E===0?{c:tl===0?'#e4e1d6':bright,m:tl===0?'paint':'chrome'}:E===1?{c:tl===0?'#2a2b2e':bright,m:tl===0?'matte':'chrome'}:{c:tl===2&&E===2?bright:blk,m:tl===2&&E===2?'chrome':'matte'},
+  L=C.len-0.16,hw=C.w-0.01,r=C.r,wb=C.wb,zF=wb/2+0.02,zR=zF-wb,z1=zF+(L-wb)*0.44,z0=z1-L,tw=E===0?0.2:E===3?0.255:0.235,t=hw-0.03-tw/2,H=C.hgt+dl,belt=C.belt+dl,nose=C.nose+dl,ry=0.5+dl,
+  zWb=z1-C.hood,zWt=zWb-C.rk,zRb=z0+0.045,zRt=z0+(E===3?0.26:E===2?0.17:0.12),sx=0.37,fy=ry+0.03,sy=fy+0.19,wn=tl===2&&E>0?'alloy':E===3&&tl>0?'alloy':'disc',zs=zWb-0.74,zB=four?zWb-0.98:zWb-1.14,zC=four?zB-0.82:null,Ra=r+0.085;
+  X.setWt(wn);
+  const yt=b81Mono([[z0,belt-0.03],[z0+0.05,belt-0.004],[z0+0.2,belt],[0,belt],[zWb,belt+0.004],[zWb+0.12,belt+0.004],[zF,belt-0.018],[z1-0.12,nose+0.014],[z1-0.03,nose-0.006],[z1,nose-0.05]]),
+    hwf=b81Mono([[z0,0],[z0+0.003,hw*0.7],[z0+0.012,hw*0.93],[z0+0.05,hw*0.985],[z0+0.3,hw],[0,hw],[zF,hw*0.995],[z1-0.25,hw*(E===3?0.965:0.985)],[z1-0.05,hw*(E===3?0.9:0.965)],[z1-0.012,hw*(E===3?0.78:0.92)],[z1-0.003,hw*0.68],[z1,0]]),
+    ysf=b81Lin([[z0,ry+0.09],[z0+0.12,ry+0.03],[zR-0.5,ry],[zF+0.45,ry],[z1-0.1,ry+0.04],[z1,ry+0.09]]),yR=b81Mono([[zRb-0.05,H-0.06],[zRt,H-0.014],[(zRt+zWt)/2,H],[zWt,H-0.014],[zWb+0.05,H-0.07]]);
+  const W=[[-t,r,zF,r,tw,true],[t,r,zF,r,tw,true],[-t,r,zR,r,tw,false],[t,r,zR,r,tw,false]],lx=hw*0.79,ly=nose-0.155;
+  const eye=[sx,sy+0.7,zs+0.02];
+  if(!hi)return s80Lo(X,{wn,z0,z1,zWb,zRb,hw:hwf,ys:ysf,yt,wheels:W,arch:[[zF,r,r*2+0.02],[zR,r,r*2+0.02]],cab:{zWb,zWt,zRt,zRb,roof:roofC,tum:0.93,yR},lamps:[[-lx,ly,z1-0.01,0.09],[lx,ly,z1-0.01,0.09]],tail:[hw*0.88,belt-0.24],
+    drv:{x:sx,y:sy,z:zs,hz:zs+0.44,hy:sy+0.42,sx,sy:sy+0.42,sz:zs+0.46,sr:0.2,st:0.85},eye,len:[z0-0.1,z1+0.1],track:t*2,sq:1,grl:[hw*0.6,ly-0.08,ly+0.08],bmp:{ys:[ry+0.05,ry+0.06],c:C.bu==='chrome'||C.bu==='steel'&&tl>0?bright:C.bu==='body'?shade(col,-0.05):blk,m:C.bu==='chrome'?'chrome':'paint'}});
+  const bmp=(z,a,b,c,d)=>b81ss(a,b,z)*(1-b81ss(c,d,z));
+  const Sh=b81Shell(M,{z0,z1,zN:z1-0.2,zT:z0+0.14,col,n:C.n,tuck:0.022,sL:0.46,N:44,endK0:0.6,endK1:0.6,
+    peak:(z,xr)=>(E===0?0.03:0.014)*(1-b81ss(0.6,0.74,xr))*bmp(z,zWb-0.02,zWb+0.14,z1-0.2,z1-0.03),   // средняя часть капота выше крыльев
+    hw:hwf,ys:ysf,ym:z=>yt(z)-0.05,yt,arches:[[zF,r,Ra],[zR,r,Ra]],cut:{z0:zRb,z1:zWb,s:0.54},extraZ:[zWt,zRt,zB,zWb-0.05].concat(zC?[zC]:[]),bulk:[[zWb,'#111112',-1]],inner:{z0:zRb+0.03,z1:zWb-0.04,c:E===0?shade(col,-0.1):E===3?'#4a4844':'#3a342c',m:E===0?'paint':'cloth'},floor:{xin:0.52}});
+  // окна: каждое — в своей рамке; простенки, стойки и крыша — в цвет, стекло — не до самого края
+  const side=[[E?zWt-0.004:zWb-0.16,zB+0.05]].concat(four?[[zB-0.05,zC+0.05]]:[]).concat([[(four?zC:zB)-0.05,zRt+0.12]]).map(q=>[Math.max(q[0],q[1]),Math.min(q[0],q[1])]),gl={c:'#46555c',m:'glass',two:true},pn=c=>({c,m:'paint',in:0.014,ic:E===0?'#d8d2c2':'#8a867c',im:'cloth'});
+  const uS=0.7,Hs=b81House(M,Sh,{s0:0.54,zRb,zRt,zWt,zWb,yR,tum:C.tum,ru:E===3?4.2:5.5,uS,rc:C.rc,bow:0.006,rearPow:1,frontPow:1,rear:'fast',pil:1,col,roof:roofC,lin:'#cfc8b8',
+    cls:(z,u)=>{if(z>zWt)return null;if(z<zRt)return u>0.5&&z>zRb+(zRt-zRb)*0.12&&z<zRb+(zRt-zRb)*0.8?gl:pn(u>uS?roofC:col);
+      if(u>uS-0.02)return pn(roofC);if(u>0.1&&u<uS-0.12&&side.some(q=>z<q[0]&&z>q[1]))return gl;return pn(col);},frame:col,cpil:col,bpil:col,belt:col,qFront:E>0,glass:'#46555c'});
+  const wc=E===0?'#e8e5da':tl===0?'#c9ccd0':'#aeb3ba';W.forEach(w=>b81Wheel(X,w[0],w[1],w[2],w[3],w[4],w[5],wn,wn==='disc'?{rim:0.56,rimC:wc,discC:wc}:{rim:E===3?0.6:0.57}));
+  // крупные грунтозацепы по краям беговой дорожки
+  W.forEach(([wx,wy,wz,wr],i)=>{MTAG.w=M.wheels.length-4+i+1;const n=30;for(let k=0;k<n;k++){const a=k/n*Math.PI*2,da=0.055;[-1,1].forEach(sd=>{const x0=wx+sd*tw*0.26,x1=wx+sd*tw*0.505,P=(x,q,rr)=>[x,wy+Math.sin(a+q)*rr,wz+Math.cos(a+q)*rr];
+    mFace(M,[P(x0,-da,wr+0.004),P(x0,da,wr+0.004),P(x1,da*0.8,wr-0.012),P(x1,-da*0.8,wr-0.012)],'#1d1e20','tyre',[wx,wy,wz]);mFace(M,[P(x1,-da*0.8,wr-0.012),P(x1,da*0.8,wr-0.012),P(x1+sd*0.004,da*0.7,wr-0.045),P(x1+sd*0.004,-da*0.7,wr-0.045)],'#1d1e20','tyre',[wx,wy,wz]);});}MTAG.w=0;});
+  const aL=Math.asin(Math.min(0.9,(ry+0.012-r)/Ra));[[zF,r,Ra],[zR,r,Ra]].forEach(a=>{if(C.flare){b81ArchLip(M,Sh,a,tl===2&&E===3?shade(col,-0.04):blk,0.034,{a0:aL,a1:aL,out:0.018,mat:tl===2&&E===3?'paint':'matte'});b81ArchLip(M,Sh,a,'#0b0b0c',0.012,{a0:aL,a1:aL,out:0.03,mat:'matte'});}else{b81ArchLip(M,Sh,a,shade(col,0.03),0.016,{a0:aL,a1:aL,out:0.008});}});
+  const nF=(x,yy)=>Sh.end(x,yy,true),tF=(x,yy)=>Sh.end(x,yy,false),top=(u,v)=>Sh.top(u,v),
+    frame=(f,x0,x1,ya,yb,w,h,c,m)=>{[[x0,ya,x1,ya],[x0,yb,x1,yb],[x0,ya,x0,yb],[x1,ya,x1,yb]].forEach(q=>b81Rib(M,k=>f(q[0]+(q[2]-q[0])*k,q[1]+(q[3]-q[1])*k),0,1,q[1]===q[3]?14:4,w,h,c,m,{h}));},
+    wire=(f,n,rr,c,m,seg)=>{const P=[];for(let k=0;k<=n;k++)P.push(f(k/n));b81Tube(M,P,rr,c,m,seg||6);};
+  // ----- рама, мосты, рессоры: видны снизу -----
+  [-1,1].forEach(sd=>{mRBox(M,sd*0.44-0.035,ry-0.1,z0+0.1,sd*0.44+0.035,ry+0.02,z1-0.08,0.01,'#17181a','matte');
+    [zF,zR].forEach(z=>{wire(q=>[sd*0.5,r+0.09-0.09*Math.sin(q*Math.PI)+0.02,z-0.44+0.88*q],10,0.018,'#1c1d1f','matte',4);b81Tube(M,[[sd*0.52,r+0.03,z],[sd*0.5,ry+0.12,z-0.05]],0.022,'#26282b','paint',8);});});
+  [zF,zR].forEach(z=>{if(z===zF&&!C.awd){b81Tube(M,[[-t+0.08,r-0.02,z],[t-0.08,r-0.02,z]],0.025,'#1c1d1f','matte',8);return;}b81Tube(M,[[-t+0.08,r,z],[t-0.08,r,z]],0.042,'#1a1b1d','matte',8);mSphere(M,z===zF?0.2:0,r,z,0.125,'#1f2123','matte');});
+  if(C.awd){mRBox(M,-0.05,ry-0.14,-0.24,0.2,ry+0.02,0.14,0.04,'#1f2123','matte');b81Tube(M,[[0.16,ry-0.06,0.1],[0.2,r,zF-0.1]],0.024,'#26282b','matte',8);b81Tube(M,[[0.05,ry-0.06,-0.2],[0,r,zR+0.1]],0.026,'#26282b','matte',8);}
+  mRBox(M,-0.34,ry-0.1,z0+0.16,0.34,ry+0.04,zR-0.36<z0+0.3?z0+0.42:zR-0.3,0.04,'#1b1c1e','matte');b81Tube(M,[[0.4,ry-0.07,zR+0.5],[0.5,ry-0.09,zR-0.3],[0.52,ry-0.1,z0-0.02]],0.024,'#5a5c60','metal',8);
+  // ----- нос: панель решётки, фары, указатели -----
+  const wide=C.grl==='wide'||C.grl==='mesh'||C.grl==='split'||C.grl==='slot',gw=C.lamp==='wrap'?hw*0.52:C.grl==='panel'?hw*0.93:hw*(C.lamp==='rect'?0.56:0.6),gy0=ly-(C.grl==='panel'?0.12:C.grl==='slot'?0.055:0.1),gy1=ly+(C.grl==='panel'?0.115:C.grl==='slot'?0.055:0.1),
+    gc=E===0?(tl===2?bright:'#ecebe4'):tl===2?bright:'#2a2c30',gm=E===0&&tl<2?'paint':tl===2?'chrome':'matte';
+  b81Patch(M,nF,-gw,gw,gy0,gy1,20,4,0.003,C.grl==='panel'?(E===0?gc:'#1a1b1d'):'#0d0e0f',C.grl==='panel'&&E===0?gm:'matte');
+  if(C.grl==='panel'){const n=9,g2=hw*0.56;b81Patch(M,nF,-g2,g2,gy0+0.035,gy1-0.035,14,3,0.006,'#0d0e0f','matte');for(let k=0;k<=n;k++)b81Rib(M,q=>nF(-g2+2*g2*k/n,gy0+0.035+(gy1-gy0-0.07)*q),0,1,3,0.026,0.014,gc,gm,{h:0.01});frame(nF,-gw,gw,gy0,gy1,0.014,0.012,E===0&&tl>0?bright:gc,E===0&&tl>0?'chrome':gm);}
+  else{const bars=C.grl==='mesh'?7:C.grl==='slot'?2:C.grl==='split'?4:5;for(let k=1;k<bars;k++)b81Rib(M,q=>nF(-gw*0.98+gw*1.96*q,gy0+(gy1-gy0)*k/bars),0,1,16,C.grl==='mesh'?0.005:0.012,0.012,tl===0?'#3a3d42':bright,tl===0?'matte':E===3?'metal':'chrome',{h:0.006});
+    if(C.grl==='mesh'||C.grl==='wide'&&E===1)for(let k=-9;k<=9;k++)b81Rib(M,q=>nF(gw*k/10,gy0+(gy1-gy0)*q),0,1,3,0.005,0.01,'#6a6e74','metal',{h:0.004});
+    if(C.grl==='split')b81Patch(M,nF,-0.05,0.05,gy0-0.004,gy1+0.004,3,4,0.02,col,'paint');frame(nF,-gw,gw,gy0,gy1,0.016,0.014,tl===0?blk:E>=2&&tl<2?blk:bright,tl===0||E>=2&&tl<2?'matte':'chrome');}
+  const R0=0.094;[-1,1].forEach(sd=>{
+    if(C.lamp==='round'){const [p,n]=nF(sd*lx,ly),f=b81nrm([n[0]*0.08,0,1]);b81Rev(M,p,f,[[R0*1.34,-0.03],[R0*1.36,0.008],[R0*1.22,0.018],[R0*1.18,0.002]],28,tl===0&&E===1?blk:bright,tl===0&&E===1?'matte':'chrome');b81Lamp(M,b81add(p,f,0.004),f,R0,{rim:bright});
+      const [q,m]=nF(sd*lx,ly-0.185);b81Lamp(M,q,b81nrm([m[0]*0.1,0,1]),0.034,{lens:E===0?'#ece6d2':'#e39a2c',l:0,rim:bright});}
+    else if(C.lamp==='rect'){const u0=Math.min(sd*hw*0.62,sd*hw*0.9),u1=Math.max(sd*hw*0.62,sd*hw*0.9);b81Patch(M,nF,u0,u1,gy0,gy1,4,3,0.004,blk,'matte');b81Patch(M,nF,u0+0.012,u1-0.012,gy0+0.03,gy1-0.02,4,3,0.016,'#eef0ea','lens',{l:2});frame(nF,u0+0.012,u1-0.012,gy0+0.03,gy1-0.02,0.01,0.018,'#9a9ea4','metal');
+      b81Patch(M,nF,u0+0.012,u1-0.012,gy0-0.055,gy0-0.015,3,1,0.008,'#e08a1c','lens',{l:0});}
+    else{const u0=Math.min(sd*hw*0.56,sd*hw*0.9),u1=Math.max(sd*hw*0.56,sd*hw*0.9);b81Patch(M,nF,u0,u1,gy0+0.01,gy1-0.005,8,4,0.012,'#e9ece8','lens',{l:2});frame(nF,u0,u1,gy0+0.01,gy1-0.005,0.008,0.012,blk,'matte');
+      b81Patch(M,(z,yy)=>Sh.side(z,yy,sd),z1-0.24,z1-0.1,gy0+0.02,gy1-0.01,4,3,0.006,'#e39a2c','lens',{l:0});}});
+  // ----- бамперы -----
+  const bumper=f=>{const yb=ry+(f?0.055:0.065),st=C.bu==='steel'||C.bu==='chrome',z=f?z1:z0,s=f?1:-1,bw=hw*(st?0.99:1.0),bc=C.bu==='chrome'?(tl===0?'#ecebe4':bright):C.bu==='steel'?(tl===0?blk:bright):C.bu==='body'?(tl===0?'#2a2c2f':shade(col,-0.05)):blk,bm=bc===bright?'chrome':C.bu==='black'||bc==='#2a2c2f'?'matte':'paint';
+    if(st){const hh=E===0?0.062:0.07;mRBox(M,-bw,yb-hh,z+s*0.045-0.028,bw,yb+hh,z+s*0.045+0.028,0.024,bc,bm,4);[-1,1].forEach(sd=>mRBox(M,sd*bw-0.03,yb-hh,Math.min(z+s*0.045,z-s*0.16),sd*bw+0.03,yb+hh,Math.max(z+s*0.045,z-s*0.16),0.022,bc,bm,4));
+      [-1,1].forEach(sd=>mRBox(M,sd*0.44-0.03,yb-0.05,Math.min(z,z+s*0.04),sd*0.44+0.03,yb+0.03,Math.max(z,z+s*0.04),0.01,'#1c1d1f','matte'));
+      if(tl>0)[-1,1].forEach(sd=>mRBox(M,sd*hw*0.44-0.026,yb-0.085,z+s*0.09-0.02,sd*hw*0.44+0.026,yb+0.1,z+s*0.09+0.02,0.018,E===0?bright:blk,E===0?'chrome':'matte',3));
+      if(E===0)[-1,1].forEach(sd=>mRBox(M,sd*0.44-0.016,yb-0.14,z+s*0.06-0.02,sd*0.44+0.016,yb-0.075,z+s*0.06+0.05,0.012,'#1c1d1f','matte'));}
+    else{const P=[],K=34,q=0.07,xm=hw-0.03,zz=f?Math.min(z1-0.1,Math.max(z1-0.24,zF+Ra+0.075)):Math.max(z0+0.1,Math.min(z0+0.32,zR-Ra-0.075)),D=(z+s*0.035-zz),nn=E===3?0.42:0.3;   // дуга в плане: вдоль борта и вокруг угла
+      for(let k=0;k<=K;k++){const a=Math.PI*(1-k/K),ca=Math.cos(a),sa=Math.sin(a);P.push([Math.sign(ca)*Math.pow(Math.abs(ca),nn)*xm,yb,zz+D*Math.pow(Math.max(0,sa),nn)]);}
+      [0.045,-0.045].forEach(d=>{b81Tube(M,P.map(p=>[p[0],p[1]+d,p[2]]),q,bc,bm,12);[P[0],P[K]].forEach(e=>mSphere(M,e[0],e[1]+d,e[2],q*0.99,bc,bm));});b81Tube(M,P.slice(5,K-4).map(p=>[p[0]*1.03,p[1],p[2]+s*0.05]),0.024,E===3?blk:'#3a3c40','matte',6);
+      if(f&&E===3)[-1,1].forEach(sd=>{const [p]=Sh.end(sd*hw*0.62,yb+0.06,true);b81Lamp(M,[p[0],yb,p[2]+0.125],[0,0,1],0.042,{l:0,rim:blk,rimM:'matte'});});}};
+  bumper(true);bumper(false);if(!race){const z=z1+0.082;const pf=(x,yy)=>[[x,yy,z+0.02],[0,0,1]];b81Plate(M,pf,-0.17,0.17,ry+0.005,ry+0.095,{num:0});}
+  // ----- капот: крышка, петли, защёлки, ребро -----
+  const hx=hw*(E===0?0.67:0.8);[-1,1].forEach(sd=>b81Rib(M,q=>top(sd*hx,zWb+0.05+(z1-0.07-zWb-0.05)*q),0,1,14,0.007,0.002,blk,'matte'));b81Rib(M,q=>top(-hx+2*hx*q,z1-0.055),0,1,12,0.006,0.002,blk,'matte');b81Rib(M,q=>top(-hx+2*hx*q,zWb+0.05),0,1,12,0.007,0.002,blk,'matte');
+  if(E<2){[-1,1].forEach(sd=>{b81Patch(M,top,Math.min(sd*hx*0.55,sd*hx*0.72),Math.max(sd*hx*0.55,sd*hx*0.72),zWb+0.02,zWb+0.11,3,2,0.01,shade(col,-0.06),'paint');b81Patch(M,(z,yy)=>Sh.side(z,yy,sd),z1-0.3,z1-0.24,belt-0.13,belt-0.06,2,3,0.012,'#3a3c40','metal');});}
+  if(S.hp>=5||tl===2)[-1,1].forEach(sd=>b81Rib(M,q=>top(sd*hx*0.42,zWb+0.16+(z1-0.24-zWb-0.16)*q),0,1,12,0.03,0.012,shade(col,0.03),'paint',{h:0.011}));
+  for(let k=-6;k<=6;k++)b81Patch(M,top,k*0.075-0.028,k*0.075+0.028,zWb+0.015,zWb+0.034,1,1,0.004,'#0c0c0d','matte');   // решётка обдува под стеклом
+  // ----- борт: двери, петли, ручки, выштамповка, подножка, зеркала -----
+  const zd0=zWb-0.02,zd2=four?Math.max(zC,zR+Ra+0.02):null,ys0=ry+0.075,crY=belt-0.125;
+  [-1,1].forEach(sd=>{const s=(z,yy)=>Sh.side(z,yy,sd),bt=z=>Sh.sec(z,0.54)[1]-0.003,seam=(z,a,b)=>b81Rib(M,q=>s(z,a+(b-a)*q),0,1,10,0.008,0.002,'#0c0d0e','matte'),
+      win=(z,a,b)=>wire(q=>{const [p,n]=Hs.at(z,a+(b-a)*q,sd);return b81add(p,n,0.002);},6,0.0045,'#0c0d0e','matte',4);
+    seam(zd0,ys0,bt(zd0));seam(zB,ys0,bt(zB));b81Rib(M,q=>s(zB+(zd0-zB)*q,ys0),0,1,12,0.008,0.002,'#0c0d0e','matte');win(zB,0.02,uS-0.05);
+    if(four){const y0=Math.max(ys0,Sh.archY(zC)+0.04);seam(zC,y0,bt(zC));win(zC,0.02,uS-0.05);b81Rib(M,q=>{const z=zC+(zB-zC)*q;return s(z,Math.max(ys0,Sh.archY(z)+0.04));},0,1,14,0.008,0.002,'#0c0d0e','matte');}
+    // рамки стёкол — резина и, у дорогих, хром
+    side.forEach(([a,b])=>{const u0=0.1,u1=uS-0.12,q0=E&&a===side[0][0]?[[a,u0],[b,u0],[b,u1],[a,u1],[zWt+0.004,0.39],[zWb-0.05,0.39],[zWb-0.05,0.07],[zWt+0.004,0.07],[a,u0]]:[[a,u0],[b,u0],[b,u1],[a,u1],[a,u0]];for(let i=0;i<q0.length-1;i++){const [za,ua]=q0[i],[zb2,ub]=q0[i+1];wire(q=>{const [p,n]=Hs.at(za+(zb2-za)*q,ua+(ub-ua)*q,sd);return b81add(p,n,0.003);},8,tl>0&&E<2?0.008:0.009,tl>0&&E<2?bright:blk,tl>0&&E<2?'chrome':'matte',5);}});
+    wire(q=>{const [p,n]=Hs.at(zRt+0.02+(zWt-0.02-zRt-0.02)*q,uS+0.01,sd);return b81add(p,n,0.012);},14,0.011,E===0&&tl>0?roofC:shade(roofC,-0.12),'paint',6);   // водосток
+    // выштамповка: у 1960-х — ребро под окнами, позже — накладка по борту
+    if(E<3)b81Rib(M,q=>s(z1-0.1+(z0+0.06-z1+0.1)*q,crY),0,1,34,0.026,0.012,shade(col,0.03),'paint',{h:0.011});
+    if(tl>0){const ym=E<2?crY-0.05:belt-0.215,za=z1-(E===3?0.28:0.16),zb2=z0+0.1,mc=E<2?bright:blk,mm=E<2?'chrome':'matte';b81Rib(M,q=>s(za+(zb2-za)*q,ym),0,1,34,E<2?0.02:0.05,0.01,mc,mm,{h:0.009});}
+    // наружные петли и ручки
+    const hinge=z=>[belt-0.1,ry+0.24].forEach(yy=>{const [p,n]=s(z,yy),c=b81add(p,n,0.014);mRBox(M,c[0]-0.014,yy-0.032,z-0.06,c[0]+0.014,yy+0.032,z+0.022,0.01,E===0?shade(col,-0.05):blk,E===0?'paint':'matte',2);b81Tube(M,[[c[0]+sd*0.006,yy-0.04,z],[c[0]+sd*0.006,yy+0.04,z]],0.011,E===0?shade(col,-0.1):blk,E===0?'paint':'matte',6);});
+    if(E<2){hinge(zd0);if(four)hinge(zB);}
+    [zB].concat(four?[zC]:[]).forEach(zz=>{const a=zz+0.05,b=zz+0.2,y=belt-0.095;if(E<2){const [p,n]=s(a+0.02,y),[p2,n2]=s(b,y);b81Rev(M,p,n,[[0.022,0],[0.024,0.012],[0.014,0.02],[0.001,0.02]],12,bright,'chrome');b81Tube(M,[b81add(p,n,0.014),b81add(p,n,0.036),b81add(p2,n2,0.036),b81add(p2,n2,0.028)],0.0095,bright,'chrome',8);}
+      else{b81Patch(M,s,a,b,y-0.022,y+0.022,3,2,0.004,'#0c0c0d','matte');b81Rib(M,q=>s(a+0.012+(b-a-0.024)*q,y+0.004),0,1,4,0.02,0.018,E===3&&tl>0?col:blk,E===3&&tl>0?'paint':'matte',{h:0.012});}});
+    {const [p,n]=s(zR+Ra-0.02<zRb+0.6?zR-0.05:zRb+0.55,belt-0.2);void n;void p;const zf=(zRb+zR)/2+0.02;if(sd<0)b81Patch(M,s,zf-0.075,zf+0.075,belt-0.25,belt-0.11,3,3,0.003,col,'paint'),[[zf-0.075,0],[zf+0.075,0]].forEach(q=>b81Rib(M,k=>s(q[0],belt-0.25+0.14*k),0,1,4,0.005,0.004,blk,'matte')),[belt-0.25,belt-0.11].forEach(yy=>b81Rib(M,k=>s(zf-0.075+0.15*k,yy),0,1,4,0.005,0.004,blk,'matte'));}   // лючок бензобака
+    // порог и подножка
+    b81Rib(M,q=>s(zR+Ra+0.03+(zF-zR-2*Ra-0.06)*q,ry+0.03),0,1,14,0.05,0.006,E===0?shade(col,-0.12):blk,E===0?'paint':'matte',{h:0.006});
+    if(tl===2||E===2&&tl===1){const x=hw+0.03;mRBox(M,sd*x-0.055,ry-0.055,zR+Ra+0.08,sd*x+0.055,ry-0.025,zF-Ra-0.08,0.012,'#1c1d1f','matte');for(let k=0;k<4;k++)mRBox(M,sd*x-0.045+k*0.025,ry-0.026,zR+Ra+0.12,sd*x-0.035+k*0.025,ry-0.018,zF-Ra-0.12,0.002,'#8d9197','metal');}
+    // зеркало
+    const [mp]=s(zWb-0.1,belt-0.03);if(E===0){const hp=[mp[0]+sd*0.13,mp[1]+0.17,mp[2]+0.02];b81Tube(M,[mp,[mp[0]+sd*0.07,mp[1]+0.03,mp[2]+0.01],hp],0.0075,bright,'chrome',6);b81Rev(M,hp,[0,0,1],[[0.001,0.03],[0.045,0.022],[0.064,0],[0.062,-0.012],[0.001,-0.012]],18,bright,'chrome');}
+    else{const w=E===1?0.055:0.095,hp=[mp[0]+sd*(0.025+w),mp[1]+0.11,mp[2]+0.02],mc=E===1&&tl>0?bright:E===3&&tl>0?col:blk,mm=E===1&&tl>0?'chrome':E===3&&tl>0?'paint':'matte';b81Tube(M,[mp,[hp[0]-sd*w*0.6,mp[1]+0.05,hp[2]]],0.012,blk,'matte',6);mRBox(M,hp[0]-w,hp[1]-0.075,hp[2]-0.03,hp[0]+w,hp[1]+0.075,hp[2]+0.05,0.028,mc,mm,4);mRBox(M,hp[0]-w+0.012,hp[1]-0.062,hp[2]-0.036,hp[0]+w-0.012,hp[1]+0.062,hp[2]-0.026,0.01,'#9fb0b8','chrome');}});
+  // ----- крыша: рейлинги у дорогих, рёбра у простых -----
+  if(tl===2||E===3&&tl===1)[-1,1].forEach(sd=>{const x=sd*hw*0.74,ya=H+0.055;b81Tube(M,[[x,H-0.02,zRt+0.12],[x,ya,zRt+0.2],[x,ya,zWt-0.24],[x,H-0.02,zWt-0.16]],0.016,E<2?bright:blk,E<2?'chrome':'matte',8);[0.35,0.68].forEach(q=>{const z=zRt+0.2+(zWt-0.24-zRt-0.2)*q;b81Tube(M,[[x,H-0.02,z],[x,ya,z]],0.012,E<2?bright:blk,E<2?'chrome':'matte',6);});});
+  else for(let k=-2;k<=2;k++)b81Tube(M,[[k*0.24,H-0.006,zRt+0.12],[k*0.24,H+0.003,(zRt+zWt)/2],[k*0.24,H-0.006,zWt-0.1]],0.011,shade(roofC,-0.04),'paint',6);
+  // ----- стёкла спереди и сзади: резина, дворники -----
+  const loop=(z,uA)=>q=>{const u=1-(1-uA)*Math.abs(q*2-1),sd=q<0.5?1:-1,[p,n]=Hs.at(z,u,sd);return b81add(p,n,0.004);};
+  wire(loop(zWb-0.032,0.48),20,0.012,blk,'matte');wire(loop(zWt+0.036,0.48),20,0.012,blk,'matte');b81Wipers(M,Hs,zWb-0.05,blk);
+  // ----- корма: дверь или откидной борт, фонари, запаска, номер -----
+  const ty=belt-0.13,LT=(u0,u1,v0,v1,c,l)=>{MTAG.l=l;b81Patch(M,tF,Math.min(u0,u1),Math.max(u0,u1),v0,v1,3,4,0.014,c,'lens',{l});MTAG.l=0;frame(tF,Math.min(u0,u1),Math.max(u0,u1),v0,v1,0.009,0.016,E<2&&tl>0?bright:blk,E<2&&tl>0?'chrome':'matte');};
+  const dx=hw*0.76;[-dx,dx].forEach(x=>b81Rib(M,q=>tF(x,ry+0.15+(belt-0.03-ry-0.15)*q),0,1,8,0.008,0.002,'#0c0d0e','matte'));b81Rib(M,q=>tF(-dx+2*dx*q,ry+0.15),0,1,10,0.008,0.002,'#0c0d0e','matte');b81Rib(M,q=>tF(-dx+2*dx*q,belt-0.035),0,1,10,0.007,0.002,'#0c0d0e','matte');
+  [-1,1].forEach(sd=>{const a=sd*hw*0.8,b=sd*hw*0.945;if(E===0){LT(a,b,ty-0.13,ty-0.005,'#b3140c',1);}else{LT(a,b,ty-0.14,ty+0.05,'#b3140c',1);LT(a,b,ty-0.22,ty-0.145,E===3?'#e9ece8':'#e08a1c',0);}M.lamps.push([sd*hw*0.87,ty-0.06,z0-0.02]);});
+  {// задняя панель с окном: стойки-рамка
+    const zg=zRb+(zRt-zRb)*0.12,zh=zRb+(zRt-zRb)*0.8;wire(loop(zg,0.5),16,0.01,blk,'matte');wire(loop(zh,0.5),16,0.01,blk,'matte');}
+  if(C.spare&&tl>0||E>1&&tl===0){const zs2=z0-0.03,yc=ry+0.44,c=[0.08,yc,zs2],rs=r*0.96;b81Rev(M,c,[0,0,-1],[[rs*0.56,0],[rs*0.9,0.0],[rs,0.03],[rs,0.17],[rs*0.93,0.2],[rs*0.6,0.205],[rs*0.56,0.18]],36,'#141416','tyre');
+    if(E===0||tl===0){b81Rev(M,c,[0,0,-1],[[rs*0.63,0.188],[rs*0.56,0.196],[rs*0.3,0.2],[0.001,0.206]],30,E===0?'#ecebe4':'#c9ccd0','paint');for(let k=0;k<5;k++){const a=k/5*Math.PI*2;b81Rev(M,[c[0]+Math.cos(a)*rs*0.2,c[1]+Math.sin(a)*rs*0.2,zs2-0.203],[0,0,-1],[[0.013,0],[0.013,0.012],[0.001,0.014]],6,'#8d9197','metal');}}
+    b81Tube(M,[[c[0],yc,z0],[c[0],yc,zs2-0.05]],0.05,'#26282b','matte',8);}
+  else{const [p,n]=tF(0,belt-0.12);b81Tube(M,[b81add([-0.09,p[1],p[2]],n,0.02),b81add([0.09,p[1],p[2]],n,0.02)],0.012,E<2&&tl>0?bright:blk,E<2&&tl>0?'chrome':'matte',8);}
+  if(!race)b81Plate(M,tF,-hw*0.66,-hw*0.66+0.34,ry+0.2,ry+0.29,{num:0});
+  // ----- салон -----
+  const era=E===0?1962:1973,sc=['#5a4a3a','#4a4238','#3a3c42','#6a665c'][E],scx=tl===2?'#8a5a34':sc,hC=zs-0.02;
+  [[-0.52,0.52,z0+0.14,zWb-0.06],[-hw+0.1,-0.52,zR+Ra+0.01,Math.min(zWb-0.06,zF-Ra-0.01)],[0.52,hw-0.1,zR+Ra+0.01,Math.min(zWb-0.06,zF-Ra-0.01)]].forEach(([a,b,c,d])=>mFace(M,[[a,fy,c],[b,fy,c],[b,fy,d],[a,fy,d]],'#26231f','cloth',[0,fy-1,(c+d)/2]));
+  if(E===0)b81Dash50(M,X,{x:sx,zf:zWb-0.14,ytop:belt+0.0,ybot:belt-0.2,hw:hw-0.12,col,trim:bright});else b81Dash70(M,X,{x:sx,zf:zWb-0.2,ytop:belt+0.02,ybot:belt-0.22,hw:hw-0.12,fy,col:'#1c1b1a'});
+  if(E===0&&tl===0){mRBox(M,-0.66,sy-0.14,hC-0.24,0.66,sy,hC+0.24,0.05,scx,'leather',4);mRBox(M,-0.66,sy-0.06,hC-0.34,0.66,sy+0.44,hC-0.22,0.05,scx,'leather',4);}
+  else[-1,1].forEach(sd=>{const x=sd*sx;mRBox(M,x-0.24,sy-0.15,hC-0.24,x+0.24,sy,hC+0.24,0.055,scx,'leather',4);mRBox(M,x-0.23,sy-0.08,hC-0.36,x+0.23,sy+0.52,hC-0.22,0.06,scx,'leather',4);b81Pleats(M,x-0.2,x+0.2,sy+0.004,hC-0.2,hC+0.2,6,shade(scx,-0.2));if(E>0)mRBox(M,x-0.12,sy+0.54,hC-0.35,x+0.12,sy+0.7,hC-0.26,0.03,scx,'leather',4);});
+  {const z2=hC-0.92;mRBox(M,-0.62,sy-0.13,z2-0.24,0.62,sy+0.01,z2+0.22,0.05,scx,'leather',4);mRBox(M,-0.62,sy-0.08,z2-0.35,0.62,sy+0.48,z2-0.22,0.05,scx,'leather',4);}
+  b81Steer(M,sx,sy+0.4,zs+0.46,E===0?0.215:0.2,E===0?0.62:0.78,era);b81Column(M,{x:sx,y:sy+0.36,z:zs+0.5,era,fy,zp:zWb-0.16});b81Inside(M,{x:sx,fy,zDash:zWb-0.2,zHead:zWt-0.02,yHead:H-0.09,visor:'#cfc8b8',mini:1});
+  X.drvF(sx,sy,zs-0.03,zs+0.42,sy+0.4);b81Legs(X,sx,sy,zs-0.03,zWb-0.18,fy,'#2a2e36');
+  M.eye=eye;M.exh=[[0.52,ry-0.1,z0]];return {len:[z0-0.12,z1+0.12],track:t*2};};
+B81_KINDS.suv83=b81Lite(B81_KINDS.suv83);
+(function(){const k0=body81Kind;body81Kind=function(S){if(S&&S.b==='b77'&&!S.lg&&S.style!=='moto'&&!/^gp/.test(S.style||''))return 'suv83';return k0(S);};})();
+// уровень отделки и полный привод — в облике модели
+{const f0=modelSpec;modelSpec=function(md,prep,y,o){const S=f0.apply(this,arguments);try{if(S&&S.b==='b77'&&!S.lg){S.tl={t0:0,t1:1,t2:2}[md.t];if(S.tl===undefined)S.tl=1;S.awd=(byId(CHASSIS,md.c)||{}).awd?1:0;S.key+='|s'+S.tl+S.awd;}}catch(e){errQuiet(e);}return S;};}
+
+/* ===== 0.83 · 3D (83.21): прежний строитель больше не рисует ничего =====
+   Правило для всех кузовов: у года без подробной модели берётся подробная модель ближайшего года того же кузова —
+   раньше срока самая ранняя, позже — самая поздняя. Раньше такие годы (внедорожник до 1970-го, тракторы после 1924-го, универсал с 1960-го,
+   фаэтоны и «коуч» из КБ раньше срока) рисовал прежний строитель без фар и дверей. */
+const NEAR83=new Map();
+function near83(S,k0){if(!S||S.nr83||typeof S.y!=='number'||!S.style)return null;const c=[S.style,S.b||'',S.lg||'',S.cc||'',S.num?1:0,S.mq?1:0,S.y].join('|');let r=NEAR83.get(c);
+  if(r===undefined){r=null;for(let d=1;d<=110&&!r;d++)for(const y of [S.y-d,S.y+d]){if(y<1885||y>2010)continue;const k=k0(Object.assign({},S,{y}));if(k&&B81_KINDS[k]){r={y,k};break;}}if(!r&&S.style==='carriage'&&S.b!=='b1'){const Q=near83(Object.assign({},S,{b:'b1'}),k0)||(k0(Object.assign({},S,{b:'b1'}))?{y:S.y,k:k0(Object.assign({},S,{b:'b1'}))}:null);if(Q)r=Object.assign({b:'b1'},Q);}/* лимузин на шасси экипажа до 1901 года — экипаж */
+    NEAR83.set(c,r);}
+  return r;}
+(function(){const k0=body81Kind;body81Kind=function(S){const k=k0(S);if(k||!S||S.nr83)return k;return near83(S,k0)?'near83':'';};
+  B81_KINDS.near83=X=>{const N=near83(X.S,k0);if(!N)return null;return B81_KINDS[N.k](Object.assign({},X,{S:Object.assign({},X.S,Object.assign({y:N.y,nr83:1},N.b?{b:N.b}:{})),y:N.y}));};})();
+/* Универсал b41 с 1960 года: тот же строитель, что у угловатых седанов (box82, 46n5-pony82.js), — длинная крыша, пять дверей. */
+const WAG83={
+  A:{len:4750,wid:1800,hgt:1430,wb:2750,rear:'fast',hatch:1,wag:1,doors:4,bp:1,lamp:'round',nl:1,grl:'wide',tl:'vert1',wn:'disc',crease:0,scoop:0,bu:'chrome',mold:1,bh:0.64,nd:0.1,ws:0.62,rk:0.42,rt:-0.66,rb:-0.9,tum:0.87,rc:0.12,r:0.315,tw:0.17,fo:0.42},
+  B:{lamp:'rect',nl:1,grl:'box',tl:'vert2',bu:'impact'},C:{lamp:'rect',grl:'slot',tl:'vert2',bu:'plast',tw:0.185,wn:'disc'},D:{len:4700,wid:1790,lamp:'rect',grl:'slot',tl:'vert2',bu:'body',black:1,wn:'alloy',tw:0.195,rk:0.56,rt:-0.56}};
+B81_KINDS.wagon83=X=>{const y=X.S.y;return box82(X,Object.assign({},WAG83.A,y>=1988?WAG83.D:y>=1980?WAG83.C:y>=1970?WAG83.B:{}));};
+(function(){const k0=body81Kind;body81Kind=function(S){return S&&S.b==='b41'&&!S.lg&&S.y>=1960&&!/^gp|moto/.test(S.style||'')?'wagon83':k0(S);};})();
 
 /* ================= МИР ГОНКИ: деревья, дома, трибуны, зрители — объёмные спрайты, свет слева сверху ================= */
 // Деревья и мелочь рисуются «живописно»: шары листвы с подсветкой как у сферы, мазки листьев, тени под кроной.
@@ -61720,7 +61886,7 @@ function r3dField(T){
   const tmp=new Float32Array(N);for(let it=0;it<4;it++){tmp.set(B);for(let j=1;j<nz-1;j++)for(let k=1;k<nx-1;k++){const q=j*nx+k;if(D[q]<W/2+12)continue;B[q]=(tmp[q]*4+tmp[q-1]+tmp[q+1]+tmp[q-nx]+tmp[q+nx])/8;}}
   const mount=!!(set.mount||cfg.terr==='mount'||cfg.uphill),flat=!!(set.flat||cfg.oval||cfg.sprint||T.rc.track==='board'),beach=cfg.terr==='beach';
   // горы: Альпы, Сицилия, Пиренеи, Скалистые горы — высокие; холмы Англии и Германии — пониже
-  const alp=mount&&(['it','at','ch','es','mc'].includes(cfg.host)||['targa','nurb'].includes(T.rc.track)||/pikes|ventoux|turbie|klausen|semmering/.test(T.rc.id)),amp=flat?2.4:alp?22:mount?11:5+9*(cfg.hilly||0.3);
+  const alp=mount&&(['it','at','ch','es','mc'].includes(hostC83(cfg.host))||['targa','nurb'].includes(T.rc.track)||/pikes|ventoux|turbie|klausen|semmering/.test(T.rc.id)),amp=flat?2.4:alp?22:mount?11:5+9*(cfg.hilly||0.3);
   const real=!!T.real;
   for(let q=0;q<N;q++){const k=q%nx,j=(q/nx)|0,x=x0+k*S,z=z0+j*S,d=D[q],w=sstep(W/2+9,W/2+110,d);
     // настоящая местность: у дороги — её полотно, дальше — рельеф Copernicus (и чуть мелкой неровности)
@@ -61943,7 +62109,7 @@ function r3dRealMark(it,x,z,mb){const T=R3.T,o=it.lm,a=it.rot||0,c=Math.cos(a),n
   const gy=(xx,zz)=>{const v=it.far&&T.real&&typeof realFarH==='function'?realFarH(T,xx,zz):null;return v!==null&&v!==undefined?v:fH(xx,zz);};
   const y0=gy(x,z),hf=(dx,dz)=>gy(x+dx*c+dz*n,z-dx*n+dz*c)-y0;
   const key='rlm|'+(T.real&&T.real.d?T.real.d.id:'')+'|'+o.k+'|'+Math.round(o.x||x)+'|'+Math.round(o.z||z)+'|'+(o.line?o.line.length:0);
-  const P=proto(key,(m)=>{const M=lmMesh(o,T.cfg.host,hf);const texts=[];mbFromMesh(m,M,{lift:0.03,step:0.012,minW:0.03,texts,tex:TX.st===2});m.texts=texts;});
+  const P=proto(key,(m)=>{const M=lmMesh(o,hostC83(T.cfg.host),hf);const texts=[];mbFromMesh(m,M,{lift:0.03,step:0.012,minW:0.03,texts,tex:TX.st===2});m.texts=texts;});
   const X=X3(a,1,[x,y0,z]);mb.add(P,X);if(P.texts&&P.texts.length)r3dTexts(P.texts,X);}
 function pStand(){return proto('stand',(mb)=>{const {M,R2,people}=standModel(1);mbFromMesh(mb,M,{lift:0.03,step:0.01,tex:TX.st===2});mbFromMesh(mb,R2,{lift:0.03,step:0.01});mb.people=people.map(q=>q.p);
   const b=mb.bb;pBox(mb,(b[0]+b[3])/2,-2.2,(b[2]+b[5])/2,(b[3]-b[0])/2*0.95,2.22,(b[5]-b[2])/2*0.95,'#6a5a48',MID.wood);});}
@@ -62124,8 +62290,9 @@ function r3dItem(it,i,mb,people){
     case 'fence':case 'wall':case 'vine':mb.add(pProp(it.t,0),X3(face,1,[x,y,z]));return;
     case 'gstone':case 'rhut':mb.add(pProp(it.t,0),X3(face,1,[x,y,z]));return;
     case 'rgate':{mb.add(pProp('rgate',0),X3(face,1,[x,y,z]));(R3.gates=R3.gates||[]).push({x,y,z,face,side,i});return;}
-    case 'verst':case 'well':case 'fence_ru':
-    case 'pole':{const v=it.v||0,X=X3(face,1,[x,y,z]);mb.add(pProp('pole',v),X);
+    // 0.83: верста, колодец и частокол проваливались в ветку столба — на русских дорогах вместо них стояли телеграфные столбы, а на частоколе вида 3 сборка мира падала
+    case 'verst':case 'well':case 'fence_ru':mb.add(pProp(it.t,0),X3(face,1,[x,y,z]));return;
+    case 'pole':{const v=POLE_INS[it.v]?it.v:0,X=X3(face,1,[x,y,z]);mb.add(pProp('pole',v),X);
       // провода до следующего столба линии
       if(it.nx!==undefined){const j=it.nx,p2=T.pts[j],n2=T.N[j],t2=T.T[j],o2=it.noff,x2=p2[0]+n2[0]*o2,z2=p2[2]+n2[1]*o2,f2=o2>0?Math.atan2(t2[0],t2[1]):Math.atan2(t2[0],t2[1])+Math.PI,X2=X3(f2,1,[x2,groundAt(j,o2),z2]);
         const c=hex2rgb('#2b2724');POLE_INS[v].pts.forEach(q=>r3dWire(mb,r3dXf(X,[q[0],q[1]-0.03,0]),r3dXf(X2,[q[0],q[1]-0.03,0]),c));}return;}
@@ -62218,7 +62385,7 @@ function r3dSetup(){
   R3.F=r3dField(T);R3.W=R.wx||r3dWeather(T);R3.sky=tx.sky[R3.W.mood]||tx.sky.clear||Object.values(tx.sky)[0]||null;
   // фактуры, не зависящие от трассы, живут, пока жив 3D-контекст: следующая гонка стартует быстрее
   const C=G3.cache,ry=R.rc.y,era=ry<1906?0:ry<1919?1:ry<1930?2:ry<1940?3:ry<1947?4:ry<1955?5:ry<1960?6:ry<1967?7:ry<1973?8:ry<1980?9:ry<1990?10:11,ERA_Y=[1900,1910,1925,1935,1943,1951,1958,1963,1969,1976,1985,1996];/* 0.82, 82.28: и после 1960 года — мода своего десятилетия */   // 0.60, этап 12: зрители одеты по моде своего десятилетия
-  {const cc=(T.cfg&&T.cfg.host)||R.rc.c||'',ak=era+'|'+cc;
+  {const cc=hostC83((T.cfg&&T.cfg.host)||R.rc.c||''),/* 0.83: наборы Монцы и Монако — зрители той же страны */ak=era+'|'+cc;
     if(!C['atlas'+ak]){try{C['atlas'+ak]=r3dPeopleAtlas3D(ERA_Y[era],cc);}catch(e){console.warn('atlas3d',e);const a=r3dPeopleAtlas(ERA_Y[Math.min(era,2)]);C['atlas'+ak]={a,t:g3Tex(a.cv,{pre:true,cs:true,ct:true})};}}
     R3.atlas=C['atlas'+ak].a;R3.atlasEra=ak;R3.texPeople=C['atlas'+ak].t;r3dAtlasKeep(C,ak);}
   const M=r3dMaps(T,R3.F,R3.W);R3.texCM=g3TexBytes(M.SZ,M.A);R3.texSM=g3TexBytes(M.SZ,M.B);R3.cmU=M.u;R3.lays=r3dLayers(T,R3.F);
@@ -62821,7 +62988,7 @@ function stuPump(){STU.t=0;const t0=performance.now();
 
 /* ================= МИР ГОНКИ НА ФОТО-МАТЕРИАЛАХ: погода и небо, карты земли, дальние горы, дороги эпохи ================= */
 // Погода гонки — по стране, месяцу и типу гонки (одна и та же для одной гонки): ясно, облачно, пасмурно (бывает дождь), утро в дымке, вечер.
-function r3dWeather(T){const rc=T.rc,cfg=T.cfg,h=cfg.host,r=mulberry32(hashStr('wx|'+rc.key));
+function r3dWeather(T){const rc=T.rc,cfg=T.cfg,h=hostC83(cfg.host),r=mulberry32(hashStr('wx|'+rc.key));
   const wet={uk:0.36,ie:0.42,be:0.3,de:0.26,fr:0.2,ru:0.24,us:0.14,at:0.26,ch:0.26,it:0.1,es:0.08,mc:0.08,ly:0.02,other:0.2}[h]||0.2;
   const snowy=cfg.terr==='snow'||(cfg.stages&&cfg.stages[0]==='snow');let mood;const q=r();
   if(snowy)mood=q<0.55?'overcast':'cloudy';
@@ -62906,7 +63073,7 @@ function r3dMaps(T,F,W){
   // 0.80 (8.50 п. 6): автодром в парке (Монца) — старый парк вокруг всей трассы, полей нет
   if(cfg.park)for(let i=0;i<T.n;i+=10){const p=T.pts[i],nn=T.N[i];[1,-1].forEach(sd=>{const o=sd*(T.W/2+26+rnd()*30),x=p[0]+nn[0]*o,z=p[2]+nn[1]*o,r=24+rnd()*20;R3.forest.push([x,z,r]);
     const blob=(g,c0,c1)=>{const gr=g.createRadialGradient(X(x),Z(z),0,X(x),Z(z),r*kx*1.1);gr.addColorStop(0,c0);gr.addColorStop(0.75,c0);gr.addColorStop(1,c1);g.fillStyle=gr;g.beginPath();g.arc(X(x),Z(z),r*kx*1.1,0,7);g.fill();};
-    blob(gF,'rgba(255,255,255,.9)','rgba(255,255,255,0)');blob(gA,'rgba(130,130,130,.6)','rgba(130,130,130,0)');});}
+    blob(gF,cfg.host==='itn'?'rgba(255,255,255,.12)':/* 0.83 (83.9): королевский парк — трава под деревьями */'rgba(255,255,255,.9)','rgba(255,255,255,0)');blob(gA,'rgba(130,130,130,.6)','rgba(130,130,130,0)');});}
   (T.seg||[]).forEach(sg=>{if(sg.type!==RSEG.forest&&sg.type!==RSEG.serp)return;for(let i=sg.i0;i<=sg.i1;i+=12){const p=T.pts[i],nn=T.N[i];[1,-1].forEach(sd=>{if(sg.type===RSEG.serp&&rnd()<0.5)return;const o=sd*(T.W/2+42+rnd()*25),x=p[0]+nn[0]*o,z=p[2]+nn[1]*o,r=30+rnd()*22;R3.forest.push([x,z,r]);
     const blob=(g,c0,c1)=>{const gr=g.createRadialGradient(X(x),Z(z),0,X(x),Z(z),r*kx*1.1);gr.addColorStop(0,c0);gr.addColorStop(0.75,c0);gr.addColorStop(1,c1);g.fillStyle=gr;g.beginPath();g.arc(X(x),Z(z),r*kx*1.1,0,7);g.fill();};
     blob(gF,'rgba(255,255,255,.9)','rgba(255,255,255,0)');blob(gA,'rgba(130,130,130,.6)','rgba(130,130,130,0)');});}});
@@ -67247,7 +67414,7 @@ const ACT={
   formUp:d=>{if(!formUpStart(G))toast('Доводку начать нельзя');rerender();flushToasts();},
   formBase:d=>{const c=formulaCar(G);if(c){c.base=+d.v;rerender();}},
   nowRow:d=>{nowToggle(G,d.k);rerender();},
-  achOpen:()=>{achPopHide();tab='log';try{if(typeof subSet==='function')subSet(G,'log','emp');}catch(_){errQuiet(_);}setOpen('trophies',true);render();setTimeout(()=>{const e=document.getElementById('sec-trophies')||document.getElementById('fc-trophies');if(e)e.scrollIntoView({block:'start'});},60);},
+  achOpen:()=>{achPopHide();tab='log';try{if(typeof subSet==='function')subSet(G,'log','emp');}catch(_){errQuiet(_);}setOpen('trophies',true);render();setTimeout(()=>{const e=subGo('sec-trophies')||document.getElementById('fc-trophies');if(e)e.scrollIntoView({block:'start'});},60);},
   fame:()=>openFame(),
   about:()=>openAbout(),
   founder:()=>openFounder(),
@@ -69204,14 +69371,16 @@ function fold81(root,where){if(!root||typeof root.querySelectorAll!=='function'|
     if(sec.classList.contains('f81')||sec.classList.contains('nofold')||sec.classList.contains('mcard')||sec.querySelector(':scope > .card-h'))return;
     const up=sec.parentElement&&sec.parentElement.closest('.card');if(up&&root.contains(up))return;   // только подразделы верхнего уровня
     const H=f81Head(sec);if(!H)return;const kids=[...sec.children].filter(c=>c!==H.h);if(!kids.length)return;
-    const k='f81:'+(where||'')+':'+(sec.id||f81Hash(H.txt)),o=isOpen(k,F81_DEF[k]!==undefined?F81_DEF[k]:true);
+    const k='f81:'+(where||'')+':'+(sec.id||f81Hash(H.txt)),df=f81Def(k,sec,where),o=isOpen(k,df);
     sec.classList.add('f81');if(!o)sec.classList.add('folded');
-    H.h.classList.add('f81-h');H.h.dataset.act='fold81';H.h.dataset.k=k;H.h.setAttribute('role','button');H.h.setAttribute('aria-expanded',String(o));
+    H.h.classList.add('f81-h');H.h.dataset.act='fold81';H.h.dataset.k=k;H.h.dataset.def=df?1:0;H.h.setAttribute('role','button');H.h.setAttribute('aria-expanded',String(o));
     if(H.t.classList.contains('label'))H.t.classList.add('f81-t');
     H.h.insertAdjacentHTML('beforeend',`<i class="f81-i" aria-hidden="true">${o?'▴':'▾'}</i>`);n++;}catch(e){errQuiet(e);}});}catch(e){errQuiet(e);}
   return n;}
 // свои умолчания: что свёрнуто сразу (81.4, п. 1 — раскрыт подраздел, где ждёт решение; остальное — по месту)
 const F81_DEF={'f81:fin:fc-finown80':false,'f81:fin:fc-fininv80':false};
+// 0.83 (83.11): свёрнуто ли по умолчанию — таблица F81_DEF, затем правила разделов (63z5-fold83.js)
+function f81Def(k,sec,where){if(F81_DEF[k]!==undefined)return F81_DEF[k];return typeof fold83Def==='function'?fold83Def(k,sec,where):true;}
 function fold81Set(k,v){setOpen(k,v);document.querySelectorAll('[data-act=fold81]').forEach(h=>{if(h.dataset.k!==k)return;const sec=h.closest('.f81');if(sec)sec.classList.toggle('folded',!v);
   h.setAttribute('aria-expanded',String(v));const i=h.querySelector('.f81-i');if(i)i.textContent=v?'▴':'▾';});}
 // «Свернуть всё / Развернуть всё» — вверху вкладки, если в ней три подраздела и больше
@@ -69233,7 +69402,7 @@ crDecorate=function(root){if(!PAY_CREDIT||!G||!root||typeof root.querySelectorAl
 // после каждой отрисовки вкладки и окна
 {const r0=render;render=function(){const x=r0.apply(this,arguments);try{const v=document.getElementById('view');if(v&&G&&G.mode!=='racer'){fold81(v,tab);fold81All(v);}}catch(e){errQuiet(e);}return x;};}
 {const o0=openSheet;openSheet=function(html){const x=o0.apply(this,arguments);try{fold81(document.getElementById('sheetBody'),'sh');}catch(e){errQuiet(e);}return x;};}
-ACT.fold81=d=>{fold81Set(d.k,!isOpen(d.k,F81_DEF[d.k]!==undefined?F81_DEF[d.k]:true));try{save();}catch(e){errQuiet(e);}};
+ACT.fold81=d=>{fold81Set(d.k,!isOpen(d.k,d.def!=='0'));try{save();}catch(e){errQuiet(e);}};
 ACT.fold81all=d=>{const v=d.v==='1';document.querySelectorAll('#view .f81-h').forEach(h=>setOpen(h.dataset.k,v));
   document.querySelectorAll('#view [data-act=fold].card-h').forEach(h=>{const sec=h.closest('section');if(sec&&sec.classList.contains('nofold'))return;setOpen(h.dataset.k,v);});
   try{save();}catch(e){errQuiet(e);}rerender();};
@@ -70642,7 +70811,7 @@ function mc83Rec(s,y){for(const md of s.models||[]){if(md.status!=='prod'&&md.st
 // ---------- карточка ----------
 function mc83Warn(md,s){return `${typeof fixTopHTML80==='function'?fixTopHTML80(md,s):''}${typeof normLine==='function'&&s.y>=1961?normLine(md,s):''}${typeof eqCardLine==='function'?eqCardLine(md,s):''}${typeof sportFixLine==='function'?sportFixLine(md,s):''}${overpower(md)?'<p class="small bad" style="margin-top:6px">Мотор слишком мощный для рамы: поломки бьют по репутации.</p>':''}${stockWarn(md)?'<p class="small warn" style="margin-top:6px">Машины копятся на складе и дешевеют: снизьте выпуск или цену.</p>':''}${typeof lossHomeHTML==='function'&&md.status==='prod'?lossHomeHTML(s,md):''}${truckHint(md,s)}`;}
 function mcard83(md,s,many){if(s.mode==='racer')return '';const st=md.status,C=classCompare(md,s,s.country),TT=techTone(md,s),TH=isTruck(md)?truckHead(md,s):null,uc=unitCost(md,s),plan=typeof planOn==='function'&&planOn(s);
-  const price=st==='dev'&&!(md.price>0)?Math.round(refPrice(md,s)/10)*10:md.price,margin=price*(1-dMargin(s))-uc,key='md'+md.id,open=isOpen(key,!many||st==='dev'),warn=st==='off'?'':mc83Warn(md,s),v=TH?esc(TH.txt):Math.round(TT.r*100)+' % соперника';
+  const price=st==='dev'&&!(md.price>0)?Math.round(refPrice(md,s)/10)*10:md.price,margin=price*(1-dMargin(s))-uc,key='md'+md.id,open=isOpen(key,!many),warn=st==='off'?'':mc83Warn(md,s),v=TH?esc(TH.txt):Math.round(TT.r*100)+' % соперника';
   const pill=st==='prod'?(md.halt>0?'<span class="pill warn">Переналадка</span>':''):st==='sale'?'<span class="pill warn">Распродажа</span>':st==='dev'?`<span class="pill warn">Разработка · ${md.devLeft} мес.</span>`:'<span class="pill muted">Снята</span>';
   const cell=(a,b,cls)=>`<div>${a}<b class="${cls||''}">${b}</b></div>`;
   let NP=null;if(st==='prod')try{NP=modelNet(md,s,priceFc(md,s,md.price));}catch(e){errQuiet(e);}
@@ -70659,7 +70828,7 @@ function mcard83(md,s,many){if(s.mode==='racer')return '';const st=md.status,C=c
       ${N?sec('fin83','Финансы',`нетто <b class="${N.net<0?'bad':'good'}">${N.net<0?'−':''}${money(Math.abs(Math.round(N.net)))}</b> в месяц`,()=>mc83Fin(md,s)):''}
       ${st==='dev'?'':sec('mkt83','Рынок и продажи',st==='off'?`всего продано ${fmtN(md.totalSold||0)}`:`${fmtN(md.lastSold||0)} за месяц · ${nC} ${plural(nC,'рынок','рынка','рынков')} · всего ${fmtN(md.totalSold||0)}`,()=>mc83Mkt(md,s))}
       ${st==='prod'?`<div class="btns" style="margin-top:12px"><button class="btn sm" data-act="retire" data-id="${md.id}">Снять с производства</button></div>`:st==='sale'?`<div class="btns" style="margin-top:12px"><button class="btn" data-act="saleNow" data-id="${md.id}">Отдать остаток перекупщикам (−50%)</button></div>`:st==='off'?`<div class="btns" style="margin-top:12px"><button class="btn" data-act="revive" data-id="${md.id}">Вернуть в производство</button></div>`:''}`;}
-  return `<article id="mdc${md.id}" class="card mcard mcard83${open?'':' folded'}"><button class="card-h" data-act="fold" data-k="${key}" data-def="${!many||st==='dev'?1:0}" aria-expanded="${open}">${head}<i>${open?'▴':'▾'}</i></button>${body}</article>`;}
+  return `<article id="mdc${md.id}" class="card mcard mcard83${open?'':' folded'}"><button class="card-h" data-act="fold" data-k="${key}" data-def="${!many?1:0}" aria-expanded="${open}">${head}<i>${open?'▴':'▾'}</i></button>${body}</article>`;}
 
 /* ================= 0.83 · 83.33: ОСНАЩЕНИЕ СВОЕГО ВРЕМЕНИ =================
    Было: у закрытого внедорожника 1969 года — «Комфорт: тент», а среди «новинок» — ветровое стекло, ацетиленовые фары и стартер.
@@ -70792,12 +70961,499 @@ const WXS83=[[/1000 км Спа/,1967,[[0,'overcast',0.65,0.1],[0.28,'overcast',
       const Q=passOf83(rc);if(!(P&&P.t0)&&!(Q&&Q.t0)&&t0Of83(rc)===null&&!CLK83.some(x=>x[0].test(rc.name||'')&&(!x[3]||x[3]===rc.y))&&o.h0===9){o.h0=12;o.noh83=1;}
     }catch(e){errQuiet(e);}return o;};}
 
+/* ===== 0.83 · экономика и гонки, ТЗ 83.39: СВОЯ ОСНОВА ФОРМУЛЬНОЙ МАШИНЫ =====
+   Автор: «Откуда эти вариации формульной машины? Она одна и та же, или?» Машина была одна, а кнопки «Мотор и узлы — с модели» брали основу с серийных моделей:
+   почти одинаковые числа, второй такой же вопрос в заявке, дорожный мотор весом 320 кг вместо 168 у Cosworth DFV.
+   Стало:
+   1. Основа — своя: рама, коробка, тормоза, шины и кузов гоночные, уровня года (лучшие детали года — как у соперников); с моделями не связаны. Уровни узлов — как были.
+   2. Выбирают только мотор: свой гоночный под формулу; свой дорожный, переделанный под объём (тяжелее и слабее — запасной путь); покупной на сезон.
+   3. На кнопке — мощность, вес машины, надёжность, расчётный круг; лучший помечен. Один выбор на карточку, заявку, заезд и расчёт.
+   4. Вес гоночного мотора — по формуле и году (FB_KG83): 3 литра — 168–185 кг.
+   5. Герой «Форд», осень 1965-го — 1966-й: оплатить мотор Cosworth (£100 000). Да — DFV свой (на машинах с июня 1967 года, продажи командам с 1968-го); нет — достаётся другому заказчику или не появляется.
+   6. То же — у машин «Инди» и Макао.
+   Оценка игры: надёжность гоночного мотора (0,86 и рост с уровнями, не выше 0,97), мощность до 1961 года (0,8–0,9 лучшего мотора года), доля «Форда» от продаж DFV.
+   Вес: Mercedes W25 и Auto Union (около 200–250 кг), Alfa 158 (около 165), Climax FWMV (около 130), DFV (168), моторы V10 1990-х (120–100) — по памяти, сверить. */
+const FB_KG83=[[1934,230],[1938,245],[1947,165],[1954,165],[1961,130],[1965,130],[1966,185],[1968,168],[1983,165],[1989,150],[1995,120],[1999,105]];
+function fbKg83(y){return Math.round(tabAt(Object.fromEntries(FB_KG83),y));}
+let FB_OFF83=0;   // 1 — прежний расчёт от модели-донора (перевод старых партий и проверки)
+function fbCar83(s,y){if(!s||!s.formula)return null;y=y||s.y;return formulaCar(s,y)||(typeof indyCar81==='function'&&indyCar81(s,y))||(typeof macCar81==='function'&&macCar81(s,y))||null;}
+// модель, от имени которой машина стоит в заявке: цвет и счёт опыта; на скорость не влияет. Моделей нет вовсе — скрытая запись, живёт до следующего хода
+function fbHidden83(s){return Object.assign({},aiCarMd(s.y,''),{ai:0,id:'fb83',fbm83:1,name:s.company,status:'fb83',paint:'#8a1f1a',made:0,totalSold:0,stock:0,price:0,plan:0,eq:[]});}
+function fbCarrier83(s,y){const c=fbCar83(s,y),L=formulaDonors(s),p=c&&c.base!=null&&L.find(m=>m.id===c.base);if(p)return p;if(L.length)return L[0];
+  const A=s.models.filter(m=>m.status!=='fb83'&&m.b&&!isMoto(m)&&!isTruck(m)&&!(typeof milOnly==='function'&&milOnly(m)));return A[A.length-1]||s.models.find(m=>m.id==='fb83')||(FB_HID83&&FB_HID83.co===s.company?FB_HID83.m:(FB_HID83={co:s.company,m:fbHidden83(s)}).m);}
+let FB_HID83=null;
+function fbPurge83(s){if(s&&s.models)for(let i=s.models.length-1;i>=0;i--)if(s.models[i]&&s.models[i].status==='fb83')s.models.splice(i,1);}
+{const f0=formulaDonor;formulaDonor=function(s,y){return FB_OFF83?f0.apply(this,arguments):fbCarrier83(s,y);};}
+/* ---------- моторы ---------- */
+// дорожные моторы своих моделей: одинаковые — одной строкой; от модели берутся и доработки
+function fbRoads83(s,y){const M=new Map();formulaDonors(s).forEach(m=>{const e=parts(m).e;if(!M.has(e.id))M.set(e.id,{k:'road:'+e.id,e,m,names:[]});const X=M.get(e.id);X.names.push(m.name);if(engineHp(e,m)*(1+(m.rp||0))>engineHp(e,X.m)*(1+(X.m.rp||0)))X.m=m;});return [...M.values()];}
+function fbRoadOf83(s,k){return /^road:/.test(k||'')?fbRoads83(s).find(r=>r.k===k)||null:null;}
+function dfvOwn83(s,y,m){const D=s&&s.dfv83,F=formulaAt(y||s.y);return !!(D&&D.own&&F&&(F.id==='f66'||F.id==='f83')&&((y||s.y)*12+(m??(y&&y!==s.y?0:s.m))>=1967*12+5));}
+// какой мотор стоит: свой DFV, гоночный или дорожный (покупной на сезон — car.buy.e — главнее, как и раньше)
+function fbPick83(s,car,y){const k=car&&car.eng83;if(k==='dfv'&&dfvOwn83(s,y))return 'dfv';if(k&&k!=='dfv'&&(k!=='race'?fbRoadOf83(s,k):fbHas83(car)))return k;if(!car)return '';if(fbHas83(car))return 'race';if(dfvOwn83(s,y))return 'dfv';
+  const L=fbRoads83(s,y);return L.length?L.map(r=>[r,engineHp(r.e,r.m)]).sort((a,b)=>b[1]-a[1])[0][0].k:'race';}
+function fbHas83(car){return !!car&&car.re83!==0;}   // свой гоночный мотор есть (0 — построена с дорожным)
+function fbLvl83(car){const u=car&&rkbU80(car)||{};return {hp:1+RKB_FX80.eHp*(u.e||0)+RKB_FX80.fHp*(u.f||0),e:u.e||0,r:(u.g||0)+(u.c||0)+(u.k||0)};}
+function fbRefHp83(y){return y>=1961?raceHpCap(3,y):rkbRef80(y).hp;}
+// мощность, вес и надёжность мотора машины
+function fbEng83(s,car,y){const L=fbLvl83(car),b=car&&rkbBought80(car,'e',y),ref=fbRefHp83(y),cap=y>=1961?clamp(.9+(L.hp-1)*.5,.9,1.02):Math.min(1.06,(y<1954?.8:.88)*L.hp),kg=fbKg83(y),rr=.006*L.r;
+  if(b)return {k:'buy',hp:ref*b.q,kg,rel:Math.min(.97,.9+rr),n:b.who};
+  const k=fbPick83(s,car,y);if(k==='dfv')return {k,hp:ref*(y<1983?1:.8),kg,rel:Math.min(.97,.92+rr),n:'Cosworth DFV, свой'};
+  const R=fbRoadOf83(s,k);if(R){const E=fbRoadEng83(s,R,y),lim=E&&E.bad?Math.pow(E.k,.6):1,h=engineHp(R.e,R.m)*1.4*(1+Math.min(RP_MAX,R.m.rp||0))*L.hp*lim;
+    return {k,R,hp:Math.min(h,ref*cap)*.94,kg:Math.round((R.e.kg||0)*.95),rel:null,n:R.e.name};}
+  return {k:'race',hp:ref*cap,kg,rel:Math.min(.97,.86+.012*L.e+rr),n:'Свой гоночный'};}
+/* ---------- расчёт машины: одна точка для карточки, заявки, заезда и расчёта ---------- */
+function fbOn83(md,prep,y){return !FB_OFF83&&prep===3&&md&&!md.fbB83&&!md.ai&&!md.ref&&typeof G!=='undefined'&&G&&G.mode!=='racer'&&!isMoto(md)&&!isTruck(md)&&!!fbCar83(G,y||G.y);}
+function fbMd83(s,md,y,E){const a=aiCarMd(y,'');return {id:md.id,t:'t0',e:E.R?E.R.e.id:a.e,g:a.g,c:a.c,k:a.k,b:'b1',w:a.w,paint:md.paint,name:md.name,made:0,fbB83:E};}
+{const f0=rkbK80;rkbK80=function(md,y){const E=md&&md.fbB83;let o=f0.apply(this,arguments);if(!E)return o;if(!o)o={hp:1,bKg:1,cd:1,gKg:1,eff:1,cKg:1,grip:1,brk:1,minKg:0};if(CEIL82_RAW)return o;
+  const car=fbCar83(G,y),k=car&&car.k83;o.hpAbs=E.hp*(k&&k.hp||1);o.eKgAbs=E.kg;if(k&&k.grip)o.grip*=k.grip;if(k&&k.grip&&o.capG82)o.capG82*=k.grip;return o;};}
+{const f0=carBase;carBase=function(md,prep,y){if(!fbOn83(md,prep,y))return f0.apply(this,arguments);y=y||G.y;const car=fbCar83(G,y),E=fbEng83(G,car,y),R=f0.call(this,fbMd83(G,md,y,E),3,y);
+  R.rel=E.rel!=null?E.rel:clamp(R.rel*.98,.3,.97);R.fb83=E;return R;};}
+/* ---------- объём: спрашивают только у дорожного мотора ---------- */
+function fbRoadEng83(s,R,y){const F=formulaAt(y||s.y),L82=F&&FORM_L82[F.id];if(!L82||!R)return null;const e=R.e,L=engL82(e),b=engBoost82(e),lim=b&&L82[1]>0?L82[1]:L82[0],bad=L>lim+0.05||(b&&!(L82[1]>0));
+  return {F,e,L,b,lim,bad,k:Math.min(1,lim/Math.max(.1,L)),why:bad?`мотор «${e.name}» — ${lt82(L)}${b?' с наддувом':''}, а формула — ${F.d}`:''};}
+{const f0=formEng82;formEng82=function(s,md,y){if(FB_OFF83)return f0.apply(this,arguments);const car=formulaCar(s,y||s.y);if(!car||rkbBought80(car,'e',y||s.y))return null;const R=fbRoadOf83(s,fbPick83(s,car,y||s.y));return R?fbRoadEng83(s,R,y):null;};}
+/* ---------- заявка: машина одна, модели выбирать не нужно ---------- */
+function fbRace83(s,rc){if(!s||!rc||s.mode==='racer')return false;if(formulaRace(rc))return !!formulaCar(s,rc.y);try{const P=ser81(rc);return !!(P&&P.k==='formula'&&ser81Car(s,rc));}catch(e){errQuiet(e);return false;}}
+{const f0=raceCarsFor;raceCarsFor=function(s,rc){if(FB_OFF83||!fbRace83(s,rc)||(s.rdept||0)<1)return f0.apply(this,arguments);const c=fbCarrier83(s,rc.y);let L;
+  if(c.status==='prod')L=f0.apply(this,arguments);else{const t=Object.assign({},c,{status:'prod',b:c.b||'b1'});s.models.push(t);try{L=f0.apply(this,arguments).map(m=>m===t?c:m);}finally{const i=s.models.lastIndexOf(t);if(i>=0)s.models.splice(i,1);}}
+  const car=L.some(m=>!isMoto(m));if(car&&!s.models.includes(c))s.models.push(c);return car?[c,...L.filter(m=>isMoto(m))]:L;};}
+{const f0=step;step=function(){try{if(G&&!R)fbPurge83(G);}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
+/* ---------- проект «Гоночный мотор» и постройка с дорожным ---------- */
+function fbRacePrev83(s){const F=formulaAt(s.y),car=formulaCar(s);if(!F||!car||fbHas83(car))return null;const pj={kind:'formup',id:'formup-'+F.id+'-v83',ck:'c',cat:'Формульная машина',name:`${formulaName(s,F)}: свой гоночный мотор`,need:9,yrs:0,pc:3000*cpi(s),f:F.id,u:'v83'},cost=Math.max(100,Math.round(rkbBase80(s)*.3/50)*50);pj.cost82=cost;
+  let why='';if(rkbBusy80(s,'v83'))why='КБ уже строит мотор';else if(rdActive(s).length>=rdSlots(s))why='бюро занято — освободите место для проекта';else if(noPay(s,cost))why='не хватает '+money(cost-s.cash);return {F,pj,cost,mo:Math.max(1,Math.ceil(pj.need/Math.max(0.1,rdPoints(s)))),why};}
+{const f0=formUpCost;formUpCost=function(pj){return pj&&pj.u==='v83'?pj.cost82:f0.apply(this,arguments);};}
+{const f0=rkbDone80;rkbDone80=function(s,pj){if(!pj||pj.u!=='v83')return f0.apply(this,arguments);const car=s.formula&&s.formula[pj.f],F=FORMULAS.find(x=>x.id===pj.f);if(!car||!F)return;car.re83=1;car.eng83='race';car.L82={all:1};addLog(`Формульная машина ${formulaName(s,F)}: свой гоночный мотор готов — ${fbKg83(s.y)} кг.`,'good');pendingToasts.push('🏎 Гоночный мотор готов');};}
+const FB_CHEAP83=.65;
+// та же машина с дорожным мотором: дешевле и быстрее построить, но тяжелее и слабее
+function formPrevRoad83(s,id){const P=formPreview(s,id);if(!P||!FORMULAS.some(f=>f.id===id))return null;const L=fbRoads83(s);if(!L.length)return null;const pj=Object.assign({},P.pj,{need:Math.round(P.pj.need*.7),road83:1}),cost=Math.round(P.cost*FB_CHEAP83/50)*50;pj.cost82=cost;let why=P.why;if(/^не хватает/.test(why))why=noPay(s,cost)?'не хватает '+money(cost-s.cash):'';return {F:P.F,pj,cost,mo:Math.max(1,Math.ceil(pj.need/Math.max(0.1,rdPoints(s)))),why};}
+function formStartRoad83(s,id){const P=formPrevRoad83(s,id);if(!P||P.why||formBusy(s,id)||(s.formula&&s.formula[id]))return false;return rdBegin(s,P.pj);}
+{const f0=formDone;formDone=function(s,pj){const old=pj&&s.formula&&s.formula[pj.f],r=f0.apply(this,arguments);try{const car=s.formula&&s.formula[pj.f];if(car){if(pj.re82&&old){car.re83=old.re83;car.eng83=old.eng83;}
+      else if(pj.road83&&fbRoads83(s).length){car.re83=0;car.eng83='';car.eng83=fbPick83(s,car,s.y);const R=fbRoadOf83(s,car.eng83);car.L82={id:R?engRoot82(R.e).id:''};addLog(`На машине — дорожный мотор «${R?R.e.name:''}», переделанный под формулу. Свой гоночный — отдельный проект КБ.`);}
+      else{car.re83=1;car.eng83='race';car.L82={all:1};}}}catch(e){errQuiet(e);}return r;};}
+// проект «машина с дорожным мотором» — тоже по своей цене (rdCost берёт cost82 у form)
+/* ---------- варианты мотора с числами ---------- */
+function fbTry83(s,fn){const car=formulaCar(s),w={e:car.eng83,b:car.buy,r:car.re83};try{fn(car);return rkbStats80(s);}finally{car.eng83=w.e;car.buy=w.b;car.re83=w.r;}}
+function fbOpts83(s){const car=formulaCar(s),y=s.y;if(!car)return [];const Y=rkbSeason80(s),nb=c=>{c.buy=Object.assign({},c.buy);delete c.buy.e;},cur=rkbBought80(car,'e',y)?'buy':fbPick83(s,car,y),O=[];
+  O.push({k:'race',n:`Свой гоночный${FORM_L82[formulaAt(y).id]?', '+lt82(FORM_L82[formulaAt(y).id][0]):''}`,have:fbHas83(car),st:fbTry83(s,c=>{nb(c);c.re83=1;c.eng83='race';})});
+  if(dfvOwn83(s,y))O.push({k:'dfv',n:'Cosworth DFV — свой',have:true,st:fbTry83(s,c=>{nb(c);c.eng83='dfv';})});
+  const F=formulaAt(Y);if(F&&s.formula[F.id]===car)rkbSupList80(s,'e',Y).forEach((X,i)=>O.push({k:'sup',i,n:X.n,price:rkbSupPrice80(s,X,Y),who:X.n,have:false,st:fbTry83(s,c=>{c.buy=Object.assign({},c.buy,{e:{who:X.n,y,q:X.q,price:0}});})}));
+  const R=fbRoads83(s,y).map(r=>({k:r.k,n:r.e.name,sub:r.names.slice(0,2).join(', ')+(r.names.length>2?' и ещё '+(r.names.length-2):''),have:true,road:1,bad:!!(fbRoadEng83(s,r,y)||{}).bad&&!(car.L82===undefined||car.L82&&(car.L82.all||car.L82.id===engRoot82(r.e).id)),st:fbTry83(s,c=>{nb(c);c.eng83=r.k;})})).sort((a,b)=>a.st.lap-b.st.lap);
+  O.push(...R.filter((r,i)=>i<3||r.k===cur));O.forEach(o=>{o.on=cur==='buy'?o.k==='sup'&&car.buy&&car.buy.e&&car.buy.e.who===o.who:o.k===cur;});
+  const best=O.reduce((a,o)=>!a||o.st.lap<a.st.lap-.02?o:a,null);if(best)best.best=1;return O;}
+function fbPick83Set(s,k){const car=formulaCar(s);if(!car)return false;const O=fbOpts83(s).find(o=>o.k===k);if(!O||!O.have)return false;car.eng83=k;return true;}
+function fbEngHTML83(s){const car=formulaCar(s);if(!car)return '';const O=fbOpts83(s),bought=rkbBought80(car,'e',s.y),P=fbRacePrev83(s),B=rkbBusy80(s,'v83');
+  return `<div class="label" style="margin-top:10px">Мотор</div><div class="chips fb83">${O.map(o=>{const st=o.st,num=`${Math.round(st.hp)} л. с. · машина ${fmtN(Math.round(st.fx.car))} кг · надёжность ${Math.round(st.rel*100)} % · круг ${rkbLapTxt80(st.lap)}`,tag=o.best?' <b class="good">лучший</b>':'';
+      if(o.k==='sup')return `<button class="chip ${o.on?'on':''}" data-act="rkbBuy80" data-k="e" data-v="${o.i}" ${o.on||noPay(s,o.price)?'disabled':''}>${esc(o.n)}${tag}<small>${num}<br>${o.on?'куплен на сезон':'на сезон '+rkbSeason80(s)+' — '+money(o.price)}</small></button>`;
+      const need=o.k==='race'&&!o.have;return `<button class="chip ${o.on?'on':''}" data-act="${need?'fbBuild83':'fbEng83'}" data-k="${o.k}" ${bought||need&&(B||!P||P.why)?'disabled':''}>${esc(o.n)}${tag}<small>${num}${o.road?`<br>дорожный — ${esc(o.sub)}${o.bad?' · нужно уменьшить объём':''}`:need?`<br>${B?'КБ строит мотор':P?`построить — ${money(P.cost)}, ${P.mo} мес.${P.why?' · '+esc(P.why):''}`:''}`:''}</small></button>`;}).join('')}</div>
+    ${bought?`<div class="row"><p class="small" style="flex:1">Сезон ${s.y} — на покупном моторе: <b>${esc(bought.who)}</b>.</p><button class="btn sm" data-act="rkbBuyOff80" data-k="e">Вернуть свой</button></div>`:''}
+    <p class="small muted" style="margin-top:4px">Рама, коробка, тормоза, шины и кузов — свои, гоночные: с серийными моделями машина не связана. Этот же мотор — в заявке и в заезде.</p>`;}
+Object.assign(ACT,{fbEng83:d=>{const s=G;if(!fbPick83Set(s,d.k))toast('Этот мотор сейчас поставить нельзя');else save();rerender();},
+  fbBuild83:()=>{const s=G,P=fbRacePrev83(s);if(!P||P.why||!rdBegin(s,P.pj))toast(P&&P.why?capFirst80(P.why):'Проект начать нельзя');else save();rerender();flushToasts();},
+  formRoad83:d=>{const s=G;if(!formStartRoad83(s,d.k))toast('Проект начать нельзя');else save();rerender();flushToasts();}});
+// поставщики: моторы — в общем списке, отдельно остаётся коробка; своему DFV поставщик не нужен
+{const f0=rkbSupList80;rkbSupList80=function(s,k,y){let L=f0.apply(this,arguments);const D=s&&s.dfv83;if(k==='e'&&D){if(D.own)L=L.filter(x=>!/DFV/.test(x.n));else if(D.none)L=L.filter(x=>!/DFV|DFY/.test(x.n));else if(D.who)L=L.map(x=>/DFV|DFY/.test(x.n)?Object.assign({},x,{n:x.n.replace('Ford ','')}):x);}return L;};}
+{const f0=rkbBuyHTML80;rkbBuyHTML80=function(){let h=f0.apply(this,arguments);const a=h.indexOf('<div class="label" style="margin-top:8px">Мотор поставщика'),b=h.indexOf('<div class="label" style="margin-top:8px">Коробка поставщика');if(a>=0)h=b>a?h.slice(0,a)+h.slice(b):'';
+  return h.replace('Купить узел у поставщика','Купить коробку у поставщика').replace(/Мотор или коробка гоночной марки — на сезон: узел сразу/,'Коробка гоночной марки — на сезон: узел сразу');};}
+/* ---------- карточка ---------- */
+{const f0=formulaCardHTML;formulaCardHTML=function(s){let h=f0.apply(this,arguments);try{if(!h)return h;const car=formulaCar(s),F=formulaAt(s.y);
+    if(car&&F){const a=h.indexOf('<div class="label" style="margin-top:10px">Мотор и узлы — с модели</div>'),e='</div>',b=a<0?-1:h.indexOf('</p>',h.indexOf('<p class="small muted" style="margin-top:4px">',a));
+      if(a>=0&&b>0)h=h.slice(0,a)+fbEngHTML83(s)+h.slice(b+4);void e;
+      h=h.replace(`<h3 style="margin-top:8px">${esc(formulaName(s,F))}</h3>`,`<h3 style="margin-top:8px">${esc(formulaName(s,F))} · машина ${carGen82(car)} года</h3>`)
+        .replace(/Узлы — свои, гоночные: уровень принадлежит машине\. Ступень 0 — мотор и узлы серийной модели-основы\./,'Узлы — свои, гоночные: уровень принадлежит машине. Ступень 0 — техника года.');}
+    // постройка с дорожным мотором — второй кнопкой
+    h=h.replace(/<button class="btn sm [^"]*" data-act="formStart" data-k="(f\d\d)"[^>]*>[^<]*<\/button>/g,(t,id)=>{const P=formPrevRoad83(s,id);return P?`<span class="btns" style="justify-content:flex-end">${t.replace('Построить ·','С гоночным мотором ·')}<button class="btn sm" data-act="formRoad83" data-k="${id}" ${P.why?'disabled':''}>С дорожным мотором · ${money(P.cost)}</button></span>`:t;});
+  }catch(e){errQuiet(e);}return h;};}
+/* ---------- герой «Форд» и Cosworth DFV ---------- */
+// 1965: Кит Дакворт и Колин Чепмен получили у «Форда» £100 000: £75 000 — на трёхлитровый DFV, £25 000 — на мотор «Формулы-2» (Википедия, Cosworth DFV). Первая гонка — Зандворт, 4 июня 1967 года: победа Кларка на Lotus 49.
+const DFV_GBP83=100000,DFV_TEAMS83={1968:3,1969:5,1970:6,1971:7,1972:7,1973:8,1974:10,1975:10,1976:10,1977:10,1978:11,1979:11,1980:11,1981:11,1982:10,1983:7,1984:2,1985:1};   // команд на DFV — оценка по заявкам сезонов, сверить
+function dfvCost83(s){return Math.round(DFV_GBP83*2.8*cpi(s)/tabAt(CPI,1966)/1000)*1000;}
+function dfvHero83(s){return !!(s&&s.mode!=='racer'&&s.pioneer==='ford'&&!(s.over));}
+function dfvTick83(s){if(!dfvHero83(s))return;const t=s.y*12+s.m,D=s.dfv83;
+  if(!D&&s.dfvAsk83&&t>=1967*12){dfvAnswer83(s,false);return;}
+  if(!D&&!s.dfvAsk83&&t>=1965*12+9&&t<1967*12){const c=dfvCost83(s);if(noPay(s,c))return;s.dfvAsk83=mi(s);
+    pushEvent({own:1,loud:1,kicker:'Гонки',title:'Cosworth просит £100 000 на гоночный мотор',deck:`${money(c)} — и трёхлитровый V8 для «Формулы-1» будет носить имя «${s.company}»`,
+      text:`С 1966 года в «Формуле-1» — моторы в 3 литра, и у Lotus мотора нет: Coventry Climax уходит из гонок. Колин Чепмен привёл к вам Кита Дакворта из Cosworth. Он готов построить V8 за £100 000: £75 000 — на трёхлитровый, £25 000 — на мотор «Формулы-2».\nЧто даёт: с июня 1967 года мотор — ваш, 168 кг и на уровне лучших; первый сезон на нём ездит Lotus, с 1968 года его покупают и другие команды — это деньги каждый год и ваше имя на моторе победителей.\nОткажетесь — заплатит кто-то другой, или мотора не будет вовсе.`,choices:[[`Оплатить · ${money(c)}`,'dfv83:ok'],['Отказать','dfv83:no']]},true);return;}
+  if(D&&D.own&&!D.first&&t>=1967*12+5){D.first=1;addLog(`Мотор Cosworth DFV «${s.company}» выиграл первую же гонку: Зандворт, июнь 1967 года, Джим Кларк на Lotus.`,'good');s.rep=Math.min(100,(s.rep||0)+1);}
+  if(D&&D.own&&s.m===0&&DFV_TEAMS83[s.y]&&D.paid!==s.y){D.paid=s.y;const n=DFV_TEAMS83[s.y],v=Math.round(n*rkbEngPrice80(s,s.y)*.2/100)*100;s.cash+=v;D.sum=(D.sum||0)+v;s.rep=Math.min(100,(s.rep||0)+.3);
+    addLog(`Моторы DFV «${s.company}» на сезон ${s.y} купили ${n} ${plural(n,'команда','команды','команд')} «Формулы-1»: ваша доля — ${money(v)}.`,'good');}}
+function dfvAnswer83(s,ok){if(s.dfv83)return;const c=dfvCost83(s);if(ok&&!noPay(s,c)){s.cash-=c;try{rbudAdd(s,c,0);}catch(e){errQuiet(e);}s.dfv83={own:1,t:mi(s),cost:c};addLog(`«${s.company}» оплатил мотор Cosworth DFV: ${money(c)}. На машинах — с июня 1967 года.`,'good');}
+  else{s.dfv83=Math.random()<.5?{who:'другой заказчик'}:{none:1};addLog(s.dfv83.none?'Cosworth не нашёл денег на трёхлитровый мотор: DFV не будет.':'Cosworth нашёл другого заказчика: мотор DFV выйдет без имени «'+s.company+'».','');}}
+{const f0=resolve;resolve=function(key){const m=typeof key==='string'&&/^dfv83:(ok|no)$/.exec(key);if(!m)return f0.apply(this,arguments);const s=G,i=(s.pending||[]).findIndex(e=>(e.choices||[]).some(c=>c[1]===key));if(i>=0)s.pending.splice(i,1);dfvAnswer83(s,m[1]==='ok');save();render();flushToasts();};}
+{const f0=showcaseMonth;showcaseMonth=function(s){const r=f0.apply(this,arguments);try{dfvTick83(s);}catch(e){errQuiet(e);}return r;};}
+/* ---------- старые партии: не хуже, чем были ---------- */
+function fbMigrate83(s){if(!s||!s.formula||s.fb83)return;s.fb83=1;const w=G;G=s;try{
+    if(dfvHero83(s)&&!s.dfv83&&s.y*12+s.m>=1967*12)s.dfv83={own:1,hist:1,first:1,paid:s.y};
+    const F=formulaAt(s.y);for(const id in s.formula){const c=s.formula[id];if(!c||c.eng83!=null)continue;let old=null,d=null;const now=F&&F.id===id;
+      if(now){FB_OFF83=1;try{d=formulaDonor(s);if(d){old=carStats(d,3,s.y);old.lap=rkbLap80(old);}}finally{FB_OFF83=0;}}
+      if(c.L82&&c.L82.id){c.re83=0;c.eng83=d?'road:'+parts(d).e.id:'';}else{c.re83=1;c.eng83='race';}
+      if(old&&formulaDonors(s).length){let n=rkbStats80(s);if(!n)continue;if(n.hp<old.hp-.5)c.k83={hp:Math.min(1.25,old.hp/n.hp)};n=rkbStats80(s);
+        for(let i=0;i<20&&n.lap>old.lap+.03;i++){c.k83=c.k83||{hp:1};c.k83.grip=(c.k83.grip||1)+.005;n=rkbStats80(s);}}}
+  }catch(e){errQuiet(e);}finally{G=w;FB_OFF83=0;}}
+{const f0=migrate;migrate=function(){const s=f0.apply(this,arguments);try{fbPurge83(s);fbMigrate83(s);}catch(e){errQuiet(e);}return s;};}
+
+/* ================= 0.83: ПИЛОТЫ — КОНТРАКТЫ ПО ИСТОРИИ, СОГЛАСИЕ, РОСТ МАСТЕРСТВА (ТЗ 83.45, пп. 5–7) =================
+   Было: в июне 1965 года «свободен» Джим Кларк — $25 800, хотя он в «Лотусе»; Стигу Бломквисту 18 лет, а мастерство сразу взрослое.
+   • Звёзды заняты командами своего года: «Формула-1» — по заявкам сезонов (F1L82), остальные и до 1950 года — по маркам пилота (оценка).
+     Перекупить можно; в ноябре–декабре свободен тот, кто на следующий год меняет команду; на отдельную гонку зовут, если их команда туда не едет.
+   • Согласие: пилот смотрит на машину. Лучшие в слабую команду не идут или просят в полтора раза больше.
+   • Мастерство растёт от дебюта к вершине 2–6 лет и снижается в последние годы карьеры (по длине карьеры пилота; года рождения в данных нет). */
+const DRVC83={rise:.12,fall:.06};let DRVY83=0;
+function drvCurve83(from,to,y){const L=to-from+1;if(!(L>2))return 1;const R=clamp(Math.round(L*.35),1,6),D=clamp(Math.round(L*.2),0,5),t=y-from,e=to-y,a=L<6?.5:1;let k=1;if(t>=0&&t<R)k-=DRVC83.rise*a*(R-t)/R;if(e>=0&&e<D&&to<2000)k-=DRVC83.fall*a*(D-e)/(D+1);return k;}
+function drvSync83(y){if(!(y>0)||y===DRVY83)return;DRVY83=y;DRIVERS.forEach(d=>{if(d.cn81||d.tester)return;if(d.skP83===undefined)d.skP83=d.sk;d.sk=Math.max(.45,Math.round(d.skP83*drvCurve83(d.from,d.to,y)*1000)/1000);if(d.skP83<.45)d.sk=d.skP83;});try{if(typeof managerPlan==='function'&&managerPlan.c)managerPlan.c.clear();}catch(e){errQuiet(e);}}
+{const f0=step;step=function(){const r=f0.apply(this,arguments);try{if(G)drvSync83(G.y);}catch(e){errQuiet(e);}return r;};}
+{const f0=raceField;raceField=function(rc,s){try{if(s)drvSync83(s.y);}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
+{const f0=migrate;migrate=function(){const s=f0.apply(this,arguments);try{if(s)drvSync83(s.y);}catch(e){errQuiet(e);}return s;};}
+let DRVM83=null;function drvId83(id){if(!DRVM83||DRVM83.n!==DRIVERS.length){DRVM83=new Map(DRIVERS.map(d=>[d.id,d]));DRVM83.n=DRIVERS.length;}return DRVM83.get(id)||null;}
+/* ---------- настоящая команда года ---------- */
+function drvMq83(d,y){const M=(d.mq||[]);if(!M.length)return '';const B=new Set(rbrands80(y).map(b=>b[0])),L=M.filter(m=>B.has(m)),P=L.length?L:M;return P[Math.min(P.length-1,Math.max(0,Math.floor((y-d.from)/Math.max(1,d.to-d.from+1)*P.length)))];}
+function histTeam83(d,y){if(!d||d.tester||d.cn81||!(y>=d.from&&y<=d.to))return '';const p=d.skP83||d.sk;if(y>=1950){const t=f1Team82(d.id,y);if(t)return p>=.8?t:'';}if(y<1925||p<.87)return '';return drvMq83(d,y);}
+function ownTeam83(s,n){if(!n||n===s.company)return true;const t=RACE_TEAMS.find(x=>x.n===n);return !!(t&&pkIs(t,s));}
+function histCon83(s,id){if(!s||s.mode==='racer'||s.y<1925)return null;const d=drvId83(id);if(!d||(s.drivers||[]).includes(id))return null;const t=histTeam83(d,s.y);if(!t||ownTeam83(s,t))return null;
+  if(s.m>=10&&histTeam83(d,s.y+1)!==t)return null;return {team:t,until:s.y,h83:1};}
+{const f0=rivDrv80;rivDrv80=function(s,id){return f0.apply(this,arguments)||histCon83(s,id);};}
+// разово, на гонку: команда пилота туда не едет — можно позвать
+{const f0=availDrivers;availDrivers=function(s){const rc=ctx82();const L=f0.apply(this,arguments);if(!rc||!s||s.mode==='racer'||s.y<1925||rc.match)return L;try{
+    let T=null;const have=new Set(L.map(d=>d.id)),ex=(PIONEERS[s.pioneer]||{}).drv,add=[];DRIVERS.forEach(d=>{if(!(d.from<=s.y&&d.to>=s.y)||have.has(d.id)||d.id===ex||(s.drivers||[]).includes(d.id)||s.rivDrv80&&s.rivDrv80[d.id]&&s.rivDrv80[d.id].until>=s.y)return;const C=histCon83(s,d.id);if(!C)return;
+      if(!T)T=new Set(fieldTeams(rc,s,0).map(t=>t.n));if(T.has(C.team)||(typeof aiOut==='function'&&aiOut(s,d.id))||drvOut(s,d.id)||!guestOk82(d,rc,s))return;add.push(d);});return add.length?L.concat(add):L;}catch(e){errQuiet(e);return L;}};}
+/* ---------- рынок января: марка берёт своих, а не случайных ---------- */
+{const f0=rivMarket80;rivMarket80=function(s){const was=s&&s.rivDrv80?new Set(Object.keys(s.rivDrv80)):new Set(),r=f0.apply(this,arguments);try{if(s&&s.m===0&&s.rivDrv80)for(const id in s.rivDrv80){const C=s.rivDrv80[id];if(was.has(id)||C.p83)continue;const d=DRIVERS.find(x=>x.id===id),t=histTeam83(d,s.y);if(t&&!ownTeam83(s,t)){C.team=t;C.until=s.y;}}}catch(e){errQuiet(e);}return r;};}
+/* ---------- согласие пилота ---------- */
+// сила команды: машина против лучших года и победы за два года
+function teamPull83(s){let q=0;try{const L=(s.raceLog||[]).filter(r=>r.y>=s.y-1&&r.cls!=='moto'),w=L.filter(r=>r.place===1).length;q=Math.min(.6,w*.12);if(L.length>=4&&w/L.length>.3)q+=.15;const F=formulaCar(s);if(F){const a=rkbStats80(s),b=rkbRef80(s.y,true),k=a?rkbLap80(a)/rkbLap80(b):9;q+=k<1.005?.5:k<1.02?.35:k<1.04?.2:.05;}q+=Math.min(.2,(s.rdept||0)*.03);}catch(e){errQuiet(e);}return clamp(q,0,1);}
+function drvWill83(s,d){const p=d.skP83||d.sk,need=p>=.93?.6:p>=.88?.4:p>=.83?.2:0,q=teamPull83(s);if(q>=need)return {ok:true,k:1,why:''};const F=formulaCar(s);
+  const why=!(s.raceLog||[]).some(r=>r.y>=s.y-1&&r.place===1)?'у команды нет побед за два года':F?'ваша машина медленнее лучших':'нет формульной машины';return need-q>.25?{ok:false,k:1.5,why}:{ok:true,k:1.5,why};}
+{const f0=rivBuyCost80;rivBuyCost80=function(s,d){const c=f0.apply(this,arguments);try{return Math.round(c*drvWill83(s,d).k/100)*100;}catch(e){errQuiet(e);return c;}};}
+{const f0=rivBuy80;rivBuy80=function(s,id){const d=DRIVERS.find(x=>x.id===id),W=d&&drvWill83(s,d);if(W&&!W.ok){toast(`${d.n} отказывается: ${W.why}`);return false;}const C=rivDrv80(s,id);if(C&&C.h83){s.rivDrv80=s.rivDrv80||{};if(!s.rivDrv80[id]||s.rivDrv80[id].until<s.y)s.rivDrv80[id]=C;}const r=f0.apply(this,arguments);if(!r&&C&&C.h83&&s.rivDrv80)delete s.rivDrv80[id];return r;};}
+// карточка: кто где ездит, цена и согласие
+rivDrvCard80=function(s){if(!s||s.mode==='racer')return '';drvSync83(s.y);const M=new Map();for(const id in s.rivDrv80||{}){const C=s.rivDrv80[id];if(C.until>=s.y&&!(s.drivers||[]).includes(id))M.set(id,C);}if(s.y>=1925)DRIVERS.forEach(d=>{if(d.from<=s.y&&d.to>=s.y&&!M.has(d.id)){const C=histCon83(s,d.id);if(C)M.set(d.id,C);}});
+  const L=[...M].map(([id,C])=>[DRIVERS.find(d=>d.id===id),C]).filter(x=>x[0]).sort((a,b)=>b[0].sk-a[0].sk),all=typeof RIVALL83!=='undefined'&&RIVALL83,V=all?L:L.slice(0,8);if(!L.length)return '';
+  return `<section class="card" id="sec-rivdrv80"><h2>Пилоты у соперников</h2><p class="small muted" style="margin-top:4px">Ездят за свои команды. Можно перекупить, дождаться ноября — тогда свободны те, кто меняет команду, — или позвать на одну гонку, куда их команда не едет.</p>
+    ${V.map(([d,C])=>{const W=drvWill83(s,d);return `<div class="row" style="margin-top:6px"><div><b>${esc(d.n)}</b> <span class="muted small">мастерство ${Math.round(d.sk*100)} · ${esc(C.team)} до конца ${C.until} года${W.why?` · <span class="warn">${W.ok?'просит больше':'не пойдёт'}: ${esc(W.why)}</span>`:''}</span></div>${W.ok?`<button class="btn sm" data-act="rivBuy80" data-k="${esc(d.id)}">Перекупить · ${money(rivBuyCost80(s,d))}</button>`:''}</div>`;}).join('')}${L.length>8?`<button class="btn sm" style="margin-top:8px" data-act="rivAll83">${all?'Свернуть':'Все '+L.length}</button>`:''}</section>`;};
+let RIVALL83=false;ACT.rivAll83=()=>{RIVALL83=!RIVALL83;rerender();};
+
+/* ===== 0.83 (83.46): «Мощности» — крупно свои машины, места мелко; большая стройка — с оценкой, хватит ли покупателей =====
+   Было: «239 машин в месяц» крупно, а завод делал 49; «строится ещё 862» — без слова о том, кто их купит. */
+function capMade83(s){const n=s.last&&s.last.made;return n>0?Math.round(n):0;}
+function capHead83(s,cap){const n=capMade83(s),c=Math.round(cap),t=`<span class="num">${fmtN(c)}</span> ${word82(c,'машин')} в месяц`;return n&&n<c*.85?`<span class="num">${fmtN(n)}</span> ${word82(n,'машин')} за прошлый месяц</h3><p class="small muted">Завод может до ${fmtN(c)} ${word82(c,'машин')} в месяц</p><h3 hidden>`:t;}
+// места, на которые есть покупатели: спрос прошлого месяца на модели в производстве
+function capNeed83(s){let u=0;(s.models||[]).forEach(m=>{if(m.status==='prod')u+=(m.lastDem||0)*placesOf(m,s);});const B=s.last&&s.last.capBy;return u+(B?(B.ord||0)+(B.mil||0):0);}
+function capPlan83(s,add){const b=(s.capBuild||[]).reduce((a,x)=>a+(x.units||0),0)+(add||0);return capEff(s)*(1+b/Math.max(1,s.cap));}
+function capWarn83(s){const b=(s.capBuild||[]).reduce((a,x)=>a+(x.units||0),0);if(!b)return '';const p=capPlan83(s),n=capNeed83(s);if(!(n>0)||p<=n*1.5)return '';
+  return `<p class="small warn" style="margin-top:4px">После стройки — ${fmtN(Math.round(p))} ${word82(Math.round(p),'мест')} в месяц, а покупателей и заказов сейчас на ${fmtN(Math.round(n))}. Без новой модели или рынка цех будет простаивать.</p>`;}
+{const f0=capUseHTML;capUseHTML=function(s){let h=f0.apply(this,arguments);try{h+=capWarn83(s);}catch(e){errQuiet(e);}return h;};}
+
+/* ================= 0.83 · 83.20 и 83.36: МОНЦА ДО 1972 ГОДА =================
+   Было: дорожное кольцо 1957–1971 — на нынешней карте («Лесмо» радиусом 61 и 29 м, круг 1:43 вместо 1:26–1:31); полный круг 1955–1961 начинался с виражей,
+   1000 км 1965–1969 шли по карте 1961 года без шикан, 9,9 км вместо 10,1, а дорога и вираж пересекались на одном уровне.
+   Стало: три карты из прямых и дуг (tools/gen_monza83.js): m83r_monza57 — дорожное кольцо 5,75 км; m83r_monza55 — сначала дорога, потом виражи; m83r_monza65 — то же
+   с шиканой перед каждым виражом, 10,1 км. Северный вираж проходит над дорогой на 6 м. На прямой боксов — две полосы: с «Параболики» на северный вираж идут правой,
+   с южного виража на «Курва Гранде» — левой. Боксы на полном круге — слева: справа лежит вторая полоса (упрощение; в жизни они справа). */
+const MONZA83=[{re:/Monza/i,y0:1955,y1:1961,lapMin:9,id:'m83r_monza55',loop:1},{re:/Monza/i,y0:1962,y1:1971,lapMin:9,id:'m83r_monza65',loop:1},{re:/Monza/i,y0:1955,y1:1971,lapMin:5,lapMax:7,id:'m83r_monza57',loop:1}];
+REAL_PLACE81.unshift(...MONZA83);
+REAL_YEAR81.unshift({map:'monza',y0:1955,y1:1961,lap:[9.5,10.5],id:'m83r_monza55',why:'Монца 1955–1961: дорожное кольцо и виражи, 10 км'},{map:'monza',y0:1962,y1:1971,lap:[9.5,10.5],id:'m83r_monza65',why:'Монца 1965–1969: дорожное кольцо, шиканы и виражи, 10,1 км'},
+  {map:'monza',y0:1955,y1:1971,lap:[5.4,6.1],id:'m83r_monza57',why:'Монца 1955–1971: дорожное кольцо без шикан, 5,75 км'});
+Object.assign(PITLOC81,{m83r_monza57:{sd:-1,s0:-370,s1:370},m83r_monza55:{sd:1,s0:-230,s1:330},m83r_monza65:{sd:1,s0:-230,s1:330}});
+const MZT83=[[45.6300,9.2836,'Курва Гранде'],[45.6313,9.2960,'Лесмо 1'],[45.6285,9.2968,'Лесмо 2'],[45.6219,9.2852,'Виалоне'],[45.6122,9.2822,'Параболика']],MZB83=[[45.6257,9.2869,'северный вираж'],[45.6100,9.2852,'южный вираж']];
+Object.assign(TURN83,{m83r_monza57:MZT83,m83r_monza55:MZT83.concat(MZB83),m83r_monza65:MZT83.concat(MZB83)});
+/* ---------- виражи: часть круга с уклоном ---------- */
+const BANKDEG83=30;   // бетонный вираж Монцы — до 38° у верха (по памяти); по полосе хода — около 30°
+function bankPart83(T){const D=T&&T.real&&T.real.d;if(!D||!D.bank83)return null;const n=T.n,m=D.pts.length,B=new Float32Array(n),F=new Float32Array(n).fill(1),tg=Math.tan(BANKDEG83*Math.PI/180),w=Math.round(64/T.step);
+  for(const [a,b] of D.bank83){const i0=Math.round(a/m*n),i1=Math.round(b/m*n);for(let i=i0-w;i<=i1+w;i++){const q=i<i0?1+(i-i0)/w:i>i1?1-(i-i1)/w:1,s=q*q*(3-2*q),k=((i%n)+n)%n;B[k]=Math.max(B[k],tg*s);}}
+  let sum=0,km=0;for(let i=0;i<n;i++){if(B[i]>0){F[i]=Math.min(2.6,(1+B[i]/.9)/Math.max(.2,1-.9*B[i]));sum+=T.K[i];}km=Math.max(km,Math.abs(T.K[i])/F[i]);}return {B,F,sd:sum>0?-1:1,deg:BANKDEG83,km,part:1};}
+{const f0=bank82;bank82=function(T){if(T&&T.bank82===undefined&&T.real&&T.real.d&&T.real.d.bank83)return T.bank82=bankPart83(T);return f0.apply(this,arguments);};}
+{const f0=r3dBank;r3dBank=function(T){const b=T&&T.real&&T.real.d&&T.real.d.bank83?bank82(T):null;if(!b)return f0.apply(this,arguments);const o=new Float32Array(T.n);for(let i=0;i<T.n;i++)o[i]=b.sd*b.B[i]*.8;return o;};}
+// этапы серий: карта записана в строке этапа — ставим карту своих лет
+for(const r of SER81_R){const v=r[5]||r[4]||'',y=r[1],L=r[14]||0;if(!/Monza/i.test(v)||y<1955||y>1971)continue;const q=MONZA83.find(q=>y>=q.y0&&y<=q.y1&&L>=q.lapMin&&(!q.lapMax||L<q.lapMax));if(q){r[15]=q.id;r[16]=0;}}
+// облик: гоночная трасса в королевском парке — без осевой, деревень и столбов
+{const f0=trackCfg;trackCfg=function(rc){const c=f0.apply(this,arguments);try{if(/^m83r_monza/.test(realIdOf(rc)||'')){c.town=false;c.noln83=1;c.park=1;}}catch(e){errQuiet(e);}return c;};}
+/* ---------- эстакада: дорога проходит под виражом ----------
+   Проезд под полотном у земли уже есть (низ земли — по нижней дороге); здесь — плита снизу, боковины с парапетом и бетонные устои. */
+// карты, где трасса проходит над собой, а высоты сняты со спутника (мост и дорога под ним — почти вровень): верхний проход поднимаем, нижний опускаем
+const OVER83=/^(m81c_suzuka|m81s_suzuka|m81s_suzuka_east_circuit_3470|m81_monza_1922)$/;
+function overMap83(D){if(D._ov83)return D._ov83;const P=D.pts,n=P.length;let q=null;for(let a=0;a<n&&!q;a++)for(let b=a+20;b<n;b++){if(n-b+a<20)continue;const A=P[a],B=P[b];if(Math.abs(A[0]-B[0])>90||Math.abs(A[1]-B[1])>90)continue;const A2=P[(a+1)%n],B2=P[(b+1)%n],den=(A2[0]-A[0])*(B2[1]-B[1])-(A2[1]-A[1])*(B2[0]-B[0]);if(Math.abs(den)<1900)continue;
+      const t=((B[0]-A[0])*(B2[1]-B[1])-(B[1]-A[1])*(B2[0]-B[0]))/den,u=((B[0]-A[0])*(A2[1]-A[1])-(B[1]-A[1])*(A2[0]-A[0]))/den;if(t>=0&&t<1&&u>=0&&u<1){q=[a,b];break;}}
+  if(!q)return D._ov83=D;const [lo,hi]=P[q[0]][2]<P[q[1]][2]?q:[q[1],q[0]],m=(P[lo][2]+P[hi][2])/2,N=P.map(p=>p.slice()),put=(c,h,w,f)=>{for(let i=-w;i<=w;i++){const k=((c+i)%n+n)%n,z=Math.abs(i)<=f?1:.5+.5*Math.cos(Math.PI*(Math.abs(i)-f)/(w-f));N[k][2]=Math.round(N[k][2]*(1-z)+h*z);}};put(lo,m-24,24,3);put(hi,m+38,30,4);
+  const o=Object.assign({},D,{pts:N,over83:{lo,hi},_ov83:undefined});delete o._wm;return D._ov83=o;}
+{const f0=realData;realData=function(rc){const D=f0.apply(this,arguments);try{return D&&D.closed&&OVER83.test(D.id||'')?overMap83(D):D;}catch(e){errQuiet(e);return D;}};}
+function overIdx83(T){if(!T||!T.closed)return null;if(T.over83!==undefined)return T.over83;const D=T.real&&T.real.d;let O=D&&D.over83;
+  if(!O)return T.over83=null;const f=T.n/D.pts.length;let a=Math.round(O.lo*f),b=Math.round(O.hi*f),bd=1e9,r=null;
+  for(let i=a-8;i<=a+8;i++)for(let j=b-8;j<=b+8;j++){const p=T.pts[(i+T.n)%T.n],q=T.pts[(j+T.n)%T.n],d=Math.hypot(p[0]-q[0],p[2]-q[2]);if(d<bd){bd=d;r=[(i+T.n)%T.n,(j+T.n)%T.n];}}return T.over83={lo:r[0],hi:r[1]};}
+{const f0=buildTrack;buildTrack=function(){const trk=f0.apply(this,arguments);try{const O=overIdx83(trk);if(O&&!trk.deck83){trk.deck83=1;const n=trk.n,ix=i=>((i%n)+n)%n,pc=trk.pts[O.lo];
+      // у проезда — ни деревьев, ни щитов
+      for(const c of [O.lo,O.hi])for(let d=-9;d<=9;d++){const i=ix(c+d);trk.spr[i]=(trk.spr[i]||[]).filter(it=>it.off===undefined);for(const o of (trk.segCol&&trk.segCol[i])||[])if(o.x<9e6&&Math.hypot(o.x-pc[0],o.z-pc[2])<40){o.x=1e7;o.z=1e7;}}
+      // щиты и заборы верхнего прохода, попавшие на нижнюю дорогу (и наоборот)
+      for(const [c,o] of [[O.hi,O.lo],[O.lo,O.hi]])for(let d=-45;d<=45;d++){const i=ix(c+d),p=trk.pts[i],N=trk.N[i];trk.spr[i]=trk.spr[i].filter(it=>{if(it.off===undefined&&it.wx===undefined)return true;const x=it.wx!==undefined?it.wx:p[0]+N[0]*it.off,z=it.wx!==undefined?it.wz:p[2]+N[1]*it.off;for(let k=-30;k<=30;k++){const q=trk.pts[ix(o+k)];if(Math.hypot(q[0]-x,q[2]-z)<trk.W/2+6)return false;}return true;});}
+      // отбойники, сетка и щиты вдоль круга: у проезда — разрыв, чужая дорога — чистая
+      const Q=trk.dress82;if(Q&&Q.runs){const cl=(i,sd,off)=>{for(const [c,w] of [[O.hi,8],[O.lo,7]]){let d=Math.abs(i-c);d=Math.min(d,n-d);if(d<=w)return false;}const p=trk.pts[i],N=trk.N[i],x=p[0]+N[0]*sd*off,z=p[2]+N[1]*sd*off;for(const [c,o] of [[O.hi,O.lo],[O.lo,O.hi]]){let d=Math.abs(i-c);d=Math.min(d,n-d);if(d<=60)for(let k=-40;k<=40;k++){const q=trk.pts[ix(o+k)];if(Math.hypot(q[0]-x,q[2]-z)<trk.W/2+5)return false;}}return true;};
+        const out=[];for(const r of Q.runs){const L=((r.i1-r.i0)%n+n)%n,of=k=>typeof r.off==='number'?r.off:r.off[Math.min(r.off.length-1,k)];let a=-1,cut=false;for(let k=0;k<=L;k++)if(!cl(ix(r.i0+k),r.sd,of(k))){cut=true;break;}if(!cut){out.push(r);continue;}
+          for(let k=0;k<=L+1;k++){const g=k<=L&&cl(ix(r.i0+k),r.sd,of(k));if(g&&a<0)a=k;if(!g&&a>=0){if(k-1-a>=2)out.push(Object.assign({},r,{i0:ix(r.i0+a),i1:ix(r.i0+k-1),off:typeof r.off==='number'?r.off:r.off.slice(a,k)}));a=-1;}}}
+        Q.runs=out;if(Q.items)Q.items=Q.items.filter(t=>{for(const c of [O.hi,O.lo]){let d=Math.abs(t.i-c);if(Math.min(d,n-d)<=14)return false;}return true;});}
+      trk.spr[O.lo].push({t:'deck83',off:trk.W/2+3});}}catch(e){errQuiet(e);}return trk;};}
+{const f0=r3dItem;r3dItem=function(it,i,mb){if(it.t!=='deck83')return f0.apply(this,arguments);try{const T=R3.T,O=overIdx83(T),n=T.n,ix=k=>((k%n)+n)%n,W=T.W,cc=[150,146,138],dk=[104,101,96],h=1.0,m=MID.stone,A=j=>{j=ix(j);const p=T.pts[j],N=T.N[j];return s=>[p[0]+N[0]*s,roadY(j,s),p[2]+N[1]*s];},dn=(p,d)=>[p[0],p[1]+d,p[2]];
+    const e=W/2+.35;for(let k=-7;k<7;k++){const a=A(O.hi+k),b=A(O.hi+k+1),N=T.N[ix(O.hi+k)];mb.quad(dn(a(e),-h),dn(a(-e),-h),dn(b(-e),-h),dn(b(e),-h),[0,-1,0],dk,m);
+      for(const s of [1,-1]){const o=[N[0]*s,0,N[1]*s],i0=s*(e-.35);mb.quad(dn(a(s*e),-h),dn(b(s*e),-h),dn(b(s*e),.75),dn(a(s*e),.75),o,cc,m);mb.quad(dn(a(i0),0),dn(b(i0),0),dn(b(i0),.75),dn(a(i0),.75),[-o[0],0,-o[2]],cc,m);mb.quad(dn(a(i0),.75),dn(b(i0),.75),dn(b(s*e),.75),dn(a(s*e),.75),[0,1,0],cc,m);}}
+    // устои вдоль нижней дороги: от земли до плиты; ширина — по косому пересечению
+    const t0=T.T[O.lo],t1=T.T[O.hi],sn=Math.max(.35,Math.abs(t0[0]*t1[1]-t0[1]*t1[0])),half=Math.ceil((W/2/sn+3)/T.step),pl=T.pts[O.lo],up=A(O.hi);
+    const top=q=>{const q0=T.pts[O.hi],N=T.N[O.hi],s=clamp((q[0]-q0[0])*N[0]+(q[2]-q0[2])*N[1],-e,e);let bd=1e9,bj=O.hi;for(let k=-7;k<=7;k++){const p=T.pts[ix(O.hi+k)],d=Math.hypot(p[0]-q[0],p[2]-q[2]);if(d<bd){bd=d;bj=ix(O.hi+k);}}return A(bj)(s)[1]-h;};
+    for(const s of [1,-1]){const off=s*(W/2+2.2),th=s*1.1;for(let k=-half;k<half;k++){const a=A(O.lo+k),b=A(O.lo+k+1),p=a(off),q=b(off),p2=a(off+th),q2=b(off+th),gy=Math.min(p[1],q[1])-.6,tp=top(p),tq=top(q),N=T.N[ix(O.lo+k)];
+        mb.quad([p[0],gy,p[2]],[q[0],gy,q[2]],[q[0],tq,q[2]],[p[0],tp,p[2]],[-N[0]*s,0,-N[1]*s],cc,m);if(k===-half)mb.quad([p[0],gy,p[2]],[p2[0],gy,p2[2]],[p2[0],tp,p2[2]],[p[0],tp,p[2]],[-t0[0],0,-t0[1]],cc,m);if(k===half-1)mb.quad([q[0],gy,q[2]],[q2[0],gy,q2[2]],[q2[0],tq,q2[2]],[q[0],tq,q[2]],[t0[0],0,t0[1]],cc,m);}}void pl;void up;
+  }catch(err){errQuiet(err);}};}
+// машины на разных уровнях не сталкиваются
+{const f0=carsCollide;carsCollide=function(A,B){const T=typeof R!=='undefined'&&R&&R.trk;if(T&&T.closed&&T.pts[A.idx]&&T.pts[B.idx]&&Math.abs(T.pts[A.idx][1]-T.pts[B.idx][1])>3.2){let d=Math.abs(A.idx-B.idx);d=Math.min(d,T.n-d);if(d>30)return 0;}return f0.apply(this,arguments);};}
+
+/* ===== 0.83 (ТЗ 83.11): РАЗДЕЛ — НЕ ДЛИННЕЕ ТРЁХ ЭКРАНОВ =====
+   Проверка в браузере: «Модели», «Гонки» и «Империя» открывались длиной 9–20 экранов телефона — раскрыто было всё сразу.
+   Теперь раскрыто то, где есть дело в этом месяце; остальное — строка с итогом. Раскрытое игроком запоминается (G.ui.f, как и раньше).
+   1. Умолчания подразделов — fold83Def: длинные справочные карточки свёрнуты; карточка с ждущим ответом раскрывается сама.
+   2. Под свёрнутым заголовком — строка с итогом (sum83).
+   3. «Гонки года»: три ближайшие гонки, на которые есть машина; остальное — «Весь календарь». Модели: пять карточек, остальное — «Ещё N моделей».
+   4. Ссылка из совета или меню раскрывает то, куда ведёт (subGo, subReveal). */
+try{delete SUB_OPEN.trophy;Object.assign(FOLD60,{legend:1,trophy:1});}catch(e){errQuiet(e);}
+// свёрнуты сразу; значение 1 — всегда, 'ask' — пока в карточке нет вопроса (главной кнопки, которую можно нажать)
+const F83_SHUT={models:{'sec-air81-kb':1,'sec-air81-test':1,'sec-air81-base':1,'sec-air81-rw':1,'sec-air81-al':1},
+  race:{'sec-rh80':1,'sec-rivdrv80':1,'sec-ser80':1,'sec-ser81':1,'sec-formula':1,'sec-season80':'ask','sec-spon80':'ask','sec-rdeal80':'ask','sec-airsh80':'ask'},
+  log:{'sec-board':1,'fc-ach80':1,'sec-titles':1,'sec-trophies':1,'sec-saga':1,'showpol':1}};
+function f83Ask(sec){return !!(sec&&sec.querySelector&&sec.querySelector('.btn.primary:not([disabled])'));}
+function fold83Def(k,sec,where){const T=F83_SHUT[where];if(!T||!sec)return true;const v=T[sec.id];
+  if(where==='log'){if(sec.id==='sec-dom')return !(G&&G.dom);if(!sec.id&&!sec.classList.contains('advisor'))return false;}   // победа уже есть — строка; черты главы — строка
+  if(where==='race'&&!sec.id&&sec.closest&&sec.closest('#sec-sky80'))return !/^(мировые рекорды|лётчики)/i.test((sec.textContent||'').trim());
+  return v===undefined?true:v==='ask'?f83Ask(sec):false;}
+// ---------- строка с итогом под свёрнутым заголовком ----------
+const F83_SUM={
+  'sec-dom':s=>s.dom?`победа ${s.dom.y?s.dom.y+' года':'одержана'} — партия продолжается`:'',
+  'sec-trophies':()=>'кубки и медали по годам и по видам',
+  'fc-ach80':(s,sec)=>{const b=[...sec.querySelectorAll('b')].map(x=>x.textContent.trim()).filter(x=>x.length>3);return b.length?'последние: '+b.slice(0,2).join(', '):'';},
+  'sec-titles':()=>'кто впереди в этом году: гонки, техника, выпуск',
+  'sec-board':(s,sec)=>{const n=sec.querySelectorAll('.btn:not([disabled])').length;return n?'есть предложения: пари и цели года':'пари с соперниками и цели года';},
+  'sec-rivdrv80':(s,sec)=>{const n=sec.querySelectorAll('h3').length;return n?`${n} ${plural(n,'пилот','пилота','пилотов')} — перекупить или позвать на гонку`:'';},
+  'sec-rdeal80':()=>'предложений сейчас нет',
+  'sec-spon80':(s,sec)=>{const b=sec.querySelector('p b');return b?b.textContent:'сейчас нет';}};
+// текст карточки со словами врозь: соседние блоки в textContent склеиваются
+function txt83(e){const o=[];const w=n=>{if(n.nodeType===3)o.push(n.nodeValue);else if(n.nodeType===1&&!/^(BUTTON|SVG|STYLE|SELECT)$/i.test(n.tagName)){n.childNodes.forEach(w);if(!/^(B|I|EM|SPAN|SMALL|A)$/.test(n.tagName))o.push(' · ');}};w(e);
+  return o.join('').replace(/\s+/g,' ').replace(/([.:;!?])\s*·/g,'$1').replace(/(\s*·\s*)+/g,' · ').replace(/^[\s·]+|[\s·]+$/g,'');}
+function sum83(s,sec,h){let t='';const f=F83_SUM[sec.id];if(f)try{t=f(s,sec)||'';}catch(e){errQuiet(e);}
+  if(!t)for(const c of sec.children){if(c===h||c.classList.contains('sum83'))continue;const p=c.matches('p,.small')?c:c.querySelector('p,.small');const x=txt83(p||c);if(x.length>5){t=x;break;}}
+  if(t.length>92){t=t.slice(0,90);t=t.slice(0,Math.max(50,t.lastIndexOf(' ')))+'…';}
+  return t;}
+function sums83(root){root.querySelectorAll('.f81.folded').forEach(sec=>{try{if(sec.querySelector(':scope > .sum83'))return;const h=sec.querySelector(':scope > .f81-h');if(!h)return;const t=sum83(G,sec,h);
+  if(t)h.insertAdjacentHTML('afterend',`<p class="small muted card-sum sum83">${esc(t)}</p>`);}catch(e){errQuiet(e);}});}
+// ---------- длинные списки: первые — на виду, остальные — за кнопкой ----------
+function rest83(box,L,keep,key,title,sub){const K=new Set(keep),R=L.filter(x=>!K.has(x));if(R.length<2)return 0;const o=isOpen(key,false);
+  const d=document.createElement('div');d.className='rest83';d.dataset.k=key;d.innerHTML=fold(key,title(R.length),'',false,sub?sub(R):'').replace(/<div class="fold-b"><\/div>$/,'');
+  const b=document.createElement('div');b.className='rest83-b';b.hidden=!o;d.appendChild(b);L[L.length-1].insertAdjacentElement('afterend',d);R.forEach(x=>b.appendChild(x));return R.length;}
+function cal83(s,root){const c=root.querySelector('#fc-rcal');if(!c||c.classList.contains('folded'))return;const L=[...c.querySelectorAll('.race-item[id^="rc-"]')];if(L.length<=4)return;
+  const now=mi(s),I=L.map(el=>{const rc=raceByKey(el.id.slice(3));if(!rc)return {el,q:9};const t=(rc.y-1895)*12+rc.m,done=(s.raceDone&&s.raceDone[rc.key])||t<now;let op=false,car=false;try{op=!!raceStatus(rc,s)[2];car=!done&&raceCarsFor(s,rc).length>0;}catch(e){errQuiet(e);}
+    return {el,q:done?8:op&&car?0:car?1:op?2:3,t};});
+  const K=I.slice().sort((a,b)=>a.q-b.q||(a.t||0)-(b.t||0)).slice(0,3).filter(x=>x.q<8).map(x=>x.el);if(!K.length)K.push(L[0]);
+  L[0].parentElement.prepend(...L.filter(x=>K.includes(x)));const L2=[...c.querySelectorAll('.race-item[id^="rc-"]')];
+  rest83(c,L2,K,'rcal83',n=>`Весь календарь ${s.y} года`,R=>`ещё ${R.length} ${plural(R.length,'гонка','гонки','гонок')}`);}
+function moto83(s,root){const c=root.querySelector('#sec-moto80');if(!c)return;const L=[...c.children].filter(x=>x.classList.contains('race-item'));if(L.length>4)rest83(c,L,L.slice(0,3),'mcal83',n=>'Другие ближайшие гонки',R=>`ещё ${R.length}`);}
+// команда: на виду трое — сначала те, кто недоволен
+function team83(s,root){const c=root.querySelector('#sec-team');if(!c||c.classList.contains('folded'))return;const L=[...c.children].filter(x=>x.classList.contains('race-item')&&x.querySelector('[data-act=fire]'));if(L.length<=4)return;
+  const m=L.map(el=>{const id=el.querySelector('[data-act=fire]').dataset.k;let v=50;try{v=moodOf(s,id).v;}catch(e){errQuiet(e);}return {el,v};}),K=m.filter(x=>x.v<35).sort((a,b)=>a.v-b.v).concat(m.filter(x=>x.v>=35)).slice(0,3).map(x=>x.el);
+  rest83(c,L,K,'trest83',n=>`Ещё ${n} ${plural(n,'пилот','пилота','пилотов')}`,R=>R.map(el=>(el.querySelector('h3')||{}).textContent||'').filter(Boolean).join(', '));}
+// «Где вы сейчас»: откуда числа — за строкой «подробнее»
+function dom83(root){const c=root.querySelector('#sec-dom');if(!c||c.querySelector('.dom83'))return;const P=[...c.children].filter(x=>x.tagName==='P'&&/^(Инновации — откуда|Репутация \d+ — из чего)/.test((x.textContent||'').trim()));if(!P.length)return;
+  const d=document.createElement('details');d.className='more81 dom83';d.innerHTML='<summary class="small muted">откуда числа ▸</summary>';P[0].before(d);P.forEach(p=>{const u=p.nextElementSibling;d.appendChild(p);if(u&&u.tagName==='UL')d.appendChild(u);});}
+function models83(s,root){const L=[...root.querySelectorAll('#view > article.mcard83, .mcard83')].filter(x=>x.parentElement===root&&!x.hidden);
+  if(L.length>6){const V=L.map(el=>{const id=+String(el.id).replace('mdc',''),m=s.models.find(x=>x.id===id);let v=0;if(m)v=m.status==='dev'?1e15:(m.lastSold||0)*(m.price||0);return {el,v,m,open:!el.classList.contains('folded')};});
+    const K=V.slice().sort((a,b)=>(b.open-a.open)||b.v-a.v).slice(0,Math.max(5,V.filter(x=>x.open).length)).map(x=>x.el),bad=V.filter(x=>!K.includes(x.el)&&x.m&&x.m.status==='prod'&&!(x.m.lastSold>0)).length;
+    rest83(root,L,K,'mrest83',n=>`Ещё ${n} ${plural(n,'модель','модели','моделей')}`,()=>'на виду — самые доходные и новые'+(bad?` · не продаются: ${bad}`:''));}
+  const A=[...root.querySelectorAll('section.mcard[id^="fc-am"]')].filter(x=>x.parentElement===root&&!x.hidden);
+  if(A.length>7)rest83(root,A,A.filter(x=>!x.classList.contains('folded')).concat(A.filter(x=>x.classList.contains('folded'))).slice(0,6),'amrest83',n=>`Ещё ${n} ${plural(n,'аэроплан','аэроплана','аэропланов')}`,null);}
+function fold83All(s){const v=document.getElementById('view');if(!v||!s||s.mode==='racer'||typeof v.querySelectorAll!=='function')return;
+  sums83(v);if(tab==='race'){cal83(s,v);moto83(s,v);team83(s,v);}else if(tab==='log')dom83(v);else if(tab==='models')models83(s,v);}
+{const r0=render;render=function(){const x=r0.apply(this,arguments);try{fold83All(G);}catch(e){errQuiet(e);}return x;};}
+// раскрыть всё, внутри чего лежит карточка: ссылка не должна вести в свёрнутую строку
+function open83(el){let q=el,n=0;try{while(q&&q.id!=='view'){if(q.classList){if(q.classList.contains('rest83-b')&&q.hidden){const k=q.parentElement.dataset.k;setOpen(k,true);q.hidden=false;const i=q.parentElement.querySelector('.fold-h i');if(i)i.textContent='▴';n++;}
+    if(q.classList.contains('f81')&&q.classList.contains('folded')){const h=q.querySelector(':scope > .f81-h');if(h){fold81Set(h.dataset.k,true);n++;}}}q=q.parentElement;}}catch(e){errQuiet(e);}return n;}
+{const f0=subGo;subGo=function(id){const e=f0.apply(this,arguments);if(e)open83(e);return e;};}
+{const f0=jumpTo;jumpTo=function(s,t,k){const r=f0.apply(this,arguments);try{const e=document.getElementById('fc-'+k)||document.getElementById('sec-'+k)||document.getElementById(k);if(e&&open83(e)&&e.scrollIntoView)e.scrollIntoView({block:'start'});}catch(x){errQuiet(x);}return r;};}
+
+/* ===== 0.83 (83.20, 83.13): НАИБОЛЬШАЯ СКОРОСТЬ И ШИНА ГОНОЧНОЙ МАШИНЫ СВОЕГО ГОДА, 1929–1969 =====
+   Замер 26 декабря (лучший круг живого заезда против поула или быстрого круга в истории): Спа 1931 — 204 против 142 км/ч, Нюрбургринг 1951 — 160 против 138,
+   Монца 1955 — 252 против 216, Спа 1955 — 241 против 197. Причина: лучшие машины поля разгонялись до 290–390 км/ч там, где настоящие шли 230–310, и держались
+   за дорогу шинами 1960-х годов. Мощность и разгон верные — лишней была скорость на прямой: сопротивление воздуха поднято до настоящего года.
+   Множитель — один на всех, и сопернику, и игроку: силы машин друг против друга прежние. Наибольшие скорости и круги — по памяти, сверить. */
+const VMAX83=[[1926,1],[1929,.9],[1931,.8],[1933,.83],[1935,.92],[1938,.99],[1947,.96],[1951,.96],[1952,.88],[1953,.88],[1954,.89],[1957,.92],[1960,.93],[1961,.87],[1963,.84],[1965,.84],[1966,.91],[1967,.93],[1969,.96],[1971,1]];
+const GRPY83=[[1928,1],[1931,.76],[1935,.8],[1939,.83],[1948,.78],[1954,.82],[1957,.84],[1960,.95],[1963,1]];
+function vy83Is(rc,y){if(!rc||!(y>1926&&y<1971)||rc.cls81)return false;const k=aeroCls82(rc);return k==='form'||(!k||k==='form')&&y<1950&&rc.t==='circuit';}
+{const f0=mkRaceCar;mkRaceCar=function(e,y,trk){const c=f0.apply(this,arguments);try{const rc=trk&&trk.rc;if(c.cls==='moto'||!vy83Is(rc,y))return c;const q=tab82(VMAX83,y),g=tab82(GRPY83,y);
+  if(q<1&&c.P>0){const v=c.vtop*q,kd=(c.P-c.crr*c.m*GRAV*v)/(v*v*v);if(kd>c.kd){c.kd=kd;c.gr=c.gr.map(x=>x*v/c.vtop);c.vtop=v;}}
+  if(g<1)c.grip*=g;}catch(err){errQuiet(err);}return c;};}
+
+/* ===== 0.83 (ТЗ 83.5): СХЕМА СВОЕГО ГОДА У ЭТАПОВ СЕРИЙ И ГРАН-ПРИ =====
+   Было: 539 этапов серий шли по схеме другого года (круг расходится с источником больше чем на 5 %). Стало: Сильверстоун — четыре схемы и малый круг,
+   Хоккенхайм с лесными прямыми 1970–1999, Лагуна-Сека до 1988 года, короткий круг Риверсайда, «бетонное кольцо» Нюрбургринга — tools/gen_year83.js.
+   Брэндс-Хэтч, Мид-Огайо, Золдер, Маллори-Парк: дорога та же, а длину в те годы мерили иначе (по внешней кромке, до перемера) — SAME83, это не ошибка.
+   Остальное (Себринг до 1983 года, Дейтона до 1985-го, Снеттертон до 1974-го и другие) — схем с надёжным источником нет: карточка честно говорит «схема другого года». */
+const YEAR83=[
+  {re:/Silverstone/i,y0:1949,y1:1974,lap:[4.5,4.9],id:'m83y_silver49',def:1,n:'Сильверстоун'},{re:/Silverstone/i,y0:1975,y1:1986,lap:[4.5,4.9],id:'m83y_silver75',def:1},
+  {re:/Silverstone/i,y0:1987,y1:1990,lap:[4.6,4.9],id:'m83y_silver87',def:1},{re:/Silverstone/i,y0:1991,y1:1993,lap:[5.1,5.3],id:'m83y_silver91',def:1},
+  {re:/Silverstone/i,y0:1949,y1:1999,lap:[2.4,2.8],id:'m83y_silverC'},
+  {re:/Hockenheim/i,y0:1970,y1:1981,lap:[6.6,6.9],id:'m83y_hocken70',def:1},{re:/Hockenheim/i,y0:1982,y1:1999,lap:[6.6,6.95],id:'m83y_hocken82',def:1},
+  {re:/Laguna/i,y0:1957,y1:1987,lap:[3,3.1],id:'m83y_laguna57',def:1},{re:/Riverside/i,y0:1960,y1:1988,lap:[3.9,4.4],id:'m83y_river'},
+  {re:/N[üu]rburgring/i,y0:1927,y1:1982,lap:[2.2,2.4],id:'m83y_beton'},{re:/Brands Hatch/i,y0:1960,y1:1999,lap:[1.85,2.05],id:'m83y_brandsI'},{re:/Aintree/i,y0:1954,y1:1964,lap:[4.7,5],id:'m81v_aintree'}];
+// та же дорога, другая мерка длины: сколько процентов разницы — не ошибка
+const SAME83={m81c_brands:.11,m81s_mid_ohio:.08,m81s_bergischer_lowe_circuit_zolder:.08,m81c_zolder:.08,m81s_mallory_park:.06};
+function year83(v,y,L){return YEAR83.find(q=>y>=q.y0&&y<=q.y1&&q.re.test(v)&&(L?L>=q.lap[0]&&L<=q.lap[1]:q.def))||null;}
+// этапы серий: карта записана в строке этапа
+let YEARN83=0;for(const r of SER81_R){const v=r[5]||r[4]||'',q=year83(v,r[1],r[14]||0);if(!q||r[8]==='oval')continue;if(r[15]!==q.id){r[15]=q.id;r[16]=0;YEARN83++;}}
+// календарь: Гран-при и гонки со своим паспортом
+{const f0=realIdOf;realIdOf=function(rc){const id=f0.apply(this,arguments);try{if(!id||!/^m81c_(silverstone|hockenheim)$/.test(id))return id;const P=pass80(rc),q=year83((P&&P.v)||(id==='m81c_silverstone'?'Silverstone':'Hockenheim'),rc.y,P&&P.lap||0);return q?q.id:id;}catch(e){errQuiet(e);return id;}};}
+Object.assign(PITLOC81,{m83y_silver49:{sd:-1,s0:-420,s1:300},m83y_silver75:{sd:-1,s0:-360,s1:300},m83y_silver87:{sd:-1,s0:-420,s1:300},m83y_silver91:{sd:-1,s0:-420,s1:300},m83y_silverC:{sd:-1,s0:-300,s1:300},
+  m83y_hocken70:{sd:-1,s0:-440,s1:400},m83y_hocken82:{sd:-1,s0:-440,s1:400},m83y_beton:{sd:-1,s0:-300,s1:300},m83y_laguna57:{sd:1,s0:220,s1:700},m83y_brandsI:{sd:-1,s0:-260,s1:200}});
+{const S=[[52.0788,-1.0118,'Копс'],[52.0742,-1.0101,'Мэгготс'],[52.0707,-1.0088,'Бекетс'],[52.07,-1.011,'Чэпл'],[52.0637,-1.0175,'Стоу'],[52.0682,-1.024,'Клаб'],[52.0714,-1.0198,'Эбби'],[52.0775,-1.0217,'Вудкот']];
+ Object.assign(TURN83,{m83y_silver49:S,m83y_silver75:S,m83y_silver87:S,m83y_silver91:S});}
+// облик: выделенные гоночные трассы — без осевой, деревень и столбов; Хоккенхайм — в лесу
+{const f0=trackCfg;trackCfg=function(rc){const c=f0.apply(this,arguments);try{const id=realIdOf(rc)||'';if(/^m83y_/.test(id)){c.town=false;c.noln83=1;if(/hocken|beton/.test(id))c.forest83=1;}}catch(e){errQuiet(e);}return c;};}
+// круг карты расходится с источником — одной строкой под схемой
+{const f0=smapSVG;smapSVG=function(T,rc){const o=f0.apply(this,arguments);try{if(!o||!o.html||!T||!T.closed||!T.real||!rc||!rc.ser81||rc.t==='oval')return o;const L=lap83(rc);if(!L)return o;const d=T.len/1000/L-1,id=realIdOf(rc);if(Math.abs(d)<=.05||Math.abs(d)<=(SAME83[id]||0)||/другого года/.test(o.html))return o;
+  const k=v=>v.toFixed(2).replace('.',',');o.html+=`<p class="small muted" style="margin-top:4px">Схема другого года: здесь круг ${k(T.len/1000)} км, в ${rc.y} году — ${k(L)} км.</p>`;}catch(e){errQuiet(e);}return o;};}
+let LAPS83=null;function lap83(rc){if(!LAPS83){LAPS83=new Map();SER81_R.forEach((r,i)=>{if(!(r[14]>0))return;try{const q=ser81Race(r,i);if(q)LAPS83.set(q.key,r[14]);}catch(e){errQuiet(e);}});}return LAPS83.get(rc.key)||0;}
+
+/* ===== 0.83 (ТЗ 83.8): КЛАССЫ В ГОНКАХ НА ВЫНОСЛИВОСТЬ =====
+   Замер на партии автора («Форд», июль 1968, Себринг): серийный «Мустанг» выезжал на 680 л. с., 928 кг и 401 км/ч, прототипы соперников — 540 л. с. и 330 км/ч.
+   Как было: «Мустанги» 1968 года ехали в своём классе — туринг; первые два места в Себринге заняли прототипы Porsche.
+   1. Класс машины: прототипы (P) — поле серии; спортивные (S) — суперкары вроде GT40; GT — спортивные серийные; туринг (T) — остальные.
+   2. Мощность, вес, шина и скорость серийной машины — в пределах класса и года (туринг — TOUR82, GT — GT83, спортивные — потолок скорости). Числа — оценка.
+   3. В поле есть соперники класса GT и туринга; победа в классе — свой приз, слава, спрос на модель и строка в итогах. */
+const GT83={kW:[[1953,150],[1960,200],[1964,235],[1968,300],[1974,330],[1985,380],[1995,440]],kg:[[1953,900],[1962,950],[1968,1050],[1975,1080],[1990,1100]],grip:[[1953,1.05],[1960,1.15],[1968,1.35],[1976,1.6],[1990,1.75]],v:[[1953,235],[1962,270],[1968,290],[1976,300],[1990,310]]};
+const SPV83=[[1953,265],[1960,285],[1964,310],[1967,345],[1971,365],[1980,350],[1989,390],[1995,350]];   // наибольшая скорость спортивной машины, км/ч
+const CLN83={P:'прототипы',S:'спортивные',GT:'GT',T:'туринг'},CLP83={T:.55,GT:.68,S:.98};
+// гонки, где считаются классы: выносливость и чемпионат спортивных машин с 1953 года, кольцо
+function enRc83(rc){return !!(rc&&rc.y>=1953&&!rc.match&&!rc.dx&&!rc.rec&&(rc.t==='endurance'||rc.ser81==='wsc'||rc.ser81==='imsa')&&(!rc.cls81||rc.cls81==='gt'));}
+function enCls83(md,rc){if(!md)return 'P';if(md.ecl83)return md.ecl83;if(isMoto(md))return '';let g='';try{g=segOf(md);}catch(e){errQuiet(e);}return g==='exo'?'S':g==='sport'?'GT':'T';}
+function enLim83(cl,y){return cl==='T'?{kW:tab82(TOUR82.kW,y),kg:tab82(TOUR82.kg,y),v:tab82([[1953,170],[1962,205],[1968,245],[1980,255],[1995,270]],y)}:cl==='GT'?{kW:tab82(GT83.kW,y),kg:tab82(GT83.kg,y),v:tab82(GT83.v,y)}:cl==='S'?{v:tab82(SPV83,y)}:null;}
+// ---------- поле: соперники класса GT и туринга ----------
+const GTB83=[['Porsche',1953],['Ferrari',1956],['Shelby',1963,1966],['Chevrolet',1958],['Jaguar',1961,1966],['BMW',1975],['Lancia',1970,1978]],TB83=[['Alfa Romeo',1953],['BMW',1965],['Volvo',1960,1967],['Lancia',1960,1972],['Ford',1964],['Mazda',1978]];
+let ENF83={k:'',m:{}};
+{const f0=raceField;raceField=function(rc,s){const L=f0.apply(this,arguments);if(!enRc83(rc))return L;try{const m={},hw=histWinnerTeam(rc,fieldTeams(rc,s,0)),M=L.filter(e=>e&&!e.you&&!e.priv&&e.cls!=='moto'&&e.md),q=M.filter(e=>!hw||e.name!==hw.n).sort((a,b)=>(a.pw||1)-(b.pw||1)).slice(0,Math.min(4,Math.max(0,M.length-6)));
+    q.forEach((e,i)=>{const cl=i%2?'T':'GT',B=(cl==='T'?TB83:GTB83).filter(b=>rc.y>=b[1]&&(!b[2]||rc.y<=b[2])&&b[0]!==(s&&s.company)&&!(s&&String(s.company).includes(b[0]))),b=B[(i>>1)%Math.max(1,B.length)];if(!b)return;
+      const body=(cl==='T'?CLSB82.touring:CLSB82.gt).reduce((v,x)=>rc.y>=x[0]?x[1]:v,cl==='T'?'b34':'b35');e.name=b[0];e.label=b[0];e.md=Object.assign({},e.md,{ecl83:cl,clsb82:body,name:b[0],paint:COL82[(i*3+rc.y)%COL82.length]});e.color=e.md.paint;e.spec=1;e.ecl83=cl;if(!LIVE82)e.pw=(e.pw||1)*(CLP83[cl]+(cl==='T'?.14:.1));});
+    L.forEach(e=>{if(e)m[(e.drvName||'')+'|'+(e.name||'')]=e.priv&&e.pmy&&s?enCls83(s.models.find(x=>x.id===e.pmy)):e.ecl83||'P';});ENF83={k:rc.key,m};}catch(e){errQuiet(e);}return L;};}
+// ---------- живой заезд: машина класса — в пределах класса ----------
+{const f0=mkRaceCar;mkRaceCar=function(e,y,trk){const c=f0.apply(this,arguments);try{const rc=trk&&trk.rc;if(!enRc83(rc)||c.cls==='moto')return c;const mine=e.you||e.pmy||e.priv,cl=e.md&&e.md.ecl83||(mine?enCls83(e.md):'P');c.ecl83=cl;if(cl==='P')return c;
+    const L=enLim83(cl,rc.y),v0=c.vtop;if(L.kg&&c.m<L.kg){c.Iz*=L.kg/c.m;c.m=L.kg;}if(L.kW&&c.P>L.kW*1000)c.P=L.kW*1000*Math.pow(c.P/(L.kW*1000),.12);
+    if(cl==='T')c.grip=Math.min(c.grip,tab82(TOUR82.grip,y));else if(cl==='GT')c.grip=Math.min(c.grip,tab82(GT83.grip,y));
+    let v=v0;for(let i=0;i<30;i++){const f=c.kd*v*v*v+c.crr*c.m*GRAV*v-c.P,d=3*c.kd*v*v+c.crr*c.m*GRAV;v=Math.max(3,v-f/d);}const vm=L.v/3.6;if(v>vm){v=vm*Math.pow(v/vm,.15);c.kd=(c.P-c.crr*c.m*GRAV*v)/(v*v*v);}
+    if(cl==='T'||cl==='GT'){const kf=(c.P-c.crr*c.m*GRAV*vm)/(vm*vm*vm);if(e.md.ecl83&&kf>0){c.kd=kf;v=vm;}c.aK82=0;}
+    c.gr=c.gr.map(g=>g*v/v0);c.vtop=v;}catch(err){errQuiet(err);}return c;};}
+// ---------- расчёт без показа ----------
+{const f0=mgrPerf;mgrPerf=function(s,rc,e,md){const v=f0.apply(this,arguments);try{if(!enRc83(rc)||!md||isMoto(md))return v;const L=legRaceOf(s);if(L&&L.race.k&&L.race.k[rc.key])return v;const k=CLP83[enCls83(md)];return k?k<.9?Math.min(v,1.25)*k:v:v;}catch(x){errQuiet(x);return v;}};}
+// ---------- итоги: зачёт классов ----------
+function enResults83(rc,res){if(!enRc83(rc)||!Array.isArray(res))return null;const m=ENF83.k===rc.key?ENF83.m:{},C={};res.forEach(r=>{if(r.cls==='moto')return;const c=r.you?enCls83(r.md):m[(r.drv||'')+'|'+(r.name||'')]||'P';r.ecl83=c;(C[c]=C[c]||[]).push(r);});
+  const o=[];for(const c of ['S','GT','T']){const L=(C[c]||[]).slice().sort((a,b)=>(a.dnf?1:0)-(b.dnf?1:0)||a.pos-b.pos),i=L.findIndex(r=>r.you&&!r.dnf);if(L.some(r=>r.you))o.push({c,n:L.length,p:i>=0?i+1:0,row:i>=0?L[i]:L.find(r=>r.you),w:L[0]});}return o;}
+{const f0=raceResults;raceResults=function(rc,res,mode,info){let Z=null;const s=G;try{if(s&&s.mode!=='racer'&&enRc83(rc)){Z=enResults83(rc,res);(Z||[]).forEach(z=>{const abs=z.row.pos;if(z.p!==1||z.c==='S'||abs<=1||z.n<2)return;z.prize=Math.round(racePrize(rc)*.35/10)*10;s.cash+=z.prize;try{rbudAdd(s,0,z.prize);}catch(e){errQuiet(e);}
+      s.rep=clamp(s.rep+(rc.major?3:1.5)*bn('raceRep'),0,100);const md=z.row.md&&s.models.find(m=>m.id===z.row.md.id);if(md)md.raceBoost=Math.max(md.raceBoost||0,mi(s)+(rc.major?5:3));
+      s.clw83=(s.clw83||0)+1;addLog(`«${rc.name}»: победа в классе «${CLN83[z.c]}» — ${z.row.drv||'пилот'}, «${z.row.label}», ${abs}-е место в общем зачёте. Приз класса ${money(z.prize)}.`,'good');});}}catch(e){errQuiet(e);}
+  CLRES83=Z&&Z.length?{k:rc.key,z:Z}:null;const r=f0.apply(this,arguments);try{const q=s&&s.raceLog&&s.raceLog[s.raceLog.length-1];if(CLRES83&&q&&q.key===rc.key)q.cl83=CLRES83.z.map(z=>z.c+z.p+'/'+z.n).join();}catch(e){errQuiet(e);}return r;};}
+let CLRES83=null;
+function clsRes83HTML(L){const q=CLRES83;if(!q||!L||!L.rc||L.rc.key!==q.k)return '';return `<div class="label" style="margin-top:12px">Зачёт классов</div>${q.z.map(z=>`<p class="small" style="margin-top:4px">${CLN83[z.c][0].toUpperCase()+CLN83[z.c].slice(1)}: ${z.p?`<b class="${z.p===1?'good':''}">${z.p}-е место из ${z.n}</b> — «${esc(z.row.label)}»${z.prize?`, приз класса <b class="good">${money(z.prize)}</b>`:''}`:`«${esc(z.row.label)}» — сход; победитель класса — ${esc(z.w&&!z.w.you?z.w.name:'—')}`}.</p>`).join('')}`;}
+{const f0=openRaceResult;openRaceResult=function(){const r=f0.apply(this,arguments);try{const h=clsRes83HTML(lastRace),t=h&&typeof sb!=='undefined'&&sb.querySelector&&sb.querySelector('table.pl.res');if(t)t.insertAdjacentHTML('afterend',h);}catch(e){errQuiet(e);}return r;};}
+// ---------- заявка: класс и что он значит ----------
+{const f0=adviceHTML;adviceHTML=function(rc,e,md){const h=f0.apply(this,arguments);try{if(!enRc83(rc)||!md||isMoto(md))return h;const c=enCls83(md),L=enLim83(c,rc.y);if(c==='P')return h;
+  return `<p class="small muted" style="margin-top:6px">Класс — <b>${CLN83[c]}</b>${L.kW?`: по правилам около ${Math.round(L.kW*1.36/10)*10} л. с., не легче ${fmtN(Math.round(L.kg/10)*10)} кг`:''}. ${c==='S'?'Борьба — с прототипами за общую победу.':`Борьба — за победу в классе (приз ${money(Math.round(racePrize(rc)*.35/10)*10)}); общая победа достаётся прототипам.`}</p>`+h;}catch(x){errQuiet(x);return h;}};}
+
+/* ===== 0.83 (ТЗ 83.9): МОНАКО И МОНЦА ПОХОЖИ НА СЕБЯ =====
+   1. Монца и Имола — север Италии: лиственный парк и зелёная трава, а не выжженная равнина с соснами и кипарисами (набор 'itn').
+   2. Монако — порт: у набережной нет домов между дорогой и водой, стоят парапет и яхты; со стороны горы — второй и третий ряд домов; ёлок и пустых
+      жёлтых склонов нет; на площади — казино (по месту на карте, вид обобщённый).
+   3. Облик «Формулы» 1968 года — по месяцу: до июня — без антикрыла (заднее появилось в Спа, 9 июня; по памяти, сверить). */
+Object.assign(SCEN_SETS,{itn:Object.assign({},SCEN_SETS.it,{trees:['oak','plane','elm','oak','poplar'],alley:'plane',extra:['bush','hedge','fence','bush'],hills:'#6f8a5a',mount:0,flat:1}),
+  mcn:Object.assign({},SCEN_SETS.mc,{hills:'#7f8f72'})});
+const NIT83=/^(monza|m81_monza|m83r_monza|m81s_monza|m81_imola|m81c_imola|m81s_.*(imola|dino))/;
+{const f0=trackCfg;trackCfg=function(rc){const c=f0.apply(this,arguments);try{const id=realIdOf(rc)||'';if(NIT83.test(id)&&c.host==='it'){c.host='itn';if(/monza/.test(id))c.park=1;}else if(/^m81_monaco/.test(id)&&c.host==='mc'){c.host='mcn';c.port83=1;}}catch(e){errQuiet(e);}return c;};}
+// оттенок земли: снимок окрестностей Монако — крыши и асфальт, а не трава
+{const f0=realData;realData=function(rc){const D=f0.apply(this,arguments);try{if(D&&!D.pal83&&/^m81_monaco/.test(D.id||'')){D.pal83=1;D.pal=Object.assign({},D.pal,{meadow:[60,68,52]});}}catch(e){errQuiet(e);}return D;};}
+const HOUSE83=/^(villa|cafe|house_|pub|cottage|campanile|church)/;
+function port83(T){if(!T.cfg.port83||!T.real||!T.real.wm||T.port83)return;T.port83=1;const n=T.n,st=T.step,W2=T.W/2,wet=(i,o)=>{const p=T.pts[i],N=T.N[i];return realWet(T,p[0]+N[0]*o,p[2]+N[1]*o)>.5;};
+  // вода у дороги: сторона и расстояние (до 110 м), сглажено по 10 точкам
+  const S=new Int8Array(n),D=new Float32Array(n);for(let i=0;i<n;i++)for(const s of [1,-1]){for(let d=16;d<=110;d+=6)if(wet(i,s*d)){if(!S[i]||d<D[i]){S[i]=s;D[i]=d;}break;}}
+  // вода за другой улицей круга (бульвар над набережной) — не наша
+  for(let i=0;i<n;i++){if(!S[i])continue;const p=T.pts[i],N=T.N[i];let x=0;for(let o=W2+6;o<D[i]+4&&!x;o+=5){const a=p[0]+N[0]*S[i]*o,b=p[2]+N[1]*S[i]*o;for(let k=0;k<n;k+=3){let d=Math.abs(k-i);d=Math.min(d,n-d);if(d*st<60)continue;const q=T.pts[k];if((q[0]-a)**2+(q[2]-b)**2<64){x=1;break;}}}if(x)S[i]=0;}
+  const Y=T.real.wm.y,low=i=>T.pts[i][1]-Y<14;let ny=0,nr=0;
+  // дом убран — убрано и его твёрдое тело (как в 41z4-dress82: далеко за край)
+  const drop=(i,s)=>{T.spr[i]=T.spr[i].filter(it=>{if(!(HOUSE83.test(it.t)&&it.off*s>0))return true;const p=T.pts[i],N=T.N[i],x=p[0]+N[0]*it.off,z=p[2]+N[1]*it.off;for(const o of T.segCol&&T.segCol[i]||[])if(Math.hypot(o.x-x,o.z-z)<2.5){o.x=1e7;o.z=1e7;}return false;});};
+  const near=(x,z,i)=>{let b=1e9;for(let k=0;k<n;k+=2){const p=T.pts[k];b=Math.min(b,(p[0]-x)**2+(p[2]-z)**2);}return Math.sqrt(b);};
+  for(let i=0;i<n;i++){if(!S[i]||!low(i))continue;const s=S[i];drop(i,s);
+    if(i%7===3&&!(T.tunAt&&T.tunAt[i])){const o=s*(D[i]+14+((i*37)%5)*9),p=T.pts[i],N=T.N[i],x=p[0]+N[0]*o,z=p[2]+N[1]*o;if(realWet(T,x,z)>.6&&near(x,z,i)>W2+16){T.spr[i].push({t:'yacht83',off:o,v:(i*13)%4,k:'y'});ny++;}}}
+  // набережная: у тротуара — каменный парапет, сразу за ним вода (дальше — carveField); у боксов, трибун и в тоннеле её нет
+  const Q=new Int8Array(n),busy=i=>{for(let k=-14;k<=14;k++){const q=((i+k)%n+n)%n;if(T.tunAt&&T.tunAt[q]||(T.spr[q]||[]).some(it=>/^(pits|stand|banner)$/.test(it.t)))return true;}return false;};
+  for(let i=0;i<n;i++)if(S[i]&&low(i)&&D[i]<=74&&!busy(i))Q[i]=S[i];
+  for(let i=0;i<n;i++)if(Q[i]){let L=1;for(let k=1;k<14&&Q[(i+k)%n]===Q[i];k++)L++;let M=0;for(let k=1;k<14&&Q[(i-k+n)%n]===Q[i];k++)M++;if(L+M<14)Q[i]=0;}
+  T.quay83=Q;T.quayD83=D;let nq=0;for(let i=0;i<n;i++){if(!Q[i])continue;nq++;const s=Q[i],k=s>0?'L':'R';T.bar[i]=Object.assign({},T.bar[i]||{});T.bar[i][k]=Math.min(T.bar[i][k]||99,W2+2.6);T.spr[i]=T.spr[i].filter(it=>it.k==='R'||it.t==='yacht83'||it.t==='lamp'||it.t==='banner'||!(it.off*s>W2+2.4));T.spr[i].push({t:'quay83',off:s*(W2+3.6),v:0,k:'y'});
+    if(i%5===1){const o=s*(W2+17+((i*29)%4)*8),p=T.pts[i],N=T.N[i];if(near(p[0]+N[0]*o,p[2]+N[1]*o,i)>W2+14){T.spr[i].push({t:'yacht83',off:o,v:(i*7)%4,k:'y'});ny++;}}}
+  // гора домов: второй и третий ряд там, где воды рядом нет
+  for(let i=4;i<n;i+=9)for(const s of [1,-1]){if(S[i]===s||T.tunAt&&T.tunAt[i])continue;for(const [o,m] of [[30,1],[52,2]]){if((i/9|0)%m)continue;const p=T.pts[i],N=T.N[i],x=p[0]+N[0]*s*(W2+o),z=p[2]+N[1]*s*(W2+o);if(realWet(T,x,z)>.05||near(x,z,i)<W2+16)continue;T.spr[i].push({t:'villa',off:s*(W2+o),v:(i+m)%3,k:'s'});nr++;}}
+  // казино: ближайшая точка круга к площади
+  {const Dd=T.real.d,kx=111195*Math.cos(Dd.ll0[0]*Math.PI/180),x=(7.4283-Dd.ll0[1])*kx-T.real.dx,z=(43.7392-Dd.ll0[0])*111195-T.real.dz;let b=1e9,j=-1;for(let i=0;i<n;i++){const p=T.pts[i],d=(p[0]-x)**2+(p[2]-z)**2;if(d<b){b=d;j=i;}}
+    if(j>=0&&b<150*150){const p=T.pts[j],N=T.N[j],e=(x-p[0])*N[0]+(z-p[2])*N[1],s=e>=0?1:-1,o=s*Math.max(W2+24,Math.min(60,Math.abs(e)));for(let k=-9;k<=9;k++){drop(((j+k)%n+n)%n,s);}T.spr[j].push({t:'casino83',off:o,v:0,k:'s'});T.casino83=j;}}
+  T.port83={yachts:ny,rows:nr,quay:nq};}
+{const f0=carveField;carveField=function(T,F){const r=f0.apply(this,arguments);try{const Q=T.quay83;if(Q&&F&&F.I&&T.real&&T.real.wm){const y=T.real.wm.y-1.7;for(let q=0;q<F.nx*F.nz;q++){const i=F.I[q];if(i<0||!Q[i])continue;const p=T.pts[i],N=T.N[i];if(((F.x0+(q%F.nx)*F.S-p[0])*N[0]+(F.z0+Math.floor(q/F.nx)*F.S-p[2])*N[1])*Q[i]<=0||F.D[q]<T.W/2+6||F.D[q]>T.quayD83[i]+26)continue;if(F.H[q]>y)F.H[q]=y;if(F.G[q]>y)F.G[q]=y;}}}catch(e){errQuiet(e);}return r;};}
+{const f0=buildTrack;buildTrack=function(){const T=f0.apply(this,arguments);try{port83(T);}catch(e){errQuiet(e);}return T;};}
+// земля у предмета и рисунок
+{const f0=r3dItem;r3dItem=function(it,i,mb){if(it.t!=='yacht83'&&it.t!=='casino83'&&it.t!=='quay83')return f0.apply(this,arguments);try{const T=R3.T,p=T.pts[i],N=T.N[i],t=T.T[i],x=p[0]+N[0]*it.off,z=p[2]+N[1]*it.off;
+    if(it.t==='quay83'){const j=(i+1)%T.n,s=Math.sign(it.off),W2=T.W/2,q=(k,e,h)=>{const P=T.pts[k],M=T.N[k];return [P[0]+M[0]*s*e,P[1]+h,P[2]+M[1]*s*e];},yb=T.real.wm.y-1.8,lo=(k,e)=>{const v=q(k,e,0);v[1]=yb;return v;},c1=[176,170,156],c2=[142,136,124],pv=[150,146,138],m=MID.stone,No=[N[0]*s,0,N[1]*s],Ni=[-No[0],0,-No[2]],up=[0,1,0];
+      mb.quad(q(i,W2+.1,.05),q(j,W2+.1,.05),q(j,W2+3.5,.12),q(i,W2+3.5,.12),up,pv,m);mb.quad(q(i,W2+3.5,.1),q(j,W2+3.5,.1),q(j,W2+3.5,.85),q(i,W2+3.5,.85),Ni,c1,m);mb.quad(q(i,W2+3.5,.85),q(j,W2+3.5,.85),q(j,W2+4,.85),q(i,W2+4,.85),up,c1,m);mb.quad(q(i,W2+4,.85),q(j,W2+4,.85),lo(j,W2+4.3),lo(i,W2+4.3),No,c2,m);return;}
+    if(it.t==='yacht83'){const y=T.real.wm.y,a=Math.atan2(t[0],t[1])+(it.v-1.5)*.5,L=[9,13,18,11][it.v],w=L*.13,hull=['#f2f0ea','#f7f7f4','#e9ebec','#1f2f4a'][it.v],c=Math.cos(a),s=Math.sin(a),P=(u,h,v)=>[x+u*c+v*s,y+h,z-u*s+v*c],cc=hex2rgb(hull),m=MID.stone;
+      // корпус: заострённый нос, борта вразвал
+      const B=[[-w*.8,-L*.5],[-w,0],[-w*.7,L*.28],[0,L*.5],[w*.7,L*.28],[w,0],[w*.8,-L*.5]],H=L*.085;for(let k=0;k<B.length;k++){const A=B[k],q=B[(k+1)%B.length],nx=q[1]-A[1],nz=-(q[0]-A[0]),l=Math.hypot(nx,nz)||1,No=[-(nx*c+nz*s)/l,.15,-(-nx*s+nz*c)/l];mb.quad(P(A[0]*.82,-.3,A[1]*.94),P(q[0]*.82,-.3,q[1]*.94),P(q[0],H,q[1]),P(A[0],H,A[1]),No,cc,m);}
+      for(let k=1;k<B.length-1;k++)mb.quad(P(B[0][0],H,B[0][1]),P(B[k][0],H,B[k][1]),P(B[k+1][0],H,B[k+1][1]),P(B[0][0],H,B[0][1]),[0,1,0],hex2rgb('#c9a877'),m);
+      const bx=(u,h,v,hx,hh,hz,col)=>{const q=P(u,h,v);pBox(mb,q[0],q[1],q[2],hx,hh,hz,col,m,a);};bx(0,H,-L*.06,w*.55,L*.075,L*.17,'#f4f4f0');bx(0,H+L*.03,-L*.06,w*.57,L*.022,L*.172,'#24303a');
+      if(it.v%2===0){const b=P(0,H,L*.1);pTrunk(mb,b[0],b[1],b[2],b[0],b[1]+L*1.05,b[2],.07,.04,'#d9d4c4',5,m);const e=P(0,H+L*.16,-L*.3);pTrunk(mb,b[0],b[1]+L*.16,b[2],e[0],e[1],e[2],.12,.1,'#2f5d9a',5,m);}else bx(0,H+L*.075,-L*.1,w*.4,L*.05,L*.08,'#ffffff');
+      return;}
+    // казино: светлый корпус, две башни с зелёными куполами, часы между ними
+    const gy=groundAt(i,it.off)-.4,a=Math.atan2(-N[0]*Math.sign(it.off),-N[1]*Math.sign(it.off)),c=Math.cos(a),s=Math.sin(a),at=(u,v)=>[x+u*c+v*s,z-u*s+v*c],bx=(u,h,v,hx,hh,hz,col)=>{const q=at(u,v);pBox(mb,q[0],gy+h,q[1],hx,hh,hz,col,MID.stone,a);};
+    bx(0,0,0,21,12,9,'#e9dcb8');bx(0,12,0,21.6,1.1,9.6,'#f6efdc');bx(0,0,9.6,7,8.5,1.6,'#f1e6c8');bx(0,8.5,9.8,7.6,.7,2,'#f6efdc');for(let k=-4;k<=4;k++)if(Math.abs(k)>1)bx(k*4.3,1.2,9.05,1.2,6.4,.14,'#4a5560');for(let k=-1;k<=1;k++)bx(k*4,.6,11.25,1.3,6,.12,'#39424c');
+    for(const u of [-12,12]){bx(u,12,3,3.6,9,3.6,'#efe3c2');bx(u,21,3,4.1,.8,4.1,'#f6efdc');bx(u,14,6.65,1.1,4.4,.12,'#4a5560');const q=at(u,3);pBlob(mb,q[0],gy+22.6,q[1],3.5,4.2,3.5,'#6f9a86',()=>.5,1,MID.stone,0);pTrunk(mb,q[0],gy+25.6,q[1],q[0],gy+30,q[1],.35,.08,'#c9a24a',5,MID.stone);}
+    bx(0,13,6,4,4.6,1,'#f1e6c8');bx(0,14.4,7.05,1.5,1.5,.12,'#fbfaf4');}catch(err){errQuiet(err);}};}
+// лес за домами Монако — ни ёлок, ни рощ
+{const f0=r3dMaps;r3dMaps=function(T){const r=f0.apply(this,arguments);try{if(T&&T.cfg&&T.cfg.port83)R3.forest=[];}catch(e){errQuiet(e);}return r;};}
+// ---------- 1968 год: антикрылья — с июня ----------
+function noWing83(y){if(!(y>=1968&&y<1969))return false;const rc=typeof R!=='undefined'&&R&&R.rc,m=rc&&rc.y===1968?rc.m:G&&G.y===1968?G.m:9;return m<5;}
+{const f0=w80FormulaEra;w80FormulaEra=function(y){try{if(noWing83(y))return 'f62';}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
+{const f0=modelSpec;modelSpec=function(md,prep,y){const S=f0.apply(this,arguments);try{if(S&&(S.style==='gp1912'||S.style==='gp1925')&&noWing83(S.y))S.y=1967;}catch(e){errQuiet(e);}return S;};}
+
+/* ===== 0.83 (ТЗ 83.24, п. 5): КТО К НАЧАЛУ ПАРТИИ УЖЕ НА БИРЖЕ =====
+   Партия героя или сценарий начинаются после настоящего выхода фирмы на биржу — фирма стартует акционерным обществом: облигации и новые акции открыты,
+   часть прибыли — акционерам. Даты: Ford — 17 января 1956 года, 10,2 млн акций из 53,5 млн (Goldman Sachs, Motley Fool); Toyota — май 1949 года
+   (global.toyota); Honda — декабрь 1957 года (global.honda). Доля акционеров у «Тойоты» и «Хонды» — оценка для игры. */
+const LISTED83={ford:{t:1956.04,sh:.19,x:'Нью-Йоркская биржа, январь 1956 года'},toyoda:{t:1949.37,sh:.35,x:'Токийская биржа, май 1949 года'},honda:{t:1957.92,sh:.3,x:'Токийская биржа, декабрь 1957 года'}};
+function listed83(s){const L=s&&LISTED83[s.pioneer];if(!L||s.jsc80||s.mode==='racer'||s.soviet||s.airOnly||PIONEERS[s.pioneer].c!==s.country)return false;if(s.y+s.m/12<L.t)return false;
+  s.jsc80={t:Math.round((L.t-1895)*12),h83:1};const P=s.partners=s.partners||[];if(partnersShare(s)+L.sh<=PART_MAX)P.push({n:'Акционеры на бирже',sh:L.sh,t:s.jsc80.t,in:0,pub:1});
+  addLog(`«${s.company}» — на бирже (${L.x}): ${Math.round(L.sh*100)} % акций — у публики, она получает свою долю прибыли. Облигации и новые акции можно выпускать.`,'');return true;}
+{const f0=newGame;newGame=function(){const r=f0.apply(this,arguments);try{listed83(G);}catch(e){errQuiet(e);}return r;};}
+
+/* ===== 0.83 (ТЗ 83.25, п. 5): МАШИНА БЕЗОПАСНОСТИ ПОСЛЕ ТЯЖЁЛОЙ АВАРИИ =====
+   С года, когда её стали выпускать в этой серии: авария на трассе — жёлтый флаг, впереди лидера выезжает машина безопасности, поле собирается за ней
+   в колонну, обгон запрещён, боксы открыты. Убрали обломки — зелёный флаг. За заезд — не больше одного раза, не в начале и не под конец: заезд — пять минут.
+   Годы — по памяти, сверить: NASCAR — 1966, «Инди» — 1979 (колонна за пейс-каром), Ле-Ман и выносливость — 1981, «Формула-1» — 1993, туринг — 1990.
+   Фальстарт (п. 4): строй 0.83 до зелёного флага ведёт сама игра, обогнать лидера нельзя — штрафовать не за что. */
+const SCY83={stock:1966,open:1979,gt:1981,form:1993,single:1993,tour:1990},SC83={gap:11,ahead:30,min:13,max:26,p:{stock:.9,open:.8,gt:.55,form:.6,single:.5,tour:.5}};
+function scYear83(rc){return SCY83[aeroCls82(rc)]||0;}
+function scOk83(){const T=R&&R.trk,rc=R&&R.rc;if(!T||!T.closed||!rc||R.rec||rc.dx||rc.match||R.demo||R.sc83||R.dcs83)return false;const y=scYear83(rc);if(!y||rc.y<y||T.len<1200)return false;if(R.scn&&(R.scn.greenAt===null&&R.scn.st==='rolling'||R.scn.timed||R.scn.neutral))return false;const L=leadCar83();if(!L)return false;const p=L.prog/T.raceLen;return p>.1&&p<.68;}
+function leadCar83(){let b=null;for(const c of R.cars)if(!c.dnf&&c.fin===null&&!c.pitRail&&(!b||c.prog>b.prog))b=c;return b;}
+function scStart83(why){const L=leadCar83(),T=R.trk;if(!L)return;const y=R.rc.y,k=aeroCls82(R.rc),pace=k==='stock'||k==='open';const v=clamp(L.vtop*.28,18,26);R.sc83={t:0,v,why:why||'',st:'on',k:pace?'pace':'sc',s:L.prog+SC83.ahead+v*1.5};
+  try{const P=scnPaceCar();P.fl=undefined;R.pace=P;formPut83(P,T,R.sc83.s,0,v,0);}catch(e){errQuiet(e);}
+  if(R.mode!=='sim'){rMsg('ЖЁЛТЫЙ ФЛАГ!',2);rMsgT(`${pace?'Пейс-кар':'Машина безопасности'} на трассе: обгон запрещён, боксы открыты`,4);try{auSfx('tick',.6);}catch(e){errQuiet(e);}}void y;}
+// такт: колонна за лидером. Кто далеко — догоняет быстрее, но не обгоняет; кто в боксах — не в счёт
+function scTick83(dt){const S=R.sc83,T=R.trk;if(!S||S.st==='off')return;S.t+=dt;const L=R.cars.filter(c=>!c.dnf&&c.fin===null&&!c.pitRail).sort((a,b)=>b.prog-a.prog);if(!L.length){S.st='off';return;}
+  const lead=L[0];if(S.st==='on'){S.s=Math.max(S.s,lead.prog+8);S.s+=S.v*(S.s-lead.prog>SC83.ahead+14?.55:1)*dt;if(R.pace)formPut83(R.pace,T,S.s,0,S.v,dt);
+    let far=0;for(let i=0;i<L.length;i++){const c=L[i],to=i?L[i-1].prog-SC83.gap:S.s-SC83.ahead,g=to-c.prog;const cap=g>0?Math.min(S.v*2.6,S.v+g*.3):Math.max(8,S.v+g*.5);c.vCap=cap;c.sc83=1;const lag=lead.prog-c.prog-i*SC83.gap;if(lag>70&&lag<T.len*.7)far++;}
+    if(S.t>SC83.min&&far<=Math.max(1,Math.floor(L.length*.2))||S.t>SC83.max){S.st='in';S.ti=S.t;if(R.mode!=='sim')rMsgT('Машина безопасности уходит в боксы',2);}}
+  else if(S.st==='in'){const u=clamp((S.t-S.ti)/2.4,0,1),sd=T.pit&&T.pit.sd?T.pit.sd:-1;S.s+=S.v*1.25*dt;if(R.pace)formPut83(R.pace,T,S.s,sd*u*(T.W/2+2.4),S.v,dt);for(let i=0;i<L.length;i++){const c=L[i],g=(i?L[i-1].prog-SC83.gap:lead.prog)-c.prog;c.vCap=i?Math.max(8,S.v+g*.4):S.v*1.05;}
+    if(u>=1){S.st='off';S.te=S.t;R.pace=null;R.cars.forEach(c=>{if(c.sc83){c.vCap=0;c.sc83=0;}});if(R.mode!=='sim'){rMsg('ЗЕЛЁНЫЙ ФЛАГ!',1.8);try{auSfx('cheer',1);}catch(e){errQuiet(e);}}}}}
+{const f0=raceTick;raceTick=function(dt){const n0=R&&!R.done&&!R.sc83&&!R.dcs83?R.cars.reduce((a,c)=>a+(c.dnf&&!c.scSeen83?1:0),0):0;const r=f0.apply(this,arguments);try{if(R&&!R.done&&R.t>=0){
+    if(R.sc83)scTick83(dt);else for(const c of R.cars){if(!c.dnf||c.scSeen83)continue;c.scSeen83=1;if(!/авари|удар|столк|вылет|перевер|ранен|разб/i.test(String(c.dnf)))continue;if(!scOk83())continue;if(hashStr(R.rc.key+'|'+(c.num||0)+'|'+(c.drvName||''))%100<100*(SC83.p[aeroCls82(R.rc)]||0))scStart83(c.dnf);else R.dcs83=1;break;}}}catch(e){errQuiet(e);}void n0;return r;};}
+
 /* ================= 0.80: ОДНА СЛОМАННАЯ КАРТОЧКА НЕ ЗАКРЫВАЕТ РАЗДЕЛ (ТЗ 8.18, 8.37) =================
    Каждая функция, которая строит карточку или лист (имя кончается на HTML или Card), обёрнута: если внутри ошибка, на её месте —
    строка «Эта карточка не открылась. Ошибка записана в журнал» с кнопкой «Скопировать ошибку», а остальной раздел работает.
    Список — все такие функции исходников (проверка v80.js сверяет его с кодом: новая карточка без обёртки — красный прогон).
    Файл стоит в конце сборки: обёртывается то, что получилось после всех доработок этих функций другими модулями. */
-const GUARD80=['pf83HTML','ch83HTML','achPaperHTML','advHTML','adviceHTML','advisorCard','airAdviceCard','airCarShopHTML','airFrontHTML','airMarketCard','airMarketHTML','airModelHTML','airModelsCard','airMotoShopHTML','airPlantCard','airShopHTML','airSkyCard','airSkyHTML','airTechHTML','auNowHTML','awardByHTML','awardCard','bbHTML','boardCard','bondsList82HTML','brandHTML','brief80HTML','capUseHTML','carGalHTML','carShopCard','cashNoteHTML','cashSumHTML','chalCard','chanceHTML','cmpRowHTML','codeSheetHTML','compareHTML','contestHTML','costHTML','dNoteHTML','dealsCard','debt82HTML','devPayRowHTML','diagHTML','digestCard','domScreenHTML','draftKeepHTML','drvBioHTML','duelHTML','duelMatchHTML','duelTrialHTML','dvCardHTML','econNetHTML','eqDesignHTML','fCard','farmCardHTML','finCreditHTML','firmCardHTML','firmClassHTML','flavorHTML','foldCard','formulaCardHTML','frHelpHTML','goalHTML','hiddenHTML','hn81CardHTML','holdingsHTML','horseHTML','humanLegacyHTML','innovSheetHTML','invHTML','jumpSheetHTML','kitHTML','leg81PairHTML','leg81PassHTML','legBarHTML','legCardHTML','legEndHTML','legPassHTML','legendCardHTML','lic81CardHTML','lineEmptyCard','lineSwitchHTML','lossHomeHTML','lossLineHTML','marketSizesHTML','matchSetupHTML','mbrandHTML','mdealsHTML','milCardHTML','mk9BarHTML','monthSumCard','motoEquipHTML','motoSupCard','mrecCard','mshopCard','mus80CreditsHTML','mus80InfoHTML','mus80LibHTML','mus80NowHTML','mvtpCard','netQuickHTML','nowCard','ordersCard','originPickHTML','ownCardHTML','ownItemHTML','ownMineHTML','ownPreviewHTML','ownXpHTML','paperHTML','paperReelHTML','patCardHTML','patDesignHTML','paybackHTML','photoHTML','placeCard','planCard','planCardHTML','planNoteHTML','plantHTML','plantRedundantHTML','portraitHTML','priceQuickHTML','prof81HTML','raceSetupMapHTML','raceTeamHTML','rdCardHTML','rdNoFrameHTML','rdRefHTML','reachHTML','recCardHTML','recHowHTML','recRowHTML','reelCapHTML','reelShotHTML','reelsCard','ringRowsHTML','riskHTML','riv81RopeHTML','sagaCard','sagaNowHTML','scenTaskHTML','scnSetupHTML','ser81Card','sess82LineHTML','shNoteHTML','sharesCard','showPass80HTML','showPolCard','showsCard','subBarHTML','succ81HTML','swapPlanHTML','teamCard','titlesCard','trial81BtnHTML','trialCardHTML','trophyCabinetCard','trophyHTML','w2CapHTML','w2PeaceHTML','whCard','wikiBoxHTML','worldCard','xTipHTML','xTruckHTML','xpLineHTML','xpRowsHTML'];
+const GUARD80=['achPaperHTML','advHTML','adviceHTML','advisorCard','airAdviceCard','airCarShopHTML','airFrontHTML','airMarketCard','airMarketHTML','airModelHTML','airModelsCard','airMotoShopHTML','airPlantCard','airShopHTML','airSkyCard','airSkyHTML','airTechHTML','auNowHTML','awardByHTML','awardCard','bbHTML','boardCard','bondsList82HTML','brandHTML','brief80HTML','capUseHTML','carGalHTML','carShopCard','cashNoteHTML','cashSumHTML','ch83HTML','chalCard','chanceHTML','clsRes83HTML','cmpRowHTML','codeSheetHTML','compareHTML','contestHTML','costHTML','dNoteHTML','dealsCard','debt82HTML','devPayRowHTML','diagHTML','digestCard','domScreenHTML','draftKeepHTML','drvBioHTML','duelHTML','duelMatchHTML','duelTrialHTML','dvCardHTML','econNetHTML','eqDesignHTML','fCard','farmCardHTML','finCreditHTML','firmCardHTML','firmClassHTML','flavorHTML','foldCard','formulaCardHTML','frHelpHTML','goalHTML','hiddenHTML','hn81CardHTML','holdingsHTML','horseHTML','humanLegacyHTML','innovSheetHTML','invHTML','jumpSheetHTML','kitHTML','leg81PairHTML','leg81PassHTML','legBarHTML','legCardHTML','legEndHTML','legPassHTML','legendCardHTML','lic81CardHTML','lineEmptyCard','lineSwitchHTML','lossHomeHTML','lossLineHTML','marketSizesHTML','matchSetupHTML','mbrandHTML','mdealsHTML','milCardHTML','mk9BarHTML','monthSumCard','motoEquipHTML','motoSupCard','mrecCard','mshopCard','mus80CreditsHTML','mus80InfoHTML','mus80LibHTML','mus80NowHTML','mvtpCard','netQuickHTML','nowCard','ordersCard','originPickHTML','ownCardHTML','ownItemHTML','ownMineHTML','ownPreviewHTML','ownXpHTML','paperHTML','paperReelHTML','patCardHTML','patDesignHTML','paybackHTML','pf83HTML','photoHTML','placeCard','planCard','planCardHTML','planNoteHTML','plantHTML','plantRedundantHTML','portraitHTML','priceQuickHTML','prof81HTML','raceSetupMapHTML','raceTeamHTML','rdCardHTML','rdNoFrameHTML','rdRefHTML','reachHTML','recCardHTML','recHowHTML','recRowHTML','reelCapHTML','reelShotHTML','reelsCard','ringRowsHTML','riskHTML','riv81RopeHTML','sagaCard','sagaNowHTML','scenTaskHTML','scnSetupHTML','ser81Card','sess82LineHTML','shNoteHTML','sharesCard','showPass80HTML','showPolCard','showsCard','subBarHTML','succ81HTML','swapPlanHTML','teamCard','titlesCard','trial81BtnHTML','trialCardHTML','trophyCabinetCard','trophyHTML','w2CapHTML','w2PeaceHTML','whCard','wikiBoxHTML','worldCard','xTipHTML','xTruckHTML','xpLineHTML','xpRowsHTML'];
 GUARD80.forEach(n=>{try{const f=eval(n);if(typeof f==='function'&&!f.__g)eval(n+'=errGuard(f,"'+n+'")');}catch(_){}});
 
 /* ================= 0.60, этап 6: НОВЫЕ СТРАНЫ — поздние таблицы и оформление =================

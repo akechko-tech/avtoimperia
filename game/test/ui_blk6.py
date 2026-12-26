@@ -155,6 +155,7 @@ with sync_playwright() as p:
     # ---------- 8.9: лестница достижений ----------
     load(pg, 'ford-1957-06')
     pg.evaluate("()=>{tab='log';subSet(G,'log','emp');render();}"); pg.wait_for_timeout(400)
+    pg.evaluate("()=>{subGo('fc-ach80');}")   # 0.83 (83.11): раздел по умолчанию свёрнут
     CK(pg.evaluate("()=>document.querySelectorAll('#fc-ach80 [data-act=ach80]').length") == 8, '8.9: восемь карточек достижений')
     pg.evaluate("()=>document.querySelector('#fc-ach80 [data-k=cars]').scrollIntoView()"); pg.screenshot(path=out + 'ach80.png')
     pg.click('#fc-ach80 [data-k=cars]'); pg.wait_for_timeout(300)
@@ -163,7 +164,7 @@ with sync_playwright() as p:
     CK(not errs and pg.evaluate("()=>ERRLOG.list.length") == 0, 'без ошибок страницы и журнала (8.9 ступени): ' + '; '.join(errs[:2]))
     # ---------- 8.28: кабинет трофеев ----------
     load(pg, 'toyoda-1961-06')
-    pg.evaluate("()=>{tab='log';subSet(G,'log','emp');render();const e=document.getElementById('sec-trophies');if(e)e.scrollIntoView();}"); pg.wait_for_timeout(400)
+    pg.evaluate("()=>{tab='log';subSet(G,'log','emp');render();const e=subGo('sec-trophies');if(e)e.scrollIntoView();}"); pg.wait_for_timeout(400)
     CK(pg.evaluate("()=>!!document.querySelector('#sec-trophies [data-act=tro80]')"), '8.28: шкаф с переключателем «По годам» / «По видам»')
     pg.screenshot(path=out + 'trophies.png')
     pg.click('#sec-trophies [data-v=k]'); pg.wait_for_timeout(300); pg.screenshot(path=out + 'trophies_k.png')

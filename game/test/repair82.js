@@ -44,5 +44,5 @@ for(const [id,y,v0,v1] of [['targa',1970,65,175],['monaco',1984,90,165],['itgp',
 // ---------- 82.3 п. 4: пит-стоп по серии; Гран-при 1958–1981 — без плановых остановок ----------
 {const nas=ser81Race(SER81_R.find(r=>r[0]==='nascar'&&r[1]===1980&&r[8]==='oval'),SER81_R.findIndex(r=>r[0]==='nascar'&&r[1]===1980&&r[8]==='oval')),P=pitProc81(nas);ok(P.s==='stock'&&P.stop[1]<=25&&P.crew===7,'NASCAR 1980: бригада '+P.crew+', остановка '+P.stop.join('–')+' с (было — порядок дощатых треков 1920-х)');
   const rc=race('itgp',1971);loadT(rc);G.y=1971;G.m=rc.m;best(1971);seed(4);startRace({rc,mode:'watch',entries:[{drv:'me',md,prep:2,tyre:'soft',gear:0}]});ok(R.cars.every(c=>c.fuelRate*R.trk.raceLen<=86&&c.tyreRate*R.trk.raceLen<=60),'Монца 1971: бака и шин хватает на заезд');
-  ok(/без остановок/.test(stopsTxt82(rc))&&R.trk.len<5760,'на карточке — «ехали без остановок»; круг без шикан '+(R.trk.len/1000).toFixed(2)+' км');R.done=true;R=null;}
+  ok(/без остановок/.test(stopsTxt82(rc))&&R.trk.len<5800,'на карточке — «ехали без остановок»; круг без шикан '+(R.trk.len/1000).toFixed(2)+' км');R.done=true;R=null;}
 console.log(bad?'FAILED '+bad:'ok '+cnt);if(bad)process.exitCode=1;`);

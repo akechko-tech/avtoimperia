@@ -21,12 +21,12 @@ SER81.macau81=[{y0:1974,y1:1974,k:'formula',d:MACF81[0].d,gp:[]},{y0:1976,y1:198
 {const f0=formPreview;formPreview=function(s,id){const F=MACF81.find(x=>x.id===id);if(!F)return f0.apply(this,arguments);
   const pj={kind:'form',id:'form-'+F.id,ck:'c',cat:'Формульная машина',name:F.n+' для Макао',need:16,yrs:0,pc:2000*cpi(s),f:F.id},cost=rdCost(pj,s);
   let why='';if(s.y<F.y-2||s.y>F.y1)why=`правила Макао ${F.y}–${F.y1} годов`;else if((s.rdept||0)<2)why='нужна заводская гоночная команда (гоночный отдел 2-й ступени)';
-  else if(!s.models.some(m=>!isMoto(m)&&!isTruck(m)&&(m.status==='prod'||m.status==='sale')))why='нужна своя легковая модель в серии — мотор и узлы берут с неё';
+  
   else if(rdActive(s).length>=rdSlots(s))why='бюро занято — освободите место для проекта';else if(noPay(s,cost))why='не хватает '+money(cost-s.cash);
   return {F,pj,cost,mo:Math.max(1,Math.ceil(pj.need/Math.max(0.1,rdPoints(s)))),why};};}
 {const f0=formDone;formDone=function(s,pj){const F=MACF81.find(x=>x.id===pj.f);if(!F)return f0.apply(this,arguments);s.formula=s.formula||{};s.formula[F.id]={y:s.y,m:s.m};
   try{xpAdd(s,'eng',2);xpAdd(s,'aero',2);}catch(_){errQuiet(_);}addLog(`КБ построило машину для Гран-при Макао — ${F.n} (${F.y}–${F.y1}).`,'good');
-  pushEvent({own:1,kicker:'КБ',title:'Машина для Макао готова',deck:F.d,text:`Из опытного цеха «${s.company}» выкатили одноместную машину по правилам Гран-при Макао ${F.y}–${F.y1} годов: ${F.d}.\nНа Гран-при Макао она встаёт в заявку подготовкой «Формульная машина»; мотор и узлы берёт с вашей серийной модели.`,choices:[['Понятно','ok']]},true);};}
+  pushEvent({own:1,kicker:'КБ',title:'Машина для Макао готова',deck:F.d,text:`Из опытного цеха «${s.company}» выкатили одноместную машину по правилам Гран-при Макао ${F.y}–${F.y1} годов: ${F.d}.\nНа Гран-при Макао она встаёт в заявку подготовкой «Формульная машина»; рама, коробка, тормоза и мотор — свои, гоночные.`,choices:[['Понятно','ok']]},true);};}
 {const f0=formulaCardHTML;formulaCardHTML=function(s){const h=f0.apply(this,arguments);try{if(!s||s.mode==='racer'||s.y<MACF81[0].y-2)return h;
     const L=MACF81.filter(F=>s.y>=F.y-2&&s.y<=F.y1);if(!L.length)return h;
     const row=F=>{const have=s.formula&&s.formula[F.id],B=formBusy(s,F.id),P=have||B?null:formPreview(s,F.id),soon=F.y>s.y;

@@ -26,11 +26,11 @@ const s=G;s.y=1947;s.m=2;s.cash=9e8;s.pending=[];s.rdept=3;
   CK(formUpStart(s)===false,'вторая доработка того же узла, пока идёт первая, не запускается');
   const pj=rdActive(s).find(p=>p.kind==='formup');formUpDone(s,pj);s.rd.projects=s.rd.projects.filter(p=>p!==pj);CK(car.u.e===1&&!s.pending.length&&/мотор — уровень 1/.test(((s.log||[]).slice(-1)[0]||{}).text||''),'доработка закончена: мотор — уровень 1, запись в журнале (без газеты на каждый шаг)');s.pending=[];
   car.u.e=rkbCap80('e',s.y,F);const U2=formUpPreview(s);CK(U2&&U2.why,'на потолке узла доработок больше нет: '+(U2&&U2.why));car.u.e=1;
-  const L=formulaDonors(s);if(L.length>1){const other=L.find(x=>x.id!==d.id);car.base=other.id;CK(formulaDonor(s).id===other.id,'основу (мотор и узлы) выбирает игрок');car.base=null;}
+  const L=formulaDonors(s);if(L.length>1){const other=L.find(x=>x.id!==d.id);car.base=other.id;CK(formulaDonor(s).id===other.id,'цвет машины — от выбранной модели; на скорость не влияет');car.base=null;}
   const rc=RACES.find(r=>formulaRace(r)&&r.y===1947);CK(!!rc,'Гран-при 1947 года в календаре есть');
   formulaTally(s,rc,[{you:true,prep:3,pos:1,dnf:null},{you:false,prep:3,pos:2}]);formulaTally(s,rc,[{you:true,prep:3,pos:4,dnf:null}]);formulaTally(s,rc,[{you:true,prep:2,pos:1}]);
   CK(car.st===2&&car.w===1,'счёт машины: два старта, одна победа (заезд не на формульной не в счёт)');
-  const h=txt(formulaCardHTML(s));CK(/F-47/.test(h)&&/Мотор уровень 1 из 4/.test(h)&&/Доработать/.test(h)&&/стартов: 2, побед: 1/.test(h)&&/Мотор и узлы — с модели/.test(h),'карточка: имя машины, ступень доводки, основа, счёт');
+  const h=txt(formulaCardHTML(s));CK(/F-47/.test(h)&&/Мотор уровень 1 из 4/.test(h)&&/Доработать/.test(h)&&/стартов: 2, побед: 1/.test(h)&&/Свой гоночный/.test(h)&&!/с модели/.test(h),'карточка: имя машины, ступень доводки, мотор, счёт');
   s.pending=[{title:'т',choices:[['К машине','formula:open']]}];tab='plant';resolve('formula:open');CK(tab==='race','«К машине» из газеты ведёт в «Гонки»');s.pending=[];}
 
 /* ---------- рекорд скорости за рулём ---------- */

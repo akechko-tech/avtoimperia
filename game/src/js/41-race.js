@@ -243,7 +243,9 @@ function landmarksOf(trk){const real=!!(trk.real&&trk.real.d&&trk.real.d.lm&&typ
 // в США к 1930 году — лишь к каждой десятой ферме, в России — после плана ГОЭЛРО. Так что в 1907 году столбы у дороги — телеграф,
 // и не везде: линия идёт кусками по 1–3 км и держится одной стороны; на серпантинах, в городах (провода на домах), на пляже — без них.
 // v: 0 — телеграф (две траверсы, 6 изоляторов), 1 — американский телефон (много проводов), 2 — линия электропередачи (3 провода, 1920-е)
-function poleLine(trk,rnd){const {n,cfg,rc}=trk,y=rc.y,h=cfg.host,S=trk.segT||new Uint8Array(n);
+// 0.83 (83.9): набор декораций может быть местным (Монца — 'itn', порт Монако — 'mcn'), а столбы, ограды, погода и люди — своей страны
+const HOSTC83={itn:'it',mcn:'mc'};function hostC83(h){return HOSTC83[h]||h;}
+function poleLine(trk,rnd){const {n,cfg,rc}=trk,y=rc.y,h=hostC83(cfg.host),S=trk.segT||new Uint8Array(n);
   if(cfg.oval||cfg.sprint||rc.track==='board'||cfg.terr==='beach'||cfg.terr==='sand')return null;
   let p=y<1900?0.32:y<1910?0.42:y<1920?0.52:0.62;
   if(h==='us')p=Math.min(0.85,p+0.25);else if(['ru','other','cn','ly'].includes(h))p*=0.5;else if(['it','es'].includes(h))p*=0.8;
@@ -281,7 +283,7 @@ function placeScenery(trk,rnd){
   trk._add=add;try{scnPlan(trk);}catch(e){console.warn('scnPlan',e);trk.evx=[];trk.evc=[];}
   const townAt=i=>cfg.town&&!cfg.oval&&S[i]===RSEG.town;
   // ограды у сёл и полей — как принято в стране
-  const fenceT={uk:'hedge',ie:'wall',fr:'wall',it:'wall',es:'wall',mc:'wall',ly:'wall',ru:'fence_ru',other:'fence_ru'}[cfg.host]||'fence';
+  const fenceT={uk:'hedge',ie:'wall',fr:'wall',it:'wall',es:'wall',mc:'wall',ly:'wall',ru:'fence_ru',other:'fence_ru'}[hostC83(cfg.host)]||'fence';
   const forestT=(set.mount||cfg.terr==='mount'||cfg.uphill)?['fir','fir','pine','birch']:set.trees.filter(t=>t!=='palm'&&t!=='olive'&&t!=='cactus');
   let alley=0,church=0,lastPole=null;const PL=trk.cfg&&trk.cfg.park?null:poleLine(trk,mulberry32(hashStr('poles|'+trk.rc.key)));/* 0.80 (8.50 п. 6): автодром в парке — без телеграфных столбов */
   for(let i=0;i<n;i++){
@@ -855,7 +857,7 @@ function playerControl(c,dt){
 /* ---------- гонка: старт, такт, финиш ---------- */
 let R=null,rRaf=0;
 function rMsg(t,dur=1.6){if(R&&R.mode!=='sim'){R.msg=t;R.msgT=dur;}}
-function rMsgT(t,dur){if(R&&R.mode!=='sim'){R.msg=t;R.msgT=dur;}}
+function rMsgT(t,dur){if(R&&R.mode!=='sim'){R.msg=t;R.msgT=dur;try{const e=document.getElementById('rCap');if(e&&e.classList)e.classList.remove('on');}catch(_){errQuiet(_);}}}   // 0.83 (83.46): одна надпись за раз — сообщение гонки убирает титр места
 function dnfTarget(y,t){if(y>=1925&&typeof dnfPair82==='function'){const p=dnfPair82(y,t),s=p[0]+p[1];return ['road','rally','endurance'].includes(t)?s/2:s/0.97;}/* 0.82: по протоколам эпохи (41z-outcome82.js); расчёт умножает дорожные, ралли и «на выносливость» вдвое */const base=y<1900?0.5:y<1906?0.45:y<1912?0.38:y<1920?0.32:y<1925?0.27:0.2;return base*({road:1.15,rally:1.2,endurance:1.3,hill:0.4,sprint:0.3,oval:1,circuit:1}[t]||1);}
 // Параметры износа машины на конкретной гонке: шины, проколы, топливо
 function wearSetup(c,trk,rc){

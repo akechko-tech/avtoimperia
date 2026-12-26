@@ -6,18 +6,20 @@
    эталоны года (AIR_RIVAL), полёт по кругу — как у соперников в небе (flKinStep). Оружия и боя нет. */
 const SKY81=[
   {place:'reims',t:1909.6,m:7,n:'Большая авиационная неделя в Реймсе',roles:[['race',1909],['sport',1909],['sport',1907.5],['sport',1910],['race',1910]],mood:'evening',crowd:1},
-  {place:'monaco',t:1914.3,m:3,n:'Кубок Шнейдера в Монако',roles:[['race',1913],['race',1912],['sea',1913]],mood:'clear'},
-  {place:'venice',t:1927.85,m:8,n:'Кубок Шнейдера в Венеции',roles:[['race',1927],['race',1925],['race',1923]],mood:'clear'},
-  {place:'england',t:1931.7,m:8,n:'Кубок Шнейдера: Солент',roles:[['race',1929],['race',1927],['race',1929]],mood:'morning'},
+  {place:'monaco',t:1914.3,m:3,n:'Кубок Шнейдера в Монако',sea:1,roles:[['race',1913],['race',1912],['sea',1913]],mood:'clear'},
+  {place:'venice',t:1927.85,m:8,n:'Кубок Шнейдера в Венеции',sea:1,roles:[['race',1927],['race',1925],['race',1923]],mood:'clear'},
+  {place:'cowes',t:1931.7,m:8,n:'Кубок Шнейдера: Солент',sea:1,roles:[['race',1929],['race',1927],['race',1929]],mood:'morning'},
   {place:'meet',t:1936.5,m:6,n:'Авиасалон: парад машин',roles:[['pax',1936.5],['mail',1929],['sport',1925],['train',1937],['pax',1933.3]],mood:'evening',crowd:1},
   {place:'bay_us',t:1959,m:5,n:'Реактивные лайнеры',roles:[['pax',1958.8],['pax',1953.3],['pax',1947.3]],mood:'clear'}];
 const SKY81_PAINT=['#b7bcc0','#a8261d','#2e4a7a','#d8b13a','#3f6b3a','#e8e2d0'];
 function sky81Pick(n){return SKY81[((n%SKY81.length)+SKY81.length)%SKY81.length];}
 // аэропланы сцены: эталоны года по ролям, у каждого своя окраска и скорость
-function sky81Fleet(sc){return sc.roles.map(([role,t],i)=>{const md={...airRefMd(role,t),paint:SKY81_PAINT[i%SKY81_PAINT.length]};let v=90;try{v=airStats(md,sc.t).v||v;}catch(e){errQuiet(e);}
+function sky81Fleet(sc){return sc.roles.map(([role,t],i)=>{const md={...airRefMd(role,t),paint:SKY81_PAINT[i%SKY81_PAINT.length]};if(sc.sea&&md.f!=='fw')md.g='g4';   /* гонка гидропланов: колёс нет */ let v=90;try{v=airStats(md,sc.t).v||v;}catch(e){errQuiet(e);}
   return {md,v,name:md.name};});}
 // круг между пилонами: эллипс вокруг поля, высота — над землёй
-function sky81Course(R1,R2,n){const P=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;P.push([Math.sin(a)*R1+250,Math.cos(a)*R2]);}return P;}
+function sky81Course(R1,R2,n,C){const P=[];C=C||[250,0];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;P.push([Math.sin(a)*R1+C[0],Math.cos(a)*R2+C[1]]);}return P;}
+// 0.83 (83.10): гидросамолёты — над водой: ближайшее к берегу место, где под всем кругом море
+function sky81Sea(R1,R2){let best=null,bs=-1;for(let r=0;r<=6000;r+=300)for(let q=0;q<12;q++){const a=q/12*Math.PI*2,C=[Math.sin(a)*r,Math.cos(a)*r],P=sky81Course(R1,R2,16,C).concat(sky81Course(R1*.5,R2*.5,8,C),[C]),w=P.filter(p=>fwHgt(FW.S,p[0],p[1])<=0.2).length/P.length;if(w>bs+.01){bs=w;best=C;}if(w>=.999)return C;if(!r)break;}return bs>.6?best:null;}
 function sky81Start(){if(DEMO.on||!demoWanted())return false;const sc=sky81Pick(Math.floor(DEMO.n/4));
   const cv=document.getElementById('rgl'),scr=document.getElementById('raceScreen');if(!cv||!scr)return false;
   let ok=false;try{ok=g3Init(cv);}catch(e){ok=false;}if(!ok)return false;
@@ -25,10 +27,10 @@ function sky81Start(){if(DEMO.on||!demoWanted())return false;const sc=sky81Pick(
   try{FL.wx=null;}catch(_){errQuiet(_);}
   texPrepare(sc.mood,res=>{const S=DEMO.sky81;if(!S||S.sc!==sc)return;if(!res){sky81Fail('нет фото-материалов');return;}demoStage('build');
     setTimeout(()=>{const S=DEMO.sky81;if(!S||S.sc!==sc)return;
-      try{fwBuild(sc.place,{y:sc.t,m:sc.m,A:[0,0],B:null,sea:false,objs:[],mood:sc.mood,seed:Math.floor(sc.t)});
+      try{fwBuild(sc.place,{y:sc.t,m:sc.m,A:[0,0],B:null,sea:!!sc.sea,objs:[],mood:sc.mood,seed:Math.floor(sc.t)});
         FW.objOpt={stands:!!sc.crowd,crowd:sc.crowd?600:0,parked:[],c:''};FW.sunAz=1.9+(hashStr(sc.place+sc.t)%100)/100*1.2;FW.loading=true;
         fwPrepare(sc.mood);FWR.sky=G3.cache.tx&&G3.cache.tx.sky[sc.mood];FWR.postOn=!!(G3.postOK&&gq().post&&!(AU.on&&AU.on.post===false));FWR.scale=1;FWR.lowQ=false;
-        const gy=(x,z)=>Math.max(0,fwHgt(FW.S,x,z)),F=sky81Fleet(sc),wp=sky81Course(1150,560,10);
+        const gy=(x,z)=>Math.max(0,fwHgt(FW.S,x,z)),F=sky81Fleet(sc),wp=S.wp=sky81Course(1150,560,10,S.C=sc.sea?sky81Sea(1150,560):null);
         S.P=F.map((x,i)=>{const a=wp[(i*3)%wp.length],alt=gy(a[0],a[1])+55+i*22;
           const k=flKin({p:[a[0],alt,a[1]],psi:Math.PI/2+i*0.6,V:Math.max(18,x.v*0.82/3.6),alt,wp,i:(i*3+1)%wp.length,R:150,bm:0.6,md:x.md,name:x.name});
           k.mesh=air3dMesh(x.md,sc.t,'');return k;});
@@ -51,7 +53,7 @@ function sky81Loop(now){const S=DEMO.sky81;if(!S||!DEMO.on){DEMO.raf=0;return;}D
 // камера: сзади за аэропланом, с земли у пилона, сбоку рядом, сверху — смена плана каждые 6–8 секунд
 function sky81Cam(dt){const S=DEMO.sky81,cv=G3.cv,asp=Math.max(0.3,((cv&&cv.clientWidth)||1)/((cv&&cv.clientHeight)||1));let vf=asp<1?2*Math.atan(Math.tan(0.55)/asp):0.9;
   S.cutT-=dt;if(S.cutT<=0||!S.car){S.cut=(S.cut+1)%4;S.cutT=6+Math.random()*2.5;S.car=S.P[Math.floor(Math.random()*S.P.length)];S.ce=null;
-    if(S.cut===1&&S.car){const x=Math.random()*250,z=(Math.random()-0.5)*200;S.pos=[x,Math.max(0,fwHgt(FW.S,x,z))+6,z];}}   /* зритель на лётном поле в середине круга: деревьев нет */
+    if(S.cut===1&&S.car){const C0=S.C||[0,0],x=C0[0]+Math.random()*250,z=C0[1]+(Math.random()-0.5)*200;S.pos=[x,Math.max(0,fwHgt(FW.S,x,z))+6,z];}}   /* зритель на лётном поле в середине круга: деревьев нет */
   const k=S.car;if(!k)return {eye:[0,60,-300],fw:[0,0,1],up:[0,1,0],rt:[1,0,0],fov:vf,near:0.5,mb:0,cock:false};
   const ax=flKinAxes(k),sp=(k.mesh&&k.mesh.span)||10;let eye,look=k.p;
   if(S.cut===0){const D=clamp(sp*1.3+6,10,40),tg=[k.p[0]-ax.fw[0]*D,k.p[1]+D*0.26,k.p[2]-ax.fw[2]*D];if(!S.ce)S.ce=tg.slice();const q=1-Math.exp(-dt*4);for(let i=0;i<3;i++)S.ce[i]+=(tg[i]-S.ce[i])*q;eye=S.ce;
