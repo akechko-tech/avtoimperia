@@ -7,7 +7,7 @@ name: tests83
 run-name: tests83 · ${{ inputs.branch || github.ref_name }}${{ inputs.only && format(' · {0}', inputs.only) || '' }}
 on:
   push:
-    branches: ['wip-0.83', 'wip-0.83-*']
+    branches: ['wip-0.83', 'wip-0.83-*', 'wip-0.84']
     paths-ignore: ['research/**', 'claude/**', 'tz/**', '**.md', 'tools/media/**']
   workflow_dispatch:
     inputs:

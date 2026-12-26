@@ -170,7 +170,7 @@ function racerResults(rc,res,mode,info){const s=G,X=s.racer;info=info||{};
   s.cash+=mine+sp;X.earn+=mine+sp;if(me)me.prize=mine+sp;
   X.starts++;if(pos===1)X.wins++;if(pos&&pos<=3)X.pods++;
   // слава: победа в большой гонке — на всю Европу; сход по поломке славы не отнимает
-  const f0=X.fame,df=pos===1?(major?14:7):pos===2?(major?7:3.5):pos===3?(major?5:2.5):pos?(major?2:1):0;X.fame=clamp(X.fame+df,0,100);
+  const f0=X.fame,df=(pos===1?(major?14:7):pos===2?(major?7:3.5):pos===3?(major?5:2.5):pos?(major?2:1):0)*(typeof fameK84==='function'?fameK84(s,rc):1);X.fame=clamp(X.fame+df,0,100);
   // мастерство растёт со стартами (быстрее — с хорошими результатами), но не выше природного предела
   const sk0=X.sk;X.sk=Math.min(X.pk,X.sk+(X.pk-X.sk)*(0.05+(pos?0.015:0)+(pos===1?0.025:0)));
   // своя машина: износ после гонки
@@ -186,6 +186,7 @@ function racerResults(rc,res,mode,info){const s=G,X=s.racer;info=info||{};
   if(deal&&deal===X.team){X.team.n0=(X.team.n0||0)+1;if(pos===1)X.team.until=Math.max(X.team.until,mi(s)+12);}
   const lines=[];if(mine)lines.push(`Призовые: ${money(mine)}${deal?` (${Math.round(deal.sh*100)}% приза завода${pos===1&&deal.bonus?` + премия ${money(deal.bonus)}`:''})`:''}.`);
   if(sp)lines.push(`Спонсоры: ${money(sp)}.`);if(df)lines.push(`Слава: ${Math.round(f0)} → ${Math.round(X.fame)}.`);
+  if(typeof res84==='function')try{res84(s,rc,res,me,pos,lines);}catch(e){console.warn('res84',e);}/* 0.84 */
   if(X.sk>sk0+0.0005)lines.push(`Мастерство: ${Math.round(sk0*100)} → ${Math.round(X.sk*100)}.`);if(dmgTxt)lines.push(dmgTxt);
   addLog(`«${rc.name}»: ${pos?pos+'-е место':'сход'}${works?` за ${me.works}`:''}${mine+sp?`, заработано ${money(mine+sp)}`:''}.`,pos===1?'good':pos?'':'bad');
   // после подиума в большой гонке заводы присматриваются к гонщику
@@ -282,7 +283,7 @@ function racerYear(s){const y=s.y-1,X=s.racer;let D=null;try{D=dchFinish(s,y);}c
   if(s.dch)Object.keys(s.dch).forEach(k=>{if(+k<s.y-2)delete s.dch[k];});}
 // Война: гонки в Европе отменены (в Америке — до апреля 1917 года)
 function racerNews(s){const X=s.racer,t=mi(s);if(s.pending.length)return;
-  if(s.y===1914&&s.m===7&&!s.seen.rxWar){s.seen.rxWar=1;if(X.team&&X.team.c!=='us'){addLog(`Контракт с ${X.team.n} прерван: завод перешёл на военные заказы.`,'hist');X.teamsBefore.push(X.team.n);X.team=null;}pushEvent({kicker:'Война!',title:'В Европе война: гонок не будет',deck:'Заводы переходят на военные заказы',text:`Германия объявила войну России и Франции, Британия вступила в войну. Гонки в Европе отменены до мира, гоночные отделы заводов строят авиамоторы и грузовики. ${X.nat==='us'?'В Америке гонки продолжаются — Индианаполис и дощатые треки ждут.':'Гонщики уходят в авиацию и автороты; в Америке гонки продолжаются — туда уехали Де Пальма, Ресту и Буайо-младший.'}`,choices:[['Ясно','ok']]},true);}
+  if(s.y===1914&&s.m===7&&!s.seen.rxWar){s.seen.rxWar=1;if(X.team&&X.team.c!=='us'){addLog(`Контракт с ${X.team.n} прерван: завод перешёл на военные заказы.`,'hist');X.teamsBefore.push(X.team.n);X.team=null;}pushEvent({kicker:'Война!',title:'В Европе война: гонок не будет',deck:'Заводы переходят на военные заказы',text:`Германия объявила войну России и Франции, Британия вступила в войну. Гонки в Европе отменены до мира, гоночные отделы заводов строят авиамоторы и грузовики. ${X.nat==='us'?'В Америке гонки продолжаются — Индианаполис и дощатые треки ждут.':'Гонщики уходят в авиацию и автороты; в Америке гонки продолжаются — туда уехали Де Пальма, Ресту и Буайо-младший.'}`,choices:X.nat==='us'?[['Ясно','ok']]:[['Жить дальше','ok'],['Дождаться мира: 1919 год','rx:peace']]},true);}
   if(s.y===1918&&s.m===10&&!s.seen.rxPeace){s.seen.rxPeace=1;pushEvent({kicker:'Мир',title:'Перемирие: гонки вернутся',deck:'Первые послевоенные гонки — в 1919 году',text:'Война окончена. Заводы возвращаются к машинам, клубы готовят гонки: Тарга Флорио и Индианаполис — уже в 1919 году.',choices:[['Отлично','ok']]},true);}}
 /* ---------- гараж: покупка, ремонт, продажа, механик ---------- */
 function racerBuy(i){const s=G,X=s.racer,o=racerCarOffers(s)[+i];if(!o)return;const sell=racerCarValue(s);if(s.cash+sell<o.val){toast('Не хватает денег');return;}
