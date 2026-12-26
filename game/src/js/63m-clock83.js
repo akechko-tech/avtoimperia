@@ -7,7 +7,7 @@
    • Лидер финишировал — остальных отмечают на ближайшей черте (кто в круге позади — с недобранными кругами), а не гоняют их ещё пять часов. */
 const WSC_ID83=[[/Себринга/,'sebring'],[/24 часа Дайтоны/,'daytona24'],[/24 часа Ле-Мана/,'lemans'],[/1000 км Нюрбургринга/,'nurb1000'],[/Тарга Флорио/,'targa'],[/Милле Милья/,'mille'],[/Гран-при Швеции/,'segp']];
 // [старт, длительность]: Себринг — racingsportscars.com (старт 10:00, 1968); Дайтона — Motor Sport, март 1969 (15:00); Монца 1969 — протокол 4:53:41, «около полудня»; Реймс — старт в полночь (насколько известно)
-const CLK83=[[/12 часов Себринга/,10,12],[/24 часа Дайтоны/,15,24],[/12 часов Реймса/,0,12],[/24 часа Ле-Мана/,16,24],[/1000 км Монцы/,12,0,1969,4.895],[/1000 км Монцы/,12,0]];
+const CLK83=[[/1000 км Спа/,13,0,1967,5.17],[/1000 км Спа/,14,0,1973],[/1000 км Спа/,13,0],[/12 часов Себринга/,10,12],[/24 часа Дайтоны/,15,24],[/12 часов Реймса/,0,12],[/24 часа Ле-Мана/,16,24],[/1000 км Монцы/,12,0,1969,4.895],[/1000 км Монцы/,12,0]];
 const T083={'itgp-1968':15.5};   // racing-reference, Википедия: 8 сентября 1968, 15:30
 // час старта: свой паспорт → паспорт той же гонки ближайших лет (до шести)
 function t0Of83(rc){const h=x=>{const q=String(x||'').split(':').map(Number);return q[0]>=0&&q[0]<24?q[0]+(q[1]||0)/60:null;};if(T083[rc.key])return T083[rc.key];const P=pass80(rc);if(P&&P.t0)return h(P.t0);if(!['circuit','oval'].includes(rc.t))return null;
@@ -30,7 +30,7 @@ function wxOf83(txt,rc,span){const t=String(txt||'').toLowerCase().replace(/ё/g
   if(drying)return [[0,R,K,fog],[late?0.7:0.5,'cloudy',0,0]];return [[0,R,K,fog]];}
 {const f0=scnFor;scnFor=function(rc){const o=f0.apply(this,arguments);try{if(!rc||!o||rc.scn||rc.match||rc.dx||rc.rec)return o;const P=passOf83(rc),sp=span83(rc,P),C=CLK83.find(x=>x[0].test(rc.name||'')&&(!x[3]||x[3]===rc.y));
       if(sp)o.span=sp;else if(C&&C[4])o.span=C[4];else if(C&&C[2])o.span=C[2];
-      const t0=rc.ser81?null:t0Of83(rc);if(t0!==null)o.h0=t0;else if(!pass80(rc)){if(P&&P.t0){const q=P.t0.split(':').map(Number);o.h0=q[0]+(q[1]||0)/60;}else if(C)o.h0=C[1];else if(raceHours82(rc)===6)o.h0=12;}
+      const t0=rc.ser81?null:t0Of83(rc);if(t0!==null)o.h0=t0;else if(!pass80(rc)||rc.ser81){if(P&&P.t0){const q=P.t0.split(':').map(Number);o.h0=q[0]+(q[1]||0)/60;}else if(C)o.h0=C[1];else if(raceHours82(rc)===6)o.h0=12;}
       const w=P&&P.wx&&wxOf83(P.wx,rc,o.span);if(w){o.wx=w;o.named=true;o.wx83=P.wx;}else if(P&&P.wx===undefined&&/Себринга|Дайтоны/.test(rc.name||'')){o.wx=[[0,'clear',0,0]];o.named=true;}}catch(e){errQuiet(e);}return o;};}
 // финиш по флагу: лидер закончил — каждый, кто пересёк черту, закончил тоже
 function flagTick83(){const T=R.trk;if(!T.closed||!(T.cfg.laps>1)||R.rec||R.rc.match||(R.scn&&R.scn.timed))return;let f=null;for(const c of R.cars)if(c.fin!==null&&!c.ld83&&(!f||c.fin<f.fin))f=c;if(!f)return;
