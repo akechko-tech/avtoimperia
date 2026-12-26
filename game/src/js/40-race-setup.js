@@ -185,7 +185,7 @@ Object.assign(RACE_ACT,{
     e[k]=k==='drv'?d.v:k==='tyre'?d.v:+d.v;if(k==='drv'&&d.v==='me')RS.mode='drive';renderRaceSetup(true);},
   rAdd:d=>{const rc=raceByKey(RS.key);if(!rc||rc.match)return;const R=raceRule(rc),TC=teamCount(G,RS.entries),kind=d&&d.k==='moto'?'moto':'car';
     if(kind==='moto'?TC.m>=R.motos:TC.c>=R.cars)return;const e=defaultEntry(G,rc,RS.entries.map(x=>x.drv),kind);if(!e.car)return;RS.entries.push(e);RS.open=RS.entries.length-1;renderRaceSetup(true);},
-  rTeam:()=>{closeSheet();tab='race';try{if(typeof subSet==='function')subSet(G,'race','team');}catch(e){errQuiet(e);}TEAM_FREE=true;render();try{const el=document.getElementById('sec-team');if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'});}catch(e){errQuiet(e);}},   // 0.80 (8.38, п. 4): из заявки — к команде, нанять пилота
+  rTeam:()=>{closeSheet();tab='race';try{if(typeof subSet==='function')subSet(G,'race','team');}catch(e){errQuiet(e);}TEAM_FREE=true;render();try{const el=subGo('sec-team');if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'});}catch(e){errQuiet(e);}},   // 0.80 (8.38, п. 4): из заявки — к команде, нанять пилота
   rDel:d=>{if(RS.entries.length<=1)return;RS.entries.splice(+d.i,1);RS.open=Math.min(RS.open,RS.entries.length-1);renderRaceSetup(true);},
   rMode:d=>{RS.mode=d.v;renderRaceSetup(true);},
   raceGo:()=>{const s=G,rc=raceByKey(RS.key);if(!rc||R)return;if(typeof formulaMust==='function')RS.entries.forEach(e=>{const md=s.models.find(m=>m.id===e.car);if(formulaMust(rc,md))e.prep=3;});const tot=setupTotal(rc,s);if(noPay(s,tot.total)||RS.entries.some(e=>!e.drv))return;

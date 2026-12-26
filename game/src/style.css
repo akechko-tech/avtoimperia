@@ -755,9 +755,11 @@ button.link{background:none;border:0;padding:0;margin:0;color:var(--accent,#f0c7
 .menu-in{display:flex;flex-direction:column;min-height:calc(100vh - 40px)}
 .menu-gap{flex:1;min-height:12px}
 .menu-titlebox{text-align:center;margin-top:10px}
+/* 0.83 (83.10): название — на своей подложке: читается на любом кадре заставки */
+#menuScreen.live .menu-titlebox{padding:12px 10px 14px;margin-left:-6px;margin-right:-6px;border-radius:16px;background:radial-gradient(120% 130% at 50% 45%,rgba(8,14,26,.78) 0%,rgba(8,14,26,.62) 55%,rgba(8,14,26,0) 100%)}
 .menu-kick{font-family:var(--mono);font-size:12px;letter-spacing:.42em;color:#e2c47a;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .menu-title{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(28px,10.2vw,56px);white-space:nowrap;letter-spacing:.03em;text-transform:uppercase;margin:6px 0 0;
-  background:linear-gradient(180deg,#fff3cf 0%,#e2c47a 45%,#a8782e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px rgba(0,0,0,.75))}
+  background:linear-gradient(180deg,#fff3cf 0%,#e2c47a 45%,#a8782e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}
 .menu-sub{text-align:center;color:#e9dfc8;margin:4px 0 0;font-family:'Old Standard TT',Georgia,serif;font-style:italic;font-size:15px;letter-spacing:.02em;text-shadow:0 1px 8px rgba(0,0,0,.9)}
 .menu-cap{text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e2c47a;opacity:.9;margin:0 0 10px;text-shadow:0 1px 8px rgba(0,0,0,.9)}
 .menu-cap b{color:#f4ecd8;font-weight:500}
@@ -1219,7 +1221,9 @@ details.how{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}det
 h2.f81-h,h3.f81-h,.label.f81-h{display:flex;align-items:center;gap:8px}
 .f81-h>.f81-i{font-style:normal;color:var(--brass);font-size:15px;margin-left:auto;padding-left:6px;flex:none;font-family:var(--sans);letter-spacing:0}
 div.f81-h.row{position:relative;padding-right:26px;flex-wrap:wrap;gap:2px 10px}div.f81-h.row>.f81-i{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0;padding:0}#view div.f81-h.row>*{min-width:min-content}#view div.f81-h.row>b{white-space:nowrap}
-.f81.folded>:not(.f81-h){display:none!important}
+.f81.folded>:not(.f81-h):not(.sum83){display:none!important}
+.f81:not(.folded)>.sum83{display:none}
+.rest83{margin-top:10px}.rest83>.fold-h{width:100%}
 .f81.folded{padding-top:12px;padding-bottom:12px}
 .f81-t{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.02em;text-transform:uppercase;color:var(--text)}
 .f81-all{display:flex;gap:6px;justify-content:flex-end;margin:0 0 8px}

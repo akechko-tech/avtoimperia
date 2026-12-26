@@ -776,9 +776,11 @@ button.link{background:none;border:0;padding:0;margin:0;color:var(--accent,#f0c7
 .menu-in{display:flex;flex-direction:column;min-height:calc(100vh - 40px)}
 .menu-gap{flex:1;min-height:12px}
 .menu-titlebox{text-align:center;margin-top:10px}
+/* 0.83 (83.10): название — на своей подложке: читается на любом кадре заставки */
+#menuScreen.live .menu-titlebox{padding:12px 10px 14px;margin-left:-6px;margin-right:-6px;border-radius:16px;background:radial-gradient(120% 130% at 50% 45%,rgba(8,14,26,.78) 0%,rgba(8,14,26,.62) 55%,rgba(8,14,26,0) 100%)}
 .menu-kick{font-family:var(--mono);font-size:12px;letter-spacing:.42em;color:#e2c47a;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .menu-title{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(28px,10.2vw,56px);white-space:nowrap;letter-spacing:.03em;text-transform:uppercase;margin:6px 0 0;
-  background:linear-gradient(180deg,#fff3cf 0%,#e2c47a 45%,#a8782e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px rgba(0,0,0,.75))}
+  background:linear-gradient(180deg,#fff3cf 0%,#e2c47a 45%,#a8782e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}
 .menu-sub{text-align:center;color:#e9dfc8;margin:4px 0 0;font-family:'Old Standard TT',Georgia,serif;font-style:italic;font-size:15px;letter-spacing:.02em;text-shadow:0 1px 8px rgba(0,0,0,.9)}
 .menu-cap{text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e2c47a;opacity:.9;margin:0 0 10px;text-shadow:0 1px 8px rgba(0,0,0,.9)}
 .menu-cap b{color:#f4ecd8;font-weight:500}
@@ -1240,7 +1242,9 @@ details.how{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}det
 h2.f81-h,h3.f81-h,.label.f81-h{display:flex;align-items:center;gap:8px}
 .f81-h>.f81-i{font-style:normal;color:var(--brass);font-size:15px;margin-left:auto;padding-left:6px;flex:none;font-family:var(--sans);letter-spacing:0}
 div.f81-h.row{position:relative;padding-right:26px;flex-wrap:wrap;gap:2px 10px}div.f81-h.row>.f81-i{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0;padding:0}#view div.f81-h.row>*{min-width:min-content}#view div.f81-h.row>b{white-space:nowrap}
-.f81.folded>:not(.f81-h){display:none!important}
+.f81.folded>:not(.f81-h):not(.sum83){display:none!important}
+.f81:not(.folded)>.sum83{display:none}
+.rest83{margin-top:10px}.rest83>.fold-h{width:100%}
 .f81.folded{padding-top:12px;padding-bottom:12px}
 .f81-t{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.02em;text-transform:uppercase;color:var(--text)}
 .f81-all{display:flex;gap:6px;justify-content:flex-end;margin:0 0 8px}
@@ -13881,7 +13885,7 @@ function resolve(key){
   if(key==='mil'){s.military=true;addLog('Военный контракт подписан.');const ev=s.pending[0];if(ev&&ev.world==='war')worldResolve(s,'w:war:mil');}
   if(/^w:/.test(key))worldResolve(s,key);
   if(/^cc:/.test(key))chanceResolve(s,key);if(key==='brandGo'){try{tab='market';}catch(_){errQuiet(_);}}
-  if(key==='formula:open'){try{tab='race';setTimeout(()=>{const e=document.getElementById('sec-formula');if(e)e.scrollIntoView();},80);}catch(_){errQuiet(_);}}   // 0.61: «К машине» из газеты о формульной машине
+  if(key==='formula:open'){try{tab='race';setTimeout(()=>{const e=subGo('sec-formula');if(e)e.scrollIntoView();},80);}catch(_){errQuiet(_);}}   // 0.61: «К машине» из газеты о формульной машине
   if(/^go:/.test(key)){try{tab=key.slice(3);if(typeof uiLine!=='undefined')uiLine='car';window.scrollTo(0,0);}catch(_){errQuiet(_);}}
   if(/^ma:/.test(key)&&maResolve(s,key))return;
   if(/^ru:/.test(key)&&ruResolve(s,key))return;
@@ -31439,7 +31443,7 @@ function vLog(){
   const sold=G.soldTo&&G.over&&G.y<1930?`<section class="card"><span class="label">Компания продана</span><h2 style="margin-top:2px">Начать с другой марки</h2><p class="small" style="margin-top:4px">За «${esc(G.soldTo.co)}» вы получили ${money(G.soldTo.mine)}. Купите действующую марку — с заводами, дилерами и машинами — и ведите её до 1930 года.</p><button class="btn primary block" style="margin-top:8px" data-act="rbOpen">Выбрать марку</button></section>`:'';
   return sold+`${nowCard(G)}${boardCard(G)}${titlesCard(G)}${placeCard(G)}${trophyCabinetCard(G)}${sagaCard(G)}${digestCard(G)}${showPolCard(G)}${papers?foldCard('papers',false,'<h2>Газетный архив</h2>',papers,last?`${G.papers.length} ${plural(G.papers.length,'выпуск','выпуска','выпусков')} · последний: ${esc(last.title)}`:''):''}${reelsCard(G)}
   ${foldCard('ach',false,`<h2>Достижения</h2><span class="num muted">${got}/${ACH.length}</span>`,`<div class="ach">${ACH.map(a=>`<div class="${G.ach[a.id]?'got':''}"><b>${a.name}</b>${a.desc}${G.ach[a.id]?' · '+G.ach[a.id]:''}</div>`).join('')}</div>`,`получено ${got} из ${ACH.length}`)}
-  ${foldCard('log',true,'<h2>Хроника</h2>',(()=>{const N=(G.ui&&G.ui.logN)||15,L=G.log.slice().reverse();return `<ul class="log" style="margin-top:6px">${L.slice(0,N).map(l=>`<li class="${l.kind}"><time>${l.d}</time><p>${esc(l.text)}</p></li>`).join('')}</ul>${L.length>N?`<button class="btn block" style="margin-top:8px" data-act="logMore">Показать ещё · осталось ${fmtN(L.length-N)}</button>`:''}`;})(),G.log.length?esc(G.log[G.log.length-1].d+': '+G.log[G.log.length-1].text):'')}`;
+  ${foldCard('log',true,'<h2>Хроника</h2>',(()=>{const N=(G.ui&&G.ui.logN)||10,L=G.log.slice().reverse();return `<ul class="log" style="margin-top:6px">${L.slice(0,N).map(l=>`<li class="${l.kind}"><time>${l.d}</time><p>${esc(l.text)}</p></li>`).join('')}</ul>${L.length>N?`<button class="btn block" style="margin-top:8px" data-act="logMore">Показать ещё · осталось ${fmtN(L.length-N)}</button>`:''}`;})(),G.log.length?esc(G.log[G.log.length-1].d+': '+G.log[G.log.length-1].text):'')}`;
 }
 let shownCash=null,cashRaf=0,lastDate='';
 // касса в шапке: от $10 млн — коротко («$22,1 млн», «$1,25 млрд»), чтобы шапка помещалась на узком экране
@@ -34006,18 +34010,20 @@ function demo81IsMoto(c){try{return c&&(c.cls==='moto'||(c.md&&isMoto(c.md)));}c
    эталоны года (AIR_RIVAL), полёт по кругу — как у соперников в небе (flKinStep). Оружия и боя нет. */
 const SKY81=[
   {place:'reims',t:1909.6,m:7,n:'Большая авиационная неделя в Реймсе',roles:[['race',1909],['sport',1909],['sport',1907.5],['sport',1910],['race',1910]],mood:'evening',crowd:1},
-  {place:'monaco',t:1914.3,m:3,n:'Кубок Шнейдера в Монако',roles:[['race',1913],['race',1912],['sea',1913]],mood:'clear'},
-  {place:'venice',t:1927.85,m:8,n:'Кубок Шнейдера в Венеции',roles:[['race',1927],['race',1925],['race',1923]],mood:'clear'},
-  {place:'england',t:1931.7,m:8,n:'Кубок Шнейдера: Солент',roles:[['race',1929],['race',1927],['race',1929]],mood:'morning'},
+  {place:'monaco',t:1914.3,m:3,n:'Кубок Шнейдера в Монако',sea:1,roles:[['race',1913],['race',1912],['sea',1913]],mood:'clear'},
+  {place:'venice',t:1927.85,m:8,n:'Кубок Шнейдера в Венеции',sea:1,roles:[['race',1927],['race',1925],['race',1923]],mood:'clear'},
+  {place:'cowes',t:1931.7,m:8,n:'Кубок Шнейдера: Солент',sea:1,roles:[['race',1929],['race',1927],['race',1929]],mood:'morning'},
   {place:'meet',t:1936.5,m:6,n:'Авиасалон: парад машин',roles:[['pax',1936.5],['mail',1929],['sport',1925],['train',1937],['pax',1933.3]],mood:'evening',crowd:1},
   {place:'bay_us',t:1959,m:5,n:'Реактивные лайнеры',roles:[['pax',1958.8],['pax',1953.3],['pax',1947.3]],mood:'clear'}];
 const SKY81_PAINT=['#b7bcc0','#a8261d','#2e4a7a','#d8b13a','#3f6b3a','#e8e2d0'];
 function sky81Pick(n){return SKY81[((n%SKY81.length)+SKY81.length)%SKY81.length];}
 // аэропланы сцены: эталоны года по ролям, у каждого своя окраска и скорость
-function sky81Fleet(sc){return sc.roles.map(([role,t],i)=>{const md={...airRefMd(role,t),paint:SKY81_PAINT[i%SKY81_PAINT.length]};let v=90;try{v=airStats(md,sc.t).v||v;}catch(e){errQuiet(e);}
+function sky81Fleet(sc){return sc.roles.map(([role,t],i)=>{const md={...airRefMd(role,t),paint:SKY81_PAINT[i%SKY81_PAINT.length]};if(sc.sea&&md.f!=='fw')md.g='g4';   /* гонка гидропланов: колёс нет */ let v=90;try{v=airStats(md,sc.t).v||v;}catch(e){errQuiet(e);}
   return {md,v,name:md.name};});}
 // круг между пилонами: эллипс вокруг поля, высота — над землёй
-function sky81Course(R1,R2,n){const P=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;P.push([Math.sin(a)*R1+250,Math.cos(a)*R2]);}return P;}
+function sky81Course(R1,R2,n,C){const P=[];C=C||[250,0];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;P.push([Math.sin(a)*R1+C[0],Math.cos(a)*R2+C[1]]);}return P;}
+// 0.83 (83.10): гидросамолёты — над водой: ближайшее к берегу место, где под всем кругом море
+function sky81Sea(R1,R2){let best=null,bs=-1;for(let r=0;r<=6000;r+=300)for(let q=0;q<12;q++){const a=q/12*Math.PI*2,C=[Math.sin(a)*r,Math.cos(a)*r],P=sky81Course(R1,R2,16,C).concat(sky81Course(R1*.5,R2*.5,8,C),[C]),w=P.filter(p=>fwHgt(FW.S,p[0],p[1])<=0.2).length/P.length;if(w>bs+.01){bs=w;best=C;}if(w>=.999)return C;if(!r)break;}return bs>.6?best:null;}
 function sky81Start(){if(DEMO.on||!demoWanted())return false;const sc=sky81Pick(Math.floor(DEMO.n/4));
   const cv=document.getElementById('rgl'),scr=document.getElementById('raceScreen');if(!cv||!scr)return false;
   let ok=false;try{ok=g3Init(cv);}catch(e){ok=false;}if(!ok)return false;
@@ -34025,10 +34031,10 @@ function sky81Start(){if(DEMO.on||!demoWanted())return false;const sc=sky81Pick(
   try{FL.wx=null;}catch(_){errQuiet(_);}
   texPrepare(sc.mood,res=>{const S=DEMO.sky81;if(!S||S.sc!==sc)return;if(!res){sky81Fail('нет фото-материалов');return;}demoStage('build');
     setTimeout(()=>{const S=DEMO.sky81;if(!S||S.sc!==sc)return;
-      try{fwBuild(sc.place,{y:sc.t,m:sc.m,A:[0,0],B:null,sea:false,objs:[],mood:sc.mood,seed:Math.floor(sc.t)});
+      try{fwBuild(sc.place,{y:sc.t,m:sc.m,A:[0,0],B:null,sea:!!sc.sea,objs:[],mood:sc.mood,seed:Math.floor(sc.t)});
         FW.objOpt={stands:!!sc.crowd,crowd:sc.crowd?600:0,parked:[],c:''};FW.sunAz=1.9+(hashStr(sc.place+sc.t)%100)/100*1.2;FW.loading=true;
         fwPrepare(sc.mood);FWR.sky=G3.cache.tx&&G3.cache.tx.sky[sc.mood];FWR.postOn=!!(G3.postOK&&gq().post&&!(AU.on&&AU.on.post===false));FWR.scale=1;FWR.lowQ=false;
-        const gy=(x,z)=>Math.max(0,fwHgt(FW.S,x,z)),F=sky81Fleet(sc),wp=sky81Course(1150,560,10);
+        const gy=(x,z)=>Math.max(0,fwHgt(FW.S,x,z)),F=sky81Fleet(sc),wp=S.wp=sky81Course(1150,560,10,S.C=sc.sea?sky81Sea(1150,560):null);
         S.P=F.map((x,i)=>{const a=wp[(i*3)%wp.length],alt=gy(a[0],a[1])+55+i*22;
           const k=flKin({p:[a[0],alt,a[1]],psi:Math.PI/2+i*0.6,V:Math.max(18,x.v*0.82/3.6),alt,wp,i:(i*3+1)%wp.length,R:150,bm:0.6,md:x.md,name:x.name});
           k.mesh=air3dMesh(x.md,sc.t,'');return k;});
@@ -34051,7 +34057,7 @@ function sky81Loop(now){const S=DEMO.sky81;if(!S||!DEMO.on){DEMO.raf=0;return;}D
 // камера: сзади за аэропланом, с земли у пилона, сбоку рядом, сверху — смена плана каждые 6–8 секунд
 function sky81Cam(dt){const S=DEMO.sky81,cv=G3.cv,asp=Math.max(0.3,((cv&&cv.clientWidth)||1)/((cv&&cv.clientHeight)||1));let vf=asp<1?2*Math.atan(Math.tan(0.55)/asp):0.9;
   S.cutT-=dt;if(S.cutT<=0||!S.car){S.cut=(S.cut+1)%4;S.cutT=6+Math.random()*2.5;S.car=S.P[Math.floor(Math.random()*S.P.length)];S.ce=null;
-    if(S.cut===1&&S.car){const x=Math.random()*250,z=(Math.random()-0.5)*200;S.pos=[x,Math.max(0,fwHgt(FW.S,x,z))+6,z];}}   /* зритель на лётном поле в середине круга: деревьев нет */
+    if(S.cut===1&&S.car){const C0=S.C||[0,0],x=C0[0]+Math.random()*250,z=C0[1]+(Math.random()-0.5)*200;S.pos=[x,Math.max(0,fwHgt(FW.S,x,z))+6,z];}}   /* зритель на лётном поле в середине круга: деревьев нет */
   const k=S.car;if(!k)return {eye:[0,60,-300],fw:[0,0,1],up:[0,1,0],rt:[1,0,0],fov:vf,near:0.5,mb:0,cock:false};
   const ax=flKinAxes(k),sp=(k.mesh&&k.mesh.span)||10;let eye,look=k.p;
   if(S.cut===0){const D=clamp(sp*1.3+6,10,40),tg=[k.p[0]-ax.fw[0]*D,k.p[1]+D*0.26,k.p[2]-ax.fw[2]*D];if(!S.ce)S.ce=tg.slice();const q=1-Math.exp(-dt*4);for(let i=0;i<3;i++)S.ce[i]+=(tg[i]-S.ce[i])*q;eye=S.ce;
@@ -34367,7 +34373,7 @@ Object.assign(RACE_ACT,{
     e[k]=k==='drv'?d.v:k==='tyre'?d.v:+d.v;if(k==='drv'&&d.v==='me')RS.mode='drive';renderRaceSetup(true);},
   rAdd:d=>{const rc=raceByKey(RS.key);if(!rc||rc.match)return;const R=raceRule(rc),TC=teamCount(G,RS.entries),kind=d&&d.k==='moto'?'moto':'car';
     if(kind==='moto'?TC.m>=R.motos:TC.c>=R.cars)return;const e=defaultEntry(G,rc,RS.entries.map(x=>x.drv),kind);if(!e.car)return;RS.entries.push(e);RS.open=RS.entries.length-1;renderRaceSetup(true);},
-  rTeam:()=>{closeSheet();tab='race';try{if(typeof subSet==='function')subSet(G,'race','team');}catch(e){errQuiet(e);}TEAM_FREE=true;render();try{const el=document.getElementById('sec-team');if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'});}catch(e){errQuiet(e);}},   // 0.80 (8.38, п. 4): из заявки — к команде, нанять пилота
+  rTeam:()=>{closeSheet();tab='race';try{if(typeof subSet==='function')subSet(G,'race','team');}catch(e){errQuiet(e);}TEAM_FREE=true;render();try{const el=subGo('sec-team');if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'});}catch(e){errQuiet(e);}},   // 0.80 (8.38, п. 4): из заявки — к команде, нанять пилота
   rDel:d=>{if(RS.entries.length<=1)return;RS.entries.splice(+d.i,1);RS.open=Math.min(RS.open,RS.entries.length-1);renderRaceSetup(true);},
   rMode:d=>{RS.mode=d.v;renderRaceSetup(true);},
   raceGo:()=>{const s=G,rc=raceByKey(RS.key);if(!rc||R)return;if(typeof formulaMust==='function')RS.entries.forEach(e=>{const md=s.models.find(m=>m.id===e.car);if(formulaMust(rc,md))e.prep=3;});const tot=setupTotal(rc,s);if(noPay(s,tot.total)||RS.entries.some(e=>!e.drv))return;
@@ -67769,7 +67775,7 @@ const ACT={
   formUp:d=>{if(!formUpStart(G))toast('Доводку начать нельзя');rerender();flushToasts();},
   formBase:d=>{const c=formulaCar(G);if(c){c.base=+d.v;rerender();}},
   nowRow:d=>{nowToggle(G,d.k);rerender();},
-  achOpen:()=>{achPopHide();tab='log';try{if(typeof subSet==='function')subSet(G,'log','emp');}catch(_){errQuiet(_);}setOpen('trophies',true);render();setTimeout(()=>{const e=document.getElementById('sec-trophies')||document.getElementById('fc-trophies');if(e)e.scrollIntoView({block:'start'});},60);},
+  achOpen:()=>{achPopHide();tab='log';try{if(typeof subSet==='function')subSet(G,'log','emp');}catch(_){errQuiet(_);}setOpen('trophies',true);render();setTimeout(()=>{const e=subGo('sec-trophies')||document.getElementById('fc-trophies');if(e)e.scrollIntoView({block:'start'});},60);},
   fame:()=>openFame(),
   about:()=>openAbout(),
   founder:()=>openFounder(),
@@ -69726,14 +69732,16 @@ function fold81(root,where){if(!root||typeof root.querySelectorAll!=='function'|
     if(sec.classList.contains('f81')||sec.classList.contains('nofold')||sec.classList.contains('mcard')||sec.querySelector(':scope > .card-h'))return;
     const up=sec.parentElement&&sec.parentElement.closest('.card');if(up&&root.contains(up))return;   // только подразделы верхнего уровня
     const H=f81Head(sec);if(!H)return;const kids=[...sec.children].filter(c=>c!==H.h);if(!kids.length)return;
-    const k='f81:'+(where||'')+':'+(sec.id||f81Hash(H.txt)),o=isOpen(k,F81_DEF[k]!==undefined?F81_DEF[k]:true);
+    const k='f81:'+(where||'')+':'+(sec.id||f81Hash(H.txt)),df=f81Def(k,sec,where),o=isOpen(k,df);
     sec.classList.add('f81');if(!o)sec.classList.add('folded');
-    H.h.classList.add('f81-h');H.h.dataset.act='fold81';H.h.dataset.k=k;H.h.setAttribute('role','button');H.h.setAttribute('aria-expanded',String(o));
+    H.h.classList.add('f81-h');H.h.dataset.act='fold81';H.h.dataset.k=k;H.h.dataset.def=df?1:0;H.h.setAttribute('role','button');H.h.setAttribute('aria-expanded',String(o));
     if(H.t.classList.contains('label'))H.t.classList.add('f81-t');
     H.h.insertAdjacentHTML('beforeend',`<i class="f81-i" aria-hidden="true">${o?'▴':'▾'}</i>`);n++;}catch(e){errQuiet(e);}});}catch(e){errQuiet(e);}
   return n;}
 // свои умолчания: что свёрнуто сразу (81.4, п. 1 — раскрыт подраздел, где ждёт решение; остальное — по месту)
 const F81_DEF={'f81:fin:fc-finown80':false,'f81:fin:fc-fininv80':false};
+// 0.83 (83.11): свёрнуто ли по умолчанию — таблица F81_DEF, затем правила разделов (63z5-fold83.js)
+function f81Def(k,sec,where){if(F81_DEF[k]!==undefined)return F81_DEF[k];return typeof fold83Def==='function'?fold83Def(k,sec,where):true;}
 function fold81Set(k,v){setOpen(k,v);document.querySelectorAll('[data-act=fold81]').forEach(h=>{if(h.dataset.k!==k)return;const sec=h.closest('.f81');if(sec)sec.classList.toggle('folded',!v);
   h.setAttribute('aria-expanded',String(v));const i=h.querySelector('.f81-i');if(i)i.textContent=v?'▴':'▾';});}
 // «Свернуть всё / Развернуть всё» — вверху вкладки, если в ней три подраздела и больше
@@ -69755,7 +69763,7 @@ crDecorate=function(root){if(!PAY_CREDIT||!G||!root||typeof root.querySelectorAl
 // после каждой отрисовки вкладки и окна
 {const r0=render;render=function(){const x=r0.apply(this,arguments);try{const v=document.getElementById('view');if(v&&G&&G.mode!=='racer'){fold81(v,tab);fold81All(v);}}catch(e){errQuiet(e);}return x;};}
 {const o0=openSheet;openSheet=function(html){const x=o0.apply(this,arguments);try{fold81(document.getElementById('sheetBody'),'sh');}catch(e){errQuiet(e);}return x;};}
-ACT.fold81=d=>{fold81Set(d.k,!isOpen(d.k,F81_DEF[d.k]!==undefined?F81_DEF[d.k]:true));try{save();}catch(e){errQuiet(e);}};
+ACT.fold81=d=>{fold81Set(d.k,!isOpen(d.k,d.def!=='0'));try{save();}catch(e){errQuiet(e);}};
 ACT.fold81all=d=>{const v=d.v==='1';document.querySelectorAll('#view .f81-h').forEach(h=>setOpen(h.dataset.k,v));
   document.querySelectorAll('#view [data-act=fold].card-h').forEach(h=>{const sec=h.closest('section');if(sec&&sec.classList.contains('nofold'))return;setOpen(h.dataset.k,v);});
   try{save();}catch(e){errQuiet(e);}rerender();};
@@ -71164,7 +71172,7 @@ function mc83Rec(s,y){for(const md of s.models||[]){if(md.status!=='prod'&&md.st
 // ---------- карточка ----------
 function mc83Warn(md,s){return `${typeof fixTopHTML80==='function'?fixTopHTML80(md,s):''}${typeof normLine==='function'&&s.y>=1961?normLine(md,s):''}${typeof eqCardLine==='function'?eqCardLine(md,s):''}${typeof sportFixLine==='function'?sportFixLine(md,s):''}${overpower(md)?'<p class="small bad" style="margin-top:6px">Мотор слишком мощный для рамы: поломки бьют по репутации.</p>':''}${stockWarn(md)?'<p class="small warn" style="margin-top:6px">Машины копятся на складе и дешевеют: снизьте выпуск или цену.</p>':''}${typeof lossHomeHTML==='function'&&md.status==='prod'?lossHomeHTML(s,md):''}${truckHint(md,s)}`;}
 function mcard83(md,s,many){if(s.mode==='racer')return '';const st=md.status,C=classCompare(md,s,s.country),TT=techTone(md,s),TH=isTruck(md)?truckHead(md,s):null,uc=unitCost(md,s),plan=typeof planOn==='function'&&planOn(s);
-  const price=st==='dev'&&!(md.price>0)?Math.round(refPrice(md,s)/10)*10:md.price,margin=price*(1-dMargin(s))-uc,key='md'+md.id,open=isOpen(key,!many||st==='dev'),warn=st==='off'?'':mc83Warn(md,s),v=TH?esc(TH.txt):Math.round(TT.r*100)+' % соперника';
+  const price=st==='dev'&&!(md.price>0)?Math.round(refPrice(md,s)/10)*10:md.price,margin=price*(1-dMargin(s))-uc,key='md'+md.id,open=isOpen(key,!many),warn=st==='off'?'':mc83Warn(md,s),v=TH?esc(TH.txt):Math.round(TT.r*100)+' % соперника';
   const pill=st==='prod'?(md.halt>0?'<span class="pill warn">Переналадка</span>':''):st==='sale'?'<span class="pill warn">Распродажа</span>':st==='dev'?`<span class="pill warn">Разработка · ${md.devLeft} мес.</span>`:'<span class="pill muted">Снята</span>';
   const cell=(a,b,cls)=>`<div>${a}<b class="${cls||''}">${b}</b></div>`;
   let NP=null;if(st==='prod')try{NP=modelNet(md,s,priceFc(md,s,md.price));}catch(e){errQuiet(e);}
@@ -71181,7 +71189,7 @@ function mcard83(md,s,many){if(s.mode==='racer')return '';const st=md.status,C=c
       ${N?sec('fin83','Финансы',`нетто <b class="${N.net<0?'bad':'good'}">${N.net<0?'−':''}${money(Math.abs(Math.round(N.net)))}</b> в месяц`,()=>mc83Fin(md,s)):''}
       ${st==='dev'?'':sec('mkt83','Рынок и продажи',st==='off'?`всего продано ${fmtN(md.totalSold||0)}`:`${fmtN(md.lastSold||0)} за месяц · ${nC} ${plural(nC,'рынок','рынка','рынков')} · всего ${fmtN(md.totalSold||0)}`,()=>mc83Mkt(md,s))}
       ${st==='prod'?`<div class="btns" style="margin-top:12px"><button class="btn sm" data-act="retire" data-id="${md.id}">Снять с производства</button></div>`:st==='sale'?`<div class="btns" style="margin-top:12px"><button class="btn" data-act="saleNow" data-id="${md.id}">Отдать остаток перекупщикам (−50%)</button></div>`:st==='off'?`<div class="btns" style="margin-top:12px"><button class="btn" data-act="revive" data-id="${md.id}">Вернуть в производство</button></div>`:''}`;}
-  return `<article id="mdc${md.id}" class="card mcard mcard83${open?'':' folded'}"><button class="card-h" data-act="fold" data-k="${key}" data-def="${!many||st==='dev'?1:0}" aria-expanded="${open}">${head}<i>${open?'▴':'▾'}</i></button>${body}</article>`;}
+  return `<article id="mdc${md.id}" class="card mcard mcard83${open?'':' folded'}"><button class="card-h" data-act="fold" data-k="${key}" data-def="${!many?1:0}" aria-expanded="${open}">${head}<i>${open?'▴':'▾'}</i></button>${body}</article>`;}
 
 /* ================= 0.83 · 83.33: ОСНАЩЕНИЕ СВОЕГО ВРЕМЕНИ =================
    Было: у закрытого внедорожника 1969 года — «Комфорт: тент», а среди «новинок» — ветровое стекло, ацетиленовые фары и стартер.
@@ -71554,6 +71562,87 @@ function overIdx83(T){if(!T||!T.closed)return null;if(T.over83!==undefined)retur
   }catch(err){errQuiet(err);}};}
 // машины на разных уровнях не сталкиваются
 {const f0=carsCollide;carsCollide=function(A,B){const T=typeof R!=='undefined'&&R&&R.trk;if(T&&T.closed&&T.pts[A.idx]&&T.pts[B.idx]&&Math.abs(T.pts[A.idx][1]-T.pts[B.idx][1])>3.2){let d=Math.abs(A.idx-B.idx);d=Math.min(d,T.n-d);if(d>30)return 0;}return f0.apply(this,arguments);};}
+
+/* ===== 0.83 (ТЗ 83.11): РАЗДЕЛ — НЕ ДЛИННЕЕ ТРЁХ ЭКРАНОВ =====
+   Проверка в браузере: «Модели», «Гонки» и «Империя» открывались длиной 9–20 экранов телефона — раскрыто было всё сразу.
+   Теперь раскрыто то, где есть дело в этом месяце; остальное — строка с итогом. Раскрытое игроком запоминается (G.ui.f, как и раньше).
+   1. Умолчания подразделов — fold83Def: длинные справочные карточки свёрнуты; карточка с ждущим ответом раскрывается сама.
+   2. Под свёрнутым заголовком — строка с итогом (sum83).
+   3. «Гонки года»: три ближайшие гонки, на которые есть машина; остальное — «Весь календарь». Модели: пять карточек, остальное — «Ещё N моделей».
+   4. Ссылка из совета или меню раскрывает то, куда ведёт (subGo, subReveal). */
+try{delete SUB_OPEN.trophy;Object.assign(FOLD60,{legend:1,trophy:1});}catch(e){errQuiet(e);}
+// свёрнуты сразу; значение 1 — всегда, 'ask' — пока в карточке нет вопроса (главной кнопки, которую можно нажать)
+const F83_SHUT={models:{'sec-air81-kb':1,'sec-air81-test':1,'sec-air81-base':1,'sec-air81-rw':1,'sec-air81-al':1},
+  race:{'sec-rh80':1,'sec-rivdrv80':1,'sec-ser80':1,'sec-ser81':1,'sec-formula':1,'sec-season80':'ask','sec-spon80':'ask','sec-rdeal80':'ask','sec-airsh80':'ask'},
+  log:{'sec-board':1,'fc-ach80':1,'sec-titles':1,'sec-trophies':1,'sec-saga':1,'showpol':1}};
+function f83Ask(sec){return !!(sec&&sec.querySelector&&sec.querySelector('.btn.primary:not([disabled])'));}
+function fold83Def(k,sec,where){const T=F83_SHUT[where];if(!T||!sec)return true;const v=T[sec.id];
+  if(where==='log'){if(sec.id==='sec-dom')return !(G&&G.dom);if(!sec.id&&!sec.classList.contains('advisor'))return false;}   // победа уже есть — строка; черты главы — строка
+  if(where==='race'&&!sec.id&&sec.closest&&sec.closest('#sec-sky80'))return !/^(мировые рекорды|лётчики)/i.test((sec.textContent||'').trim());
+  return v===undefined?true:v==='ask'?f83Ask(sec):false;}
+// ---------- строка с итогом под свёрнутым заголовком ----------
+const F83_SUM={
+  'sec-dom':s=>s.dom?`победа ${s.dom.y?s.dom.y+' года':'одержана'} — партия продолжается`:'',
+  'sec-trophies':()=>'кубки и медали по годам и по видам',
+  'fc-ach80':(s,sec)=>{const b=[...sec.querySelectorAll('b')].map(x=>x.textContent.trim()).filter(x=>x.length>3);return b.length?'последние: '+b.slice(0,2).join(', '):'';},
+  'sec-titles':()=>'кто впереди в этом году: гонки, техника, выпуск',
+  'sec-board':(s,sec)=>{const n=sec.querySelectorAll('.btn:not([disabled])').length;return n?'есть предложения: пари и цели года':'пари с соперниками и цели года';},
+  'sec-rivdrv80':(s,sec)=>{const n=sec.querySelectorAll('h3').length;return n?`${n} ${plural(n,'пилот','пилота','пилотов')} — перекупить или позвать на гонку`:'';},
+  'sec-rdeal80':()=>'предложений сейчас нет',
+  'sec-spon80':(s,sec)=>{const b=sec.querySelector('p b');return b?b.textContent:'сейчас нет';}};
+// текст карточки со словами врозь: соседние блоки в textContent склеиваются
+function txt83(e){const o=[];const w=n=>{if(n.nodeType===3)o.push(n.nodeValue);else if(n.nodeType===1&&!/^(BUTTON|SVG|STYLE|SELECT)$/i.test(n.tagName)){n.childNodes.forEach(w);if(!/^(B|I|EM|SPAN|SMALL|A)$/.test(n.tagName))o.push(' · ');}};w(e);
+  return o.join('').replace(/\s+/g,' ').replace(/([.:;!?])\s*·/g,'$1').replace(/(\s*·\s*)+/g,' · ').replace(/^[\s·]+|[\s·]+$/g,'');}
+function sum83(s,sec,h){let t='';const f=F83_SUM[sec.id];if(f)try{t=f(s,sec)||'';}catch(e){errQuiet(e);}
+  if(!t)for(const c of sec.children){if(c===h||c.classList.contains('sum83'))continue;const p=c.matches('p,.small')?c:c.querySelector('p,.small');const x=txt83(p||c);if(x.length>5){t=x;break;}}
+  if(t.length>92){t=t.slice(0,90);t=t.slice(0,Math.max(50,t.lastIndexOf(' ')))+'…';}
+  return t;}
+function sums83(root){root.querySelectorAll('.f81.folded').forEach(sec=>{try{if(sec.querySelector(':scope > .sum83'))return;const h=sec.querySelector(':scope > .f81-h');if(!h)return;const t=sum83(G,sec,h);
+  if(t)h.insertAdjacentHTML('afterend',`<p class="small muted card-sum sum83">${esc(t)}</p>`);}catch(e){errQuiet(e);}});}
+// ---------- длинные списки: первые — на виду, остальные — за кнопкой ----------
+function rest83(box,L,keep,key,title,sub){const K=new Set(keep),R=L.filter(x=>!K.has(x));if(R.length<2)return 0;const o=isOpen(key,false);
+  const d=document.createElement('div');d.className='rest83';d.dataset.k=key;d.innerHTML=fold(key,title(R.length),'',false,sub?sub(R):'').replace(/<div class="fold-b"><\/div>$/,'');
+  const b=document.createElement('div');b.className='rest83-b';b.hidden=!o;d.appendChild(b);L[L.length-1].insertAdjacentElement('afterend',d);R.forEach(x=>b.appendChild(x));return R.length;}
+function cal83(s,root){const c=root.querySelector('#fc-rcal');if(!c||c.classList.contains('folded'))return;const L=[...c.querySelectorAll('.race-item[id^="rc-"]')];if(L.length<=4)return;
+  const now=mi(s),I=L.map(el=>{const rc=raceByKey(el.id.slice(3));if(!rc)return {el,q:9};const t=(rc.y-1895)*12+rc.m,done=(s.raceDone&&s.raceDone[rc.key])||t<now;let op=false,car=false;try{op=!!raceStatus(rc,s)[2];car=!done&&raceCarsFor(s,rc).length>0;}catch(e){errQuiet(e);}
+    return {el,q:done?8:op&&car?0:car?1:op?2:3,t};});
+  const K=I.slice().sort((a,b)=>a.q-b.q||(a.t||0)-(b.t||0)).slice(0,3).filter(x=>x.q<8).map(x=>x.el);if(!K.length)K.push(L[0]);
+  L[0].parentElement.prepend(...L.filter(x=>K.includes(x)));const L2=[...c.querySelectorAll('.race-item[id^="rc-"]')];
+  rest83(c,L2,K,'rcal83',n=>`Весь календарь ${s.y} года`,R=>`ещё ${R.length} ${plural(R.length,'гонка','гонки','гонок')}`);}
+function moto83(s,root){const c=root.querySelector('#sec-moto80');if(!c)return;const L=[...c.children].filter(x=>x.classList.contains('race-item'));if(L.length>4)rest83(c,L,L.slice(0,3),'mcal83',n=>'Другие ближайшие гонки',R=>`ещё ${R.length}`);}
+// команда: на виду трое — сначала те, кто недоволен
+function team83(s,root){const c=root.querySelector('#sec-team');if(!c||c.classList.contains('folded'))return;const L=[...c.children].filter(x=>x.classList.contains('race-item')&&x.querySelector('[data-act=fire]'));if(L.length<=4)return;
+  const m=L.map(el=>{const id=el.querySelector('[data-act=fire]').dataset.k;let v=50;try{v=moodOf(s,id).v;}catch(e){errQuiet(e);}return {el,v};}),K=m.filter(x=>x.v<35).sort((a,b)=>a.v-b.v).concat(m.filter(x=>x.v>=35)).slice(0,3).map(x=>x.el);
+  rest83(c,L,K,'trest83',n=>`Ещё ${n} ${plural(n,'пилот','пилота','пилотов')}`,R=>R.map(el=>(el.querySelector('h3')||{}).textContent||'').filter(Boolean).join(', '));}
+// «Где вы сейчас»: откуда числа — за строкой «подробнее»
+function dom83(root){const c=root.querySelector('#sec-dom');if(!c||c.querySelector('.dom83'))return;const P=[...c.children].filter(x=>x.tagName==='P'&&/^(Инновации — откуда|Репутация \d+ — из чего)/.test((x.textContent||'').trim()));if(!P.length)return;
+  const d=document.createElement('details');d.className='more81 dom83';d.innerHTML='<summary class="small muted">откуда числа ▸</summary>';P[0].before(d);P.forEach(p=>{const u=p.nextElementSibling;d.appendChild(p);if(u&&u.tagName==='UL')d.appendChild(u);});}
+function models83(s,root){const L=[...root.querySelectorAll('#view > article.mcard83, .mcard83')].filter(x=>x.parentElement===root&&!x.hidden);
+  if(L.length>6){const V=L.map(el=>{const id=+String(el.id).replace('mdc',''),m=s.models.find(x=>x.id===id);let v=0;if(m)v=m.status==='dev'?1e15:(m.lastSold||0)*(m.price||0);return {el,v,m,open:!el.classList.contains('folded')};});
+    const K=V.slice().sort((a,b)=>(b.open-a.open)||b.v-a.v).slice(0,Math.max(5,V.filter(x=>x.open).length)).map(x=>x.el),bad=V.filter(x=>!K.includes(x.el)&&x.m&&x.m.status==='prod'&&!(x.m.lastSold>0)).length;
+    rest83(root,L,K,'mrest83',n=>`Ещё ${n} ${plural(n,'модель','модели','моделей')}`,()=>'на виду — самые доходные и новые'+(bad?` · не продаются: ${bad}`:''));}
+  const A=[...root.querySelectorAll('section.mcard[id^="fc-am"]')].filter(x=>x.parentElement===root&&!x.hidden);
+  if(A.length>7)rest83(root,A,A.filter(x=>!x.classList.contains('folded')).concat(A.filter(x=>x.classList.contains('folded'))).slice(0,6),'amrest83',n=>`Ещё ${n} ${plural(n,'аэроплан','аэроплана','аэропланов')}`,null);}
+function fold83All(s){const v=document.getElementById('view');if(!v||!s||s.mode==='racer'||typeof v.querySelectorAll!=='function')return;
+  sums83(v);if(tab==='race'){cal83(s,v);moto83(s,v);team83(s,v);}else if(tab==='log')dom83(v);else if(tab==='models')models83(s,v);}
+{const r0=render;render=function(){const x=r0.apply(this,arguments);try{fold83All(G);}catch(e){errQuiet(e);}return x;};}
+// раскрыть всё, внутри чего лежит карточка: ссылка не должна вести в свёрнутую строку
+function open83(el){let q=el,n=0;try{while(q&&q.id!=='view'){if(q.classList){if(q.classList.contains('rest83-b')&&q.hidden){const k=q.parentElement.dataset.k;setOpen(k,true);q.hidden=false;const i=q.parentElement.querySelector('.fold-h i');if(i)i.textContent='▴';n++;}
+    if(q.classList.contains('f81')&&q.classList.contains('folded')){const h=q.querySelector(':scope > .f81-h');if(h){fold81Set(h.dataset.k,true);n++;}}}q=q.parentElement;}}catch(e){errQuiet(e);}return n;}
+{const f0=subGo;subGo=function(id){const e=f0.apply(this,arguments);if(e)open83(e);return e;};}
+{const f0=jumpTo;jumpTo=function(s,t,k){const r=f0.apply(this,arguments);try{const e=document.getElementById('fc-'+k)||document.getElementById('sec-'+k)||document.getElementById(k);if(e&&open83(e)&&e.scrollIntoView)e.scrollIntoView({block:'start'});}catch(x){errQuiet(x);}return r;};}
+
+/* ===== 0.83 (83.20, 83.13): НАИБОЛЬШАЯ СКОРОСТЬ И ШИНА ГОНОЧНОЙ МАШИНЫ СВОЕГО ГОДА, 1929–1969 =====
+   Замер 26 декабря (лучший круг живого заезда против поула или быстрого круга в истории): Спа 1931 — 204 против 142 км/ч, Нюрбургринг 1951 — 160 против 138,
+   Монца 1955 — 252 против 216, Спа 1955 — 241 против 197. Причина: лучшие машины поля разгонялись до 290–390 км/ч там, где настоящие шли 230–310, и держались
+   за дорогу шинами 1960-х годов. Мощность и разгон верные — лишней была скорость на прямой: сопротивление воздуха поднято до настоящего года.
+   Множитель — один на всех, и сопернику, и игроку: силы машин друг против друга прежние. Наибольшие скорости и круги — по памяти, сверить. */
+const VMAX83=[[1926,1],[1929,.9],[1931,.8],[1933,.83],[1935,.92],[1938,.99],[1947,.96],[1951,.96],[1952,.88],[1953,.88],[1954,.89],[1957,.92],[1960,.93],[1961,.87],[1963,.84],[1965,.84],[1966,.91],[1967,.93],[1969,.96],[1971,1]];
+const GRPY83=[[1928,1],[1931,.76],[1935,.8],[1939,.83],[1948,.78],[1954,.82],[1957,.84],[1960,.95],[1963,1]];
+function vy83Is(rc,y){if(!rc||!(y>1926&&y<1971)||rc.cls81)return false;const k=aeroCls82(rc);return k==='form'||(!k||k==='form')&&y<1950&&rc.t==='circuit';}
+{const f0=mkRaceCar;mkRaceCar=function(e,y,trk){const c=f0.apply(this,arguments);try{const rc=trk&&trk.rc;if(c.cls==='moto'||!vy83Is(rc,y))return c;const q=tab82(VMAX83,y),g=tab82(GRPY83,y);
+  if(q<1&&c.P>0){const v=c.vtop*q,kd=(c.P-c.crr*c.m*GRAV*v)/(v*v*v);if(kd>c.kd){c.kd=kd;c.gr=c.gr.map(x=>x*v/c.vtop);c.vtop=v;}}
+  if(g<1)c.grip*=g;}catch(err){errQuiet(err);}return c;};}
 
 /* ================= 0.80: ОДНА СЛОМАННАЯ КАРТОЧКА НЕ ЗАКРЫВАЕТ РАЗДЕЛ (ТЗ 8.18, 8.37) =================
    Каждая функция, которая строит карточку или лист (имя кончается на HTML или Card), обёрнута: если внутри ошибка, на её месте —

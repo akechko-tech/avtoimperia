@@ -24,14 +24,16 @@ function fold81(root,where){if(!root||typeof root.querySelectorAll!=='function'|
     if(sec.classList.contains('f81')||sec.classList.contains('nofold')||sec.classList.contains('mcard')||sec.querySelector(':scope > .card-h'))return;
     const up=sec.parentElement&&sec.parentElement.closest('.card');if(up&&root.contains(up))return;   // только подразделы верхнего уровня
     const H=f81Head(sec);if(!H)return;const kids=[...sec.children].filter(c=>c!==H.h);if(!kids.length)return;
-    const k='f81:'+(where||'')+':'+(sec.id||f81Hash(H.txt)),o=isOpen(k,F81_DEF[k]!==undefined?F81_DEF[k]:true);
+    const k='f81:'+(where||'')+':'+(sec.id||f81Hash(H.txt)),df=f81Def(k,sec,where),o=isOpen(k,df);
     sec.classList.add('f81');if(!o)sec.classList.add('folded');
-    H.h.classList.add('f81-h');H.h.dataset.act='fold81';H.h.dataset.k=k;H.h.setAttribute('role','button');H.h.setAttribute('aria-expanded',String(o));
+    H.h.classList.add('f81-h');H.h.dataset.act='fold81';H.h.dataset.k=k;H.h.dataset.def=df?1:0;H.h.setAttribute('role','button');H.h.setAttribute('aria-expanded',String(o));
     if(H.t.classList.contains('label'))H.t.classList.add('f81-t');
     H.h.insertAdjacentHTML('beforeend',`<i class="f81-i" aria-hidden="true">${o?'▴':'▾'}</i>`);n++;}catch(e){errQuiet(e);}});}catch(e){errQuiet(e);}
   return n;}
 // свои умолчания: что свёрнуто сразу (81.4, п. 1 — раскрыт подраздел, где ждёт решение; остальное — по месту)
 const F81_DEF={'f81:fin:fc-finown80':false,'f81:fin:fc-fininv80':false};
+// 0.83 (83.11): свёрнуто ли по умолчанию — таблица F81_DEF, затем правила разделов (63z5-fold83.js)
+function f81Def(k,sec,where){if(F81_DEF[k]!==undefined)return F81_DEF[k];return typeof fold83Def==='function'?fold83Def(k,sec,where):true;}
 function fold81Set(k,v){setOpen(k,v);document.querySelectorAll('[data-act=fold81]').forEach(h=>{if(h.dataset.k!==k)return;const sec=h.closest('.f81');if(sec)sec.classList.toggle('folded',!v);
   h.setAttribute('aria-expanded',String(v));const i=h.querySelector('.f81-i');if(i)i.textContent=v?'▴':'▾';});}
 // «Свернуть всё / Развернуть всё» — вверху вкладки, если в ней три подраздела и больше
@@ -53,7 +55,7 @@ crDecorate=function(root){if(!PAY_CREDIT||!G||!root||typeof root.querySelectorAl
 // после каждой отрисовки вкладки и окна
 {const r0=render;render=function(){const x=r0.apply(this,arguments);try{const v=document.getElementById('view');if(v&&G&&G.mode!=='racer'){fold81(v,tab);fold81All(v);}}catch(e){errQuiet(e);}return x;};}
 {const o0=openSheet;openSheet=function(html){const x=o0.apply(this,arguments);try{fold81(document.getElementById('sheetBody'),'sh');}catch(e){errQuiet(e);}return x;};}
-ACT.fold81=d=>{fold81Set(d.k,!isOpen(d.k,F81_DEF[d.k]!==undefined?F81_DEF[d.k]:true));try{save();}catch(e){errQuiet(e);}};
+ACT.fold81=d=>{fold81Set(d.k,!isOpen(d.k,d.def!=='0'));try{save();}catch(e){errQuiet(e);}};
 ACT.fold81all=d=>{const v=d.v==='1';document.querySelectorAll('#view .f81-h').forEach(h=>setOpen(h.dataset.k,v));
   document.querySelectorAll('#view [data-act=fold].card-h').forEach(h=>{const sec=h.closest('section');if(sec&&sec.classList.contains('nofold'))return;setOpen(h.dataset.k,v);});
   try{save();}catch(e){errQuiet(e);}rerender();};
