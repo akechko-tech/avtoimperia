@@ -1,6 +1,6 @@
 /* ================= МИР ГОНКИ НА ФОТО-МАТЕРИАЛАХ: погода и небо, карты земли, дальние горы, дороги эпохи ================= */
 // Погода гонки — по стране, месяцу и типу гонки (одна и та же для одной гонки): ясно, облачно, пасмурно (бывает дождь), утро в дымке, вечер.
-function r3dWeather(T){const rc=T.rc,cfg=T.cfg,h=cfg.host,r=mulberry32(hashStr('wx|'+rc.key));
+function r3dWeather(T){const rc=T.rc,cfg=T.cfg,h=hostC83(cfg.host),r=mulberry32(hashStr('wx|'+rc.key));
   const wet={uk:0.36,ie:0.42,be:0.3,de:0.26,fr:0.2,ru:0.24,us:0.14,at:0.26,ch:0.26,it:0.1,es:0.08,mc:0.08,ly:0.02,other:0.2}[h]||0.2;
   const snowy=cfg.terr==='snow'||(cfg.stages&&cfg.stages[0]==='snow');let mood;const q=r();
   if(snowy)mood=q<0.55?'overcast':'cloudy';

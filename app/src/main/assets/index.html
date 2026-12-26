@@ -34764,7 +34764,7 @@ function realPlan(trk){const R=trk.real,D=R.d,S=trk.segT,list=trk.seg,n=trk.n,a=
 // Приметы для заставки: что впереди на этом куске настоящей карты
 // 0.22: приметы настоящей карты (соборы, замки, дворцы, мельницы, маяки, стены…) — в координатах игры, с поворотом модели.
 // Стены и акведуки, которые пересекают дорогу, режутся у полотна (дорога идёт сквозь ворота).
-function realMarks(trk){const R=trk.real,D=R.d,P=trk.pts,n=trk.n,W=trk.W,host=trk.cfg.host,out=[];
+function realMarks(trk){const R=trk.real,D=R.d,P=trk.pts,n=trk.n,W=trk.W,host=hostC83(trk.cfg.host),out=[];
   const near=(x,z)=>{let bi=0,bd=1e18;for(let k=0;k<n;k++){const d=(P[k][0]-x)**2+(P[k][2]-z)**2;if(d<bd){bd=d;bi=k;}}return [bi,Math.sqrt(bd)];};
   const add=(o,x,z)=>{const [i,d]=near(x,z);if(!o.line&&d>4200)return;const nn=trk.N[i],off=(x-P[i][0])*nn[0]+(z-P[i][2])*nn[1];
     let a=0;if(!o.line){const ux=Math.cos(o.r||0),uz=Math.sin(o.r||0);a=Math.atan2(ux,uz);
@@ -35296,7 +35296,9 @@ function landmarksOf(trk){const real=!!(trk.real&&trk.real.d&&trk.real.d.lm&&typ
 // в США к 1930 году — лишь к каждой десятой ферме, в России — после плана ГОЭЛРО. Так что в 1907 году столбы у дороги — телеграф,
 // и не везде: линия идёт кусками по 1–3 км и держится одной стороны; на серпантинах, в городах (провода на домах), на пляже — без них.
 // v: 0 — телеграф (две траверсы, 6 изоляторов), 1 — американский телефон (много проводов), 2 — линия электропередачи (3 провода, 1920-е)
-function poleLine(trk,rnd){const {n,cfg,rc}=trk,y=rc.y,h=cfg.host,S=trk.segT||new Uint8Array(n);
+// 0.83 (83.9): набор декораций может быть местным (Монца — 'itn', порт Монако — 'mcn'), а столбы, ограды, погода и люди — своей страны
+const HOSTC83={itn:'it',mcn:'mc'};function hostC83(h){return HOSTC83[h]||h;}
+function poleLine(trk,rnd){const {n,cfg,rc}=trk,y=rc.y,h=hostC83(cfg.host),S=trk.segT||new Uint8Array(n);
   if(cfg.oval||cfg.sprint||rc.track==='board'||cfg.terr==='beach'||cfg.terr==='sand')return null;
   let p=y<1900?0.32:y<1910?0.42:y<1920?0.52:0.62;
   if(h==='us')p=Math.min(0.85,p+0.25);else if(['ru','other','cn','ly'].includes(h))p*=0.5;else if(['it','es'].includes(h))p*=0.8;
@@ -35334,7 +35336,7 @@ function placeScenery(trk,rnd){
   trk._add=add;try{scnPlan(trk);}catch(e){console.warn('scnPlan',e);trk.evx=[];trk.evc=[];}
   const townAt=i=>cfg.town&&!cfg.oval&&S[i]===RSEG.town;
   // ограды у сёл и полей — как принято в стране
-  const fenceT={uk:'hedge',ie:'wall',fr:'wall',it:'wall',es:'wall',mc:'wall',ly:'wall',ru:'fence_ru',other:'fence_ru'}[cfg.host]||'fence';
+  const fenceT={uk:'hedge',ie:'wall',fr:'wall',it:'wall',es:'wall',mc:'wall',ly:'wall',ru:'fence_ru',other:'fence_ru'}[hostC83(cfg.host)]||'fence';
   const forestT=(set.mount||cfg.terr==='mount'||cfg.uphill)?['fir','fir','pine','birch']:set.trees.filter(t=>t!=='palm'&&t!=='olive'&&t!=='cactus');
   let alley=0,church=0,lastPole=null;const PL=trk.cfg&&trk.cfg.park?null:poleLine(trk,mulberry32(hashStr('poles|'+trk.rc.key)));/* 0.80 (8.50 п. 6): автодром в парке — без телеграфных столбов */
   for(let i=0;i<n;i++){
@@ -62243,7 +62245,7 @@ function r3dField(T){
   const tmp=new Float32Array(N);for(let it=0;it<4;it++){tmp.set(B);for(let j=1;j<nz-1;j++)for(let k=1;k<nx-1;k++){const q=j*nx+k;if(D[q]<W/2+12)continue;B[q]=(tmp[q]*4+tmp[q-1]+tmp[q+1]+tmp[q-nx]+tmp[q+nx])/8;}}
   const mount=!!(set.mount||cfg.terr==='mount'||cfg.uphill),flat=!!(set.flat||cfg.oval||cfg.sprint||T.rc.track==='board'),beach=cfg.terr==='beach';
   // горы: Альпы, Сицилия, Пиренеи, Скалистые горы — высокие; холмы Англии и Германии — пониже
-  const alp=mount&&(['it','at','ch','es','mc'].includes(cfg.host)||['targa','nurb'].includes(T.rc.track)||/pikes|ventoux|turbie|klausen|semmering/.test(T.rc.id)),amp=flat?2.4:alp?22:mount?11:5+9*(cfg.hilly||0.3);
+  const alp=mount&&(['it','at','ch','es','mc'].includes(hostC83(cfg.host))||['targa','nurb'].includes(T.rc.track)||/pikes|ventoux|turbie|klausen|semmering/.test(T.rc.id)),amp=flat?2.4:alp?22:mount?11:5+9*(cfg.hilly||0.3);
   const real=!!T.real;
   for(let q=0;q<N;q++){const k=q%nx,j=(q/nx)|0,x=x0+k*S,z=z0+j*S,d=D[q],w=sstep(W/2+9,W/2+110,d);
     // настоящая местность: у дороги — её полотно, дальше — рельеф Copernicus (и чуть мелкой неровности)
@@ -62466,7 +62468,7 @@ function r3dRealMark(it,x,z,mb){const T=R3.T,o=it.lm,a=it.rot||0,c=Math.cos(a),n
   const gy=(xx,zz)=>{const v=it.far&&T.real&&typeof realFarH==='function'?realFarH(T,xx,zz):null;return v!==null&&v!==undefined?v:fH(xx,zz);};
   const y0=gy(x,z),hf=(dx,dz)=>gy(x+dx*c+dz*n,z-dx*n+dz*c)-y0;
   const key='rlm|'+(T.real&&T.real.d?T.real.d.id:'')+'|'+o.k+'|'+Math.round(o.x||x)+'|'+Math.round(o.z||z)+'|'+(o.line?o.line.length:0);
-  const P=proto(key,(m)=>{const M=lmMesh(o,T.cfg.host,hf);const texts=[];mbFromMesh(m,M,{lift:0.03,step:0.012,minW:0.03,texts,tex:TX.st===2});m.texts=texts;});
+  const P=proto(key,(m)=>{const M=lmMesh(o,hostC83(T.cfg.host),hf);const texts=[];mbFromMesh(m,M,{lift:0.03,step:0.012,minW:0.03,texts,tex:TX.st===2});m.texts=texts;});
   const X=X3(a,1,[x,y0,z]);mb.add(P,X);if(P.texts&&P.texts.length)r3dTexts(P.texts,X);}
 function pStand(){return proto('stand',(mb)=>{const {M,R2,people}=standModel(1);mbFromMesh(mb,M,{lift:0.03,step:0.01,tex:TX.st===2});mbFromMesh(mb,R2,{lift:0.03,step:0.01});mb.people=people.map(q=>q.p);
   const b=mb.bb;pBox(mb,(b[0]+b[3])/2,-2.2,(b[2]+b[5])/2,(b[3]-b[0])/2*0.95,2.22,(b[5]-b[2])/2*0.95,'#6a5a48',MID.wood);});}
@@ -62647,8 +62649,9 @@ function r3dItem(it,i,mb,people){
     case 'fence':case 'wall':case 'vine':mb.add(pProp(it.t,0),X3(face,1,[x,y,z]));return;
     case 'gstone':case 'rhut':mb.add(pProp(it.t,0),X3(face,1,[x,y,z]));return;
     case 'rgate':{mb.add(pProp('rgate',0),X3(face,1,[x,y,z]));(R3.gates=R3.gates||[]).push({x,y,z,face,side,i});return;}
-    case 'verst':case 'well':case 'fence_ru':
-    case 'pole':{const v=it.v||0,X=X3(face,1,[x,y,z]);mb.add(pProp('pole',v),X);
+    // 0.83: верста, колодец и частокол проваливались в ветку столба — на русских дорогах вместо них стояли телеграфные столбы, а на частоколе вида 3 сборка мира падала
+    case 'verst':case 'well':case 'fence_ru':mb.add(pProp(it.t,0),X3(face,1,[x,y,z]));return;
+    case 'pole':{const v=POLE_INS[it.v]?it.v:0,X=X3(face,1,[x,y,z]);mb.add(pProp('pole',v),X);
       // провода до следующего столба линии
       if(it.nx!==undefined){const j=it.nx,p2=T.pts[j],n2=T.N[j],t2=T.T[j],o2=it.noff,x2=p2[0]+n2[0]*o2,z2=p2[2]+n2[1]*o2,f2=o2>0?Math.atan2(t2[0],t2[1]):Math.atan2(t2[0],t2[1])+Math.PI,X2=X3(f2,1,[x2,groundAt(j,o2),z2]);
         const c=hex2rgb('#2b2724');POLE_INS[v].pts.forEach(q=>r3dWire(mb,r3dXf(X,[q[0],q[1]-0.03,0]),r3dXf(X2,[q[0],q[1]-0.03,0]),c));}return;}
@@ -62741,7 +62744,7 @@ function r3dSetup(){
   R3.F=r3dField(T);R3.W=R.wx||r3dWeather(T);R3.sky=tx.sky[R3.W.mood]||tx.sky.clear||Object.values(tx.sky)[0]||null;
   // фактуры, не зависящие от трассы, живут, пока жив 3D-контекст: следующая гонка стартует быстрее
   const C=G3.cache,ry=R.rc.y,era=ry<1906?0:ry<1919?1:ry<1930?2:ry<1940?3:ry<1947?4:ry<1955?5:ry<1960?6:ry<1967?7:ry<1973?8:ry<1980?9:ry<1990?10:11,ERA_Y=[1900,1910,1925,1935,1943,1951,1958,1963,1969,1976,1985,1996];/* 0.82, 82.28: и после 1960 года — мода своего десятилетия */   // 0.60, этап 12: зрители одеты по моде своего десятилетия
-  {const cc=(h=>({itn:'it',mcn:'mc'})[h]||h)((T.cfg&&T.cfg.host)||R.rc.c||''),/* 0.83: наборы Монцы и Монако — зрители той же страны */ak=era+'|'+cc;
+  {const cc=hostC83((T.cfg&&T.cfg.host)||R.rc.c||''),/* 0.83: наборы Монцы и Монако — зрители той же страны */ak=era+'|'+cc;
     if(!C['atlas'+ak]){try{C['atlas'+ak]=r3dPeopleAtlas3D(ERA_Y[era],cc);}catch(e){console.warn('atlas3d',e);const a=r3dPeopleAtlas(ERA_Y[Math.min(era,2)]);C['atlas'+ak]={a,t:g3Tex(a.cv,{pre:true,cs:true,ct:true})};}}
     R3.atlas=C['atlas'+ak].a;R3.atlasEra=ak;R3.texPeople=C['atlas'+ak].t;r3dAtlasKeep(C,ak);}
   const M=r3dMaps(T,R3.F,R3.W);R3.texCM=g3TexBytes(M.SZ,M.A);R3.texSM=g3TexBytes(M.SZ,M.B);R3.cmU=M.u;R3.lays=r3dLayers(T,R3.F);
@@ -63344,7 +63347,7 @@ function stuPump(){STU.t=0;const t0=performance.now();
 
 /* ================= МИР ГОНКИ НА ФОТО-МАТЕРИАЛАХ: погода и небо, карты земли, дальние горы, дороги эпохи ================= */
 // Погода гонки — по стране, месяцу и типу гонки (одна и та же для одной гонки): ясно, облачно, пасмурно (бывает дождь), утро в дымке, вечер.
-function r3dWeather(T){const rc=T.rc,cfg=T.cfg,h=cfg.host,r=mulberry32(hashStr('wx|'+rc.key));
+function r3dWeather(T){const rc=T.rc,cfg=T.cfg,h=hostC83(cfg.host),r=mulberry32(hashStr('wx|'+rc.key));
   const wet={uk:0.36,ie:0.42,be:0.3,de:0.26,fr:0.2,ru:0.24,us:0.14,at:0.26,ch:0.26,it:0.1,es:0.08,mc:0.08,ly:0.02,other:0.2}[h]||0.2;
   const snowy=cfg.terr==='snow'||(cfg.stages&&cfg.stages[0]==='snow');let mood;const q=r();
   if(snowy)mood=q<0.55?'overcast':'cloudy';

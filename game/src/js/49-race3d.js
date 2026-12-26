@@ -44,7 +44,7 @@ function r3dField(T){
   const tmp=new Float32Array(N);for(let it=0;it<4;it++){tmp.set(B);for(let j=1;j<nz-1;j++)for(let k=1;k<nx-1;k++){const q=j*nx+k;if(D[q]<W/2+12)continue;B[q]=(tmp[q]*4+tmp[q-1]+tmp[q+1]+tmp[q-nx]+tmp[q+nx])/8;}}
   const mount=!!(set.mount||cfg.terr==='mount'||cfg.uphill),flat=!!(set.flat||cfg.oval||cfg.sprint||T.rc.track==='board'),beach=cfg.terr==='beach';
   // горы: Альпы, Сицилия, Пиренеи, Скалистые горы — высокие; холмы Англии и Германии — пониже
-  const alp=mount&&(['it','at','ch','es','mc'].includes(cfg.host)||['targa','nurb'].includes(T.rc.track)||/pikes|ventoux|turbie|klausen|semmering/.test(T.rc.id)),amp=flat?2.4:alp?22:mount?11:5+9*(cfg.hilly||0.3);
+  const alp=mount&&(['it','at','ch','es','mc'].includes(hostC83(cfg.host))||['targa','nurb'].includes(T.rc.track)||/pikes|ventoux|turbie|klausen|semmering/.test(T.rc.id)),amp=flat?2.4:alp?22:mount?11:5+9*(cfg.hilly||0.3);
   const real=!!T.real;
   for(let q=0;q<N;q++){const k=q%nx,j=(q/nx)|0,x=x0+k*S,z=z0+j*S,d=D[q],w=sstep(W/2+9,W/2+110,d);
     // настоящая местность: у дороги — её полотно, дальше — рельеф Copernicus (и чуть мелкой неровности)
@@ -267,7 +267,7 @@ function r3dRealMark(it,x,z,mb){const T=R3.T,o=it.lm,a=it.rot||0,c=Math.cos(a),n
   const gy=(xx,zz)=>{const v=it.far&&T.real&&typeof realFarH==='function'?realFarH(T,xx,zz):null;return v!==null&&v!==undefined?v:fH(xx,zz);};
   const y0=gy(x,z),hf=(dx,dz)=>gy(x+dx*c+dz*n,z-dx*n+dz*c)-y0;
   const key='rlm|'+(T.real&&T.real.d?T.real.d.id:'')+'|'+o.k+'|'+Math.round(o.x||x)+'|'+Math.round(o.z||z)+'|'+(o.line?o.line.length:0);
-  const P=proto(key,(m)=>{const M=lmMesh(o,T.cfg.host,hf);const texts=[];mbFromMesh(m,M,{lift:0.03,step:0.012,minW:0.03,texts,tex:TX.st===2});m.texts=texts;});
+  const P=proto(key,(m)=>{const M=lmMesh(o,hostC83(T.cfg.host),hf);const texts=[];mbFromMesh(m,M,{lift:0.03,step:0.012,minW:0.03,texts,tex:TX.st===2});m.texts=texts;});
   const X=X3(a,1,[x,y0,z]);mb.add(P,X);if(P.texts&&P.texts.length)r3dTexts(P.texts,X);}
 function pStand(){return proto('stand',(mb)=>{const {M,R2,people}=standModel(1);mbFromMesh(mb,M,{lift:0.03,step:0.01,tex:TX.st===2});mbFromMesh(mb,R2,{lift:0.03,step:0.01});mb.people=people.map(q=>q.p);
   const b=mb.bb;pBox(mb,(b[0]+b[3])/2,-2.2,(b[2]+b[5])/2,(b[3]-b[0])/2*0.95,2.22,(b[5]-b[2])/2*0.95,'#6a5a48',MID.wood);});}
@@ -448,8 +448,9 @@ function r3dItem(it,i,mb,people){
     case 'fence':case 'wall':case 'vine':mb.add(pProp(it.t,0),X3(face,1,[x,y,z]));return;
     case 'gstone':case 'rhut':mb.add(pProp(it.t,0),X3(face,1,[x,y,z]));return;
     case 'rgate':{mb.add(pProp('rgate',0),X3(face,1,[x,y,z]));(R3.gates=R3.gates||[]).push({x,y,z,face,side,i});return;}
-    case 'verst':case 'well':case 'fence_ru':
-    case 'pole':{const v=it.v||0,X=X3(face,1,[x,y,z]);mb.add(pProp('pole',v),X);
+    // 0.83: верста, колодец и частокол проваливались в ветку столба — на русских дорогах вместо них стояли телеграфные столбы, а на частоколе вида 3 сборка мира падала
+    case 'verst':case 'well':case 'fence_ru':mb.add(pProp(it.t,0),X3(face,1,[x,y,z]));return;
+    case 'pole':{const v=POLE_INS[it.v]?it.v:0,X=X3(face,1,[x,y,z]);mb.add(pProp('pole',v),X);
       // провода до следующего столба линии
       if(it.nx!==undefined){const j=it.nx,p2=T.pts[j],n2=T.N[j],t2=T.T[j],o2=it.noff,x2=p2[0]+n2[0]*o2,z2=p2[2]+n2[1]*o2,f2=o2>0?Math.atan2(t2[0],t2[1]):Math.atan2(t2[0],t2[1])+Math.PI,X2=X3(f2,1,[x2,groundAt(j,o2),z2]);
         const c=hex2rgb('#2b2724');POLE_INS[v].pts.forEach(q=>r3dWire(mb,r3dXf(X,[q[0],q[1]-0.03,0]),r3dXf(X2,[q[0],q[1]-0.03,0]),c));}return;}
@@ -542,7 +543,7 @@ function r3dSetup(){
   R3.F=r3dField(T);R3.W=R.wx||r3dWeather(T);R3.sky=tx.sky[R3.W.mood]||tx.sky.clear||Object.values(tx.sky)[0]||null;
   // фактуры, не зависящие от трассы, живут, пока жив 3D-контекст: следующая гонка стартует быстрее
   const C=G3.cache,ry=R.rc.y,era=ry<1906?0:ry<1919?1:ry<1930?2:ry<1940?3:ry<1947?4:ry<1955?5:ry<1960?6:ry<1967?7:ry<1973?8:ry<1980?9:ry<1990?10:11,ERA_Y=[1900,1910,1925,1935,1943,1951,1958,1963,1969,1976,1985,1996];/* 0.82, 82.28: и после 1960 года — мода своего десятилетия */   // 0.60, этап 12: зрители одеты по моде своего десятилетия
-  {const cc=(h=>({itn:'it',mcn:'mc'})[h]||h)((T.cfg&&T.cfg.host)||R.rc.c||''),/* 0.83: наборы Монцы и Монако — зрители той же страны */ak=era+'|'+cc;
+  {const cc=hostC83((T.cfg&&T.cfg.host)||R.rc.c||''),/* 0.83: наборы Монцы и Монако — зрители той же страны */ak=era+'|'+cc;
     if(!C['atlas'+ak]){try{C['atlas'+ak]=r3dPeopleAtlas3D(ERA_Y[era],cc);}catch(e){console.warn('atlas3d',e);const a=r3dPeopleAtlas(ERA_Y[Math.min(era,2)]);C['atlas'+ak]={a,t:g3Tex(a.cv,{pre:true,cs:true,ct:true})};}}
     R3.atlas=C['atlas'+ak].a;R3.atlasEra=ak;R3.texPeople=C['atlas'+ak].t;r3dAtlasKeep(C,ak);}
   const M=r3dMaps(T,R3.F,R3.W);R3.texCM=g3TexBytes(M.SZ,M.A);R3.texSM=g3TexBytes(M.SZ,M.B);R3.cmU=M.u;R3.lays=r3dLayers(T,R3.F);

@@ -154,7 +154,7 @@ function realPlan(trk){const R=trk.real,D=R.d,S=trk.segT,list=trk.seg,n=trk.n,a=
 // Приметы для заставки: что впереди на этом куске настоящей карты
 // 0.22: приметы настоящей карты (соборы, замки, дворцы, мельницы, маяки, стены…) — в координатах игры, с поворотом модели.
 // Стены и акведуки, которые пересекают дорогу, режутся у полотна (дорога идёт сквозь ворота).
-function realMarks(trk){const R=trk.real,D=R.d,P=trk.pts,n=trk.n,W=trk.W,host=trk.cfg.host,out=[];
+function realMarks(trk){const R=trk.real,D=R.d,P=trk.pts,n=trk.n,W=trk.W,host=hostC83(trk.cfg.host),out=[];
   const near=(x,z)=>{let bi=0,bd=1e18;for(let k=0;k<n;k++){const d=(P[k][0]-x)**2+(P[k][2]-z)**2;if(d<bd){bd=d;bi=k;}}return [bi,Math.sqrt(bd)];};
   const add=(o,x,z)=>{const [i,d]=near(x,z);if(!o.line&&d>4200)return;const nn=trk.N[i],off=(x-P[i][0])*nn[0]+(z-P[i][2])*nn[1];
     let a=0;if(!o.line){const ux=Math.cos(o.r||0),uz=Math.sin(o.r||0);a=Math.atan2(ux,uz);
