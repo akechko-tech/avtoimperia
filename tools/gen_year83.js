@@ -35,7 +35,7 @@ const pic=(ids,S)=>{const A=ids.flatMap(i=>xz(i,ids[0])),x0=Math.min(...A.map(q=
 const LIST=[];
 {const m='m81c_silverstone',v=pic([m,'m81s_silverstone_circuit']);
  const south=[[m,700,79],v(678,385,220),v(752,652,58),v(646,684,150),[m,172,240],v(370,1186,96),[m,292,312],v(36,812,76),[m,382,402],v(270,582,300)];
- LIST.push({id:'m83y_silver49',base:m,name:'Сильверстоун 1950–1974',year:1950,len:4.71,parts:south.concat([v(128,92,165)])},
+ LIST.push({id:'m83y_silver49',base:m,name:'Сильверстоун 1949–1974',year:1949,len:4.71,parts:south.concat([v(128,92,165)])},
   {id:'m83y_silver75',base:m,name:'Сильверстоун 1975–1986: шикана «Вудкот»',year:1975,len:4.719,parts:south.concat([v(140,150,45),v(200,132,26),v(206,84,38)])},
   {id:'m83y_silver87',base:m,name:'Сильверстоун 1987–1990',year:1987,len:4.778,parts:south.slice(1).concat([v(204,306,30),v(116,262,26),[m,664,79]])},
   {id:'m83y_silver91',base:m,name:'Сильверстоун 1991–1993',year:1991,len:5.226,parts:[[m,0,402],v(270,582,300),v(228,404,240),v(362,214,70),[m,606,729]]},

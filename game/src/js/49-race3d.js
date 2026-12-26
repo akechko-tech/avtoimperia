@@ -542,7 +542,7 @@ function r3dSetup(){
   R3.F=r3dField(T);R3.W=R.wx||r3dWeather(T);R3.sky=tx.sky[R3.W.mood]||tx.sky.clear||Object.values(tx.sky)[0]||null;
   // фактуры, не зависящие от трассы, живут, пока жив 3D-контекст: следующая гонка стартует быстрее
   const C=G3.cache,ry=R.rc.y,era=ry<1906?0:ry<1919?1:ry<1930?2:ry<1940?3:ry<1947?4:ry<1955?5:ry<1960?6:ry<1967?7:ry<1973?8:ry<1980?9:ry<1990?10:11,ERA_Y=[1900,1910,1925,1935,1943,1951,1958,1963,1969,1976,1985,1996];/* 0.82, 82.28: и после 1960 года — мода своего десятилетия */   // 0.60, этап 12: зрители одеты по моде своего десятилетия
-  {const cc=(T.cfg&&T.cfg.host)||R.rc.c||'',ak=era+'|'+cc;
+  {const cc=(h=>({itn:'it',mcn:'mc'})[h]||h)((T.cfg&&T.cfg.host)||R.rc.c||''),/* 0.83: наборы Монцы и Монако — зрители той же страны */ak=era+'|'+cc;
     if(!C['atlas'+ak]){try{C['atlas'+ak]=r3dPeopleAtlas3D(ERA_Y[era],cc);}catch(e){console.warn('atlas3d',e);const a=r3dPeopleAtlas(ERA_Y[Math.min(era,2)]);C['atlas'+ak]={a,t:g3Tex(a.cv,{pre:true,cs:true,ct:true})};}}
     R3.atlas=C['atlas'+ak].a;R3.atlasEra=ak;R3.texPeople=C['atlas'+ak].t;r3dAtlasKeep(C,ak);}
   const M=r3dMaps(T,R3.F,R3.W);R3.texCM=g3TexBytes(M.SZ,M.A);R3.texSM=g3TexBytes(M.SZ,M.B);R3.cmU=M.u;R3.lays=r3dLayers(T,R3.F);

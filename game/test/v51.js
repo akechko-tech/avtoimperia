@@ -1085,7 +1085,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
     CK(!/seg3/.test(mk9BarHTML(s))&&/data-c="world"/.test(mk9BarHTML(s)),'в полосе «Рынка» — только страны и «Обзор»');tab=t0;}
   s.ui.mk9='нет';CK(mk9C(s)==='us','неизвестная страна — своя');
   // хроника по частям
-  {const lg=s.log;s.log=Array.from({length:90},(_,i)=>({d:'Янв 1900',kind:'',text:'запись '+i}));s.ui={};const h=vLog(),ul=h=>{const i=h.indexOf('<ul class="log"');return i<0?'':h.slice(i,h.indexOf('</ul>',i));};const n=ul(h).split('<li class=').length-1;CK(n===15&&h.indexOf('data-act="logMore"')>0&&h.indexOf('осталось 75')>0,'хроника: 15 записей и кнопка «Показать ещё · осталось 75» ('+n+')');
+  {const lg=s.log;s.log=Array.from({length:90},(_,i)=>({d:'Янв 1900',kind:'',text:'запись '+i}));s.ui={};const h=vLog(),ul=h=>{const i=h.indexOf('<ul class="log"');return i<0?'':h.slice(i,h.indexOf('</ul>',i));};const n=ul(h).split('<li class=').length-1;CK(n===10&&h.indexOf('data-act="logMore"')>0&&h.indexOf('осталось 80')>0,'хроника: 10 записей и кнопка «Показать ещё · осталось 80» ('+n+')');
     s.ui.logN=215;CK(ul(vLog()).split('<li class=').length-1===90&&vLog().indexOf('data-act="logMore"')<0,'после «Показать ещё» — все 90, кнопки нет');s.log=lg;s.ui={};}
   Math.random=R0;
 }
