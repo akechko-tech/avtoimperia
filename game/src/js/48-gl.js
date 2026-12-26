@@ -153,7 +153,7 @@ in vec2 v_uv;
 uniform sampler2D u_tex;
 #endif
 #ifdef LEAF
-uniform sampler2D u_fol;
+uniform sampler2D u_fol;uniform vec4 u_clr;
 #endif
 uniform highp sampler2DArray u_alb,u_dat;uniform vec4 u_lay[40],u_lavg[40],u_tq;
 #ifdef CAR
@@ -181,6 +181,9 @@ float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(
 float vn2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}
 vec4 lA(float L,vec2 uv){return texture(u_alb,vec3(uv,L));}
 vec4 lD(float L,vec2 uv){return texture(u_dat,vec3(uv,L));}
+// 0.83 (83.38): вдали — средний цвет слоя вместо выборки: на таком расстоянии фактура всё равно слита
+uniform float u_ff;float g_fd=0.;
+vec3 lF(float L,vec2 uv){vec3 a=u_lavg[int(L)].rgb;if(g_fd>=1.)return a;vec3 b=lA(L,uv).rgb;return g_fd>0.?mix(b,a,g_fd):b;}
 // нормаль из карты: T — вправо по картинке, B — вверх по картинке
 vec3 nmap(vec3 N,vec3 T,vec3 B,vec4 d,float k){vec2 q=(d.rg*2.-1.)*k;return normalize(T*q.x+B*q.y+N*sqrt(max(.05,1.-dot(q,q))));}
 // окраска фото цветом вершины: яркость — как у цвета, оттенок — наполовину (фактура не «выгорает»)
@@ -191,7 +194,10 @@ void main(){
 #ifdef LEAF
   {vec4 t=texture(u_fol,v_uv);float a=t.a;
     vec2 ts=vec2(textureSize(u_fol,0)),dx=dFdx(v_uv*ts),dy=dFdy(v_uv*ts);float lod=max(0.,.5*log2(max(dot(dx,dx),dot(dy,dy))));
-    a*=1.+lod*.32;a=clamp((a-.42)/max(fwidth(a),.0001)+.5,0.,1.);if(a<.01)discard;
+    a*=1.+lod*.32;a=clamp((a-.42)/max(fwidth(a),.0001)+.5,0.,1.);
+    // 0.83 (83.1): крона между камерой и машиной и ближе 3 м от камеры — прозрачна
+    if(u_clr.w>.5){float fd=smoothstep(1.2,3.4,dist);vec3 ab=u_clr.xyz-u_cam;float L=length(ab);vec3 dr=ab/max(L,.01),ap=v_wp-u_cam;float s=dot(ap,dr),r=length(ap-dr*s);if(s>0.&&s<L+.6)fd=min(fd,smoothstep(1.3,2.9,r));if(fd<.97){if(fd<h21(floor(gl_FragCoord.xy)*.37+.5)*.9+.05)discard;a*=fd;}}
+    if(a<.01)discard;
     vec3 lc=t.rgb*v_col.rgb*2.;float sh=shadowF(v_sp),nl=dot(N,u_sun),wrap=max((nl+.45)/1.45,0.),tr=pow(max(dot(-V,u_sun),0.),4.)*.55;
     vec3 col=lc*(u_sunC*(wrap*.82+tr)*sh+mix(u_gndC,u_skyC,N.y*.5+.5)*1.1)*v_col.a;
     o=vec4(tone(fogIt(col,V,dist)),a);return;}
@@ -202,22 +208,22 @@ void main(){
 #ifdef TERRAIN
   {vec2 cu=(v_wp.xz-u_cm.xy)*u_cm.zw;vec4 cm=texture(u_cmap,cu),sm=texture(u_smap,cu);
     // крутые склоны — скала (в горах уже с 12–15°, вдали — ещё раньше): трава «по отвесу» не тянется полосами
-    float st0=mix(.3,.17,u_tp.z)-smoothstep(150.,700.,dist)*.06*u_tp.z,stp=smoothstep(st0,st0+mix(.32,.26,u_tp.z),1.-N.y),nz=vn2(v_wp.xz*.045),nz2=vn2(v_wp.xz*.19+7.);
+    float st0=mix(.3,.17,u_tp.z)-smoothstep(150.,700.,dist)*.06*u_tp.z,stp=smoothstep(st0,st0+mix(.32,.26,u_tp.z),1.-N.y),nz=vn2(v_wp.xz*.045);g_fd=u_ff>0.?smoothstep(u_ff*.65,u_ff,dist):0.;float nz2=g_fd>=1.?.5:vn2(v_wp.xz*.19+7.);
     float wAlt=sm.r,wDirt=max(sm.g,v_col.r),wFor=sm.b,wCov=max(sm.a,v_col.b),wRock=max(stp*u_tp.z,v_col.g);
     if(u_tp.x<9000.)wCov=max(wCov,smoothstep(u_tp.x,u_tp.x+u_tp.y,v_wp.y+(nz-.5)*30.)*(1.-smoothstep(.45,.75,1.-N.y)));
     vec2 uv=vec2(v_wp.x,-v_wp.z);float s0=u_lay[int(u_tl.x)].x;
-    vec4 A=lA(u_tl.x,uv*s0),A2=lA(u_tl.x,uv*s0*.29+vec2(.31,.17));float hb=dot(A.rgb,vec3(.33));
-    vec3 c=mix(A.rgb,A2.rgb,.22+.4*nz);float lay=u_tl.x;
-    if(wAlt>.01){vec3 B=lA(u_tl.y,uv*u_lay[int(u_tl.y)].x).rgb;float w=clamp(wAlt*1.7-.35+(dot(B,vec3(.33))-hb)*1.2,0.,1.);c=mix(c,B,w);if(w>.5)lay=u_tl.y;}
-    if(wFor>.01){vec3 B=lA(u_tl2.y,uv*u_lay[int(u_tl2.y)].x).rgb;float w=clamp(wFor*1.6-.3+(nz2-.5)*.6,0.,1.);c=mix(c,B,w);if(w>.5)lay=u_tl2.y;}
-    if(v_col.a>.01){vec3 B=lA(u_tl2.z,uv*u_lay[int(u_tl2.z)].x).rgb;float w=clamp(v_col.a*1.5-.2+(nz2-.5)*.5,0.,1.);c=mix(c,B,w);if(w>.5)lay=u_tl2.z;}
-    if(wDirt>.01){vec3 B=lA(u_tl.z,uv*u_lay[int(u_tl.z)].x).rgb;float w=clamp(wDirt*1.7-.35+(nz2-.5)*.5+(hb-dot(B,vec3(.33))),0.,1.);c=mix(c,B,w);if(w>.5)lay=u_tl.z;}
+    vec3 A=lF(u_tl.x,uv*s0);vec4 A2=lA(u_tl.x,uv*s0*.29+vec2(.31,.17));float hb=dot(A,vec3(.33));
+    vec3 c=mix(A,A2.rgb,.22+.4*nz);float lay=u_tl.x;
+    if(wAlt>.01){vec3 B=lF(u_tl.y,uv*u_lay[int(u_tl.y)].x);float w=clamp(wAlt*1.7-.35+(dot(B,vec3(.33))-hb)*1.2,0.,1.);c=mix(c,B,w);if(w>.5)lay=u_tl.y;}
+    if(wFor>.01){vec3 B=lF(u_tl2.y,uv*u_lay[int(u_tl2.y)].x);float w=clamp(wFor*1.6-.3+(nz2-.5)*.6,0.,1.);c=mix(c,B,w);if(w>.5)lay=u_tl2.y;}
+    if(v_col.a>.01){vec3 B=lF(u_tl2.z,uv*u_lay[int(u_tl2.z)].x);float w=clamp(v_col.a*1.5-.2+(nz2-.5)*.5,0.,1.);c=mix(c,B,w);if(w>.5)lay=u_tl2.z;}
+    if(wDirt>.01){vec3 B=lF(u_tl.z,uv*u_lay[int(u_tl.z)].x);float w=clamp(wDirt*1.7-.35+(nz2-.5)*.5+(hb-dot(B,vec3(.33))),0.,1.);c=mix(c,B,w);if(w>.5)lay=u_tl.z;}
     float wR=0.;if(wRock>.01){float sr=u_lay[int(u_tl.w)].x;vec2 wx=N.xz*N.xz;wx/=max(wx.x+wx.y,.001);
-      vec3 B=lA(u_tl.w,vec2(v_wp.z,-v_wp.y)*sr).rgb*wx.x+lA(u_tl.w,vec2(v_wp.x,-v_wp.y)*sr).rgb*wx.y;
+      vec3 B=g_fd>=1.?u_lavg[int(u_tl.w)].rgb:lA(u_tl.w,vec2(v_wp.z,-v_wp.y)*sr).rgb*wx.x+lA(u_tl.w,vec2(v_wp.x,-v_wp.y)*sr).rgb*wx.y;
       // вдали — та же скала крупнее (без мелкой ряби и полос), с пластами
       float fd=smoothstep(50.,260.,dist);if(fd>0.){vec3 B2=lA(u_tl.w,vec2(v_wp.z,-v_wp.y)*sr*.18).rgb*wx.x+lA(u_tl.w,vec2(v_wp.x,-v_wp.y)*sr*.18).rgb*wx.y;B=mix(B,B2*(.85+.3*vn2(vec2(v_wp.y*.08,(v_wp.x+v_wp.z)*.01))),fd);}
       wR=clamp(wRock*1.5-.25+(nz2-.5)*.5,0.,1.);c=mix(c,B*u_tq.z,wR);}
-    if(wCov>.01){vec3 B=lA(u_tl2.x,uv*u_lay[int(u_tl2.x)].x).rgb;float w=clamp(wCov*1.8-.4+(nz-.5)*.6,0.,1.);c=mix(c,B,w);if(w>.5)lay=u_tl2.x;}
+    if(wCov>.01){vec3 B=lF(u_tl2.x,uv*u_lay[int(u_tl2.x)].x);float w=clamp(wCov*1.8-.4+(nz-.5)*.6,0.,1.);c=mix(c,B,w);if(w>.5)lay=u_tl2.x;}
     // скала почти не красится картой оттенков (иначе — оранжевые горы)
     alb=c*mix(cm.rgb*2.,vec3(.95),wR*.7);ao=mix(1.,cm.a*1.25,.9);rough=.92;spec=.5;envK=.25;
     if(u_tq.x>.5&&dist<70.){vec3 T=normalize(cross(N,vec3(0.,0.,1.))),B=cross(T,N);vec4 D=lD(lay,uv*u_lay[int(lay)].x);N=nmap(N,T,B,D,1.-smoothstep(30.,70.,dist));rough=D.b;}}
@@ -239,14 +245,14 @@ void main(){
     float wet=u_rd2.z*(v_lamp>9.5?0.:1.),pud=smoothstep(.6,.7,vn2(mm*vec2(.45,.22)+11.))*(kind==7.?1.:wet)*(.35+.65*min(rut,1.));
     // лужи и ямы с грязью (0.18): те же пятна, что чувствует машина
     float pw=0.,mw=0.,pe=0.;
-    for(int i=0;i<12;i++){if(float(i)>=u_patN)break;vec4 PA=u_pat[i*2],PB=u_pat[i*2+1];vec2 pd=v_wp.xz-PA.xy;float pu=dot(pd,PA.zw),pv=pd.y*PA.z-pd.x*PA.w,an=atan(pv,pu);
+    for(int i=0;i<12;i++){if(float(i)>=u_patN||(u_ff>0.&&dist>u_ff*2.))break;vec4 PA=u_pat[i*2],PB=u_pat[i*2+1];vec2 pd=v_wp.xz-PA.xy;float pu=dot(pd,PA.zw),pv=pd.y*PA.z-pd.x*PA.w,an=atan(pv,pu);
       float rr=length(vec2(pu/PB.x,pv/PB.y))*(1.+.1*sin(3.*an+PB.w)+.05*sin(7.*an+PB.w*2.))+(vn2(v_wp.xz*1.3)-.5)*.1;
       float w=1.-smoothstep(.84,1.,rr);if(PB.z>.5)mw=max(mw,w);else{pw=max(pw,w);pe=max(pe,smoothstep(.7,.9,rr)*(1.-smoothstep(1.,1.3,rr)));}}
     pud=max(pud,pw);
     // ямы (0.22): чаша с бортиком; на дне — тень и мелкие камни, в дождь — вода; наклон стенок — в свет
     // взгляд сверху вниз в яму: дно видно со сдвигом от камеры (ближний край заслоняет, дальняя стенка видна) — так яма глубокая, а не пятно
     float pot=0.,pbot=0.,prim=0.;vec2 pdir=vec2(0.),vsh=-V.xz/max(V.y,.12);
-    for(int i=0;i<16;i++){if(float(i)>=u_potN)break;vec4 PA=u_pot[i*2],PB=u_pot[i*2+1];vec2 d=v_wp.xz-PA.xy;float pu=dot(d,PA.zw),pv=d.y*PA.z-d.x*PA.w;
+    for(int i=0;i<16;i++){if(float(i)>=u_potN||(u_ff>0.&&dist>u_ff*1.4))break;vec4 PA=u_pot[i*2],PB=u_pot[i*2+1];vec2 d=v_wp.xz-PA.xy;float pu=dot(d,PA.zw),pv=d.y*PA.z-d.x*PA.w;
       if(abs(pu)>PB.x*1.5||abs(pv)>PB.y*1.5)continue;float an=atan(pv,pu),wob=1.+.12*sin(3.*an+PB.w)+.06*sin(5.*an+PB.w*2.),q=length(vec2(pu/PB.x,pv/PB.y))*wob;
       vec2 db=d+vsh*PB.z*.9;float bu=dot(db,PA.zw),bv=db.y*PA.z-db.x*PA.w,qb=length(vec2(bu/PB.x,bv/PB.y))*wob;
       if(q<1.){float w=1.-smoothstep(.85,1.,q);if(w>pot){pot=w;pdir=-normalize(d+vec2(1e-4))*clamp(PB.z/PB.y*2.2*q,0.,1.1);}
@@ -412,11 +418,14 @@ void main(){vec2 uv=v_p*.5+.5;vec3 c=texture(u_src,uv+u_px*vec2(-1.,-1.)).rgb+te
 const G3FS_BLUR=`in vec2 v_p;uniform sampler2D u_src;uniform vec2 u_dir;out vec4 o;
 void main(){vec2 uv=v_p*.5+.5;vec3 c=texture(u_src,uv).rgb*.227+(texture(u_src,uv+u_dir*1.385).rgb+texture(u_src,uv-u_dir*1.385).rgb)*.316+(texture(u_src,uv+u_dir*3.231).rgb+texture(u_src,uv-u_dir*3.231).rgb)*.07;o=vec4(c,1.);}`;
 // итог: смаз к краям на скорости, лёгкая аберрация, свечение, «плёночный» цвет (тёплые света, прохладные тени), виньетка, зерно, блик солнца
-const G3FS_POST=`in vec2 v_p;uniform sampler2D u_src,u_blm;uniform vec2 u_res;uniform float u_time,u_mb,u_blk,u_grain,u_vig2,u_rain;uniform vec4 u_flare;out vec4 o;
+const G3FS_POST=`in vec2 v_p;uniform sampler2D u_src,u_blm;uniform vec2 u_res;uniform float u_time,u_mb,u_blk,u_grain,u_vig2,u_rain,u_shp;uniform vec4 u_flare;out vec4 o;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 void main(){vec2 uv=v_p*.5+.5,dc=uv-.5;float r2=dot(dc,dc);vec3 c;
   if(u_mb>.0005){float k=u_mb*r2*4.;c=vec3(0.);for(int i=0;i<5;i++)c+=texture(u_src,uv-dc*k*float(i)*.25).rgb;c*=.2;}else c=texture(u_src,uv).rgb;
   float ca=r2*.006;c.r=mix(c.r,texture(u_src,uv+dc*ca).r,.7);c.b=mix(c.b,texture(u_src,uv-dc*ca).b,.7);
+  // 0.83 (83.38): кадр мельче экрана — края подчёркнуты (без ореолов: не выходим за соседние точки)
+  if(u_shp>.01){vec2 px=1./u_res;vec3 a=texture(u_src,uv+vec2(px.x,0.)).rgb,b=texture(u_src,uv-vec2(px.x,0.)).rgb,d=texture(u_src,uv+vec2(0.,px.y)).rgb,e=texture(u_src,uv-vec2(0.,px.y)).rgb;
+    vec3 lo=min(c,min(min(a,b),min(d,e))),hi=max(c,max(max(a,b),max(d,e)));c=clamp(c+(c*4.-a-b-d-e)*u_shp,mix(c,lo,.6),mix(c,hi,.6));}
   c+=texture(u_blm,uv).rgb*u_blk;
   if(u_flare.z>0.){vec2 sp=u_flare.xy,asp=vec2(u_res.x/u_res.y,1.);for(int i=1;i<5;i++){float t=float(i)*.32;vec2 fp=mix(sp,vec2(.5),t*2.2);float dd=length((uv-fp)*asp);c+=vec3(1.,.8,.55)*u_flare.z*.05*(1.-smoothstep(0.,.02+.018*float(i),dd))*(1.-t*.4);}
     c+=vec3(1.,.9,.7)*u_flare.z*.18*exp(-length((uv-sp)*asp)*7.);}
@@ -442,11 +451,11 @@ function g3Prog(vs,fs,defs){const gl=G3.gl,hd='#version 300 es\nprecision highp 
   return {p,u,f:-1};}
 function g3Init(cv){
   if(G3.gl&&G3.cv===cv&&!G3.gl.isContextLost())return true;
-  const gl=cv.getContext('webgl2',{antialias:true,alpha:false,depth:true,stencil:false,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'});
+  const gl=cv.getContext('webgl2',{antialias:!(gq().post&&!(AU.on&&AU.on.post===false)),alpha:false,depth:true,stencil:false,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'});
   if(!gl||gl.isContextLost())return false;G3.gl=gl;G3.cv=cv;G3.lost=false;G3.cache={};G3.post=null;
   // телефон может отобрать видеокарту (приложение свернули): эта гонка дорисуется по-простому, следующая снова в 3D
   if(!cv.dataset.g3){cv.dataset.g3=1;cv.addEventListener('webglcontextlost',e=>{e.preventDefault();G3.lost=true;G3.gl=null;},false);cv.addEventListener('webglcontextrestored',()=>{G3.lost=false;G3.gl=null;},false);}
-  G3.an=gl.getExtension('EXT_texture_filter_anisotropic');G3.anMax=G3.an?Math.min(8,gl.getParameter(G3.an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)):1;
+  G3.an=gl.getExtension('EXT_texture_filter_anisotropic');G3.anMax=G3.an?Math.min(gq().an||8,gl.getParameter(G3.an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)):1;
   const lit=G3VS,fs=G3FS;
   G3.P={lit:g3Prog(lit,fs,[]),car:g3Prog(lit,fs,['CAR']),road:g3Prog(lit,fs,['UV','ROAD']),tex:g3Prog(lit,fs,['UV']),terr:g3Prog(lit,fs,['TERRAIN']),decal:g3Prog(lit,fs,['DECAL']),leaf:g3Prog(lit,fs,['LEAF']),atl:g3Prog(lit,fs,['RAW']),
     dLit:g3Prog(lit,G3FS_DEPTH,[]),dCar:g3Prog(lit,G3FS_DEPTH,['CAR']),dLeaf:g3Prog(lit,G3FS_DEPTH,['LEAF']),sky:g3Prog(G3VS_SKY,G3FS_SKY,[]),bill:g3Prog(G3VS_BILL,G3FS_BILL,[]),veg:g3Prog(G3VS_BILL,G3FS_BILL,['FOL']),part:g3Prog(G3VS_PART,G3FS_PART,[])};

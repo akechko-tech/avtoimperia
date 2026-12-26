@@ -207,7 +207,7 @@ function raceHUD(){
   const bd=document.getElementById('rBoard'),bk=(R.bid||(R.bid=Math.random().toString(36).slice(2,7)))+'|'+Math.floor(R.time*2);if(bd.dataset.t!==bk){bd.dataset.t=bk;bd.innerHTML=board+markRow82();/* 0.82 (82.31): раздельный старт — отставание на отметке */bd.hidden=order.length<2;}   /* 0.61: один на трассе (рекордный заезд) — табло мест не нужно */
   raceAssistHUD();try{navTick();}catch(e){console.warn('nav',e);}
   const m=document.getElementById('rMsg');
-  m.textContent=R.t<-3?(R.scn&&R.scn.st==='lemans'?'К МАШИНАМ!':'ВНИМАНИЕ!'):R.t<0?Math.ceil(-R.t):R.t<0.8?'СТАРТ!':R.msgT>0?R.msg:F.dnf?'СХОД: '+F.dnf:F.stopT>0?'РЕМОНТ: '+F.stopWhy:(F.punct&&F.vx<1.5)?'МЕНЯЕМ КОЛЕСО…':(F.tyreSwap&&F.vx<1.5)?'МЕНЯЕМ СТЁРТЫЕ ШИНЫ…':F.pitT>0?(Math.abs(F.vx)>1.5?'В БОКСЫ — ТОРМОЗИМ…':'МЕХАНИКИ РАБОТАЮТ…'):'';
+  m.textContent=typeof form83On==='function'&&form83On()?'СТРОЙ · ОБГОН ЗАПРЕЩЁН':R.t<-3?(R.scn&&R.scn.st==='lemans'?'К МАШИНАМ!':'ВНИМАНИЕ!'):R.t<0?Math.ceil(-R.t):R.t<0.8?'СТАРТ!':R.msgT>0?R.msg:F.dnf?'СХОД: '+F.dnf:F.stopT>0&&!F.roll82?'РЕМОНТ: '+F.stopWhy:(F.punct&&F.vx<1.5)?'МЕНЯЕМ КОЛЕСО…':(F.tyreSwap&&F.vx<1.5)?'МЕНЯЕМ СТЁРТЫЕ ШИНЫ…':F.pitT>0?(Math.abs(F.vx)>1.5?'В БОКСЫ — ТОРМОЗИМ…':'МЕХАНИКИ РАБОТАЮТ…'):'';
   m.classList.toggle('small',m.textContent.length>14);
 }
 // Кнопка 🔧: что нужно машине; горит, когда без механика дальше плохо
@@ -287,7 +287,7 @@ function showDriveTips(pause){const el=document.getElementById('rTips');if(!R)re
 function driveTipsAtStart(){if(!R||R.mode!=='drive')return;let n=0;try{n=+localStorage.getItem('avt-tips3d')||0;}catch(_){errQuiet(_);}
   if(n<2){try{localStorage.setItem('avt-tips3d',n+1);}catch(_){errQuiet(_);}showDriveTips(false);}}
 document.getElementById('rHelp').addEventListener('click',()=>{if(!R)return;const el=document.getElementById('rTips');if(!el.hidden){el.hidden=true;R.hold=false;R.lastT=performance.now();return;}showDriveTips(R.t>0);});
-document.getElementById('rQuit').addEventListener('click',()=>{if(!R)return;if(R.mode==='drive')finishRace(true);else raceFastForward();});
+document.getElementById('rQuit').addEventListener('click',()=>{if(!R)return;if(R.mode==='drive')exitAsk83();else raceFastForward();});
 document.getElementById('rReset').addEventListener('click',()=>{if(R&&R.me)racerBackOnTrack(R.me,false);});
 // Кнопка сервиса: машина остановится, механик сменит шины, дольёт бензин и подтянет поломки
 document.getElementById('rSvc').addEventListener('click',()=>{const m=R&&R.me;if(!m||R.mode!=='drive'||m.dnf||m.fin!==null||m.svc||m.pitT>0)return;m.svc=1;rMsg('ОСТАНАВЛИВАЕМСЯ',1);});
@@ -314,7 +314,7 @@ const rCtrl=document.getElementById('rCtrl');
 // 0.35: «Газ» — сплошной, «всё или ничего» (дозировку по высоте кнопки убрали; отзыв: «газ сплошной, не регулируемый»)
 rCtrl.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;
   const on=e=>{e.preventDefault();rKeys[k]=true;b.classList.add('down');if(b.setPointerCapture&&e.pointerId!==undefined)try{b.setPointerCapture(e.pointerId);}catch(_){errQuiet(_);}};
-  const off=()=>{rKeys[k]=false;b.classList.remove('down');};
+  const off=()=>{if(typeof touchHeld83==='function'&&touchHeld83(k))return;/* 0.83 (83.37): отмена касания — не отпускание */rKeys[k]=false;b.classList.remove('down');};
   b.addEventListener('pointerdown',on);['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,off));b.addEventListener('contextmenu',e=>e.preventDefault());});
 // Руль на экране: палец ведёт колесо (угол следует за пальцем, отпустил — руль сам медленно выпрямляется);
 // в режиме «кнопки» левая и правая половины крутят руль, пока их держат

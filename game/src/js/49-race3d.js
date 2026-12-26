@@ -512,7 +512,7 @@ function r3dTile(tx,tz){const F=R3.F,TS=16,k0=tx*TS,j0=tz*TS;if(k0>=F.nx-1||j0>=
   // склоны: в горах — ели, кусты и валуны; на холмах — редкие деревья
   if(dmin<380){const pr=(F.mount?0.16:0.035)*dens;for(let j=j0;j<Math.min(F.nz-1,j0+TS);j++)for(let k=k0;k<Math.min(F.nx-1,k0+TS);k++){const q=j*F.nx+k,d=F.D[q];if(d<24||d>420||r()>pr)continue;
     const sl=Math.hypot(F.H[q+1]-F.H[q],F.H[q+F.nx]-F.H[q])/F.S;if(sl<0.12)continue;const x=F.x0+(k+r())*F.S,z=F.z0+(j+r())*F.S,y=fSample(F,F.G,x,z);if(lmNear(x,z))continue;
-    if(!tunFree(x,z)||wet(x,z))continue;if(sl>0.8&&F.mount&&r()<0.55)trees.add(pTree('rock',Math.floor(r()*3)),X3(r()*6.28,1+r()*1.6,[x,y-0.4,z]));else if(sl>0.8&&F.mount)put('bush',x,y-0.2,z,1.1+r()*0.7);else if(F.mount&&r()<0.35)put('bush',x,y-0.1,z,0.9+r()*0.6);else put(F.mount?'fir':kinds.length?kinds[Math.floor(r()*kinds.length)]:'oak',x,y-0.2,z,0.7+r()*0.5);}}
+    if(!tunFree(x,z)||wet(x,z))continue;if(sl>0.8&&F.mount&&r()<0.55)trees.add(pTree('rock',Math.floor(r()*3)),X3(r()*6.28,d<45?0.7+r()*0.35:1+r()*1.6,[x,y-0.4,z]));else if(sl>0.8&&F.mount)put('bush',x,y-0.2,z,1.1+r()*0.7);else if(F.mount&&r()<0.35)put('bush',x,y-0.1,z,0.9+r()*0.6);else put(F.mount?'fir':kinds.length?kinds[Math.floor(r()*kinds.length)]:'oak',x,y-0.2,z,0.7+r()*0.5);}}
   return {g:g3Mesh(mb),t:g3Mesh(trees),l:g3Mesh(leaf),c:[(x0+x1)/2,0,(z0+z1)/2]};}
 /* ---------- машины: модель из 46-models.js, колёса крутятся, кузов кренится ---------- */
 function r3dCarMesh(spec,near){const key=[spec.style,spec.color,spec.wheel,spec.mech?1:0,spec.b,spec.y,spec.hp===undefined?'':spec.hp,spec.strip?1:0,spec.acc||'',spec.lux?1:0,spec.mq||'',spec.num||0].join('|')+(spec.style==='moto'?'|'+[spec.me,spec.mf,spec.mt,spec.mw,spec.sd].join(','):'')+(near?'|h':'|l');let m=R3.carM.get(key);if(m)return m;
@@ -639,8 +639,7 @@ function r3dCamera(dt,W,H){
   const fw=[Math.sin(cm.yaw),0,Math.cos(cm.yaw)],st=r3dCarState(F),cy=st.y!==null?st.y:F.y;
   cm.y=cm.y===null?cy:cm.y+(cy-cm.y)*Math.min(1,dt*6);
   const sp=Math.max(0,F.vx)/Math.max(10,F.vtop),tr=TERR[R3.T.terrAt(F.idx)]||TERR.dirt;
-  const SU=SURF[F.surf];cm.shake=Math.max(R.shake||0,0)*0.5+sp*0.012*(SU?SU.rough*(F.off?1.3:1):(tr.rough||1));
-  const sh=[(Math.random()-0.5)*cm.shake,(Math.random()-0.5)*cm.shake];
+  const SU=SURF[F.surf];const sh=shake83(cm,F,sp,(SU?SU.rough*(F.off?1.3:1):(tr.rough||1)),dt);/* 0.83 (83.15): плавная волна по неровности дороги, а не случайный рывок каждый кадр */
   let eye,look,near=0.3;
   if(v===2){// из кабины: глаза пилота
     const m=r3dCarMesh(F.spec3,true),e=m.eye,M=st.mat||m4(),p=[M[0]*e[0]+M[4]*e[1]+M[8]*e[2]+M[12],M[1]*e[0]+M[5]*e[1]+M[9]*e[2]+M[13],M[2]*e[0]+M[6]*e[1]+M[10]*e[2]+M[14]];
@@ -718,7 +717,7 @@ function r3dRender(dt){
   (R3.tuns||[]).forEach(t=>{if(t.m&&inFrustum(R3.fr,t.m.c,t.m.r))g3Draw(t.m);});
   r3dTrainTick(dt);r3dTrainDraw(E,bw,bh);if(R.dx)try{r3dDxDraw(E,bw,bh,dt);}catch(e){console.warn('dx3d',e);}if(R3.chron)try{r3dChronDraw(E,bw,bh,dt);}catch(e){console.warn('chron3d',e);R3.chron=null;}P=r3dUse('lit',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());
   // листва: карточки с прозрачностью (сглаженный край — «прозрачность в покрытие»)
-  P=r3dUse('leaf',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,G3.cache.tx.fol);gl.activeTexture(gl.TEXTURE0);
+  P=r3dUse('leaf',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,G3.cache.tx.fol);gl.activeTexture(gl.TEXTURE0);if(P.u.u_clr){const F=R.follow,on=F&&!R3.camHook&&!R.film?1:0,s=on&&r3dCarState(F);gl.uniform4f(P.u.u_clr,on?F.x:0,on?(s.y===null||s.y===undefined?F.y:s.y)+0.8:0,on?F.z:0,on);}
   gl.disable(gl.CULL_FACE);gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);vis.forEach(([,ch])=>g3Draw(ch.leaf));tiles.forEach(([,t])=>g3Draw(t.l));(R3.tuns||[]).forEach(t=>{if(t.l&&inFrustum(R3.fr,t.l.c,t.l.r))g3Draw(t.l);});gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);gl.enable(gl.CULL_FACE);
   // земля: рядом — подробная, дальше — грубая сетка и горы до горизонта
   P=r3dUse('terr',E,bw,bh);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,R3.texCM);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,R3.texSM);gl.activeTexture(gl.TEXTURE0);
@@ -730,7 +729,7 @@ function r3dRender(dt){
   P=r3dUse('road',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());let lastKey='';r3dPatUniforms(P);r3dPotUniforms(P);
   const wet=R.wetK!==undefined?clamp(R.wetK,0,1):R3.W&&R3.W.rain?1:0;
   vis.forEach(([,ch])=>ch.roads.forEach(r=>{if(!r.m||r.key==='__chk')return;if(r.key!==lastKey){const rm=roadM(r.key);lastKey=r.key;
-    gl.uniform4f(P.u.u_rd,Math.max(0,texLi(rm.l)),T.W,R3.tile,rm.k);gl.uniform4f(P.u.u_rd2,Math.max(0,texLi(rm.v)),(r.key==='asphalt'||r.key==='concrete'&&T.dress82)&&T.rc.y>=1920?(T.dress82&&T.dress82.kind!=='road'&&T.dress82.kind!=='city'?(T.dress82.era>=2?2:0):1):0,wet,0);
+    gl.uniform4f(P.u.u_rd,Math.max(0,texLi(rm.l)),T.W,R3.tile,rm.k);gl.uniform4f(P.u.u_rd2,Math.max(0,texLi(rm.v)),(r.key==='asphalt'||r.key==='concrete'&&T.dress82)&&T.rc.y>=1920&&!(T.cfg.noln83&&!(T.dress82&&T.dress82.kind!=="road"&&T.dress82.era>=2))?(T.dress82&&T.dress82.kind!=='road'&&T.dress82.kind!=='city'?(T.dress82.era>=2?2:0):1):0,wet,0);
     if(P.u.u_rg){const q=r3dRoughU(r.key);gl.uniform4f(P.u.u_rg,q[0],q[1],q[2],q[3]);}}g3Draw(r.m);}));
   // клетчатая линия старта и финиша
   {const chk=[];vis.forEach(([,ch])=>ch.roads.forEach(r=>{if(r.key==='__chk'&&r.m)chk.push(r.m);}));if(chk.length){P=r3dUse('tex',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,R3.texFor('__chk'));gl.activeTexture(gl.TEXTURE0);chk.forEach(m=>g3Draw(m));}}
@@ -738,6 +737,7 @@ function r3dRender(dt){
   // следы шин
   if(R3.skid.n){const S=R3.skid;if(S.dirty){gl.bindBuffer(gl.ARRAY_BUFFER,S.mesh.vb);gl.bufferSubData(gl.ARRAY_BUFFER,0,new Uint8Array(S.mb.ab,0,S.max*4*S.mb.st));S.dirty=false;}
     P=r3dUse('decal',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());gl.depthMask(false);S.mesh.cnt=S.n*6;g3Draw(S.mesh);gl.depthMask(true);}
+  try{lineBuild83(dt);lineDraw83(E,bw,bh);}catch(e){errQuiet(e);}
   gl.disable(gl.POLYGON_OFFSET_FILL);
   gl.disable(gl.BLEND);
   // небо — за всем, где ничего не нарисовано
@@ -775,7 +775,7 @@ function r3dPostTargets(bw,bh){const gl=G3.gl;let P=G3.post;if(P&&P.w===bw&&P.h=
   catch(e){console.warn('post',e);G3.postOK=false;P=null;}
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindRenderbuffer(gl.RENDERBUFFER,null);G3.post=P;return P;}
 function r3dPostRun(P,bw,bh,E){const gl=G3.gl;
-  gl.bindFramebuffer(gl.READ_FRAMEBUFFER,P.fbMS);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,P.scene.f);gl.blitFramebuffer(0,0,bw,bh,0,0,bw,bh,gl.COLOR_BUFFER_BIT,gl.NEAREST);
+  gl.bindFramebuffer(gl.READ_FRAMEBUFFER,P.fbMS);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,P.scene.f);gl.blitFramebuffer(0,0,bw,bh,0,0,bw,bh,gl.COLOR_BUFFER_BIT,gl.NEAREST);gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER,[gl.COLOR_ATTACHMENT0,gl.DEPTH_ATTACHMENT]);/* 0.83 (83.38): видеокарте телефона не нужно сохранять сглаженный кадр и глубину */
   gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);gl.depthMask(false);gl.bindVertexArray(G3.full.vao);gl.activeTexture(gl.TEXTURE0);
   let Q=G3.P.pBright;gl.useProgram(Q.p);gl.bindFramebuffer(gl.FRAMEBUFFER,P.a.f);gl.viewport(0,0,P.w4,P.h4);gl.bindTexture(gl.TEXTURE_2D,P.scene.t);gl.uniform1i(Q.u.u_src,0);gl.uniform2f(Q.u.u_px,1/bw,1/bh);gl.drawArrays(gl.TRIANGLES,0,3);
   Q=G3.P.pBlur;gl.useProgram(Q.p);gl.uniform1i(Q.u.u_src,0);
@@ -784,7 +784,7 @@ function r3dPostRun(P,bw,bh,E){const gl=G3.gl;
   Q=G3.P.pFinal;gl.useProgram(Q.p);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,bw,bh);
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,P.scene.t);gl.uniform1i(Q.u.u_src,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,P.a.t);gl.uniform1i(Q.u.u_blm,1);
   const F=R.follow;gl.uniform2f(Q.u.u_res,bw,bh);gl.uniform1f(Q.u.u_time,R3.time);gl.uniform1f(Q.u.u_mb,R3.view===2?0:clamp(((F?F.vx:0)-16)/34,0,1)*0.04);
-  gl.uniform1f(Q.u.u_blk,0.36+E.night*0.7);gl.uniform1f(Q.u.u_grain,0.022);gl.uniform1f(Q.u.u_vig2,0.36);
+  gl.uniform1f(Q.u.u_blk,0.36+E.night*0.7);if(Q.u.u_shp)gl.uniform1f(Q.u.u_shp,shp83());gl.uniform1f(Q.u.u_grain,0.022);gl.uniform1f(Q.u.u_vig2,0.36);
   // блик солнца в объективе: только «Кино» и если солнце в кадре
   let fl=[0,0,0,0];if(gq().flare&&E.night<0.3){const s=E.sun,e=R3.eye,p=[e[0]+s[0]*1000,e[1]+s[1]*1000,e[2]+s[2]*1000],M=R3.VP,cw=M[3]*p[0]+M[7]*p[1]+M[11]*p[2]+M[15];
     if(cw>0){const x=(M[0]*p[0]+M[4]*p[1]+M[8]*p[2]+M[12])/cw,y=(M[1]*p[0]+M[5]*p[1]+M[9]*p[2]+M[13])/cw;if(Math.abs(x)<1.1&&Math.abs(y)<1.1)fl=[x*0.5+0.5,y*0.5+0.5,(1-Math.max(Math.abs(x),Math.abs(y))*0.8)*(R3.sunVis===undefined?1:R3.sunVis),0];}}
@@ -794,7 +794,7 @@ function r3dUse(name,E,bw,bh){const gl=G3.gl,P=G3.P[name];gl.useProgram(P.p);con
   gl.uniformMatrix4fv(u.u_vp,false,R3.VP);if(u.u_shm)gl.uniformMatrix4fv(u.u_shm,false,R3.SHM||m4());
   gl.uniform3fv(u.u_sun,E.sun);gl.uniform3fv(u.u_sunC,E.sunC);gl.uniform3fv(u.u_skyC,E.skyC);gl.uniform3fv(u.u_gndC,E.gndC);gl.uniform3fv(u.u_hzC,E.hzC);gl.uniform3fv(u.u_zeC,E.zeC);gl.uniform3fv(u.u_fogS,E.fogS);
   gl.uniform3fv(u.u_cam,R3.eye);gl.uniform1f(u.u_fogD,R3.lowQ?Math.max(E.fogD,0.003):E.fogD);gl.uniform1f(u.u_exp,E.exp);gl.uniform1f(u.u_time,R3.time);gl.uniform1f(u.u_vig,R3.post?0:0.35);gl.uniform2f(u.u_res,bw,bh);
-  if(u.u_mat)gl.uniform4fv(u.u_mat,MPAR);
+  if(u.u_mat)gl.uniform4fv(u.u_mat,MPAR);if(u.u_ff)gl.uniform1f(u.u_ff,ff83());
   if(u.u_sh){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,G3.sh);gl.uniform1i(u.u_sh,0);gl.uniform3f(u.u_shI,1/G3.shS,R3.shOn?1:0,0);}
   if(u.u_hl){const F=R.follow;if(E.hl>0&&F){const fw=[Math.sin(F.yaw),-0.12,Math.cos(F.yaw)];gl.uniform3f(u.u_hlP,F.x+fw[0]*1.6,(r3dCarState(F).y||F.y)+0.9,F.z+fw[2]*1.6);gl.uniform3fv(u.u_hlD,v3n(fw));gl.uniform1f(u.u_hl,E.hl);}else gl.uniform1f(u.u_hl,0);}
   if(u.u_lamp)gl.uniform4f(u.u_lamp,0,E.hl,E.lamp,0);

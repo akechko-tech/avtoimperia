@@ -1,0 +1,9 @@
+// 0.83 (83.15): повтор финиша без рывков на 30, 45 и 60 кадрах; дрожь камеры — волна по неровности дороги.   node game/test/shake83.js
+require('./_sv83.js');require('./_race83.js');require('./harness.js')(`{${PRE83}${RPRE83}
+  for(const [id,y] of [['bgp',1968],['itgp',1995]]){const rc=RC83(id,y);RACE83(rc,{seed:7});R.keep83=1;R.gl=1;let o=0;GO83(40,()=>{if(!o){o=1;R.mode='watch';}R.mode='drive';replayRec(1/30);R.mode='watch';});const me=R.me,P=R.rpl;CK(P.n>300,y+': записано '+P.n+' точек');
+    const t1=P.times[(P.head-1+P.cap)%P.cap];const real={y:0,a:0};{let p=null;for(let q=1;q<P.n;q++){const k=(P.head-P.n+q+P.cap)%P.cap,j=(k-1+P.cap)%P.cap,ci=R.cars.indexOf(me),w=(b)=>P.buf[(b*R.cars.length+ci)*RPL_F+2];real.y=Math.max(real.y,Math.abs(angWrap(w(k)-w(j)))*30);}}
+    for(const hz of [30,45,60]){let py=null,pp=null,pv=null,my=0,ma=0,mh=0,ph=null;for(let t=t1-10;t<t1-0.2;t+=1/hz){replayApply(t);if(py!==null){my=Math.max(my,Math.abs(angWrap(me.yaw-py))*hz);const v=[(me.x-pp[0])*hz,(me.z-pp[1])*hz];if(pv)ma=Math.max(ma,Math.hypot(v[0]-pv[0],v[1]-pv[1]));pv=v;const h=R.trk.pts[me.idx][1];}py=me.yaw;pp=[me.x,me.z];}
+      CK(my<=real.y*1.35+0.05,y+', '+hz+' Гц: курс '+(my*57.3).toFixed(0)+'°/с (в записи до '+(real.y*57.3).toFixed(0)+')');CK(ma<3,y+', '+hz+' Гц: скачок скорости между кадрами '+ma.toFixed(2)+' м/с');}
+    R.gl=0;R=null;}
+  const cm={},F={vx:60,pitRail:0};R={shake:0};let m=0,p=null,d=0;for(let i=0;i<600;i++){const s=shake83(cm,F,1,0.8,1/60);m=Math.max(m,Math.abs(s[0]));}CK(m===0,'на асфальте дрожи нет');for(let i=0;i<600;i++){const s=shake83(cm,F,1,1.4,1/60);if(p)d=Math.max(d,Math.abs(s[0]-p[0]));p=s;m=Math.max(m,Math.abs(s[0]));}CK(m>0.002&&d<m*0.9,'на булыжнике — волна '+(m*100).toFixed(1)+' см, шаг '+(d*100).toFixed(1));F.vx=0;for(let i=0;i<120;i++)p=shake83(cm,F,0,1.4,1/60);CK(Math.abs(p[0])<1e-4,'машина стоит — камера стоит');R=null;
+  END('shake83');}`);

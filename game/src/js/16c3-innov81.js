@@ -20,9 +20,9 @@ function firstsList81(s){const out=[];for(const k of Object.keys(s.firsts||{})){
     out.push({k,name:F.name,y:F.y,hy:F.hy,who:F.who,live,w:live?firstW81(s,k,F):0});}return out;}
 function firstsW81(s){return Math.round(firstsList81(s).reduce((a,x)=>a+x.w,0)*100)/100;}
 {const f0=worldMine;worldMine=function(s){const r=f0.apply(this,arguments);try{if(r)r.firsts=firstsW81(s);}catch(e){errQuiet(e);}return r;};}
-function innovWhyHTML81(s){const L=firstsList81(s);if(!L.length)return '';let rec=null;try{rec=histBest(s,'innov');}catch(e){errQuiet(e);}
+function innovWhyHTML81(s){const L=firstsList81(s);if(!L.length)return '';
   const sum=L.reduce((a,x)=>a+x.w,0),row=x=>`<li>${esc(x.name)} — ${x.y} (в истории ${x.hy}, ${esc(String(x.who||'').split(/ и /)[0])})${x.live?` · вес ${String(Math.round(x.w*100)/100).replace('.',',')}`:' · не засчитано: деталь ещё не на модели, проданной от 300 штук'}</li>`;
-  return `<div class="small muted" style="margin-top:6px"><b>Инновации — откуда числа.</b> Ваши первенства: ${String(Math.round(sum*100)/100).replace('.',',')}${rec?` из рекорда эпохи ${fmtN(rec.v)} (${esc(rec.n)})`:''}. Вес первенства — значимость узла (мотор — 1, передача, рама, тормоза — 0,8, технология завода — 0,6, кузов и шины — 0,5, оснащение — 0,4) × на сколько лет раньше истории (полный — за 10 лет).<ul style="margin:4px 0 0 16px">${L.map(row).join('')}</ul></div>`;}
+  return `<div class="small muted" style="margin-top:6px"><b>Инновации — откуда числа.</b> Ваши первенства: ${String(Math.round(sum*100)/100).replace('.',',')}. Вес первенства — значимость узла (мотор — 1, передача, рама, тормоза — 0,8, технология завода — 0,6, кузов и шины — 0,5, оснащение — 0,4) × на сколько лет раньше истории (полный — за 10 лет).<ul style="margin:4px 0 0 16px">${L.map(row).join('')}</ul></div>`;}
 {const f0=nowCard;nowCard=function(s){const h=f0.apply(this,arguments);try{const x=innovWhyHTML81(s)+repWhyHTML81(s);if(x&&h)return h.replace(/<\/section>\s*$/,x+'</section>');}catch(e){errQuiet(e);}return h;};}
 /* ---------- 81.21: репутация ---------- */
 const REP81={hi:60,drift:0.02};

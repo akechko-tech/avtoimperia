@@ -9,4 +9,6 @@ global.setTimeout=()=>0;global.setInterval=()=>0;global.clearInterval=()=>{};glo
 const fs=require('fs'),path=require('path');
 const dir=process.env.SRC||path.join(__dirname,'../src/js');/* SRC — папка исходников другой версии (сравнение поколений физики) */
 const code=fs.readdirSync(dir).filter(f=>f.endsWith('.js')&&f!=='99-boot.js').sort().map(f=>fs.readFileSync(path.join(dir,f),'utf8')).join('\n');
-module.exports=function(extra){return eval(code+'\nSTART1895=!!global.START1895_TEST;\n'+extra);};
+// NORM82=1 (строка набора в suites.txt): «Норма» с числами 0.82 — для наборов, которые сверяют рынок и мир с историей, а не уровни (0.83, 83.42)
+const NORM82=process.env.NORM82?"\nObject.assign(DIFFS.normal,{bot:{iq:0.7,bonus:1},comp:0.9,bad:1,debt:20000,share:0.2,rvRate:1,rvMax:1,pwMin:0.7,rshare:0.25,resp:1,cut:1,rgap:12,rate:0,build:1,quit:1,scandal:1,recall:1,bshare:0.12,rboost:0.6,org:0.85,copyMax:1,copyRate:0.2,cutMax:0.3,maK:1});\n":'';
+module.exports=function(extra){extra=NORM82+extra;return eval(code+'\nSTART1895=!!global.START1895_TEST;\n'+extra);};

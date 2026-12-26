@@ -5,7 +5,7 @@
      Maserati 1926–1957, Auto Union 1934–1939, Ferrari с 1947, Vanwall 1954–1960, Cooper 1955–1969, BRM 1951–1977, Lotus 1958–1994,
      Brabham 1962–1992, McLaren с 1966, Tyrrell 1970–1998, Williams с 1977, Porsche с 1951 — годы по памяти, сверить) подписывают
      контракты с лучшими свободными гонщиками на год–два. Такой гонщик игроку недоступен, пока не кончится контракт, — или его можно
-     перекупить: отступные — гонорар за два с половиной года (оценка). В газете — кто кого переманил.
+     перекупить: отступные — два с половиной годовых расхода на пилота (оценка). В газете — кто кого переманил.
    • Ответ на господство: если игрок выиграл больше половины своих гонок за год (от четырёх стартов), на следующий год гоночные
      марки поднимают бюджет — их машины быстрее (поправка «накала» +3 %), переманивают лучших пилотов первыми; газеты пишут. */
 const RBRAND80=[['Bugatti',1909,1939,0.9],['Alfa Romeo',1910,1987,1],['Mercedes-Benz',1901,1955,1.1],['Mercedes-Benz',1993,1999,1.1],['Maserati',1926,1957,0.9],['Auto Union',1934,1939,1.05],
@@ -23,10 +23,10 @@ function rivMarket80(s){if(!s||s.mode==='racer'||s.m!==0)return;const B=rbrands8
   for(let i=0;i<n;i++){const d=pool[i],b=B[i%B.length];if(!d)break;s.rivDrv80[d.id]={team:b[0],until:s.y+(Math.random()<0.5?0:1)};signed.push(`${b[0]} — ${d.n}`);}
   if(signed.length)addLog(`Рынок пилотов ${s.y}: ${signed.slice(0,4).join('; ')}${signed.length>4?` и ещё ${signed.length-4}`:''}.`,'hist');
   if(dom){const D=(s.drivers||[]).map(id=>DRIVERS.find(d=>d.id===id)).filter(Boolean).sort((a,b)=>b.sk-a.sk)[0];
-    if(D&&!s.rdeal80)s.rdeal80={k:'drv',who:B[0][0],id:D.id,price:Math.round(driverFee(D,s)*12*2.5/100)*100,t:mi(s)};}}
+    if(D&&!s.rdeal80)drvOffer83(s,D,B[0][0],2.5);}}
 {const f0=step;step=function(){const s=G;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length)rivMarket80(s);}catch(e){errQuiet(e);}return r;};}
 {const f0=raceHeat;raceHeat=function(s){let h=f0.apply(this,arguments);try{if(s&&s.dom80===s.y)h+=0.03;}catch(e){errQuiet(e);}return h;};}
-function rivBuyCost80(s,d){return Math.round(driverFee(d,s)*30/100)*100;}
+function rivBuyCost80(s,d){const C=rivDrv80(s,d.id),k=2*1.25;/* 0.83 (83.45): на четверть дороже отступных; своего проданного — дороже, чем за него дали */return Math.round(Math.max(drvYear83(d,s)*k,C&&C.p83?C.p83*1.25:0)/100)*100;}
 function rivBuy80(s,id){const d=DRIVERS.find(x=>x.id===id),C=rivDrv80(s,id);if(!d||!C)return false;if(typeof teamSeats==='function'&&teamSeats(s).free<=0){toast('В команде нет свободного места');return false;}
   const c=rivBuyCost80(s,d);if(noPay(s,c))return false;s.cash-=c;delete s.rivDrv80[id];s.drivers=s.drivers||[];s.drivers.push(id);s.dmood=s.dmood||{};s.dmood[id]={v:75,why:'Перешёл из '+C.team,m:mi(s)};
   pushEvent({kicker:'Гонки',title:`«${s.company}» переманивает ${d.n} у ${C.team}`,deck:`Отступные — ${money(c)}`,text:`${C.team} теряет пилота посреди контракта.`});return true;}

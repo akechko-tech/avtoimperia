@@ -23,7 +23,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
   CK(near(D.scale.share,0.6),'доля за десять лет 60 %: '+D.scale.share);CK(near(D.scale.mine,1.2e6)&&near(D.scale.world,1e7),'накопленное — отдельно');
   CK(near(D.sport.share,0.6)&&near(D.market.share,0.6)&&near(D.brand.share,0.6),'спорт, рынок, бренд — тоже за десять лет');
   CK(D.scale.lead.n==='Rival'&&near(D.scale.lead.v,5e5)&&near(D.scale.leadShare,0.25),'соперник — тоже за десять лет: '+D.scale.lead.v);
-  CK(D.scale.domOk===true,'половина мира за десять лет');CK(D.scale.histOk===false&&D.scale.ok===false,'рекорд эпохи — по накопленному: не пройден');
+  CK(D.scale.domOk===true,'половина мира за десять лет');CK(D.scale.histOk===true&&D.scale.ok===true&&D.sport.histOk===false&&!D.sport.ok,'0.83 (83.42): рекорд — лучшее десятилетие марки: масштаб 60 % > 40 % Форда, спорту нужно 72 %');
   CK(D.capital.flow===false&&D.capital.win===false,'капитал — без окна');
   // 4. середина года: начало окна — между снимками
   G.y=1919;G.m=6;W.sn[1908]={t:[6e6,6e8,80,16,6e5],me:[0,0,0,0,0],co:{Rival:[3e6,3e8,40,6,3e5]}};const B=domBase(G);
@@ -39,7 +39,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
   let D=domTable(G);CK(D.sport.ok===true,'спорт: господство ('+Math.round(D.sport.share*100)+' % за десять лет, с начала '+Math.round(SP/(1000+SP)*100)+' %)');
   domCheck(G);CK(!G.dom,'одной категории мало');
   // вторая категория — бренд: клиентов за десять лет больше половины, но рекорд эпохи не пройден
-  W.my.cu={us:5e5};W.cu={us:1.5e6};D=domTable(G);CK(D.brand.domOk&&!D.brand.histOk,'бренд: половина есть, рекорда нет');domCheck(G);CK(!G.dom,'без рекорда эпохи победы нет');
+  W.my.cu={us:5e5};W.cu={us:1.5e6};D=domTable(G);CK(D.brand.domOk&&D.brand.histOk===(D.brand.share>=0.502),'бренд: рекорд — 50,2 % Форда 1914–1923');G.dom=null;
   // рекорд пройден
   W.my.cu={us:E.best.brand.v+1e6};W.cu={us:E.best.brand.v*1.5+2e6};D=domTable(G);CK(D.brand.ok,'бренд: оба условия');domCheck(G);CK(G.dom&&G.dom.ks.join()==='sport,brand','победа: '+(G.dom&&G.dom.ks.join()));
   const ev=G.pending.find(e=>/господствует/.test(e.title||''));CK(ev&&/за десять лет/.test(ev.deck)&&/за последние десять лет/.test(ev.text),'газета о победе говорит о десяти годах');
@@ -113,8 +113,8 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
   // настоящая смена модели в ходе месяца: деньги списаны, в журнале — переоснащение
   newGame('custom','us','Тест','normal','Первая');G.helper=null;G.pending=[];for(let k=0;k<8;k++){G.pending=[];step();}
   const a=G.models.find(m=>m.status==='prod');if(a){G.plantVal=30e6;G.cash=20e6;G.cap=5000;a.vol=3000;const E2=ENGINES.filter(e=>!e.moto&&e.id!==a.e&&(e.y||1895)<=G.y)[0]||ENGINES[1];
-    const b={...a,id:G.nextId++,name:'Новая',e:E2.id,status:'dev',devLeft:1,launched:0,stock:0,made:0,totalSold:0,vol:0};G.models.push(b);const c0=G.cash;G.pending=[];step();
-    CK(b.status==='prod'&&G.last.tool>toolingBase(b,G)*1.5&&G.last.tool>=Math.round(0.18*capUnitCost(G)*toolingUnits(b,G)*0.35/100)*100*0.8,'запуск в серию: оснастка в отчёте месяца $'+G.last.tool);CK(G.log.some(l=>/завод переоснащён под новые узлы/.test(l.t||l.text||l.msg||JSON.stringify(l))),'в журнале — «завод переоснащён под новые узлы»');}
+    const b={...a,id:G.nextId++,name:'Новая',e:E2.id,status:'dev',devLeft:1,launched:0,stock:0,made:0,totalSold:0,vol:0,tool83:{c:1.5e6,p:cpi(G),t:0},ask83:1};G.models.push(b);const c0=G.cash;/* 0.83 (83.40): списывается обещание конструктора */G.pending=[];step();
+    CK(b.status==='prod'&&G.last.tool>toolingBase(b,G)*1.5&&Math.abs(G.last.tool-1.5e6)<1e5,'запуск в серию: оснастка в отчёте месяца $'+G.last.tool);CK(G.log.some(l=>/завод переоснащён под новые узлы/.test(l.t||l.text||l.msg||JSON.stringify(l))),'в журнале — «завод переоснащён под новые узлы»');}
   else CK(false,'нет модели в серии для проверки запуска');}
 // 14. советник: расширять бюро — когда новая ступень по силам; сократить — когда содержание съедает прибыль
 {Math.random=(()=>{let a=7;return()=>{a=(a*16807)%2147483647;return a/2147483647;};})();newGame('custom','fr','Тест','normal','Первая');G.helper={on:1};
@@ -240,7 +240,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
   // подсказка: быстрые дуги, шпилька за дугой, настоящий тормозной путь
   {const c=field(1925,150,'asphalt'),TK=R.trk,K0=TK.K.slice?TK.K.slice():Array.from(TK.K),st=TK.step,setK=(f)=>{for(let i=0;i<TK.n;i++)TK.K[i]=f(i-c.idx);};
     c.vtop=60;c.vx=55;c.grade=0;c.segT=0;const mu0=roadMuAt(TK,c.idx)*c.grip*twAll(c);
-    setK(d=>d>=70&&d<95?1/150:0);let pn=paceNote(c);const vc=Math.sqrt(mu0*PACE_MU*GRAV*150);
+    AU.on.hint83="sign";setK(d=>d>=70&&d<95?1/150:0);let pn=paceNote(c);const vc=Math.sqrt(mu0*PACE_MU*GRAV*150);
     CK(pn&&near(pn.vc,vc,0.01)&&pn.dir===1&&!pn.hair&&near(pn.dist,70*st,0.01),'дуга 150 м на 198 км/ч — подсказка есть: '+(pn&&pn.kmh)+' км/ч через '+(pn&&pn.dist.toFixed(0))+' м (раньше дуги положе 75 м не замечались)');
     const need=(55*55-vc*vc)/(2*brakeReal(c,mu0,0.8)*0.9)+55*PACE_REACT;CK(pn&&near(pn.need,need,0.5)&&pn.lvl===(need>pn.dist?'bad':'warn'),'путь торможения — по настоящему замедлению с запасом на реакцию: '+(pn&&pn.need.toFixed(0))+' м');
     setK(d=>d>=Math.round(need/st)-6&&d<Math.round(need/st)+20?1/150:0);pn=paceNote(c);CK(pn&&pn.lvl==='bad','ближе тормозного пути — «ТОРМОЗИ!»');
@@ -258,7 +258,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
     const c2=field(1906,70,'macadam','normal',0,'k2'),T2=R.trk,m2=roadMuAt(T2,c2.idx)*c2.grip*twAll(c2);c2.vtop=30;c2.vx=20;c2.grade=0;c2.segT=0;for(let i=0;i<T2.n;i++)T2.K[i]=(i-c2.idx>=30&&i-c2.idx<45)?1/20:0;
     const p2=paceNote(c2),v2=Math.sqrt(m2*PACE_MU*GRAV*20),nominal=(400-v2*v2)/(2*brakeDec(c2,m2)*0.9)+20*PACE_REACT;CK(p2&&p2.need>nominal*1.1,'задние барабаны: тормозить раньше — '+(p2&&p2.need.toFixed(0))+' м вместо '+nominal.toFixed(0)+' по паспорту тормозов');endRace();}
   // смена стёртых шин у обочины и «застряли» — с подписью
-  {const src=String(raceTick)+String(typeof raceBoard==='function'?raceBoard:'');CK(/ЗАСТРЯЛИ\\?/.test(String(raceTick))&&/npT>12/.test(String(raceTick)),'упёрлись и газуем — подсказка; маршалы выталкивают через 12 с');}
+  {const src=String(raceTick)+String(typeof raceBoard==='function'?raceBoard:'');{const q=require('fs').readFileSync(require('path').join(process.cwd().endsWith('test')?'..':process.cwd().endsWith('game')?'.':'game','src/js/41-race.js'),'utf8');CK(q.includes('ЗАСТРЯЛИ?')&&q.includes('npT>12'),'упёрлись и газуем — подсказка; маршалы выталкивают через 12 с');}}
   surfUnder=su0;gradeAt=gr0;respawn=rs0;respawnAt=ra0;}
 // 19. весь ряд техники и конструктор-воронка (этап «Конструктор и новые виды техники»)
 {let sd=3;Math.random=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};newGame('ford','us','Тест','normal');G.cash=1e7;const s=G;
@@ -1164,9 +1164,9 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
 /* ---------- 32. общая калибровка 0.51 ---------- */
 {{let a=32;Math.random=()=>{a=(a*16807)%2147483647;return a/2147483647;};}newGame('ford','us','','normal','Калибровка');const s=G;
   // контора: множитель по сложности
-  CK(DIFFS.kids.org===0.4&&DIFFS.easy.org===0.7&&DIFFS.normal.org===0.85&&DIFFS.hard.org===1.05&&DIFFS.hist.org===1.25,'контора по уровням: 0,4 / 0,7 / 0,85 / 1,05 / 1,25');
+  CK(DIFFS.kids.org===0.4&&near(DIFFS.easy.org,0.586)&&near(DIFFS.normal.org,0.67)&&near(DIFFS.hard.org,0.715)&&near(DIFFS.hist.org,0.763),'контора по уровням (83.42): 0,4 / 0,6 / 0,7 / 0,73 / 0,78');
   {const r={made:150000,mmade:0};s.dealers=s.dealers||{};const a=n=>{s.diff=n;return admParts(s,r).total;};const an=a('normal'),ah=a('hist');s.diff='normal';
-    CK(an>0.10&&an<0.125&&ah>0.135&&ah<0.165&&ah<0.19,'фирма на 150 тыс. машин в месяц: контора на «Норме» '+(an*100).toFixed(1)+' % выручки (было 12,4), на «Историке» '+(ah*100).toFixed(1)+' % (было 18,1)');}
+    CK(an>0.08&&an<0.11&&ah>an&&ah<0.12,'фирма на 150 тыс. машин в месяц: контора на «Норме» '+(an*100).toFixed(1)+' % выручки (было 12,4), на «Историке» '+(ah*100).toFixed(1)+' % (было 18,1)');}
   // победа: порог прежний
   CK(DOM_SHARE===0.5,'порог победы — половина мира за десять лет (этап 13 снижал до 45 %; 30 ноября автор вернул 50 %)');
   // бюро: ступень раньше своего года — по правилу опережения

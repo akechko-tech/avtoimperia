@@ -172,7 +172,7 @@ function rdCardHTML(s){const rd=s.rd,L=rdActive(s),tot=rdTotal(s),slots=rdSlots(
     ${rd.lvl<RD_MAX?`<p class="small muted" style="margin-top:6px">Уровень ${rd.lvl+1} — «${RD_LV[rd.lvl+1]}»: больше инженеров${rdSlots({rd:{lvl:rd.lvl+1}})>slots?', ещё один проект одновременно':''}${rd.lvl+1>=5&&rd.lvl<5?', улучшения до ★4':rd.lvl+1>=7&&rd.lvl<7?', улучшения до ★5':''}, прототипы дальше в будущее.${rdAhead(s,rd.lvl+1)>0?` <span class="warn">Такие бюро появились около ${RD_Y[rd.lvl+1]} года: на ${rdAhead(s,rd.lvl+1)} ${plural(rdAhead(s,rd.lvl+1),'год','года','лет')} раньше — дороже на ${Math.round((rdAheadK(rdAhead(s,rd.lvl+1))-1)*100)} % (за ступень раньше срока — не больше чем вдвое).</span>`:''}</p>${typeof rdRefHTML==='function'?rdRefHTML(s):''}`:''}${kitHTML(s,'kb')}`,`${rd.lvl}/${RD_MAX} · ${sum}`);}
 // 0.36: коротко об устройстве — в заголовке свёрнутого раздела
 function specShort(md,s){try{const p=parts(md);return [p.e&&p.e.name,p.b&&p.b.name].filter(Boolean).join(' · ');}catch(_){return '';}}
-function specLine(md,s){const p=parts(md),st=x=>upgL(x.id)?' ★'+upgL(x.id):'',eq=typeof eqLine==='function'?eqLine(md):'';return PART_KEYS.map(k=>p[k].name+st(p[k])).join(' · ')+' · '+trimName(p.t,s)+(eq?' · '+eq:'');}
+function specLine(md,s){const p=parts(md),st=x=>upgL(x.id)?' ★'+upgL(x.id):'',eq=typeof eqLine==='function'?eqLine(md):'';return PART_KEYS.map(k=>p[k].name+st(p[k])).join(' · ')+' · '+trimName(p.t,s,p.b)+(eq?' · '+eq:'');}
 // Во сколько раз машина лучше соперников класса — цветом: зелёная лучше, жёлтая наравне, красная хуже
 function techTone(md,s){const r=classScore(md,s);return {r,tone:r>=1.08?'good':r>=0.9?'warn':'bad'};}
 // Что будет при другой цене: спрос, выпуск, себестоимость при этом выпуске (экономия масштаба) и прибыль
@@ -231,6 +231,7 @@ function dutyLines(md,s){const L=Object.keys(COUNTRIES).filter(c=>c!==s.country&
 function vModels(){
   const s=G,ord={prod:0,sale:1,dev:2,off:3},many=s.models.filter(m=>m.status!=='off').length>1;
   const card=md=>{
+    /* 0.83 (83.49): минимум сверху, внутри — «Комплектация», «Финансы», «Рынок и продажи» */if(typeof mcard83==='function')try{const h=mcard83(md,s,many);if(h)return h;}catch(e){errNote(e,'карточка модели');}
     const g=segOf(md),uc=unitCost(md,s),ref=refPrice(md,s),net=md.price*(1-dMargin(s)),C=classCompare(md,s,s.country),TT=techTone(md,s),TH=isTruck(md)?truckHead(md,s):null;
     const pill=md.status==='sale'?`<span class="pill warn">Распродажа · ${fmtN(md.stock)} шт.</span>`:md.status==='prod'?'<span class="pill good">В продаже</span>':md.status==='dev'?`<span class="pill warn">Разработка · ${md.devLeft} мес.</span>`:'<span class="pill muted">Снята</span>';
     const margin=net-uc,offPer=net*((s.last&&s.last.admK)||admRate(s,s.last||{})),enter=md.fresh?' enter':'';md.fresh=0;const key='md'+md.id,open=isOpen(key,!many||md.status==='dev');
@@ -263,7 +264,7 @@ function vModels(){
       ${fold(fk('ar'),'Как выглядит',`<div class="carbox${enter}">${carArt(md,{anim:md.status==='prod'})}</div>${carGallery(md)}`,false,'рисунок и виды со всех сторон')}
       <div class="row small muted" style="margin-top:10px"><span>Всего продано</span><span class="num">${md.totalSold.toLocaleString('ru-RU')}</span></div>`;
     const body=open?`
-      ${typeof fixTopHTML80==='function'?fixTopHTML80(md,s):''}${ctl}${typeof fullLine82==='function'?fullLine82(md,s):''}${typeof restyleLine82==='function'?restyleLine82(md,s):''/* 0.82 (82.12): возраст модели и рестайлинг */}
+      ${typeof fixTopHTML80==='function'?fixTopHTML80(md,s):''}${ctl}${typeof fullLine82==='function'?fullLine82(md,s):''}${typeof ser83Line==='function'?ser83Line(md,s):''}${typeof restyleLine82==='function'?restyleLine82(md,s):''/* 0.82 (82.12): возраст модели и рестайлинг */}
       ${typeof sportFixLine==='function'?sportFixLine(md,s):''}${typeof eqCardLine==='function'?eqCardLine(md,s):''}${typeof normLine==='function'&&s.y>=1961?normLine(md,s):''}${lostLine(md)}${truckHint(md,s)}${stockWarn(md)?'<p class="small warn" style="margin-top:6px">Машины копятся на складе и дешевеют: снизьте выпуск или цену.</p>':''}${overpower(md)?'<p class="small bad" style="margin-top:6px">Мотор слишком мощный для рамы: поломки бьют по репутации.</p>':''}
       ${typeof devCancelHTML80==='function'?devCancelHTML80(md,s):''}${md.status==='dev'?more():fold(fk('more'),'Подробнее',isOpen(fk('more'),false)?more():'',false,'цена по странам, себестоимость, против соперников, устройство, вид')}
       ${md.status==='prod'?`<div class="btns" style="margin-top:12px"><button class="btn" data-act="retire" data-id="${md.id}">Снять с производства</button></div>`:''}

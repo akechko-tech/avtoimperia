@@ -1,0 +1,12 @@
+// 0.83 (83.6; 83.17 п. 4): длительность, старт и погода гонок — по названию и паспорту года; финиш по флагу.   node game/test/clock83.js
+require('./_sv83.js');require('./_race83.js');require('./harness.js')(`{${PRE83}${RPRE83}
+  const ALL=RACES.concat(SER81_R.map((q,i)=>{try{return ser81Play(q,i)?ser81Race(q,i):null;}catch(e){return null;}}).filter(Boolean));let n=0,b1=[],b2=[],b3=[],w=0;
+  for(const rc of ALL){const S=scnFor(rc),h=raceHours82(rc);if(h){n++;if(Math.abs(S.span-h)>0.01)b1.push(rc.key+' '+S.span.toFixed(1));}if(!(S.span>0&&S.span<=120)||!(S.h0>=0&&S.h0<25))b2.push(rc.key+' '+S.h0+'/'+S.span);const P=pass80(rc);if(P&&P.tm&&hms83(P.tm)>0.3&&['circuit','oval'].includes(rc.t)&&!h&&Math.abs(S.span-hms83(P.tm))>0.02)b3.push(rc.key);if(S.wx83)w++;}
+  CK(!b1.length,'«N часов» в названии — '+n+' гонок '+b1.slice(0,5));CK(!b2.length,'часы у всех в пределах суток '+b2.slice(0,5));CK(!b3.length,'длительность Гран-при — по времени победителя '+b3.slice(0,5));CK(w>400,'погода из паспорта — у '+w+' гонок');
+  const s=scnFor(RC83('sebring',1968)||ALL.find(r=>/Себринга/.test(r.name)&&r.y===1968));CK(s.h0===10&&s.span===12,'Себринг 1968: 10:00–22:00');
+  const m=scnFor(ALL.find(r=>r.key==='itgp-1968'));CK(Math.abs(m.h0-15.5)<0.01&&m.h0+m.span>17&&m.h0+m.span<17.4,'Монца 1968: старт 15:30, финиш лидера '+(m.h0+m.span).toFixed(2));
+  const d=scnFor(ALL.find(r=>r.key==='degp-1968'));CK(d.wx[0][2]>0.3&&d.wx[0][3]>0.3,'Нюрбургринг 1968: дождь и туман со старта');const g=scnFor(ALL.find(r=>r.key==='degp-1976'));CK(g.wx[0][2]>0.3&&g.wx[1][2]===0,'1976: дождь, потом подсохло');const sp=scnFor(ALL.find(r=>r.key==='begp-1981'));CK(sp.wx[0][2]===0&&sp.wx[1][2]>0.3,'1981: сухо, в конце дождь');
+  // финиш по флагу: отставший на круг заканчивает на черте
+  {const rc=RC83('itgp',1968);RACE83(rc,{seed:5});R.keep83=1;const me=R.me;let k=0;GO83(900,()=>{if(R.time<200){me.x=me.x;me.thr=0;}k++;me.fuel=80;me.ghostT=5;me.dmg=0;me.dnf=null;me.stopT=0;const L=R.cars.filter(c=>c!==me&&c.fin!==null);if(R.time>150)R.mode='watch';if(me.fin!==null)return false;});rKeys.gas=0;
+    const lead=Math.min(...R.cars.filter(c=>c.fin!==null&&!c.ld83).map(c=>c.fin));console.log('  лидер '+lead.toFixed(0)+' с, игрок '+(me.finT83||me.fin||0).toFixed(0)+' с, кругов позади '+(me.ld83||0)+', сход '+me.dnf);CK(me.dnf||me.ld83>0&&me.finT83<lead+260,'отставший закончил на ближайшей черте');}
+  END('clock83');}`);

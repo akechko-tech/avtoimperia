@@ -1,0 +1,16 @@
+// 0.83 (83.35): газ в пол на мощных машинах — без срыва; руль на 0,3 и 0,6 с — остаётся на полотне; разгон не хуже соперника; «Историк» — без помощи.   node game/test/gas83.js
+require('./_sv83.js');require('./_race83.js');require('./harness.js')(`{${PRE83}${RPRE83}
+  const rc0=RACES.find(r=>r.t==='circuit'&&r.y===1968)||RC83('itgp',1968);
+  const strip=(P,m,y,mode)=>{RACE83(Object.assign({},RC83('itgp',y)||rc0),{seed:5});const T=R.trk,c=R.me;R.cars=[c];R.keep83=1;R.t=30;R.time=30;if(R.scn){R.scn.greenAt=0;R.scn.st='go';}AU.on.gas83=mode;c.prep=2;c.wait=false;c.rel=1;c.punctRate=0;c.P=P*735.5;c.mBase81=undefined;c.m=m;c.Iz=m*1.9;c.fuelRate=0;
+    // самая длинная прямая
+    let bi=0,bl=0;for(let i=0,l=0;i<T.n*2;i++){if(Math.abs(T.K[i%T.n])<0.0012)l++;else l=0;if(l>bl&&l<T.n){bl=l;bi=i-l;}}
+    c.idx=(bi+8)%T.n;respawn(c);c.lap=0;trackLocal(T,c);c.vx=0;c.gear=1;return c;};
+  const run=(c,sec,steer)=>{const o={t100:null,t160:null,sp:0,ang:0,lat0:null,lat:0,off:0};const T=R.trk,yT=()=>Math.atan2(T.T[c.idx][0],T.T[c.idx][1]);rKeys.gas=true;c.vtop=95;const top=c.vtop;c.gr=c.gr.map((g,i,a)=>g*top/a[a.length-1]);
+    GO83(sec,t=>{rKeys.left=!!steer&&t>2.2&&t<2.2+steer;if(o.lat0===null&&t>2.1)o.lat0=c.lat;if(c.spinw>0.1)o.sp+=1/60;if(o.t100===null&&c.vx>27.8)o.t100=t;if(o.t160===null&&c.vx>44.7)o.t160=t;if(t>2.2&&latOut(c,T)<0.3){o.ang=Math.max(o.ang,Math.abs(Math.atan2(c.vy,Math.max(3,c.vx)))*57.3);if(t<3.6)o.lat=Math.max(o.lat,Math.abs(c.lat-o.lat0));if(t<2.2+(steer||0)+0.9&&latOut(c,T)>0.5)o.off=1;}return true;},1/60);rKeys.gas=rKeys.left=false;o.v=c.vx*3.6;return o;};
+  for(const [n,P,m,y] of [['GT40',430,990,1968],['«Мустанг»',480,1350,1968],['100 л. с.',100,900,1938],['1000 л. с.',1000,760,1985]]){
+    let c=strip(P,m,y,'light');const a=run(c,8,0);R=null;c=strip(P,m,y,'light');const b=run(c,5,0.3);R=null;c=strip(P,m,y,'off');const z=run(c,8,0);R=null;c=strip(P,m,y,'off');const w=run(c,5,0.3);R=null;c=strip(P,m,y,'light');const e=run(c,5,0.6);R=null;c=strip(P,m,y,'off');const f=run(c,5,0.6);R=null;
+    console.log('  '+n+': с помощью 0–100 '+(a.t100||0).toFixed(1)+' с, 0–160 '+(a.t160||0).toFixed(1)+', буксует '+a.sp.toFixed(1)+' с; руль 0,3 с — '+b.ang.toFixed(0)+'°, '+b.lat.toFixed(1)+' м (без помощи '+w.ang.toFixed(0)+'°, '+w.lat.toFixed(1)+' м) | без: '+(z.t100||0).toFixed(1)+' / '+(z.t160||0).toFixed(1)+', '+z.sp.toFixed(1)+' с');
+    CK(a.sp<=1.5,n+': пробуксовка больше 10 % — '+a.sp.toFixed(1)+' с');CK(b.ang<=9,n+': угол '+b.ang.toFixed(1)+'°');CK(b.lat<=Math.max(3.2,w.lat*1.02),n+': сдвиг '+b.lat.toFixed(1)+' м, без помощи '+w.lat.toFixed(1));CK(b.ang<w.ang*0.8||w.ang<8,n+': угол меньше, чем без помощи');CK(e.ang<=16||e.ang<f.ang*0.6,n+': руль 0,6 с — угол '+e.ang.toFixed(0)+'°, без помощи '+f.ang.toFixed(0)+'°');CK(!z.t160||!a.t160||a.t160<=z.t160*1.03,n+': с помощником не медленнее, чем с пробуксовкой');}
+  {let c=strip(430,990,1968,'light');const a=run(c,12,0);CK(a.t160>5.5&&a.t160<10.5,'GT40: 0–160 за '+(a.t160||0).toFixed(1)+' с (в жизни около 8)');R=null;}
+  AU.on.gas83='';for(const [d,m] of [['kids','full'],['easy','full'],['normal','light'],['hard','light'],['hist','off']]){G.diff=d;CK(gasMode83()===m,d+' — '+m);}
+  END('gas83');}`);

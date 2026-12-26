@@ -12,7 +12,7 @@ function trial(kmh,kind,n){const o={stop:0,dnf:0,inj:0,t:0,limp:0};for(let k=0;k
 const rows=[];[15,25,35,50,70,95].forEach(v=>{const r=trial(v,'tree',400);rows.push([v,r]);console.log('  дерево '+v+' км/ч: остановка '+Math.round(r.stop*100)+'% (~'+r.t.toFixed(0)+' с), сход '+Math.round(r.dnf*100)+'%, больница '+Math.round(r.inj*100)+'%, хромает '+Math.round(r.limp*100)+'%');});
 const R15=rows[0][1],R35=rows[2][1],R70=rows[4][1],R95=rows[5][1];
 ok(R15.stop===0&&R15.dnf===0,'касание на 15 км/ч — без остановки и схода');
-ok(R35.stop>0.9&&R35.t<9&&R35.dnf===0,'удар на 35 км/ч — короткая заминка');
+ok(R35.stop===0&&R35.dnf===0,'удар на 35 км/ч — помяли, но едем сразу (0.83, 83.19)');
 ok(R70.dnf>0.3&&R70.inj>0.05,'удар на 70 км/ч — часто сход, бывают травмы');
 ok(R95.dnf>0.6&&R95.inj>0.2,'удар на 95 км/ч — почти всегда сход, травмы часты');
 ok(R70.t>R35.t*2||R70.stop===0,'сильный удар чинят дольше');

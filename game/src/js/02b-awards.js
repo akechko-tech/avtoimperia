@@ -174,7 +174,7 @@ function awardSVG(a,o){o=o||{};const place=o.place||1,kind=place===1?(a.kind||'c
   return `<svg class="aw-svg" viewBox="0 0 ${W} ${H}" width="${o.w||140}" height="${Math.round((o.w||140)*H/W)}" role="img" aria-label="${esc(a.cup||'')}">${grad}${body}${eng}</svg>`;}
 // портрет вручителя: статья Википедии (фото в сборке или подгруженное), иначе — овал с инициалами
 function awardByHTML(a){const im=a.byWiki&&typeof IMG!=='undefined'&&IMG[a.byWiki],ini=(a.by||'').replace(/^(граф|барон|сэр|князь|король|кайзер|принц|лорд|генерал-губернатор|губернатор|маркиз)\s+/i,'').split(/[\s,]+/).filter(w=>w.length>1&&/^[А-ЯA-Z]/.test(w)).map(w=>w[0]).slice(0,2).join('')||'·';
-  return im?`<img class="aw-by" src="${im.src}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="aw-by aw-ini">${esc(ini)}</span>`;}
+  return im?`<img class="aw-by" src="${im.src}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;span class=&quot;aw-by aw-ini&quot;&gt;${esc(ini)}&lt;/span&gt;'">`:`<span class="aw-by aw-ini">${esc(ini)}</span>`;}
 function awardCard(a,place,o){if(!a)return '';o=o||{};place=place||1;
   return `<div class="aw-card ${place===1?'win':'pod'}"><div class="aw-pic">${awardSVG(a,{place,y:o.y||a.y,w:o.w||96})}</div><div class="aw-txt"><b>${esc(place===1?a.cup:(place===2?'Серебряная':'Бронзовая')+' медаль · '+a.cup)}</b><span class="aw-who small">${awardByHTML(a)}<span>${place===1?byVerb82(a.by,'Вручает','Вручают'):byVerb82(a.by,'Награждает','Награждают')}: ${esc(a.by||'')}</span></span>${a.note&&!o.short?`<p class="small muted">${esc(a.note)}</p>`:''}${a.music&&a.music.n?`<p class="small muted">♪ ${esc(a.music.n)}</p>`:''}</div></div>`;}
 

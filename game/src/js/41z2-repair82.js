@@ -8,7 +8,7 @@ const REP82_CHAS=/рессор|подвеск|колес|кардан|цеп|п�
 function rollStop82(c,dt){if(!R||R.mode!=='drive'||!c.player||!(c.stopT>0)||c.inWater===2||Math.abs(c.vx)<=1.5){if(c.roll82){c.roll82=0;c.rollT82=0;}return false;}
   if(!c.roll82){c.roll82=1;c.rollT82=0;c.rollSaid82=0;}
   if(!(c.brk>0.2))c.rollT82+=dt;
-  const chas=REP82_CHAS.test(c.stopWhy||''),stop=c.rollT82>REP82.wait;
+  const chas=REP82_CHAS.test(c.stopWhy||''),stop=c.rollT82>REP82.wait&&/кардан|цеп|подшипник|авари/.test(c.stopWhy||'');/* 0.83 (83.19): газ отнимается только при отказе, с которым ехать нельзя */
   c.thr=Math.min(c.thr,chas?(c.vx>REP82.vMax?0:0.6):/канистр|заправ/.test(c.stopWhy||'')?0:REP82.thr);
   if(stop){c.thr=0;c.brk=Math.max(c.brk,Math.abs(c.vx)>4?0.35:1);if(c.rollSaid82<2){c.rollSaid82=2;rMsg('ВОДИТЕЛЬ ОСТАНАВЛИВАЕТ МАШИНУ',2);}}
   else if(!c.rollSaid82&&R.msgT<0.2){c.rollSaid82=1;rMsg('ПОЛОМКА: '+String(c.stopWhy||'').toUpperCase()+' — ОСТАНОВИТЕСЬ У ОБОЧИНЫ',2.6);}

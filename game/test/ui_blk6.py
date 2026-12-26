@@ -17,7 +17,7 @@ def page(b):
     pg.add_init_script(INIT); pg.goto(GAME_URL); pg.wait_for_timeout(700)
     return ctx, pg, errs
 def load(pg, name):
-    r = pg.evaluate("async c=>{const ok=await loadCode(c);if(!ok)return false;try{closeSheet();}catch(e){}hideMainMenu();tab='plant';shownCash=null;lastDate='';render();errClear();return true;}", save_code(name))
+    r = pg.evaluate("async c=>{const ok=await loadCode(c);if(!ok)return false;try{closeSheet();}catch(e){}hideMainMenu();G.pending=(G.pending||[]).filter(e=>!(e.choices||[]).some(c=>c[1]==='tl83ok'));tab='plant';shownCash=null;lastDate='';render();errClear();return true;}", save_code(name))
     pg.wait_for_timeout(300); return r
 VIS = "()=>[...document.getElementById('view').children].filter(e=>!e.hidden).map(e=>e.id||e.dataset.act||e.className).join(' ')"
 with sync_playwright() as p:
@@ -44,11 +44,11 @@ with sync_playwright() as p:
     mid = pg.evaluate("()=>{const m=G.models.find(x=>x.status==='prod');const c=document.getElementById('mdc'+m.id);c.querySelectorAll('details,.fold').forEach(f=>{if(f.tagName==='DETAILS')f.open=true;});return m.id;}")
     n = pg.evaluate("id=>document.querySelectorAll('#mdc'+id+' [data-act=swap83]').length", mid)
     pg.evaluate("id=>document.querySelector('#mdc'+id+' button[data-act=fold]').click()", mid); pg.wait_for_timeout(300)
-    for word in ('Компоненты', 'Подробнее', 'Устройство'):
+    for word in ('Комплектация',):
         if n: break
         pg.evaluate("([id,w])=>{const b=[...document.querySelectorAll('#mdc'+id+' button')].find(x=>x.textContent.trim().startsWith(w));if(b)b.click();}", [mid, word]); pg.wait_for_timeout(300)
         n = pg.evaluate("id=>document.querySelectorAll('#mdc'+id+' [data-act=swap83]').length", mid)
-    CK(n == 5, '8.3, 81.1-У: в «Компонентах» — «Изменить» у пяти узлов (кузов — новой моделью): %d' % n)
+    CK(n == 5, '8.3, 83.49: в «Комплектации» — «Заменить» у пяти узлов (кузов — новой моделью): %d' % n)
     pg.evaluate("id=>document.querySelector('#mdc'+id+' [data-act=swap83][data-k=e]').click()", mid); pg.wait_for_timeout(300)
     sh = pg.evaluate("()=>sheet.hidden?'':sb.innerText")
     CK('недел' in sh and 'Поставить' in sh, 'лист замены мотора: простой, потеря выпуска, «Поставить»')

@@ -14,7 +14,7 @@ function adPol80(s){return (s&&s.adPol80)||'own';}
 function adEff80(s){if(!s||!s.models)return null;const key=mi(s)+'|'+(s.models||[]).map(m=>m.id+':'+m.price+':'+m.status).join(',');if(adEff80.k===key)return adEff80.v;
   const act=(s.models||[]).filter(m=>m.status==='prod');if(!act.length)return null;const R=adRef(s),a0=s.ad||0;let best=null,cur=null;
   try{for(const k of AD80_K){const a=Math.round(R*k/10)*10;s.ad=a;const f=brandFc(act[0],s,act[0].price),v=(f.brand||0)-a;const o={a,v,cars:f.cars||0};if(!best||v>best.v+1)best=o;}
-    s.ad=a0;const f=brandFc(act[0],s,act[0].price);cur={a:a0,v:(f.brand||0)-a0,cars:f.cars||0};}
+    s.ad=a0;const f=brandFc(act[0],s,act[0].price);cur={a:a0,v:(f.brand||0)-a0,cars:f.cars||0};if(best&&cur.v>best.v+1)best={...cur};/* 0.83: нынешний бюджет — тоже вариант */}
   catch(e){errQuiet(e);}finally{s.ad=a0;}
   const rev=(s.last&&s.last.rev)||0,mx=Math.min(R*3,Math.max((best?best.a:0)*2,rev*0.06));/* «максимальная» — до насыщения, но не больше 6 % выручки (крупные марки тратили 1–3 %) и не меньше двух эффективных */
   const v=best?{eff:best.a,effV:best.v,effCars:best.cars,max:Math.round(mx/10)*10,cur}:null;adEff80.k=key;adEff80.v=v;return v;}

@@ -63,11 +63,11 @@ function sess82Setup(o){const rc=raceByKey(o.key);if(!rc)return null;const E=(o.
 function sess82Lost(){const o=sess82Get(SESS82.rk),s=G;if(!o)return;const drop=()=>sess82Put(SESS82.rk,null);
   if(o.m!==mi(s)||s.over){drop();return;}
   if(o.fly){drop();const md=((s.air&&s.air.models)||[]).find(m=>m.id===o.fly);if(!md||!airCanTest(md)||s.pending.some(p=>p.airId===md.id))return;
-    s.pending.unshift({title:`«${md.name}»: испытание прервалось`,deck:'Первый полёт',text:'Игра была перезапущена посреди полёта. Самолёт цел, испытание можно повторить.',img:'',kicker:'Авиацех',airId:md.id,own:1,paper:true,choices:[['✈ Лететь ещё раз','air:fly:'+md.id],['Доверить испытателю','air:test:'+md.id]]});save();return;}
-  if(o.dx){drop();if(s.dx&&!s.pending.some(p=>(p.choices||[]).some(c=>c[1]==='dxDrive')))s.pending.unshift({title:'Дуэль прервалась',deck:o.name||'',text:'Игра была перезапущена посреди заезда. Соперник ждёт на старте.',img:'',kicker:'Дуэль',own:1,paper:true,choices:[['Проехать заново','dxDrive'],['Посчитать без заезда','dxSim']]});save();return;}
+    s.pending.unshift({title:`«${md.name}»: испытание прервалось`,deck:'Первый полёт',text:'Игра была перезапущена посреди полёта. Самолёт цел, испытание можно повторить — сейчас или позже, из авиацеха.',img:'',kicker:'Авиацех',airId:md.id,own:1,paper:true,choices:[['✈ Лететь ещё раз','air:fly:'+md.id],['Доверить испытателю','air:test:'+md.id],['Не лететь сейчас','ok']]});save();return;}
+  if(o.dx){drop();if(s.dx&&!s.pending.some(p=>(p.choices||[]).some(c=>c[1]==='dxDrive')))s.pending.unshift({title:'Дуэль прервалась',deck:o.name||'',text:'Игра была перезапущена посреди заезда. Соперник ждёт на старте.',img:'',kicker:'Дуэль',own:1,paper:true,choices:[['Проехать заново','dxDrive'],['Посчитать без заезда','dxSim'],dxOffChoice83(s)]});save();return;}
   if((s.raceDone||{})[o.key]!==undefined||s.pending.some(p=>p.rz82)||!sess82Setup(o)){if(!s.pending.some(p=>p.rz82))drop();return;}
-  s.pending.unshift({title:'Гонка прервалась',deck:o.name||'',text:'Игра была перезапущена посреди заезда. Заявка и взнос на месте — платить второй раз не нужно.',img:'',kicker:'Гонки',own:1,noArt:1,paper:true,rz82:1,choices:[['Проехать заново','rz82:drive'],['Посчитать без заезда','rz82:calc']]});save();}
-function sess82Go(key){const s=G,o=sess82Get(SESS82.rk);s.pending.shift();save();render();if(!o)return;const st=sess82Setup(o);if(!st||(s.raceDone||{})[o.key]!==undefined){sess82RaceDone();return;}
+  s.pending.unshift({title:'Гонка прервалась',deck:o.name||'',text:'Игра была перезапущена посреди заезда. Заявка и взнос на месте — платить второй раз не нужно. Не хотите ехать — взнос вернут целиком: заезд оборвала игра, а не вы.',img:'',kicker:'Гонки',own:1,noArt:1,paper:true,rz82:1,choices:rzChoices83(s,o)});s.rz83=o;save();}
+function sess82Go(key){const s=G,o=s.rz83||sess82Get(SESS82.rk);if(key==='rz82:off'||key==='rz82:later')return rzOff83(s,o,key);delete s.rz83;s.pending.shift();save();render();if(!o)return;const st=sess82Setup(o);if(!st||(s.raceDone||{})[o.key]!==undefined){sess82RaceDone();return;}
   stopAuto();if(key==='rz82:drive')realLoad(st.rc,()=>startRace(st));else{sess82RaceDone();st.mode='calc';startRace(st);}}
 if(SESS82.on){
   {const f0=resolve;resolve=function(key){if(typeof key==='string'&&/^rz82:/.test(key))return sess82Go(key);return f0.apply(this,arguments);};}
@@ -82,7 +82,7 @@ if(SESS82.on){const f0=ACT.continue;ACT.continue=function(){const r=f0.apply(thi
 /* ---------- «Назад»: случайный жест не выбрасывает из гонки и в меню ---------- */
 {const f0=typeof window!=='undefined'&&window.androidBack;if(f0)window.androidBack=function(){const now=Date.now(),twice=now-SESS82.back<2500;
   const race=R&&!R.demo&&R.mode==='drive'&&!(typeof REEL!=='undefined'&&REEL)&&!(typeof FL!=='undefined'&&FL.on);
-  if(race&&!twice){SESS82.back=now;try{rMsg('Ещё раз «Назад» — сойти с гонки');}catch(e){errQuiet(e);}return true;}
+  if(race){exitAsk83();return true;}/* 0.83 (83.44): «Назад» в гонке — вопрос, а не сход */
   const calm=!race&&!R&&!(typeof REEL!=='undefined'&&REEL)&&!(typeof FL!=='undefined'&&FL.on)&&PW.hidden&&sheet.hidden&&MS.hidden&&tab==='plant';
   if(calm&&!twice){SESS82.back=now;toast('Ещё раз «Назад» — в главное меню');return true;}
   SESS82.back=0;return f0.apply(this,arguments);};}

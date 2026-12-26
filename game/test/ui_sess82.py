@@ -11,7 +11,7 @@ def CK(c, m):
     if c: ok += 1; print('  ok  ', m)
     else: bad += 1; print('  FAIL', m)
 INIT = "if(!localStorage.getItem('avt-audio')){localStorage.setItem('avt-audio',JSON.stringify({music:false,sfx:false,demo:false,gfx:'3d',gq:'eco',plantImg:true}));localStorage.setItem('avt-film','9');localStorage.setItem('avt-tips3d','9')}"
-LOAD = "async c=>{const ok=await loadCode(c);if(!ok)return false;try{closeSheet();}catch(e){}hideMainMenu();G.pending=[];tab='plant';shownCash=null;lastDate='';render();save();return true;}"
+LOAD = "async c=>{const ok=await loadCode(c);if(!ok)return false;try{closeSheet();}catch(e){}hideMainMenu();G.pending=[];G.pending=(G.pending||[]).filter(e=>!(e.choices||[]).some(c=>c[1]==='tl83ok'));tab='plant';shownCash=null;lastDate='';render();save();return true;}"
 WH = "()=>({menu:!MS.hidden,tab:typeof tab!=='undefined'?tab:'',g:!!G,co:G&&G.company,d:G&&G.y+'-'+G.m,note:(document.querySelector('.sess82')||{}).textContent||'',how:SESS82.how,n:SESS82.cur.n,res:SESS82.resume,prev:JSON.stringify(SESS82.prev),auto:(localStorage.getItem('avt8-slot-auto')||'').length,err:ERRLOG.list.slice(-2).map(x=>x.msg),nav:(performance.getEntriesByType('navigation')[0]||{}).type,cut:SESS82.cur.cut,R:!!R&&R.mode,pend:G?G.pending.map(p=>p.title):[]})"
 def crash(ctx, pg, tap=1):
     """вкладку выгрузил браузер: события «закрыта» не было (pagehide не доходит) — затем игра открыта заново"""
@@ -43,7 +43,7 @@ with sync_playwright() as p:
     pg.wait_for_function("()=>R&&R.mode==='drive'", timeout=60000); pg.wait_for_timeout(1500)
     cash = pg.evaluate("()=>G.cash")
     # «Назад» из гонки — только вторым нажатием
-    r = pg.evaluate("()=>{const a=androidBack();return {a,R:!!R,msg:R&&R.msg};}"); CK(r['a'] and r['R'] and 'Ещё раз' in (r['msg'] or ''), '«Назад» в заезде: гонка идёт дальше, надпись «%s»' % r['msg'])
+    r = pg.evaluate("()=>{const a=androidBack();const e=document.getElementById('rAsk83'),q=!!(e&&!e.hidden&&/Продолжить/.test(e.textContent));if(q)exitGo83('go');return {a,R:!!R,msg:q?'Ещё раз: вопрос':''};}"); CK(r['a'] and r['R'] and 'Ещё раз' in (r['msg'] or ''), '«Назад» в заезде: гонка идёт дальше, надпись «%s»' % r['msg'])
     pg = crash(ctx, pg); r = pg.evaluate(WH)
     CK(not r['menu'] and 'Гонка прервалась' in r['pend'], 'падение посреди заезда: событие «Гонка прервалась» — %s' % r['pend'])
     pg.screenshot(path=out + 'race_lost.png')

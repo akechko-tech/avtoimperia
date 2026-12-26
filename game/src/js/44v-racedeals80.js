@@ -4,7 +4,7 @@
    Цены машины для частника — по пачке 5 (`claude/issledovanie-0.80-chatgpt.md`): Maserati 250F (1954) — £5 200 ≈ $14 600; Ford GT40 (1964) —
    £5 200; Porsche 917 (1969) — 140 000 марок ≈ $35 000; 917K (1971) — $78 000; между точками и за ними — по ценам года (оценка).
    Минус проданной машины — она у соперников: в формульных гонках этого года соперники быстрее на 1 % за каждую (оценка), газета пишет.
-   Отступные за пилота — годовой гонорар ×1,5–2,5 (оценка); пилот уходит. Машины частнику с поддержкой завода (как Jaguar и Ecurie Ecosse) —
+   Отступные за пилота — расходы на него за год ×1,5–2,5 (оценка); пилот уходит. Машины частнику с поддержкой завода (как Jaguar и Ecurie Ecosse) —
    расходы на сезон, его подиумы — слава вашей марки. */
 const RCAR_P80=[[1954,14600],[1964,14600],[1969,35000],[1971,78000]];
 function rcarPrice80(s,y){let p=null;for(const x of RCAR_P80)if(y>=x[0])p=x;const a=p||RCAR_P80[0];return Math.round(a[1]*tabAt(CPI,y)/tabAt(CPI,a[0])*cpi(s)/tabAt(CPI,s.y)/100)*100;}
@@ -12,15 +12,14 @@ const PRIV_N80=['Ecurie Ecosse','Rob Walker Racing','Scuderia Centro Sud','Ecuri
 function rdealWins80(s){return (s.raceLog||[]).filter(r=>r.y===s.y&&r.place===1&&r.cls!=='moto').length;}
 function rdealTick80(s){if(!s||s.mode==='racer'||(s.rdept||0)<1||s.rdeal80)return;const wins=rdealWins80(s),F=typeof formulaCar==='function'?formulaCar(s,s.y):null,r=Math.random();
   if(F&&wins>=1&&s.y>=1934&&r<0.18){const who=PRIV_N80[Math.floor(Math.random()*PRIV_N80.length)];s.rdeal80={k:'car',who,price:Math.round(rcarPrice80(s,s.y)*(1+wins*0.1)/100)*100,t:mi(s)};}
-  else if((s.drivers||[]).length&&wins>=2&&r<0.26){const D=(s.drivers||[]).map(id=>DRIVERS.find(d=>d.id===id)).filter(Boolean).sort((a,b)=>b.sk-a.sk)[0];
-    if(D){const rv=(typeof BOT_DEF!=='undefined'&&BOT_DEF.length?BOT_DEF[Math.floor(Math.random()*BOT_DEF.length)].n:'соперник')||'соперник';s.rdeal80={k:'drv',who:rv,id:D.id,price:Math.round(driverFee(D,s)*12*(1.5+Math.random())/100)*100,t:mi(s)};}}
+  else if((s.drivers||[]).length&&wins>=2&&r<0.26)drvOffer83(s);/* 0.83 (83.45): покупатель — гоночная марка этого года, цена — по расходам на пилота за год, не больше двух предложений в год (63c-drvsale83.js) */
   else if(typeof seasonReg80==='function'&&seasonReg80(s,s.y)&&s.m===8&&r<0.3){s.rdeal80={k:'team',who:PRIV_N80[Math.floor(Math.random()*PRIV_N80.length)],price:Math.round((rcarPrice80(s,s.y)*20+teamUpkeep(s)*24)/1000)*1000,t:mi(s)};}
   if(s.rdeal80)offer82(s,s.rdeal80.k);/* 0.82 (82.16): решение — в окне */}
 {const f0=step;step=function(){const s=G;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length){rdealTick80(s);privTick80(s);}}catch(e){errQuiet(e);}return r;};}
 function rdealAct80(s,v){const D=s.rdeal80;if(!D)return false;s.rdeal80=null;if(v==='no'){addLog(`Отказ: ${D.who}.`,'');return true;}
   if(D.k==='car'){s.cash+=D.price;s.rsold80=s.rsold80||{};s.rsold80[s.y]=(s.rsold80[s.y]||0)+1;
     pushEvent({kicker:'Гонки',title:`${D.who} выйдет на старт на машине «${s.company}»`,deck:`Продана за ${money(D.price)}`,text:'Частник на вашей машине — теперь соперник заводской команды.'});return true;}
-  if(D.k==='drv'){const dr=DRIVERS.find(x=>x.id===D.id);s.cash+=D.price;s.drivers=(s.drivers||[]).filter(id=>id!==D.id);addLog(`${dr?dr.n:'Пилот'} уходит в ${D.who}: отступные ${money(D.price)}.`,'good');return true;}
+  if(D.k==='drv'){const dr=DRIVERS.find(x=>x.id===D.id);s.cash+=D.price;s.drivers=(s.drivers||[]).filter(id=>id!==D.id);drvGone83(s,D.id,D.who,D.price);addLog(`${dr?dr.n:'Пилот'} уходит в ${D.who}: отступные ${money(D.price)}.`,'good');return true;}
   if(D.k==='team'){s.cash+=D.price;if(s.season80&&s.season80[s.y])s.season80[s.y].f1=0;const F=formulaAt(s.y);if(s.formula&&F)delete s.formula[F.id];
     pushEvent({kicker:'Гонки',title:`«${s.company}» продаёт команду «Формулы-1»`,deck:`Покупатель — ${D.who}, ${money(D.price)}`,text:'Машины, люди и заявка на сезон переходят к покупателю.'});return true;}
   return false;}

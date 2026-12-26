@@ -31,15 +31,17 @@ const DRESS82={
     {base:0.7,k:0,mx:0.7,line:'conc',turn:'conc',clear:18,grav:0},
     {base:0.7,k:0,mx:0.7,line:'concn',turn:'concn',clear:20,grav:0},
     {base:0.7,k:0,mx:0.7,line:'concn',turn:'concn',clear:20,grav:0}]};
+/* 83.17, Северная петля: до перестройки 1970–1971 годов лес и насыпи стоят у самой дороги, ни отбойников, ни соломы; после — отбойники вдоль всего круга и обочины пошире (Википедия) */
+const NORD_DR83={base:0,k:0,mx:0,line:'',turn:'',clear:2.2,grav:0},NORD_DR83B={base:1.8,k:0.16,mx:7,line:'rail2',turn:'rail2',clear:4,grav:0};
 // чем ударились: отскок, доля повреждений, вид удара
 const BAR82={straw:{e:0.08,d:0.3,k:'straw82',h:0.7},rail1:{e:0.18,d:0.6,k:'rail82',h:0.75},rail2:{e:0.18,d:0.6,k:'rail82',h:1},rail3:{e:0.18,d:0.55,k:'rail82',h:1.15},
   tyres:{e:0.1,d:0.35,k:'tyres82',h:1.05},tyresb:{e:0.1,d:0.3,k:'tyres82',h:1.15},wood:{e:0.12,d:0.7,k:'fence',h:1},conc:{e:0.15,d:0.9,k:'wall',h:1},concn:{e:0.15,d:0.9,k:'wall',h:1.05}};
 const CITY82=/monaco|pau|macau|long_beach|detroit|belle_isle|toronto|surfers|norisring|alemannenring|lakefront|boavista|pedralbes|valentino|trefontane|trois_rivieres|fiera|livorno|cambre|lyon47|skarpnack|vram|adelaide_street|birmingham|montjuic/;
-const ROAD82=/^(nurb|spa|sarthe|gueux|targa|avus|lasarte|tripoli|ards|comminges|dieppe|lyon|iom|strasbourg|tours|savannah|santamonica|sf1915|roma|montichiari|savio|bologna|giogo|terramar)$|sarthe|gueux|rouen|bremgarten|charade|sudschleife|brno30|brno49|florio|monsanto|bathurst|rabelov|aindiab|circuit_mont_tremblant0/;
+const ROAD82=/^(nurb|spa|sarthe|gueux|targa|avus|lasarte|tripoli|ards|comminges|dieppe|lyon|iom|strasbourg|tours|savannah|santamonica|sf1915|roma|montichiari|savio|bologna|giogo|terramar)$|m83r_|sarthe|gueux|rouen|bremgarten|charade|sudschleife|brno30|brno49|florio|monsanto|bathurst|rabelov|aindiab|circuit_mont_tremblant0/;
 function era82(y){return y<1930?0:y<1966?1:y<1972?2:y<1990?3:4;}
 // вид трассы для оборудования; null — дорога как есть (дорожные гонки, ралли, подъёмы, рекорды, дощатые треки, Бруклендс)
 function kind82(T){const rc=T.rc,c=T.cfg;if(!rc||!T.closed&&!(T.real&&(rc.t==='circuit'||rc.t==='endurance'))||rc.rec||rc.dx)return null;if(rc.track==='board'||rc.track==='brooklands'||c.terr==='beach'||c.terr==='salt'||c.terr==='snow')return null;if(c.oval)return rc.y>=1930?'oval':null;
-  if(rc.t!=='circuit'&&rc.t!=='endurance')return null;const id=T.real&&T.real.d?T.real.d.id||'':'';if(CITY82.test(id)||rc.track==='monaco')return 'city';if(id){if(/^m81c_spa$|^m81c_charade$/.test(id))return rc.y>=1979?'auto':'road';if(rc.y<1930)return /monza|montlhery|miramas|sitges|solitude0/.test(id)?'auto':'road';/* до 1930 года автодромов единицы — остальное дороги */return ROAD82.test(id)?'road':'auto';}
+  if(rc.t!=='circuit'&&rc.t!=='endurance')return null;const id=T.real&&T.real.d?T.real.d.id||'':'';if(CITY82.test(id)||rc.track==='monaco')return 'city';if(id){if(/^m83r_(nord|gesamt|sud)$/.test(id))return 'auto';/* 83.17: гоночная трасса в лесу, а не деревенская дорога */if(/^m81c_spa$|^m81c_charade$/.test(id))return rc.y>=1979?'auto':'road';if(rc.y<1930)return /monza|montlhery|miramas|sitges|solitude0/.test(id)?'auto':'road';/* до 1930 года автодромов единицы — остальное дороги */return ROAD82.test(id)?'road':'auto';}
   return rc.y>=1950?'auto':'road';}
 // скорость машины эпохи по точкам круга, м/с: сцепление и тормоза года, наибольшая — года
 function vRef82(T){const y=T.rc.y,g=GRAV*(y<1960?0.8:y<1972?1.1:y<1980?1.6:2.1),vm=(y<1950?230:y<1966?260:300)/3.6,n=T.n,K=new Float32Array(n),V=new Float32Array(n);
@@ -52,7 +54,7 @@ const VILL82=new Set(['fence','fence_ru','hedge','wall','vine','gstone','cart','
 const KEEP82=new Set(['banner','rlm','stand','pits','tsign','sea','rgate','rhut','billboard']);
 function dress82(T){T.dress82=null;const kd=kind82(T);if(!kd)return;const y=T.rc.y,rid=T.real&&T.real.d?T.real.d.id||'':'';let er=era82(y);
   // дорожные кольца: отбойники — с 1969–1971 (кампания гонщиков за безопасность); на Сарте в поворотах — раньше, после 1955 года (оценка)
-  if(kd==='road'){if(y<(rid==='nurb'?1971:1969)&&er>1)er=1;if(/sarthe/.test(rid)&&y>=1956&&er<2)er=2;}const D=DRESS82[kd][er]||(er===0&&kd!=='oval'?{base:0,k:0,mx:0,line:'',turn:'',clear:kd==='auto'?5:0,grav:0}:null);if(!D)return;/* до 1930 года барьеров нет, но круг — уже место гонки: боксы, помост стартёра, зрители за канатом */
+  if(kd==='road'){if(y<(rid==='m83r_nord'?1971:1969)&&er>1)er=1;if(/sarthe/.test(rid)&&y>=1956&&er<2)er=2;}const nd83=/^m83r_(nord|gesamt|sud)$/.test(rid);if(nd83&&y>=1971&&er<3)er=3;const D=nd83&&er?(er<3?NORD_DR83:NORD_DR83B):DRESS82[kd][er]||(er===0&&kd!=='oval'?{base:0,k:0,mx:0,line:'',turn:'',clear:kd==='auto'?5:0,grav:0}:null);if(!D)return;/* до 1930 года барьеров нет, но круг — уже место гонки: боксы, помост стартёра, зрители за канатом */
   const n=T.n,W=T.W,st=T.step,ix=j=>((j%n)+n)%n,{V,K}=vRef82(T),SL=typeof branchLims==='function'?branchLims(T):null,bk=kd==='oval'&&typeof bank82==='function'?bank82(T):null;
   // o[sd] — расстояние от края дороги до барьера (0 — барьера нет), b[sd] — чем стоит, gr[sd] — откуда начинается гравий (0 — нет)
   const S=[1,-1].map(sd=>({sd,o:new Float32Array(n),b:new Array(n).fill(''),gr:new Float32Array(n),turn:new Uint8Array(n)}));

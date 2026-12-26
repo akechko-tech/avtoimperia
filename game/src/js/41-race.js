@@ -204,6 +204,9 @@ function solidClear(trk,o){const W=trk.W,m=W/2+0.6;if(!o.box)return !nearTrack(t
 // 0.27: сетка тел по месту (клетки 12 м): машина ищет препятствия вокруг себя, а не у «своей» точки трассы —
 // у шпильки и петли дом или стена другой ветки дороги раньше не находились, и сквозь них можно было проехать
 const CGS=12;let colStamp=0;const COL_NONE=[];
+// 0.83 (83.1): на стартовом поле (130 м до черты и 30 м за ней) ближе 8 м от кромки — ни деревьев, ни кустов, ни камней
+const GRID83={plane:1,oak:1,elm:1,poplar:1,cypress:1,olive:1,pine:1,fir:1,birch:1,palm:1,bush:1,hedge:1,rock:1,cliff:1,cactus:1,agave:1,vine:1,ftree:1};
+function gridZone83(trk,i){const s=trk.step||4,n=trk.n;let d=i-(trk.startIdx||0);if(trk.closed){d=((d%n)+n)%n;if(d>n/2)d-=n;}return d*s>=-130&&d*s<=30;}
 function colGridAdd(trk,o){const G=trk.colG||(trk.colG=new Map()),r=(o.r||0)+0.5,a0=Math.floor((o.x-r)/CGS),a1=Math.floor((o.x+r)/CGS),b0=Math.floor((o.z-r)/CGS),b1=Math.floor((o.z+r)/CGS);
   for(let a=a0;a<=a1;a++)for(let b=b0;b<=b1;b++){const k=a*100003+b;let L=G.get(k);if(!L)G.set(k,L=[]);L.push(o);}}
 function colNear(trk,x,z,rad){const G=trk.colG;if(!G)return COL_NONE;const a0=Math.floor((x-rad)/CGS),a1=Math.floor((x+rad)/CGS),b0=Math.floor((z-rad)/CGS),b1=Math.floor((z+rad)/CGS),st=++colStamp,out=[];
@@ -255,7 +258,7 @@ function poleLine(trk,rnd){const {n,cfg,rc}=trk,y=rc.y,h=cfg.host,S=trk.segT||ne
 function placeScenery(trk,rnd){
   const {n,W,cfg,pts,N}=trk,set=SCEN_SETS[cfg.host],spr=trk.spr;trk.town=new Uint8Array(n);for(let i=0;i<n;i++){spr.push([]);trk.bar.push(null);}
   const LMs=trk.lm=landmarksOf(trk);
-  const add=(i,t,off,v,kind,colR)=>{i=((i%n)+n)%n;const p=pts[i],nn=N[i],x=p[0]+nn[0]*off,z=p[2]+nn[1]*off;
+  const add=(i,t,off,v,kind,colR)=>{i=((i%n)+n)%n;if(GRID83[t]&&Math.abs(off)<W/2+8&&gridZone83(trk,i))return false;/* 0.83 (83.1) */const p=pts[i],nn=N[i],x=p[0]+nn[0]*off,z=p[2]+nn[1]*off;
     // 0.61 (слово автора о шпильке Монако: «начинаю раньше поворачивать… он это считает как удар в столб, хотя там столба нет»):
     // у внутренней кромки крутого поворота (радиус меньше 45 м) фонарей, столбов, знаков, телег и людей у самой дороги не ставим —
     // срезать по обочине можно, как это и делали гонщики
@@ -346,7 +349,7 @@ function placeScenery(trk,rnd){
     // 0.29: столбы — только там, где по эпохе шла линия (телеграф, телефон, позже электричество), с проводами до соседнего столба
     if(PL&&PL.on[i]&&i%12===PL.ph){const off=PL.side[i]*(W/2+3);if(add(i,'pole',off,PL.kind[i],'s',0.3)){const it=spr[i][spr[i].length-1];
       if(lastPole&&i-lastPole.i<=26&&lastPole.it.v===it.v&&Math.sign(lastPole.it.off)===Math.sign(off)){lastPole.it.nx=i;lastPole.it.noff=off;}lastPole={i,it};}}
-    if((tr==='mount'||cfg.uphill)&&i%10===0&&set.mount&&sg!==RSEG.serp)add(i,'cliff',(i%20===0?1:-1)*(W/2+9),0,'s',0);
+    if((tr==='mount'||cfg.uphill)&&i%10===0&&set.mount&&sg!==RSEG.serp&&!trk.real)add(i,'cliff',(i%20===0?1:-1)*(W/2+15),0,'s',0);/* 0.83 (83.1): отдельной скалы у кромки не бывает; на настоящем рельефе скалы — сам склон */
     // зрители, маршалы, фотографы — у поворотов и на старте
     if(sharp(i)&&rnd()<cfg.crowd*0.9){const sd=trk.K[i]>0?-1:1;add(i,'crowd',sd*(W/2+4+rnd()*2),Math.floor(rnd()*4),'p');if(rnd()<0.25)add(i,'marsh',sd*(W/2+2.2),Math.floor(rnd()*2),'p');if(rnd()<0.08)add(i,'photo',sd*(W/2+3),0,'p');}
     else if(rnd()<cfg.crowd*0.06)add(i,'crowd',(rnd()<0.5?-1:1)*(W/2+4),Math.floor(rnd()*4),'p');
@@ -359,7 +362,7 @@ function placeScenery(trk,rnd){
       let bi=rv.i,bd=1e18;for(let k=Math.max(0,rv.i-60);k<Math.min(n,rv.i+60);k++){const d=(pts[k][0]-x)**2+(pts[k][2]-z)**2;if(d<bd){bd=d;bi=k;}}if(Math.sqrt(bd)<W/2+6)return;
       // 0.27: и не на другой ветке дороги (у серпантина река проходит под несколькими петлями — раньше тополь вставал посреди дороги)
       if(nearTrack(trk,x,z,W/2+6))return;
-      const tt=rnd()<0.5?'poplar':set.trees.includes('birch')?'birch':'elm';spr[bi].push({t:tt,off:0,v:Math.floor(rnd()*3),k:'W',wx:x,wz:z,rot:rnd()*6});
+      const tt=rnd()<0.5?'poplar':set.trees.includes('birch')?'birch':'elm';if(gridZone83(trk,bi)&&Math.hypot(x-pts[bi][0],z-pts[bi][2])<W/2+8.5)return;spr[bi].push({t:tt,off:0,v:Math.floor(rnd()*3),k:'W',wx:x,wz:z,rot:rnd()*6});
       addCollider(trk,x,z,SOLID[tt].r,tt,bi);});}});// 0.26: и эти деревья твёрдые
   // порталы тоннелей: скальная стена по сторонам от проёма — твёрдая
   (trk.tunnels||[]).forEach(q=>{[[q.i0,1],[q.i1,-1]].forEach(([i,dir])=>{const p=pts[i],nn=N[i],tt=trk.T[i],hw=W/2+0.6;
@@ -477,8 +480,8 @@ const TYRE_SURF={asphalt:0.85,concrete:0.9,brick:1,pave:1.3,board:0.8,macadam:1.
 // 0.81 (81.38 п. 3): в боксы — когда не хватит до следующего круга (следующей возможности заехать), а не до финиша: при баке меньше
 // остатка гонки соперник заезжал на каждом круге — заправлялся до полного, и «до финиша не хватает» оставалось правдой.
 function pitNext81(T,rem){const L=T&&T.len>0&&T.cfg&&T.cfg.laps>1?T.len*1.15:rem;return Math.min(rem,L);}
-function fuelNeed(c,T){return c.fuelRate?Math.max(0,T.raceLen-c.prog)*c.fuelRate*0.85:0;}
-function pitAtLine(c,T){const cfg=T.cfg,rem=Math.max(0,T.raceLen-c.prog),must=!!(c.punct||c.tyre>60||c.dmg>40||c.limp||(c.fuelRate&&c.fuel<pitNext81(T,rem)*c.fuelRate*1.06+5)),slow=c.vx<Math.min(15,Math.max(2.5,(c.vtop||30)*0.5));
+function fuelNeed(c,T){return c.fuelRate?Math.max(0,T.raceLen-c.prog)*fuelPer83(c):0;}   /* 0.83 (83.16): по своему настоящему расходу, а не по «полному газу» */
+function pitAtLine(c,T){const cfg=T.cfg,rem=Math.max(0,T.raceLen-c.prog),must=!!(c.punct||c.tyre>60||c.dmg>40||c.limp||(c.fuelRate&&c.fuel<pitNext81(T,rem)*fuelPer83(c)*1.06+5)),slow=c.vx<Math.min(15,Math.max(2.5,(c.vtop||30)*0.5));
   return !!(((c.player?c.pitCall:c.wantPit)||(slow&&must))&&c.lap>0&&c.lap<cfg.laps);}
 function svcNeed(c){return {tyre:c.punct||c.tyre>20,fuel:!!c.fuelRate&&c.fuel<92,dmg:c.dmg>15||!!c.limp};}
 function svcPlan(c){const T=R.trk,need=svcNeed(c),what=[];let t=2.5;if(T.pit)return pitRoadPlan(c);/* 0.80: на кольце с боксами шины и бензин — только в пит-лейне */
@@ -554,7 +557,7 @@ function carStep(c,trk,dt){
   else if(brk>0.05&&v<=0.3&&!stopped){Fx=v>0.02?-brk*c.m*1.8:0;}
   else if(c.shift<=0&&v<vg*1.02){Fx=thr*pw/Math.max(v,vCr);}
   if(v<0&&brk<0.05)Fx=Math.max(Fx,c.m*2);}
-  const muR=mu*kR/kA,muF=mu*kF/kA,Fxmax=muR*Fzr*0.98*(c.trK||1);/* 0.61: trK — рекордный образец (привод и балласт под свою тягу, сжатый разгон) */let spin=0;if(pq&&c.pilLaunch>0&&Fx>0&&!c.rev)Fx*=1+PIL.launch*pq;if(Fx>Fxmax){spin=(Fx-Fxmax)/Fxmax;Fx=Fxmax+(Fx-Fxmax)*0.2;
+  const muR=mu*kR/kA,muF=mu*kF/kA,Fxmax=muR*Fzr*0.98*(c.trK||1);/* 0.61: trK — рекордный образец (привод и балласт под свою тягу, сжатый разгон) */let spin=0;if(pq&&c.pilLaunch>0&&Fx>0&&!c.rev)Fx*=1+PIL.launch*pq;if(Fx>Fxmax){spin=(Fx-Fxmax)/Fxmax;Fx=Fxmax*(1-0.22*clamp((spin-0.1)/0.9,0,1));/* 0.83 (83.35): буксующее колесо тянет хуже целого — раньше прибавляло пятую часть лишней силы */
     // 0.80: сильный пилот не срывает колёса в пробуксовку, у слабого буксующие колёса тянут хуже
     if(pq>0)spin*=1-PIL.spin*Math.min(1,pq);else if(pq<0){Fx*=1+0.05*pq*Math.min(1,spin);spin*=1-0.3*pq;}}
   // 0.37: в грязи и на раскисшем склоне колесо буксует — мотоциклист толкает машину ногами (у ранних мотоциклов — и педалями),
@@ -686,11 +689,12 @@ function carFailure(c){
   const yF=(R&&R.rc&&R.rc.y)||1900,chainF=(typeof isMoto==='function'&&isMoto(c.md))||yF<1915;/* 0.61: цепной привод у автомобилей ушёл к Первой мировой — в 1951 году «цепь привода» рвалась на ралли Монте-Карло; дальше — кардан, сцепление, коробка */
   const what=pick(['мотор','зажигание',chainF?'цепь привода':yF<1935?'кардан':'сцепление','подшипник',yF<1950?'рессора':'подвеска','карбюратор','радиатор',early?'цепь':'клапан',yF>=1930?'коробка передач':'мотор']);
   if(c.you)(c.stopLog||(c.stopLog=[])).push(what);   // 0.34: что ломалось — КБ узнаёт слабое место (43-season.js, raceDevLearn)
-  if(terminal){c.dnf=what;c.thr=0;if(c.you)rMsgT(`${c.drvName||c.label}: СХОД — ${what}`,2.5);}
+  if(terminal)coast83(c,what);
   // 0.80 (ТЗ 8.7): на кольце с боксами поломку чинят в боксах — машина тянет до них на неполной тяге; на дороге — у обочины, как раньше,
   // но часть поломок своей машины на обочине не починить — сход, а не долгий ремонт
   else if(R.trk.pit){c.stopN=(c.stopN||0)+1;c.limp=true;c.fixNeed=(c.fixNeed||0)+(R.trk.cfg.dur||110)*(0.05+Math.random()*0.07)*0.6*(c.fixK||1);c.stopWhy=what;if(c.you)rMsgT(`${c.player?'':(c.drvName||c.label)+': '}${what} — ${c.lap<R.trk.cfg.laps-1?'тянем до боксов':'тянем до финиша'}`,2.5);}
-  else if(c.you&&Math.random()<PITL.heavy){c.dnf=what;c.thr=0;rMsgT(`${c.drvName||c.label}: СХОД — ${what}: на обочине не починить`,2.5);}
+  else if(c.you&&Math.random()<PITL.heavy)coast83(c,what);
+  else if(last83(c)){c.stopN=(c.stopN||0)+1;c.limp=true;if(c.you)rMsgT(`${what.toUpperCase()}: МОТОР ТЯНЕТ СЛАБЕЕ — ТЯНЕМ ДО ФИНИША`,2.6);}/* 0.83 (83.43): до линии рукой подать — не встаём */
   else if(c.player&&R.mode==='drive'&&REP82_SOFT.has(what)&&Math.random()<0.6){c.stopN=(c.stopN||0)+1;c.limp=true;rMsgT(`${what.toUpperCase()}: МОТОР ТЯНЕТ СЛАБЕЕ — МОЖНО ЕХАТЬ, ЧИНИТЬ — 🔧`,3);}
   else{c.stopN=(c.stopN||0)+1;c.stopT=(R.trk.cfg.dur||110)*(0.05+Math.random()*0.07)*(c.st.mech?(c.subMech?0.8:0.6):1)*(c.fixK||1);c.stopWhy=what;c.limp=Math.random()<0.3;if(c.you)rMsgT(c.player&&R.mode==='drive'&&c.vx>1.5?`ПОЛОМКА: ${what.toUpperCase()} — ОСТАНОВИТЕСЬ У ОБОЧИНЫ`:`${c.drvName||c.label}: ${c.st.mech?'механик чинит':'ремонт на обочине'} — ${what}, ~${Math.round(c.stopT)} с`,2.8);}
 }
@@ -738,11 +742,11 @@ function aiControl(c,trk,dt){
   // боксы: шины, топливо, повреждения или приказ команды
   // 0.26: тормозим к боксам загодя (быстрые машины на овале не успевали — и оставались без бензина); заезд засчитан и на скорости
   // 0.30: бензин — и на последнем круге: если до финиша не хватит, заезжаем (раньше на последний круг в боксы не заезжали — и сходили «без топлива»)
-  const cfg=trk.cfg,rem=Math.max(0,trk.raceLen-c.prog),nx=pitNext81(trk,rem),fuelLow=!!(c.fuelRate&&c.fuel<nx*c.fuelRate*1.06+5);c.wantPit=!!(cfg.pits&&((c.lap<cfg.laps-1&&(c.tyre+nx*c.tyreRate*1.5>97||c.dmg>55||c.pitCall||c.fixNeed>0))||(fuelLow&&c.lap<cfg.laps)));
+  const cfg=trk.cfg,rem=Math.max(0,trk.raceLen-c.prog),nx=pitNext81(trk,rem),fuelLow=!!(c.fuelRate&&c.fuel<nx*fuelPer83(c)*1.06+4);c.wantPit=!!(cfg.pits&&((c.lap<cfg.laps-1&&(planPit83(c,trk)||c.tyre+nx*c.tyreRate*1.5>97||c.dmg>55||c.pitCall||c.fixNeed>0))||(fuelLow&&c.lap<cfg.laps)));
   if(c.punct&&trk.pit&&c.lap<cfg.laps-1)c.wantPit=true;
   if(c.wantPit){const toLine=((n-c.idx)%n)*step+(trk.pit?PITL.sA:0)/* 0.80: тормозим к съезду в пит-лейн */;if(!trk.pit||(toLine>-20&&c.lap<cfg.laps-1)){
       // 0.82 (82.8): тормозить к съезду заранее, по своим тормозам и сцеплению (мокро, стёртые шины), а не полной педалью за 110 м
-      const vE=trk.pit?pitVLim(c)+6:13,va=Math.sqrt(vE*vE+2*Q.bh*0.62*Math.max(0,toLine-6));
+      const vE=trk.pit?pitEntry83(c,trk):13,va=Math.sqrt(vE*vE+2*Q.bh*0.62*Math.max(0,toLine-6));
       if(v>va*0.985){const cap=Math.min(brakeCapR(c,Q.mu,0.84),brakeCapF(c,Q.mu,0.84))*Math.sqrt(Math.max(0.04,1-Math.min(1,lat)**2));c.thr=0;c.brk=clamp((Q.bh*0.62+(v-va)*2)/(brakeDec(c,Q.mu)+0.01),0,Math.max(0.1,cap));}
       else if(v<vE-3&&toLine<40)c.thr=Math.max(c.thr,0.4);}}
   // без боксов (дорожная гонка): бензина до финиша не хватит — остановка у обочины, механик заливает бак
@@ -751,7 +755,8 @@ function aiControl(c,trk,dt){
   // на спущенном колесе у самого финиша — доезжаем осторожно, иначе останавливаемся менять
   if(c.punct||c.tyreSwap){if(c.flat&&!c.tyreSwap){const vF=Math.max(6,flatV82(c));c.thr=v<vF?Math.min(c.thr,v<3?0.9:0.6):0;if(v>vF+1.5)c.brk=Math.max(c.brk,Math.min(0.3,0.6*brakeCapR(c,Q.mu,0.8)));}else{c.thr=0;c.brk=v>4?Math.min(0.45,0.7*brakeCapR(c,Q.mu,0.8)*Math.sqrt(Math.max(0.05,1-Math.min(1,lat)**2))):1;/* 0.82: полный тормоз на спущенном колесе ставил машину поперёк */}}
   // 0.30: бак пуст — механик доливает из запасной канистры (их возили в машине): полминуты стоянки, бензина — до боксов; без механика (с 1925 года в Гран-при) — дольше
-  if(c.fuelRate&&c.fuel<=0&&!(c.pitT>0)&&!(c.stopT>0)&&!c.dnf){c.canN=(c.canN||0)+1;if(c.canN>3){c.dnf='кончилось топливо';if(c.you)rMsgT(`${c.drvName||c.label}: СХОД — кончилось топливо`,2.5);}
+  if(c.fuelRate&&c.fuel<=0&&!(c.pitT>0)&&!(c.stopT>0)&&!c.dnf&&!c.cst83&&coastM83(c)>rem)coast83(c,'кончилось топливо');
+  else if(c.fuelRate&&c.fuel<=0&&!(c.pitT>0)&&!(c.stopT>0)&&!c.dnf&&!c.cst83){c.canN=(c.canN||0)+1;if(c.canN>3){c.dnf='кончилось топливо';if(c.you)rMsgT(`${c.drvName||c.label}: СХОД — кончилось топливо`,2.5);}
     else{c.stopT=(R.rc&&R.rc.y>=1925&&R.rc.t!=='rally'&&R.rc.t!=='endurance'?40:24)*(c.fuelK||1);c.stopWhy='канистра';c.fuel=Math.min(100,22+rem*c.fuelRate*0.5);if(c.you&&R.mode!=='sim')rMsgT(`${c.drvName||c.label}: бензин кончился — доливают из канистры`,1.6);}}
 }
 // 0.34: разворот после заноса — как у живого гонщика: остановиться; если стоит задом наперёд — сдать назад с обратным рулём;
@@ -811,7 +816,7 @@ function playerControl(c,dt){
   else if(rKeys.gas&&c.vx>-0.4){c.rev=false;c.revT=0;rMsg('ВПЕРЁД',0.8);try{auSfx('shift',0.6);}catch(_){errQuiet(_);}}
   const gIn=c.rev?rKeys.brake:rKeys.gas,bIn=c.rev?rKeys.gas:rKeys.brake;
   c.thr+=clamp((gIn?1:0)-c.thr,-6*dt,4*dt);c.brk+=clamp((bIn?1:0)-c.brk,-8*dt,4*dt);/* 0.48: педаль тормоза — треть секунды до полного */
-  if(!hist&&c.slipR>0.16&&c.thr>0.4)c.thr*=0.6;
+  if(!hist&&!gasOn83(c)&&c.slipR>0.16&&c.thr>0.4)c.thr*=0.6;
   // 0.34: мотоцикл — помощь гонщику, «вшитая»: газ не срывает заднее колесо в пробуксовку (сколько держит шина с учётом наклона
   // в повороте), тормоз не блокирует колёса (как ABS) — на мощном мотоцикле и вне асфальта иначе не проехать
   // (отзыв: «45 л.с. — с газом не повернёшь, сразу разворачивает»; «на мото точно нужно ставить вшитую АБС»). Помощь — на всех
@@ -909,7 +914,7 @@ function startRace(setup){
   // 0.30: дуэль — соперник (поезд, аэроплан, рысак) и его темп по пробному заезду вашей машины
   if(rc.dx)try{dxRaceStart();}catch(e){console.warn('dx',e);R.dx=null;}
   if(rc.rec)try{recRaceStart();}catch(e){console.warn('rec',e);R.rec=null;}
-  if(setup.mode==='sim'){let f=0;const dt=1/20;while(R&&!R.done&&f<20*900){f++;R.time+=dt;R.t+=dt;raceTick(dt);}if(R&&!R.done)finishRace(false);return;}
+  if(setup.mode==='sim'){let f=0;const dt=1/20;while(R&&!R.done&&f<20*2400){f++;R.time+=dt;R.t+=dt;raceTick(dt);}if(R&&!R.done)finishRace(false);return;}
   try{raceOldFilm(false);}catch(_){errQuiet(_);}
   document.getElementById('raceScreen').hidden=false;document.getElementById('rName').textContent=`${rc.name} · ${rc.y}`;
   document.getElementById('fuelBox').style.visibility=trk.cfg.pits?'visible':'hidden';
@@ -1096,7 +1101,7 @@ function raceTick(dt){
         // и есть что делать: прокол, шины стёрты, кузов побит или бензина не хватит до финиша. Остальное — кнопкой «Сервис»
         if(!T.pit&&pitAtLine(c,T)){c.pitT=(4+(c.fuel<60?2*(c.pfuelK||1):0)+(c.punct||c.tyre>50?c.wheelChange*0.4:0))*(parts(c.md).w.pit||1)*(c.pitK||1);if(c.player)rMsg('БОКСЫ',2);}else if(c.player&&c.lap>0&&c.lap<cfg.laps)rMsg('КРУГ '+(c.lap+1)+'/'+cfg.laps,1.2);}}
     if(c.stopT>0&&rollStop82(c,dt)){}/* 0.82 (82.30): поломка на ходу — останавливает игрок, ремонт — когда встали */
-    else if(c.stopT>0){c.stopT-=dt*(Math.abs(c.vx)<1.5?1:0.3);c.thr=0;c.brk=Math.abs(c.vx)>4?(c.player?0.35:0.22):1;if(c.stopT<=0){c.stopT=0;if(c.you)rMsgT((c.player?'':(c.drvName||c.label)+': ')+'СНОВА В ПУТИ',1);}}
+    else if(c.stopT>0){c.stopT-=dt*(Math.abs(c.vx)<1.5?1:0.3);c.thr=0;c.brk=Math.abs(c.vx)>4?(c.player?0.35:0.22):1;if(c.stopT<=0){c.stopT=0;if(c.player&&R.mode==='drive'){c.dmg=Math.max(0,c.dmg-(c.fix83||30));c.limp=false;}/* 0.83 (83.19): стоянка чинит */if(c.you)rMsgT((c.player?'':(c.drvName||c.label)+': ')+'СНОВА В ПУТИ',1);}}
     else if((c.punct&&!c.flat||c.tyreSwap)&&c.vx<1.2&&!(cfg.pits&&c.pitT>0)&&!(c.player&&R.mode==='drive')){c.fix=(c.fix||0)+dt;
       // 0.30: меняют только нужные колёса: пробитые (и совсем стёртые); износ всех — все четыре
       const L=c.tyreSwap?[0,1,2,3]:twPlan(c,false,true);if(c.fix>twTime(c,L,false)){twFix(c,L,false);c.fix=0;if(c.you)rMsgT((c.player?'':(c.drvName||c.label)+': ')+(c.tyreSwap?'НОВЫЕ ШИНЫ':L.length>1?'КОЛЁСА ЗАМЕНЕНЫ':'КОЛЕСО ЗАМЕНЕНО'),1.2);c.tyreSwap=false;}}
@@ -1125,14 +1130,15 @@ function raceTick(dt){
       const busy=me.wait||me.stopT>0||me.pitT>0||me.pitRail||me.svc===2||me.dnf||me.fin!==null||me.inWater===2||R.t<=2;
       if(busy||me.prog>me.npP+6){me.npP=me.prog;me.npT=0;}else me.npT+=dt;
       // 0.37: стоит за обочиной (после аварии, ремонт ещё не вызван) — кнопка «Вернуться на трассу» нужна и тогда
-      me.offStill=latOut(me,T)>1.2&&Math.abs(me.vx)<1.5&&!me.dnf&&me.fin===null&&R.t>2?(me.offStill||0)+dt:0;
+      me.offStill=!(me.stopT>0)&&!me.svc&&latOut(me,T)>1.2&&Math.abs(me.vx)<1.5&&!me.dnf&&me.fin===null&&R.t>2?(me.offStill||0)+dt:0;
       // без продвижения маршалы сами выталкивают машину на дорогу (время потеряно, но гонка не встаёт)
       // 0.51: упёрлись и газуем на месте — подсказка, что делать (раз на случай); маршалы выталкивают через 12 с, а не через 20
       if(R.mode==='drive'&&rKeys.gas&&!me.rev&&Math.abs(me.vx)<1&&!busy&&!me.svc){me.jamT=(me.jamT||0)+dt;if(me.jamT>2.2&&!me.jamSaid){me.jamSaid=1;rMsg('ЗАСТРЯЛИ? «ВЕРНУТЬСЯ НА ТРАССУ» ИЛИ ЗАДНИЙ ХОД: ДЕРЖИТЕ «ТОРМОЗ»',3.2);}}else{me.jamT=0;if(me.vx>4)me.jamSaid=0;}
       if(me.npT>12){racerBackOnTrack(me,true);}
       else try{hangTick(me,T,dt);}catch(e){console.warn('hang',e);}}
     // срезать нельзя: если по трассе «продвинулись» дальше, чем проехали по полю, — назад, туда, где съехали
-    if(!me.dnf&&me.fin===null){const off=latOut(me,T)>2.5;
+    if(me.pitRail){me.offIdx=-1;me.offStill=0;}/* 0.83 (83.28): в пит-лейне «вне трассы» и «срезать нельзя» не действуют — 27 карт из 220 запирали машину навсегда */
+    else if(!me.dnf&&me.fin===null){const off=latOut(me,T)>2.5;
       if(off){if(me.offIdx<0){me.offIdx=me.idx;me.offProg=me.prog;me.offDist=0;me.offLap=me.lap;}me.offDist+=Math.abs(me.vx)*dt;
         if(me.vx>8)R.shake=Math.max(R.shake,0.06+Math.random()*0.08);
         // вылетели на другой участок трассы (петля серпантина, шпилька): ближайшая точка дороги далеко впереди
@@ -1162,7 +1168,7 @@ function raceTick(dt){
   if(R.msgT>0)R.msgT-=dt;R.shake=Math.max(0,R.shake-dt*1.5);
 }
 // Досчитать гонку мгновенно (режим руководителя): та же физика без отрисовки
-function raceFastForward(){if(!R||R.done)return;R.ff=true;if(R.t<0)R.t=0;const dt=1/20;let f=0;while(R&&!R.done&&f<20*900){f++;R.time+=dt;R.t+=dt;raceTick(dt);}if(R&&!R.done)finishRace(false);}
+function raceFastForward(){if(!R||R.done)return;R.ff=true;if(R.t<0)R.t=0;const dt=1/20;let f=0;while(R&&!R.done&&f<20*2400){f++;R.time+=dt;R.t+=dt;raceTick(dt);}if(R&&!R.done)finishRace(false);}
 function unstick(c,T){const n=T.n;let i=c.idx+5;if(T.closed)i%=n;else i=Math.min(n-1,i);
   const busy=o=>R.cars.some(q=>q!==c&&!q.parked&&Math.abs(q.idx-i)<5&&Math.abs(q.lat-o)<2.4);const lanes=[0,-T.W/4,T.W/4];const o=lanes.find(x=>!busy(x));
   c.idx=i;respawn(c);if(o){const nn=T.N[i];c.x+=nn[0]*o;c.z+=nn[1]*o;}c.ghostT=2.5;c.st2=0;trackLocal(T,c);c.pgP=c.prog;}
@@ -1172,12 +1178,12 @@ function nearestOnTrack(trk,x,z){const cx=Math.floor(x/30),cz=Math.floor(z/30);l
   for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const L=trk.cgrid[(cx+a)+','+(cz+b)];if(!L)continue;for(const i of L){const p=trk.pts[i],d=(p[0]-x)**2+(p[2]-z)**2;if(d<bd){bd=d;bi=i;}}}
   return bi<0?null:{i:bi,d:Math.sqrt(bd)};}
 // Вернуть машину на дорогу в точку i (там, где она съехала), с тем же кругом
-function respawnAt(c,i,lap){const T=R.trk;i=clamp(i,0,T.n-1);
+function respawnAt(c,i,lap){const T=R.trk;if(c.pitRail)pitOff83(c);i=clamp(i,0,T.n-1);
   // 0.37: точка возврата в пятне грязи или в луже — ставим за пятно (иначе машину вернут туда же, где она застряла)
   {const k=T.patchAt&&T.patchAt[i],P=k?T.patches[k-1]:null;if(P&&(P.kind==='mudhole'||P.kind==='puddle')&&i>=P.i0-2&&i<=P.i1+2)i=Math.min(T.n-1,P.i1+3);}
   c.idx=clamp(i,0,T.n-1);if(lap!==undefined)c.lap=lap;respawn(c);c.offIdx=-1;trackLocal(T,c);}
 // 0.29: «Вернуться на трассу» — туда, где машина съехала, или в последнюю точку, где она шла по дороге; отменяет зависший сервис
-function racerBackOnTrack(m,auto){const T=R.trk;if(m.svc===1){m.svc=0;m.svc1T=0;m.svcNo=R.time+4;}
+function racerBackOnTrack(m,auto){const T=R.trk;if(m.pitRail)return;/* 0.83 */if(m.svc===1){m.svc=0;m.svc1T=0;m.svcNo=R.time+4;}
   if(m.offIdx>=0)respawnAt(m,m.offIdx,m.offLap);else if(m.goodIdx>=0)respawnAt(m,m.goodIdx,m.goodLap);else respawn(m);
   m.npT=0;m.npP=m.prog;m.stuck=0;m.ghostT=Math.max(m.ghostT||0,2);rMsg(auto?'МАРШАЛЫ ВЫТОЛКНУЛИ МАШИНУ НА ДОРОГУ':'НА ТРАССЕ',auto?2.2:1);}
 function raceWaitFF(){const m=R&&R.me;if(!m||R.mode!=='drive'||m.dnf||m.fin!==null||!(R.t>0))return 1;

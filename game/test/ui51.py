@@ -32,7 +32,7 @@ with sync_playwright() as p:
     t = js("(()=>{const e=document.getElementById('sec-dom');return e?e.textContent:'';})()")
     d = js("(()=>{const T=domTable(G);return {win:T.scale.win,w:T.scale.worldW,all:T.scale.world,sn:Object.keys(G.world.sn||{}).length};})()")
     ok(d['win'] and d['w'] < d['all'] and d['sn'] >= 10, 'окно включилось: мир за десять лет меньше мира с начала (%d снимков)' % d['sn'])
-    ok('Доля мира за последние десять лет' in t and 'У вас с первого дня' in t, 'в строках — числа за десять лет и итог с первого дня против рекорда')
+    ok('Доля мира за последние десять лет' in t and 'Рекорд истории' in t, 'в строках — доля за десять лет против лучшего десятилетия марки')
     ok('у вас с первого дня $0' not in t.split('Капитал')[1].split('Бренд')[0], 'капитал — стоимость сегодня, без «с первого дня»')
     ok('из 2' in t and 'двух категориях из шести' in t and 'Что считается' in t, 'остальной текст карточки на месте')
     card2 = js("nowCard(G)")

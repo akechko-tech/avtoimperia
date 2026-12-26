@@ -126,7 +126,7 @@ const REAL_PLACE81=[
   {re:/Aintree/i,y0:1955,y1:1964,id:'m81v_aintree'},{re:/Bugatti Circuit/i,y0:1967,y1:1999,id:'m81v_bugatti'},
   {re:/Zandvoort/i,y0:1948,y1:1971,id:'m81v_zandvoort'}];   // Зандворт 1948–1971: 4,16 км (паспорт 4,193), ломаная Fable по схемам Commons, пересборка «Рельефа» 99ab27b
 function realPlace81(rc){if(!rc)return null;const P=pass80(rc),v=P&&P.v||'';if(!v)return null;
-  return REAL_PLACE81.find(r=>r.re.test(v)&&rc.y>=r.y0&&rc.y<=r.y1&&(!r.lapMax||!P.lap||P.lap<r.lapMax))||null;}
+  return REAL_PLACE81.find(r=>r.re.test(v)&&rc.y>=r.y0&&rc.y<=r.y1&&(!r.lapMax||!P.lap||P.lap<r.lapMax)&&(!r.lapMin||P.lap>=r.lapMin))||null;}
 {const f0=realIdOf;realIdOf=function(rc){const id=f0.apply(this,arguments);try{const R=realPlace81(rc);if(R)return R.id;}catch(e){errQuiet(e);}return id;};}
 /* Круг другого года при близкой длине: нынешний круг автодрома, а в год гонки форма была другой, хотя длина расходится меньше 10 %
    (Сильверстоун 1948 — аэродромный круг 5,9 км). Пометка «карта другого года» — как у карт, далёких по длине (развилка 2). */

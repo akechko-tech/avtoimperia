@@ -90,7 +90,7 @@ function plBuild81(trk){trk.pl=null;if(!trk.pit||!trk.closed)return;const W=trk.
 // команда машины: ваши машины — одна команда; частники — каждый сам по себе
 // 0.82: марка — не всегда одна команда: на «Инди» 1974 года пять Eagle — пять разных владельцев (поле по протоколу); у одного бокса они
 // запирали друг друга. Бокс — не больше чем на две машины марки.
-function plTeam81(c){if(c.you)return '@you';if(c.priv)return 'p'+c.num;const n=c.name||c.label||'n'+c.num;if(c.plk82&&c.plk82.R===R)return c.plk82.k;
+function plTeam81(c){const o8=plOwn83(c);if(o8)return o8;if(c.you)return '@you';if(c.priv)return 'p'+c.num;const n=c.name||c.label||'n'+c.num;if(c.plk82&&c.plk82.R===R)return c.plk82.k;
   const L=R&&R.cars?R.cars.filter(x=>!x.you&&!x.priv&&(x.name||x.label||'n'+x.num)===n).sort((a,b)=>a.num-b.num):[],k=L.length>2?n+'#'+Math.floor(Math.max(0,L.indexOf(c))/2):n;c.plk82={R,k};return k;}
 // боксы раздаются по месту на старте (порядок машин в гонке), лучшая команда — ближе к выезду
 function plAlloc81(T){const P=T.pl;if(P.alloc&&P.allocN===R.cars.length)return P.alloc;const keys=[];for(const c of R.cars){const k=plTeam81(c);if(keys.indexOf(k)<0)keys.push(k);}
@@ -107,7 +107,7 @@ function plSideFree81(c,lat){for(const o of R.cars){if(o===c||!o.pitRail||o.dnf)
   if(Math.abs(o.pS-c.pS)<(plLen81(c)+plLen81(o))/2+0.8)return false;}return true;}
 // быстрая полоса за боксом свободна (едущих нет на relBack сзади и relFront спереди)
 function plRelFree81(c,T){const fl=plFast81(T.pl,c.pS,T.W);for(const o of R.cars){if(o===c||!o.pitRail||o.dnf||o.vx<0.8)continue;if(Math.abs((o.pLat||0)-fl)>=PLN81.lane)continue;
-  const d=o.pS-c.pS;if(d>-Math.max(PLN81.relBack,o.vx*o.vx/12)&&d<PLN81.relFront)return false;}return true;}
+  const d=o.pS-c.pS;if(d>-Math.max(PLN81.relBack,Math.pow(Math.max(0,o.vx-6),2)/26)&&d<PLN81.relFront)return false;/* 0.83: сзади успевают притормозить, а выезжающий уже разгоняется */}return true;}
 // трасса на выезде свободна: сзади никто не подъедет быстрее mergeT секунд, спереди — дальше mergeFront метров
 function plMergeFree81(c,T){const sd=T.pl.sd,W=T.W;for(const o of R.cars){if(o===c||o.pitRail||o.dnf||o.fin!==null&&o.vx<1)continue;if(o.lat*sd<W/2-6)continue;
   let d=pitS(T,o)-c.pS;if(d>T.len/2)d-=T.len;if(d<-T.len/2)d+=T.len;
@@ -115,42 +115,42 @@ function plMergeFree81(c,T){const sd=T.pl.sd,W=T.W;for(const o of R.cars){if(o==
   const cl=Math.max(0.5,o.vx-c.vx),tt=(-d-plLen81(o))/cl;if(-d<plLen81(o)+2||tt<PLN81.mergeT)return false;}return true;}
 // машина в пит-лейне по схеме: 1 — к своему боксу, 2 — бригада работает, 3 — к выезду. Возвращает true, пока ведёт машину
 function pitTick81(c,T,dt){if(!c.pitRail&&!pitTryEnter(c,T))return false;
-  const P=T.pl,W=T.W,n=T.n,st=T.step,vl=pitVLim(c),bx=plBox81(c,T),l0=c.pLat;let v=Math.max(0,c.vx),want=vl,tgt;
+  const P=T.pl,W=T.W,n=T.n,st=T.step,bx=plBox81(c,T),K8=pitMan83(c),vl=pitSpeed83(c,T,bx);let v=Math.max(0,c.vx),want=vl,tgt;
   if(c.pitRail===1&&c.pl81!=='in'){c.pl81='in';}
   if(c.pitRail===2){v=0;tgt=c.pLat;
     if(c.pitT>0){c.pitT-=dt;if(c.pitT<=0){c.pitT=0;pitDone(c);c.pl81='rel';}else if(c.player&&R.mode!=='sim'){R.msg='БОКСЫ: '+(c.pitWhat||'осмотр')+' — '+Math.ceil(c.pitT)+' с';R.msgT=0.3;}}
-    if(c.pl81==='rel'&&plRelFree81(c,T)){c.pitRail=3;c.pl81='out';}
+    if(c.pl81==='rel'&&!(c.go83>R.time)&&plRelFree81(c,T)){c.pitRail=3;c.pl81='out';pitLog83(c,'out');}
     else if(c.pl81==='rel'&&c.player&&R.mode!=='sim'){R.msg='БОКСЫ: ЖДЁМ — НА ПОЛОСЕ МАШИНА';R.msgT=0.3;}}
   else if(c.pitRail===1){
     // 0.82: машины одной команды — в очередь за первой (раньше вторая вставала на быстрой полосе рядом с боксом, и обе ждали друг друга)
     let qn=0;for(const o of R.cars)if(o!==c&&(o.pitRail===1||o.pitRail===2)&&!o.dnf&&Math.abs(plBox81(o,T).s-bx.s)<0.1&&(o.pitRail===2||o.pS>c.pS+0.01||Math.abs(o.pS-c.pS)<=0.01&&(o.num||0)<(c.num||0)))qn++;
     const sStop=bx.s-qn*(plLen81(c)+1.4),dS=sStop-c.pS;
     // скорость: съезд — с трассы до ограничения к началу пит-лейна, дальше ограничение; к боксу — плавно
-    want=Math.min(dS>0?Math.sqrt(2*PLN81.dec*0.6*dS)+0.4:0,c.pS>=P.sIn?vl:Math.sqrt(vl*vl+2*PLN81.dec*Math.max(0,P.sIn-c.pS)));
-    tgt=dS<16?plWork81(P,c.pS,W):plFast81(P,c.pS,W);
-    if(!qn&&dS<1.2&&v<1.2&&Math.abs(c.pLat-plWork81(P,c.pS,W))<0.9){v=0;c.pitRail=2;c.pl81='svc';const S=pitPlan(c,T);c.pitT=S.t;c.pitWhat=S.what.join(', ');if(c.player)rMsg('БОКСЫ: '+(c.pitWhat||'осмотр'),1.5);}
+    want=Math.min(dS>0?Math.sqrt(2*K8.dec*0.72*dS)+0.4:0,c.pS>=P.sIn?vl:Math.sqrt(vl*vl+2*K8.dec*Math.max(0,P.sIn-c.pS)));
+    tgt=dS<Math.max(16,v*1.5)?plWork81(P,c.pS,W):plFast81(P,c.pS,W);
+    if(!qn&&dS<1.2&&v<1.2&&Math.abs(c.pLat-plWork81(P,c.pS,W))<0.9){v=0;c.pitRail=2;c.pl81='svc';const S=pitPlan(c,T);c.pitT=S.t+pitMiss83(c);pitLog83(c,'box');c.pitWhat=S.what.join(', ');if(c.player)rMsg('БОКСЫ: '+(c.pitWhat||'осмотр'),1.5);}
+    else if(qn&&c.player&&R.mode!=='sim'&&dS<40){R.msg='ОЧЕРЕДЬ: '+qn+' '+plural(qn,'МАШИНА','МАШИНЫ','МАШИН');R.msgT=0.3;}
     else if(c.pS>P.sOut0-4){/* проехал бокс (очередь сдвинула) — стоим на рабочей полосе */v=0;c.pitRail=2;c.pl81='svc';const S=pitPlan(c,T);c.pitT=S.t;c.pitWhat=S.what.join(', ');}}
   else{// к выезду: разгон по быстрой полосе, на выезде — вливаемся, когда на трассе свободно
-    want=c.pS>P.sOut0?Math.max(vl,Math.min((c.vtop||30)*0.6,vl+(c.pS-P.sOut0)*0.45)):vl;tgt=plFast81(P,c.pS,W);
+    want=c.pS>P.sOut0?Math.max(vl,Math.min((c.vtop||30)*0.75,vl+(c.pS-P.sOut0)*0.6)):vl;tgt=plFast81(P,c.pS,W);
     {const e=W/2-1.6,k=clamp((P.s1-c.pS)/50,0,1);tgt=e+(tgt-e)*k;}   // к концу выезда — к краю трассы
     if(c.pS>P.sOut0){const free=plMergeFree81(c,T);c.pl81mf=free;
       if(!free){tgt=Math.max(tgt,W/2+1.2);const hold=P.s1-12-c.pS;want=Math.min(want,hold>0?Math.sqrt(2*PLN81.dec*hold):0);if(c.player&&R.mode!=='sim'){R.msg='ВЫЕЗД: ПРОПУСКАЕМ МАШИНУ';R.msgT=0.3;}}}}
   // очередь: не ближе машины впереди на своей полосе
   const room=plRoom81(c,c.pLat);if(room<1e8){want=Math.min(want,room>0?Math.sqrt(2*PLN81.dec*room):0);}
-  if(c.pitRail!==2){v+=clamp(want-v,-(v>want+6?14:PLN81.dec)*dt,3.2*dt);if(v<0)v=0;const mv=Math.max(0,Math.min(v*dt,room>0?room:0));
+  if(c.pitRail!==2){v+=clamp(want-v,-(v>want+6?14:K8.dec)*dt,K8.acc*dt);if(v<0)v=0;const mv=Math.max(0,Math.min(v*dt,room>0?room:0));
     // поперёк: к своей полосе, если сбоку свободно
-    const lr=Math.max(1.4,v*0.3)*dt,nl=c.pLat+clamp(tgt-c.pLat,-lr,lr);if(Math.abs(nl-c.pLat)<1e-4||plSideFree81(c,nl))c.pLat=nl;
+    const nl=c.pLat+pitSide83(c,tgt,v,dt);if(Math.abs(nl-c.pLat)<1e-5||plSideFree81(c,nl))c.pLat=nl;else c.lv83=0;
     let ns=c.pS+mv;if(c.pitRail===3&&c.pl81mf===false&&ns>P.s1-3)ns=Math.max(c.pS,P.s1-3);   // на выезде ждём у линии
     v=dt>0?(ns-c.pS)/dt:0;c.pS=ns;}
   // положение по (pS, pLat)
   const f=c.pS/st,i0=Math.floor(f),t=f-i0,j0=((i0%n)+n)%n,j1=(j0+1)%n,a=T.pts[j0],b=T.pts[j1],na=T.N[j0],nb=T.N[j1],ta=T.T[j0],tb=T.T[j1];
   const nx=na[0]+(nb[0]-na[0])*t,nz=na[1]+(nb[1]-na[1])*t,tx=ta[0]+(tb[0]-ta[0])*t,tz=ta[1]+(tb[1]-ta[1])*t,o=c.pLat*P.sd;
-  c.x=a[0]+(b[0]-a[0])*t+nx*o;c.z=a[2]+(b[2]-a[2])*t+nz*o;c.y=a[1]+(b[1]-a[1])*t;
-  {const ds=Math.max(0.02,v*dt),dl=v>0.3?(c.pLat-l0)*P.sd:0;if(v>0.3)c.yaw=Math.atan2(tx*ds+nx*dl,tz*ds+nz*dl);}
+  c.x=a[0]+(b[0]-a[0])*t+nx*o;c.z=a[2]+(b[2]-a[2])*t+nz*o;pitPose83(c,a[1]+(b[1]-a[1])*t,tx,tz,nx,nz,v,P.sd,dt);   /* 0.83 (83.15): курс и высота — без скачков */
   c.vx=v;c.vy=0;c.r=0;c.thr=c.pitRail===3?0.5:0;c.brk=c.pitRail===2?1:0;c.ghostT=Math.max(c.ghostT||0,0.3);c.slipR=0;c.slipF=0;c.spinw=0;c.gu=0;c.off=0;c.surf='';
   if(c.gr){c.gear=1;c.rpm=Math.max(0.12,v/c.gr[0]);}c.heat+=(30-c.heat)*Math.min(1,dt/11);
   trackLocal(T,c);c.pgP=c.prog;c.pgT=0;c.st2=0;
-  if(c.pitRail===3&&c.pS>=P.s1-2&&c.pl81mf!==false&&(c.pLat<=W/2+0.6||c.pS>P.s1+30)){c.pitRail=0;c.pl81=null;c.ghostT=0;c.lapSeen=c.lap;if(c.player){c.npP=c.prog;c.npT=0;c.stuck=0;c.offIdx=-1;rMsg('НА ТРАССЕ!',1);}return false;}
+  if(c.pitRail===3&&c.pS>=P.s1-2&&c.pl81mf!==false&&(c.pLat<=W/2+0.6||c.pS>P.s1+30)){c.pitRail=0;c.pl81=null;c.ghostT=0;c.lapSeen=c.lap;pitLog83(c,'end');if(c.player){c.npP=c.prog;c.npT=0;c.stuck=0;c.offIdx=-1;rMsg('НА ТРАССЕ!',1);}return false;}
   return true;}
 // касание машины на трассе с машиной в пит-лейне: отталкивается только та, что на трассе (машину в пит-лейне ведёт «рельс»)
 {const f0=carsCollide;carsCollide=function(A,B){const a=!!A.pitRail,b=!!B.pitRail;if(!R||!R.trk||!R.trk.pl||(!a&&!b))return f0.apply(this,arguments);

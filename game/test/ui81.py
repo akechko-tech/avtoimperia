@@ -11,7 +11,7 @@ def CK(c, m):
     else: bad += 1; print('  FAIL', m)
 INIT = "localStorage.setItem('avt-audio',JSON.stringify({music:false,sfx:false,demo:false,gfx:'2d'}));localStorage.setItem('avt-film','9');localStorage.setItem('avt-tips3d','9')"
 def load(pg, name):
-    return pg.evaluate("async c=>{const ok=await loadCode(c);if(!ok)return false;try{closeSheet();}catch(e){}hideMainMenu();tab='plant';shownCash=null;lastDate='';render();errClear();return true;}", save_code(name))
+    return pg.evaluate("async c=>{const ok=await loadCode(c);if(!ok)return false;try{closeSheet();}catch(e){}hideMainMenu();G.pending=(G.pending||[]).filter(e=>!(e.choices||[]).some(c=>c[1]==='tl83ok'));tab='plant';shownCash=null;lastDate='';render();errClear();return true;}", save_code(name))
 TABS = ['plant', 'models', 'fin', 'market', 'race', 'log']
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -72,24 +72,7 @@ with sync_playwright() as p:
     pg.set_viewport_size({'width': 390, 'height': 844})
     # ---------- 81.1, 81.1-У: карточка модели — основной вид, «Компоненты», «Деньги» ----------
     CK(load(pg, 'honda-1971-04'), 'сохранение honda-1971-04 — карточка модели')
-    r = pg.evaluate("""()=>{const s=G;tab='models';setOpen('comp81',false);setOpen('money81',false);const L=s.models.filter(m=>m.status==='prod'&&!isMoto(m));L.forEach(m=>setOpen('md'+m.id,true));render();
-      const c=document.getElementById('mdc'+L[0].id);c.scrollIntoView();return {id:L[0].id,id2:L[1]?L[1].id:0,tri:c.querySelectorAll('.ptab80').length,how:c.querySelectorAll('details.how').length,pfc:c.querySelectorAll('.pfc').length,
-        comp:!!c.querySelector('.comp81 [data-k=comp81]'),rows:c.querySelectorAll('.crow81').length,money:!!c.querySelector('.money81 [data-k=money81]'),dev:[...c.querySelectorAll('.fold-h')].some(b=>/^Устройство/.test(b.textContent.trim())),txt:c.innerText.slice(0,200)};}""")
-    CK(r['pfc'] == 1 and r['tri'] == 0 and r['how'] == 0 and r['comp'] and r['rows'] == 0 and r['money'], '81.1-У, основной вид: цена и три числа, таблицы «В месяц» и «Нетто модели» нет, ниже — свёрнутые «Компоненты» и «Деньги»')
-    pg.wait_for_timeout(200); pg.screenshot(path=out + 'card_1_main.png')
-    r2 = pg.evaluate("""([id,id2])=>{ACT.fold({k:'comp81',def:'0'});const c=document.getElementById('mdc'+id);c.querySelector('.comp81').scrollIntoView();
-      const R=[...c.querySelectorAll('.crow81')].map(e=>({t:e.innerText.replace(/\\s+/g,' ').trim(),tone:(e.querySelector('.cbar81 i')||{}).className||'',w:parseFloat(((e.querySelector('.cbar81 i')||{}).style||{}).width||0),sw:!!e.querySelector('[data-act=swap83]')}));
-      const c2=id2?document.getElementById('mdc'+id2):null;return {R,head:(c.querySelector('.comp81 .fold-b p')||{textContent:''}).textContent,sec:c2?c2.querySelectorAll('.crow81').length:-1,dev:[...c.querySelectorAll('.fold-h')].some(b=>/^Устройство/.test(b.textContent.trim())),wide:document.documentElement.scrollWidth};}""", [r['id'], r['id2']])
-    R = r2['R']
-    CK(len(R) >= 5 and all(x['tone'] in ('good', 'warn', 'bad') and 0 < x['w'] <= 100 for x in R), '«Компоненты»: %d узлов, у каждого цветная полоса (%s)' % (len(R), ', '.join('%s %d%%' % (x['tone'], x['w']) for x in R)))
-    CK(all(('предпочитают' in x['t'] or 'наравне' in x['t'] or 'тот же узел' in x['t']) for x in R) and any(('дороже' in x['t'] or 'дешевле' in x['t'] or 'цена та же' in x['t']) for x in R), 'под узлом — «предпочитают на N %%» и «дороже / дешевле соперника на $X»: «%s»' % (R[0]['t'][:110] if R else ''))
-    CK(sum(1 for x in R if x['sw']) >= 4 and r2['head'].startswith('Против '), 'справа — «Изменить» (%d), над строками — «%s»' % (sum(1 for x in R if x['sw']), r2['head'][:60]))
-    CK(r2['sec'] != 0 and not r2['dev'] and r2['wide'] <= 390, 'раскрытие общее для всех карточек (вторая — %d строк), «Устройства» в «Подробнее» нет, без прокрутки вбок (%d px)' % (r2['sec'], r2['wide']))
-    pg.wait_for_timeout(1000); pg.screenshot(path=out + 'card_2_components.png')
-    r3 = pg.evaluate("""id=>{ACT.fold({k:'money81',def:'0'});const c=document.getElementById('mdc'+id);const m=c.querySelector('.money81');m.scrollIntoView();return {tri:m.querySelectorAll('.ptab80').length,how:/Нетто модели/.test(m.textContent),dup:m.querySelectorAll('.crow81,[data-act=swap83]').length};}""", r['id'])
-    CK(r3['tri'] == 1 and r3['how'] and r3['dup'] == 0, '«Деньги»: таблица трёх цен, «Нетто модели», без повторов «Компонентов»')
-    pg.wait_for_timeout(200); pg.screenshot(path=out + 'card_3_money.png')
-    pg.evaluate("()=>{setOpen('comp81',false);setOpen('money81',false);}")
+    # 0.83 (83.49): карточка переделана по слову автора — «Комплектация», «Финансы», «Рынок и продажи»; проверяет ui_mcard83.py
     # ---------- 81.15, 6.7: узлы соперников в конструкторе — с цифрами и эффектом на проект ----------
     CK(load(pg, 'honda-1971-04'), 'сохранение honda-1971-04 — конструктор')
     r = pg.evaluate("""()=>{const P=patInit(G),t=mi(G);const fn=(P.fn||[]).filter(n=>t<n.until&&!patNodeMine(G,n));const k=(fn[0]||{}).k;if(!k)return null;openDesigner('middle');ACT.dsec({k});

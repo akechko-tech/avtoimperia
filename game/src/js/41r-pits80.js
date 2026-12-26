@@ -33,7 +33,7 @@ function pitOpen(c,T){return c.lap>=0&&c.lap<T.cfg.laps-1;}
 // что нужно машине в боксах (для сигнала игроку): бензина не хватит до финиша, шины на пределе, прокол, серьёзная поломка
 function pitNeed(c,T,d){const rem=Math.max(0,T.raceLen-c.prog),L=[];
   // бензин: до финиша не хватит и до съезда следующего круга не дотянуть — заезжать на этом
-  if(c.fuelRate&&c.fuel<rem*c.fuelRate+3&&c.fuel<((d||0)+T.len)*c.fuelRate*1.05+3)L.push('БЕНЗИН');if(c.punct)L.push('ПРОКОЛ');else if(c.tyre>=80)L.push('ШИНЫ');if(c.limp||c.fixNeed>0||c.dmg>55)L.push('РЕМОНТ');return L;}
+  const fp=c.fuelRate?fuelPer83(c):0;if(fp&&c.fuel<rem*fp+3&&(c.fuel<((d||0)+T.len)*fp*1.05+3||planPit83(c,T)))L.push('БЕНЗИН');if(c.punct)L.push('ПРОКОЛ');else if(c.tyre>=80)L.push('ШИНЫ');if(c.limp||c.fixNeed>0||c.dmg>55)L.push('РЕМОНТ');return L;}
 // сигнал «В БОКСЫ!» (R.pitSig): мигает, пока не заедет; проехал съезд — расстояние считается до съезда следующего круга
 function pitSignal(me,T){if(!T.pit||!me||R.mode!=='drive'||me.dnf||me.fin!==null||me.pitRail||!(R.t>0)){R.pitSig=null;return;}
   const s=pitS(T,me);let d=PITL.sA-s,lap=me.lap;
@@ -89,4 +89,4 @@ function pitEmptyTank(c,T,dt){if(c.stopT>0||c.svc)return;
   if(c.st&&c.st.mech&&(c.canN||0)<PITL.canMax){c.canN=(c.canN||0)+1;let d=PITL.sBox-pitS(T,c);if(d<0)d+=T.len;
     c.stopT=PITL.canT*(c.fuelK||1);c.stopWhy='канистра';c.fuel=clamp(d*c.fuelRate*1.1+3,PITL.canFuel,PITL.canMaxFuel);rMsg('БЕНЗИН КОНЧИЛСЯ — МЕХАНИК ДОЛИВАЕТ ИЗ КАНИСТРЫ. В БОКСЫ!',2.8);return;}
   c.dryT=(c.dryT||0)+dt;if(!c.drySaid){c.drySaid=1;rMsg('БАК ПУСТ! КАНИСТРЫ НЕТ — ДОКАТИТЕСЬ ДО БОКСОВ',2.6);}
-  if((c.vx<0.8&&c.dryT>1.5)||c.dryT>40){c.dnf='кончилось топливо';c.thr=0;rMsg('СХОД — КОНЧИЛОСЬ ТОПЛИВО',2.5);}}
+  if(c.vx<0.8&&c.dryT>1.5)coast83(c,'кончилось топливо');}

@@ -49,7 +49,7 @@ require('./harness.js')(`{
    CK(s.blow&&/проигранное пари с Ferrari/.test(bustWhy80(s))&&/\\$7,24 млн/.test(bustWhy80(s).replace(/[\\u00a0\\u202f]/g,' ')),'причина записана: «'+bustWhy80(s)+'»');
    CK(s.cash<-debtLimit(s)&&lastCall80(s),'касса ниже предела — экран «Кредиторы у ворот»');const Q=s.pending.find(e=>e.last80);
    CK(!!Q&&/Причина — проигранное пари с Ferrari/.test(Q.text),'в экране кредиторов названа причина');
-   s.pending=[Q];resolve('c80:lc:end');const B=s.pending.find(e=>e.title==='Банкротство');
+   s.mgrNo83=1;/* 0.83: внешнего управления больше нет */s.pending=[Q];resolve('c80:lc:end');const B=s.pending.find(e=>e.title==='Банкротство');
    CK(s.over&&!!B&&/проигранное пари с Ferrari, \\$7,24 млн/.test(B.text.replace(/[\\u00a0\\u202f]/g,' '))&&/Кредиторы описали завод в [а-я]+ 1968 года/.test(B.text),'газета банкротства называет причину: '+(B?B.text:''));
    const T=legacyTable(s),[ti,sub]=legacyTitle(T);
    CK(/^«.+» закрыта в [а-я]+ 1968 года$/.test(ti)&&/^Банкротство в [а-я]+ 1968 года: проигранное пари с Ferrari, \\$7,24 млн\\./.test(sub.replace(/[\\u00a0\\u202f]/g,' '))&&T.place>0,'итоги: «'+ti+'» — «'+sub.slice(0,90)+'»; место по наследию остаётся ('+T.place+')');

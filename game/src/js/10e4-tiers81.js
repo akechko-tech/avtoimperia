@@ -12,7 +12,8 @@
       марок (research/0.81/econ/sport-prod81.tsv: около 12 тыс. машин в год во второй половине 1950-х, 25 тыс. в 1960-х, 30 тыс. в 1970-х,
       43 тыс. в 1980-х, 50 тыс. в 1990-х), по странам — США около 40 % (Ferrari — 40 % в 1960-х, 25–31 % в 1980-х; E-Type — 68 %),
       ФРГ, Британия, Италия, Франция, Япония (с 1980-х); цена класса — 3,5–4,5 цены спортивного (оценка по ценам Ferrari и Lamborghini). */
-const SUVT81={us:{1975:[.3,.69,.01],1985:[.25,.74,.01],1990:[.1,.88,.02],1996:[.1,.86,.04],2000:[.1,.86,.04]},uk:{1989:[.45,.33,.22],1995:[.3,.58,.12]},def:{1970:[.3,.55,.15]}};
+/* 83.34: в 1960-х роскошных — сотни машин в год (Jeep Super Wagoneer — около 1 485 штук за 1966–1969 годы; Curbside Classic) */
+const SUVT81={us:{1946:[.55,.45,0],1963:[.5,.498,.002],1966:[.45,.545,.005],1970:[.4,.594,.006],1975:[.3,.69,.01],1985:[.25,.74,.01],1990:[.1,.88,.02],1996:[.1,.86,.04],2000:[.1,.86,.04]},uk:{1989:[.45,.33,.22],1995:[.3,.58,.12]},def:{1970:[.3,.55,.15]}};
 const SUVT81_YS={},SUVT81_C={};
 function suvTier81(c,t){const C=SUVT81_C[c];if(C&&C.t===t)return C.v;const T=SUVT81[c]||SUVT81.def,ys=SUVT81_YS[c]||(SUVT81_YS[c]=Object.keys(T).map(Number).sort((a,b)=>a-b));let a=ys[0],b=ys[ys.length-1];for(const y of ys){if(y<=t)a=y;if(y>=t){b=y;break;}}
   const f=b>a?(t-a)/(b-a):0,v=T[a].map((x,i)=>x+(T[b][i]-x)*f);SUVT81_C[c]={t,v};return v;}
@@ -40,7 +41,9 @@ let segAnnual0_81=null;   // «Спортивный» по прежней таб
   if(g==='exo')return exoAnnual81(c,t);
   if(g==='sport'){const v=f0(c,g,s);return Math.max(v*0.5,v-exoAnnual81(c,t));}   // дорогие спортивные — из спортивного класса (не меньше половины класса)
   return f0(c,g,s);};}
-{const f0=prefP;prefP=function(g,c,s){if(g==='suvp'||g==='suvl'||g==='suv')return SUVT81_P[g]*f0('middle',c,s);if(g==='exo')return exoK81(yf(s||G))*f0('sport',c,s);return f0(g,c,s);};}
+/* 83.34 п. 3: «Роскошный» к цене «Среднего класса» — по годам: 1,6 у Super Wagoneer 1966–1970 ($5 978), 2,6–3,0 у Range Rover к 1990-м */
+const SUVL83_P={1965:1.6,1970:1.6,1978:1.9,1984:2.2,1990:2.6,1999:2.8};
+{const f0=prefP;prefP=function(g,c,s){if(g==='suvl')return tabAt(SUVL83_P,yf(s||G))*f0('middle',c,s);if(g==='suvp'||g==='suv')return SUVT81_P[g]*f0('middle',c,s);if(g==='exo')return exoK81(yf(s||G))*f0('sport',c,s);return f0(g,c,s);};}
 function kappa81base(f0,c,g,s){if(g==='suvp'||g==='suvl'){const S=segAnnual(c,g,s),M=segAnnual(c,'middle',s);if(!(S>0)||!(M>0))return -99;return f0(c,'middle',s)+Math.log(S/M);}
   if(g==='exo'){const S=segAnnual(c,'exo',s),M=segAnnual(c,'sport',s);if(!(S>0)||!(M>0))return -99;return f0(c,'sport',s)+Math.log(S/M);}return f0(c,g,s);}
 /* сила класса по объёму: у подклассов внедорожника и «Суперкара» своя цена (дороже — меньше семей по карману), поэтому сдвиг «по доле объёма»

@@ -115,7 +115,7 @@ function legacyRows80(s,tw){const C=typeof HIST_ERA_DATA!=='undefined'&&HIST_ERA
     rows.push({n:n===tw?'исторический '+n:n,c:v[9],p29:v[10],val:v[5],era:1,note:v[7]+'–'+v[8]+' · '+((COUNTRIES[v[9]]||{}).name||'мир'),L:legacyParts({peak:v[1]/LEG_HP,cum:v[0]/LEG_HP,shareYrs:v[2],abroad:v[3],firsts:v[6],techs:8,sportPts:v[4],val:v[5],rep:60,age,legend:0})});}
   rows.sort((a,b)=>b.L.total-a.L.total);const home=rows.filter(r=>r.c===s.country).slice(0,14),rest=rows.filter(r=>r.c!==s.country).slice(0,Math.max(10,30-home.length));
   return home.concat(rest);}
-function bustOf(s){return s&&s.over&&(s.bust||(s.cash<-debtLimit(s)?{t:mi(s)}:null));}
+function bustOf(s){return s&&s.over&&(s.bust||(s.cash<-debtLimit(s)||s.cash<0&&s.y<END_Y-1?{t:mi(s)}:null));}   /* 0.83: пределы долга уровней сменились — закрытая раньше срока партия с долгом остаётся закрытой */
 function legacyTitle(t){if(G&&typeof airOnly==='function'&&airOnly(G))return airLegacyTitle(t);
   {const B=bustOf(G);if(B)return [`«${G.company}» закрыта ${miDateIn(B.t)}`,`Банкротство ${miDateIn(B.t)}${B.why?': '+B.why:': долги превысили то, что готовы были ждать кредиторы'}. Марка осталась в истории такой, какой успела стать.`];}
   const me=t.me,cats=['scale','market','innov','sport','capital','brand'],norm=LEG_MAX;

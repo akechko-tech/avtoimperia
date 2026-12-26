@@ -37,12 +37,13 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   CK(/Максимальные продажи/.test(priceQuickHTML(s))&&/Максимальная прибыль/.test(priceQuickHTML(s)),'обе кнопки на полосе');}
 /* ---------- карточка модели и порядок разделов ---------- */
 {seed(13);BOTS_OFF=true;newGame('custom','us','','normal','Т',{y0:1924});run(10);const s=G;s.models.forEach(m=>{if(m.status==='dev'){m.status='prod';m.launched=mi(s)-3;}});run(2);
-  const md=s.models.find(m=>m.status==='prod');tab='models';setOpen('md'+md.id,true);setOpen('m'+md.id+'more',false);let h=vModels(),t=txt(h);
-  CK(/Подробнее/.test(t)&&!/Что ценят покупатели/.test(t)&&!/Себест\\./.test(t)&&/Снять с производства/.test(t),'карточка модели: сверху цена и прогноз, остальное под «Подробнее», «Снять с производства» внизу');
-  CK(h.indexOf('Подробнее')<h.indexOf('data-act="retire"'),'«Снять с производства» — ниже «Подробнее»');
-  setOpen('m'+md.id+'more',true);h=vModels();t=txt(h);CK(/Против соперников/.test(t)&&/Устройство/.test(t)&&/Себест\\./.test(t),'«Подробнее» раскрыто — соперники, устройство, себестоимость на месте');
+  const md=s.models.find(m=>m.status==='prod');tab='models';setOpen('md'+md.id,true);['cfg83','fin83','mkt83','fin83x','mkt83x'].forEach(k=>setOpen(k,false));let h=vModels(),t=txt(h);
+  /* 0.83, 83.49 (слово автора 25 декабря): минимум сверху, внутри — три раздела */
+  CK(/Комплектация/.test(t)&&/Финансы/.test(t)&&/Рынок и продажи/.test(t)&&!/Что ценят покупатели/.test(t)&&!/Скидка дилеру/.test(t)&&/Снять с производства/.test(t),'карточка модели: сверху главное, остальное — в трёх разделах, «Снять с производства» внизу');
+  CK(h.indexOf('data-k="mkt83"')<h.indexOf('data-act="retire"'),'«Снять с производства» — ниже разделов');
+  ['cfg83','fin83','mkt83'].forEach(k=>setOpen(k,true));h=vModels();t=txt(h);CK(/Что ценят покупатели/.test(t)&&/Соперник —/.test(t)&&/Себестоимость/.test(t)&&/Нетто модели/.test(t),'разделы раскрыты — соперник, узлы, себестоимость, нетто на месте');
   CK(h.indexOf('sec-priceq')>0&&h.indexOf('sec-priceq')<h.indexOf('id="mdc'+md.id+'"')&&h.indexOf('fc-planlist')>h.indexOf('id="mdc'+md.id+'"'),'«Цены всех моделей» — над моделями, «Выпуск и склад» — под ними');
-  setOpen('money81',true);h=vModels();t=txt(h);/* 0.81 (81.1-У): нетто модели — в складке «Деньги» */CK(/Нетто модели:/.test(t)&&/как посчитано/.test(t),'нетто модели — одной строкой, расчёт раскрывается');
+  setOpen('fin83x',true);h=vModels();t=txt(h);CK(/Нетто по модели в месяц/.test(t)&&/Если изменить цену/.test(t),'нетто модели — одной строкой, расчёт раскрывается');
   tab='market';const m=vMarket();const iD=m.indexOf('id="fc-dealers"'),iB=m.indexOf('id="fc-deals"'),iH=m.indexOf('id="fc-mkhome"');
   CK(iD>0&&iB>0&&iH>0&&iD<iH&&iB<iH,'«Рынок»: «Нанять дилеров» и «Купить марку» — выше таблицы продаж');
   setOpen('mkhorse',false);const m2=vMarket();CK(/Кто покупает технику для дела/.test(m2)&&!/По району/.test(txt(m2)),'«Кто покупает технику для дела» — свёрнутой строкой');
@@ -202,7 +203,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   CK(/нужно 50 %/.test(T0)&&/нужно 100 %/.test(T0)&&/место среди марок истории/.test(T0),'в шапке — что нужно; под таблицей — место в истории');
   CK(!/В 1930 году/.test(T0)&&!/к 1929 году/.test(T0),'устаревшего «в 1930 году сравнят» нет');
   CK(!/now-d/.test(H),'пояснения свёрнуты');s.ui.now='scale';H=nowCard(s);T0=tx(H);
-  CK(/now-d/.test(H)&&/Доля мира/.test(T0)&&/л\\. с\\./.test(T0)&&/Рекорд эпохи/.test(T0)&&/Очки наследия — [0-9]+/.test(T0)&&/Что считается/.test(T0),'строка раскрыта: доля, рекорд, что считается и откуда очки — с единицами');
+  CK(/now-d/.test(H)&&/Доля мира/.test(T0)&&/л\\. с\\./.test(T0)&&/Рекорд истории/.test(T0)&&/Очки наследия — [0-9]+/.test(T0)&&/Что считается/.test(T0),'строка раскрыта: доля, рекорд, что считается и откуда очки — с единицами');
   nowToggle(s,'scale');CK(s.ui.now===null,'второе нажатие сворачивает');nowToggle(s,'brand');CK(s.ui.now==='brand','нажатие раскрывает другую');
   const P=placeCard(s);CK(/id="sec-legacy"/.test(P)&&/folded/.test(P)&&/очк/.test(tx(P)),'«Место в истории» — ниже и свёрнуто, с итогом в строке');
   setOpen('legplace',true);const P2=tx(placeCard(s));CK(/лучший итог за всю эпоху, 1895–2000/.test(P2)&&/очк\\./.test(P2),'раскрыто: сравнение с лучшим итогом марки за 1895–1960, очки с единицей');setOpen('legplace',false);
@@ -215,7 +216,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   s.dom={ks:['innov','capital'],y:s.y,m:s.m};const D=domScreenHTML(s),DT=tx(D);
   CK((D.match(/class="ds-won"/g)||[]).length===2&&/Победа: инновации и капитал/.test(DT)&&/<svg/.test(D),'экран победы: две категории крупно, с кубком');
   CK((D.match(/class="ds-r"/g)||[]).length===4&&/Остальные категории/.test(DT)&&/мира · нужно 50 %/.test(DT),'остальные четыре — ниже, с единицами и порогом');
-  CK(!/966(?! очк)/.test(DT),'рекорд по спорту — с единицей «очков»');delete s.dom;
+  CK(!/(?<!1)966(?! очк)/.test(DT),'рекорд по спорту — с единицей «очков»');delete s.dom;
   s.domLost={n:'Buick',ks:['scale','market'],y:s.y,m:s.m};CK(/Buick господствует/.test(tx(domScreenHTML(s)))&&(domScreenHTML(s).match(/class="ds-r"/g)||[]).length===6,'экран чужого господства — шесть строк');delete s.domLost;
   // 3.4: достижения — медаль и газета
   ACH_POP=[];s.achNew=[];const a0=ACH.find(a=>!s.ach[a.id]);const t0=a0.test;a0.test=()=>true;const tr0=(s.trophies||[]).length;checkAch();a0.test=t0;
@@ -368,7 +369,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   CK(W.sn[1915].co.Chevrolet[0]===50&&!W.sn[1915].co['General Motors']&&W.sn[1925].co['General Motors'][0]>450&&W.sn[1925].co.Chevrolet[0]<150,'снимки прошлых лет поделены так же; 1915 год — весь за Chevrolet');
   CK(W.co.Renault.hp===10,'независимых марок правка не касается');
   // таблица «Где вы сейчас»: рекорд — концерна, с подписью
-  s.pending=[];s.ui=s.ui||{};s.ui.now='scale';W.v=4;const H=nowCard(s).replace(/<[^>]+>/g,' ');CK(/General Motors/.test(H)&&/лучший итог концерна/.test(H)&&/Buick — с 1908/.test(H),'в таблице: рекорд эпохи — General Motors, «лучший итог концерна» и состав');
+  s.pending=[];s.ui=s.ui||{};s.ui.now='scale';W.v=4;const H=nowCard(s).replace(/<[^>]+>/g,' ');CK(/Ford, 1914–1923/.test(H)&&/лучшее десятилетие настоящей марки/.test(H),'0.83 (83.42): в таблице рекорд — Ford, 1914–1923, доля мира');
   const t=legacyTable(s);CK(t.rows.some(r=>r.n==='General Motors')&&!t.rows.some(r=>r.n==='Mercury'||r.n==='Lincoln'),'в ряду марок истории — концерн General Motors; Lincoln и Mercury отдельно не стоят');}
 // ===== решения автора 6 декабря: совместно считается только поглощение; выбывшего соперника заменяет сильнейшая свободная марка =====
 {seed(95);BOTS_OFF=false;newGame('custom','fr','Проба','normal','М');run(3);G.pending=[];const s=G,W=s.world;
