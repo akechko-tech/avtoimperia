@@ -127,7 +127,7 @@ function pitScene81(c){const J=c.job81,m=c.spec3?r3dCarMesh(c.spec3,true):null;i
     if(P.u.u_tf&&S.off.some(v=>v)){const f=st.tf||[0,0,0,0];gl.uniform4f(P.u.u_tf,S.off[0]||f[0],S.off[1]||f[1],S.off[2]||f[2],S.off[3]||f[3]);}}catch(e){errQuiet(e);}};}
 // пилот вышел из машины: у машины — облик без экипажа
 {const f0=r3dCarMesh;r3dCarMesh=function(spec,near){if(!spec||!spec.out81)return f0.apply(this,arguments);
-  const key='out81|'+(spec.dmgV||'')+'|'+(spec.key||'')+'|'+[spec.style,spec.color,spec.wheel,spec.b,spec.y,spec.num||0].join('|')+(near?'|h':'|l');let m=R3.carM.get(key);if(m)return m;
+  const key='out81|'+(spec.dmgV||'')+'|'+(spec.key||'')+'|'+[spec.style,spec.color,spec.wheel,spec.b,spec.y,spec.num||0,spec.liv84?spec.liv84.k:''].join('|')+(near?'|h':'|l');let m=R3.carM.get(key);if(m)return m;
   const base=f0(Object.assign({},spec,{out81:0}),near);let M=carModel(Object.assign({},spec,{lod:near?'hi':'lo',crew:0}));if(spec.dmgV&&typeof dmgMesh81==='function')M=dmgMesh81(M,spec.dmgV);
   const op=new MB(),gl=new MB();mbFromMesh(op,M,{lift:0.004,step:0.0016,glass:gl,car:true});m=Object.assign({},base,{op:g3Mesh(op),gl:g3Mesh(gl)});R3.carM.set(key,m);return m;};}
 function pc81Frame(c){const S=c.pc81;const want=!!(S&&c.job81&&c.job81.drvOut&&S.crew.some(q=>q.role==='drv'&&q.pose!=='stand'||q.role==='drv'&&Math.hypot(q.p[0],q.p[1])>c.pc81.hw+0.1));

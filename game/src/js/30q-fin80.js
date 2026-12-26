@@ -91,5 +91,5 @@ function vFin80(){const s=G,L=s.last,sg=x=>(x>=0?'+':'−')+money(Math.abs(Math.
   return advisorCard(s,'fin')+head+pnl+src+pow+inv;}
 // «Завод» без складки «Финансы» — она переехала во вкладку
 {const f0=vPlant;VPLANT80=f0;vPlant=function(){const h=f0.apply(this,arguments);try{return h.replace(/<section id="fc-fin"[\s\S]*?<\/section>/,'').replace(/<section class="card"><div class="row"><span class="label">Касса по месяцам<\/span>[\s\S]*?<\/section>/,'');/* касса по месяцам — в «Финансах» (8.10) */}catch(e){errQuiet(e);return h;}};}
-// у гонщика-одиночки (s.mode==='racer') своей фирмы нет — вкладки «Финансы» тоже
-{const r0=render;render=function(){try{const b=document.querySelector('.tab[data-t=fin]'),s=G;if(b)b.hidden=!s||s.mode==='racer';if(s&&s.mode==='racer'&&tab==='fin')tab='plant';}catch(e){errQuiet(e);}return r0.apply(this,arguments);};}
+// вкладка «Финансы» — у всех, кто в игре
+{const r0=render;render=function(){try{const b=document.querySelector('.tab[data-t=fin]'),s=G;if(b)b.hidden=!s;/* 0.84: у гонщика свои «Финансы» — 66b-tabs84.js */}catch(e){errQuiet(e);}return r0.apply(this,arguments);};}

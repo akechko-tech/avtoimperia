@@ -97,9 +97,9 @@ function tmpl84(rc,s,d){const k=rc.key+'|'+d.n;if(TMP84.k===k)return TMP84.e;FUL
 function calc84(setup){const s=G,X=s.racer,rc=setup.rc,d=deal84(s,rc),len=rc.km*1000,rnd=Math.random,dT=dnfTarget(rc.y,rc.t)*(['road','rally','endurance'].includes(rc.t)?1.6:.9),MECH=['мотор','коробка','зажигание','подвеска','тормоза','шины'];
   const ac=rc.y>=1925?dnfPair82(rc.y,rc.t):[1,.2],pc=ac[1]/(ac[0]+ac[1]),why=()=>rnd()<pc?'авария':pick(MECH),L=[],hwT=field84(rc,s),hw=d?null:histWinnerTeam(rc,hwT);
   raceField(rc,s,1,['me']).forEach(e=>{const str=Math.pow(e.relK||1,1/.6),p=e.priv?privPerf(e,rc):(e.pw||1)*(hw&&hw.d82&&e.drvName===hw.d82.n?hwK82(hw):1);L.push({e,v:p*(.92+rnd()*.16),dnf:rnd()<dT*clamp(1.4-.4*str,.6,1.3)?why():null});});
-  const me=racerEntryCar(s,setup),sk=d?eff84(X):X.sk;let inj=null;const own=setup.entries[0].works,q=own?Math.pow(.9+.2*(d?d.q:.5),1):(me.relK||1);let dnf=rnd()<dT*clamp(1.5-.5*q,.6,1.5)?why():null;
+  const me=racerEntryCar(s,setup),sk=d?eff84(X):clamp(X.sk+(typeof skRace84==='function'?skRace84(X,rc):0),.4,1);let inj=null;const own=setup.entries[0].works,q=own?Math.pow(.9+.2*(d?d.q:.5),1):(me.relK||1);let dnf=rnd()<dT*clamp(1.5-.5*q,.6,1.5)?why():null;
   if(dnf==='авария'&&rnd()<clamp(.34*injEra80(rc.y),.05,.4)){const r=rnd(),sev=r<.4?1:r<.85?2:3;inj={sev,months:sev===1?0:sev===2?1+Math.floor(rnd()*3):5+Math.floor(rnd()*6),retire:false,txt:pick(INJ_TXT[sev]),kind:'hit'};}
-  L.push({me:1,e:me,v:(me.pw||1)*(d?1:.8+.4*(sk-.5))*(.92+rnd()*.16),dnf,inj});
+  L.push({me:1,e:me,v:(own?(me.pw||1)*(d?1:perfK81(.75,sk)):typeof ownPerf84==='function'?ownPerf84(s,rc,me,sk):me.pw||1)*(.92+rnd()*.16),dnf,inj});
   L.sort((a,b)=>(a.dnf?1:0)-(b.dnf?1:0)||b.v-a.v);const top=L[0],t0=len/Math.max(8,aiTopSpeed(rc.y)*.6*(CAR84[rc.ser81]?Math.cbrt(CAR84[rc.ser81].P/CAR84[rc.ser81].kd):1));
   const res=L.map((o,i)=>({pos:i+1,cls:'car',name:o.me?me.name:o.e.name,drv:o.me?X.name:o.e.drvName,you:!!o.me,player:false,label:o.e.label,fin:o.dnf?null:t0*Math.pow(top.v/Math.max(1e-6,o.v),rc.y>=Y84?.14:.35),dnf:o.dnf,md:o.me?me.md:null,drvId:o.me?'me':o.e.drvId||null,tc:o.e.tc,num:o.e.num||i+1,prep:o.e.prep,punct:0,priv:o.e.priv||0,pmy:0,inj:o.inj||null,mInj:null,dmg:o.dnf==='авария'?60:0,works:o.me?me.works:'',stops:[]}));
   return {res,info:{len,quit:false,calc:1}};}
@@ -187,7 +187,7 @@ function year84(s,y){const X=s.racer,c=X.team&&X.team.ser?X.team:null;if(c&&X.y8
       try{trophyAdd(s,{kind:'cup',title:nm,sub:`${X.name} · ${c.n}`,story:`${X.name} — чемпион ${y} года: ${r.w} ${plural(r.w,'победа','победы','побед')} за сезон.`,key:'d84|'+c.ser+y,y,m:11});}catch(e){errQuiet(e);}
       pushEvent({kicker:'Чемпион',own:1,title:`${X.name} — чемпион!`,deck:nm,text:`${serName84(c.ser,y)}, ${y} год: ${r.p} ${word82(r.p,'очков')}, ${r.w} ${plural(r.w,'победа','победы','побед')} на машине ${c.n}.${T[1]?` Второй — ${T[1].n}.`:''}`,choices:[['Дальше','ok']]},true);}}
   Object.keys(s.tb84||{}).forEach(k=>{if(+k.split('|')[1]<s.y-1)delete s.tb84[k];});
-  const a=age84(s);if(a>=39)X.sk=Math.max(.5,X.sk-.006*(a-38)/2);if(a>=42)X.rate=Math.max(0,X.rate-1);
+  const a=age84(s);if(a>=42)X.rate=Math.max(0,X.rate-1);
   if(X.next&&X.next.y0<=s.y){if(X.team)X.teamsBefore.push(X.team.n);X.prev84=X.team?X.team.n:'';X.team=X.next;X.next=null;addLog(`Новый сезон — за ${X.team.n}.`,'hist');}
   else if(c&&c.yTo<s.y){X.teamsBefore.push(c.n);X.prev84=c.n;X.team=null;}
   else if(c){const S=seats84(c.ser,s.y).filter(o=>o.n===c.n).sort((p,q)=>Math.abs(p.q-c.q)-Math.abs(q.q-c.q))[0];if(S&&serOn84(c.ser,s.y))Object.assign(c,{q:S.q,need:S.need,rep:S.rep,repN:S.repN,mate:S.mate,mateN:S.mateN});else{addLog(`${c.n} больше не выступает: договор прекращён.`,'hist');X.teamsBefore.push(c.n);X.team=null;}}

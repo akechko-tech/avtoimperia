@@ -172,7 +172,7 @@ function racerResults(rc,res,mode,info){const s=G,X=s.racer;info=info||{};
   // слава: победа в большой гонке — на всю Европу; сход по поломке славы не отнимает
   const f0=X.fame,df=(pos===1?(major?14:7):pos===2?(major?7:3.5):pos===3?(major?5:2.5):pos?(major?2:1):0)*(typeof fameK84==='function'?fameK84(s,rc):1);X.fame=clamp(X.fame+df,0,100);
   // мастерство растёт со стартами (быстрее — с хорошими результатами), но не выше природного предела
-  const sk0=X.sk;X.sk=Math.min(X.pk,X.sk+(X.pk-X.sk)*(0.05+(pos?0.015:0)+(pos===1?0.025:0)));
+  const sk0=X.sk;/* 0.84: способности — по езде, 66a-skills84.js (learn84) */
   // своя машина: износ после гонки
   let dmgTxt='';if(!works&&X.car&&me){const d=Math.max(4,(me.dmg||0)*0.6+rc.km/180);X.car.cond=Math.max(5,(X.car.cond||100)-d);dmgTxt=`Машина после гонки — ${Math.round(X.car.cond)}% (ремонт ${money(racerRepairCost(s))}).`;}
   s.raceDone[rc.key]=pos||-1;
@@ -187,7 +187,7 @@ function racerResults(rc,res,mode,info){const s=G,X=s.racer;info=info||{};
   const lines=[];if(mine)lines.push(`Призовые: ${money(mine)}${deal?` (${Math.round(deal.sh*100)}% приза завода${pos===1&&deal.bonus?` + премия ${money(deal.bonus)}`:''})`:''}.`);
   if(sp)lines.push(`Спонсоры: ${money(sp)}.`);if(df)lines.push(`Слава: ${Math.round(f0)} → ${Math.round(X.fame)}.`);
   if(typeof res84==='function')try{res84(s,rc,res,me,pos,lines);}catch(e){console.warn('res84',e);}/* 0.84 */
-  if(X.sk>sk0+0.0005)lines.push(`Мастерство: ${Math.round(sk0*100)} → ${Math.round(X.sk*100)}.`);if(dmgTxt)lines.push(dmgTxt);
+  if(Math.round(sk0*100)!==Math.round(X.sk*100))lines.push(`Мастерство: ${Math.round(sk0*100)} → ${Math.round(X.sk*100)}.`);if(dmgTxt)lines.push(dmgTxt);
   addLog(`«${rc.name}»: ${pos?pos+'-е место':'сход'}${works?` за ${me.works}`:''}${mine+sp?`, заработано ${money(mine+sp)}`:''}.`,pos===1?'good':pos?'':'bad');
   // после подиума в большой гонке заводы присматриваются к гонщику
   if(pos&&pos<=3)X.hot=mi(s)+2;
@@ -255,13 +255,11 @@ function racerStep(s){if(!s||s.over||s.pending.length)return false;const X=s.rac
   const live=racerLiving(s),mech=X.mech?racerMechPay(s):0,gar=racerGarage(s),int=Math.round((s.loan||0)*loanRate(s)/12),sal=X.team?X.team.sal:0,job=X.job&&!X.team?X.job.sal:0,sp=(X.spons||[]).reduce((a,o)=>a+o.pay,0);
   s.cash+=sal+job+sp-live-mech-gar-int;X.last={sal,job,sp,live,mech,gar,int};
   // за рулём каждый день: испытатель учится быстрее, заводской гонщик — на тестах команды
-  if(X.job||X.team)X.sk=Math.min(X.pk,X.sk+(X.pk-X.sk)*(X.job?0.012:0.006));
+  if(X.job||X.team)X.sk=Math.max(X.sk,Math.min(X.pk,X.sk+(X.pk-X.sk)*(X.job?0.006:0.002)));
   if(X.car){X.car.val=Math.round(X.car.val*0.992);}
   if(X.team&&t>=X.team.until){addLog(`Контракт с ${X.team.n} закончился.`,'hist');X.teamsBefore.push(X.team.n);X.team=null;}
   X.spons=(X.spons||[]).filter(o=>{if(o.until>t)return true;addLog(`Контракт со спонсором ${o.n} закончился.`);return false;});
   X.fame=Math.max(0,X.fame*0.994-0.03);
-  // мастерство с годами: после 16 сезонов — медленный спад
-  if(s.m===0&&s.y-X.start.y>=16)X.sk=Math.max(0.5,X.sk-0.008);
   const H=s.hist;H.cash.push(Math.round(s.cash));for(const k2 in H)if(H[k2].length>420)H[k2].shift();
   s.m++;if(s.m>11){s.m=0;s.y++;racerYear(s);}
   if(X.job&&!racerJobObj(s)){addLog(`${brandShort(X.job.n)} закрыл гоночный отдел: место испытателя закончилось.`,'hist');X.job=null;}
