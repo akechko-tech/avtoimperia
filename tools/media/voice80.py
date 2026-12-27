@@ -59,7 +59,7 @@ def voice80():
     try:
         from vosk_tts import Model, Synth
     except Exception:
-        _pip('vosk-tts')
+        _pip('vosk-tts', 'tokenizers<1')   # tokenizers 1.0 убрал implementations
         from vosk_tts import Model, Synth
     L = json.load(open(os.path.join(HERE, 'voice_lines.json'), encoding='utf-8'))
     D = os.path.join(MEDIA, 'voice'); os.makedirs(D, exist_ok=True)
