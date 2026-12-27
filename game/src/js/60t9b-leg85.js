@@ -60,11 +60,11 @@ const LEGP85={
  p1b:{title:'Серебряные стрелы: «Ауто Унион»',y:1934,m:1,c:'de',brand:'Auto Union',start:{},events:[ev85(1934,6,'Ганс Штук выигрывает Гран-при Германии','w25'),ev85(1936,7,'Роземайер — чемпион Европы','au'),ev85(1938,0,'28 января Роземайер гибнет в рекордном заезде','au')],rivals:[{n:'Mercedes-Benz',src:SRC85.w25}],
   real:[{t:'295 л. с. в 1934 году, 375 — в 1935-м, 520 — в 1936-м и 1937-м',src:SRC85.au}],notes:''}};
 LEG85.forEach(L=>{if(!legById(L.id))LEG80.push(L);if(VID85[L.id])L.vid=VID85[L.id];});Object.assign(LEGP80,LEGP85);
-Object.assign(SCENE81,{us57:{bg:'street',cap:'Голливуд · 1957',sub:'«Краун» у первого дилера',cars:[{lg:'ty_crown',paint:'#2c4a5e',y:1957}]},usa59:{bg:'street',cap:'Лос-Анджелес · 1963',sub:'Super Cub и «самые приятные люди»',moto:1,cars:[{lg:'h80_honda_170',paint:'#c22a2a',y:1963}]},
+Object.assign(SCENE81,{us57:{bg:'street',cap:'Голливуд · 1957',sub:'«Краун» у первого дилера',cars:[{lg:'ty_crown',paint:'#2c4a5e',y:1957}]},usa59:{bg:'street',cap:'Лос-Анджелес · 1963',sub:'Super Cub и «самые приятные люди»',cars:[{lg:'h80_honda_170',paint:'#c22a2a',y:1963}]},
   ohio77:{bg:'factory',cap:'Мэрисвилл · 1982',sub:'первый Accord из Огайо',cars:[{lg:'h80_honda_181',paint:'#8d949a',y:1982}]},corolla66:{bg:'street',cap:'Токио · 1966',sub:'Corolla 1100 у дилера',cars:[{lg:'ty_corolla',paint:'#e8e4d8',y:1966}]},
   cars61:{bg:'salon',cap:'Токио · 1963',sub:'S500 — первая легковая Honda',cars:[{lg:'h80_honda_174',paint:'#b3262b',y:1963}]},traction34:{bg:'factory',cap:'Набережная Жавель · 1934',sub:'«Траксьон Авант» выходит из ворот',cars:[{lg:'ci_ta',paint:'#16181b',y:1934}]},
-  turbo77:{bg:'board',cap:'Дижон · 1979',sub:'первая победа турбомотора',cars:[{lg:'rn_5',paint:'#e0b81f',y:1979}]},jet36:{bg:'sea',cap:'Крэнвелл · 1941',sub:'мотор Уиттла в воздухе',air:1,cars:[]},
-  arrows:{bg:'board',cap:'Нюрбургринг · 1936',sub:'«Мерседес» против «Ауто Унион»',cars:[{lg:null,kind:'sport',paint:'#c9ccd0',y:1936},{lg:null,kind:'sport',paint:'#aeb4ba',y:1936,flip:1}]}});
+  turbo77:{bg:'board',cap:'Дижон · 1979',sub:'первая победа турбомотора',cars:[{gp:'Renault',paint:'#e0b81f',y:1979}]},jet36:{bg:'sea',cap:'Крэнвелл · 1941',sub:'мотор Уиттла в воздухе',air:1,cars:[]},
+  arrows:{bg:'board',cap:'Нюрбургринг · 1936',sub:'«Мерседес» против «Ауто Унион»',cars:[{gp:'Mercedes-Benz',paint:'#c9ccd0',y:1936},{gp:'Auto Union',paint:'#aeb4ba',y:1936,flip:1}]}});
 /* ---------- противостояние «Серебряные стрелы» ---------- */
 {const A=(rv,other)=>[[1934,5,'race',`${rv} привозит на Нюрбургринг новую машину по формуле 750 кг.`,`Гран-при Германии 1934 года: выше лучшей машины ${rv}.`,{race:'degp-1934'},20,20000],
   [1934,7,'race',`${rv} готовится к Монце — 500 километров по жаре.`,`Гран-при Италии 1934 года: выше ${rv}.`,{race:'itgp-1934'},15,20000],
@@ -148,3 +148,15 @@ function legFy85(L){const R=L&&L.race;if(!R||!R.fy||R.fld)return;R.fld={};R.k=R.
 {const f0=managerPlan;managerPlan=function(s,rc){const M=f0.apply(this,arguments);try{const L=legRaceOf(s);if(!L||!L.race.fy||!L.race.fld||!L.race.fld[rc.key]||!M||!M.entries.length||M.entries.length>=2)return M;const e0=M.entries[0],n=Math.min(raceRule(rc).cars||2,2);
     const P=(s.drivers||[]).filter(id=>!drvOut(s,id)).concat(availDrivers(s).sort((a,b)=>b.sk-a.sk).slice(0,4).map(d=>d.id)).filter((x,i,a)=>a.indexOf(x)===i).map(id=>({id,sk:mgrDrv(s,id).sk})).sort((a,b)=>b.sk-a.sk).slice(0,n),entries=P.map(p=>Object.assign({},e0,{drv:p.id})),cost=entries.reduce((a,e)=>a+entryCost(rc,e,s).total,0);
     return cost<=s.cash&&entries.length>1?Object.assign({},M,{entries,cost,O:mgrOdds(s,rc,entries,200)}):M;}catch(e){errQuiet(e);return M;}};}
+// сцена гоночной машины: болид поля этого года, а не дорожная модель
+{const f0=sc81Car;sc81Car=function(id,car,i,ppm){if(!car||!car.gp)return f0.apply(this,arguments);const md=Object.assign({},aiCarMd(car.y,car.gp),{paint:car.paint}),sp=modelSpec(md,3,car.y,{country:car.y<1968?'de':'fr',num:i+2}),st=car.y<1946?'gp1934':sp.style,M=carModel(Object.assign({},sp,{style:sp.style||st,color:car.paint,key:`sc85|${id}|${i}|${sp.key}`,crew:false}));return renderModel(M,car.flip?.62:2.52,.2,ppm).img;};}
+// «Крэнвелл · 1941»: маленький реактивный низкоплан — воздухозаборник в носу, сопло в хвосте (общий рисунок для аэропланов 1909 года здесь не годится)
+let SCJET85=0;
+{const f0=sc81Plane;sc81Plane=function(c,W,H){if(!SCJET85)return f0.apply(this,arguments);c.save();c.translate(W*.46,H*.36);c.rotate(-.07);const g=c.createLinearGradient(0,-34,0,34);g.addColorStop(0,'#5d6b46');g.addColorStop(.55,'#54613f');g.addColorStop(.62,'#d9b53a');g.addColorStop(1,'#c39f2c');
+  c.fillStyle='rgba(255,240,210,.35)';c.beginPath();c.moveTo(-168,-6);c.lineTo(-330,-1);c.lineTo(-330,5);c.lineTo(-168,8);c.fill();
+  c.fillStyle=g;c.beginPath();c.moveTo(150,-20);c.bezierCurveTo(90,-36,10,-36,-60,-26);c.bezierCurveTo(-110,-18,-150,-12,-170,-9);c.lineTo(-170,9);c.bezierCurveTo(-110,18,-20,34,60,32);c.bezierCurveTo(110,30,140,24,150,20);c.closePath();c.fill();
+  c.fillStyle='#1b1d20';c.beginPath();c.ellipse(150,0,7,20,0,0,7);c.fill();c.beginPath();c.ellipse(-170,0,4,9,0,0,7);c.fill();
+  c.fillStyle='#a9c3d1';c.beginPath();c.moveTo(66,-30);c.quadraticCurveTo(40,-54,4,-33);c.closePath();c.fill();c.strokeStyle='#3c4434';c.lineWidth=2;c.stroke();
+  c.fillStyle='#4b5738';c.beginPath();c.moveTo(-118,-16);c.lineTo(-160,-70);c.lineTo(-182,-70);c.lineTo(-172,-10);c.closePath();c.fill();c.fillStyle='#46523a';c.beginPath();c.moveTo(-128,-6);c.lineTo(-196,-18);c.lineTo(-202,-12);c.lineTo(-160,2);c.fill();
+  c.fillStyle='#3f4a31';c.beginPath();c.moveTo(56,18);c.lineTo(-24,18);c.lineTo(-62,52);c.lineTo(-24,54);c.closePath();c.fill();c.restore();};}
+{const f0=scene81Make;scene81Make=function(id){SCJET85=id==='jet36'?1:0;try{return f0.apply(this,arguments);}finally{SCJET85=0;}};}
