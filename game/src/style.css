@@ -1337,3 +1337,4 @@ details.more81[open]>summary{display:none}
 .mc83 .mt small{white-space:normal!important;overflow:visible}
 /* 83.50: прибыль модели — строкой под числами */
 .pf83{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:8px;padding-top:7px;border-top:1px solid var(--line-soft);font-size:12px;font-weight:400;color:var(--muted);text-align:left}.pf83 b{font-size:16px;font-weight:600;white-space:nowrap}.pf83 b.good{color:var(--good)}.pf83 b.bad{color:var(--bad)}
+.drv-ph.car85{border-radius:8px;width:72px}

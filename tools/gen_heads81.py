@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # 0.81 (8.49 п. 5): главы марок 1930–2000 → game/src/js/43c2-heads81.js. Источник — research/0.81/heads/heads-*.jsonl
 # (помощники Sonnet, у каждой строки — ссылка; чего нет — not-found-*.tsv). Порядок важности при совпадении марки:
-# eu, world (глава фирмы) → race (руководитель команды). Портреты после 1929 года не подключаем (поле wiki — пустое):
-# живых людей игра не показывает по фото без решения автора; в листе — инициалы.
+# eu, world (глава фирмы) → race (руководитель команды). Портреты (0.85): решение автора 14.12.2026 — фото со свободной
+# лицензией (игра берёт из статьи только снимки Commons, 21-photos.js), нет его — машина марки (68e-headcar85.js).
 import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, 'research', '0.81', 'heads')
@@ -23,10 +23,10 @@ for mq, L in rows.items():
         y0, y1 = max(1930, int(o['y0'])), min(2000, int(o['y1']))
         if keep and y0 <= keep[-1][1]: y0 = keep[-1][1] + 1
         if y0 > y1: continue
-        keep.append([y0, y1, o['n'].strip(), '', o['role'].strip()[:60]])
+        keep.append([y0, y1, o['n'].strip(), (o.get('wiki') or '').strip(), o['role'].strip()[:60]])
     if keep: out[mq] = keep
 js = ('/* 0.81 (8.49 п. 5): главы марок 1930–2000 — кто бросает вызов после 1929 года. Собрано tools/gen_heads81.py из\n'
-      '   research/0.81/heads/heads-*.jsonl (у строки — источник); руками не править. Портреты после 1929 года не подключены. */\n'
+      '   research/0.81/heads/heads-*.jsonl (у строки — источник); руками не править. Фото — только со свободной лицензией (Commons). */\n'
       'const RIVAL_HEADS81=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n'
       '// дописываем к RIVAL_HEADS (43c-heads.js, до 1929 года): та же марка или её псевдоним — продолжение списка\n'
       '{for(const k in RIVAL_HEADS81){let t=k;if(typeof RIVAL_HEADS[t]==="string")t=RIVAL_HEADS[t];const L=Array.isArray(RIVAL_HEADS[t])?RIVAL_HEADS[t]:(RIVAL_HEADS[t]=[]);\n'
