@@ -1,0 +1,125 @@
+{
+ "hero": "maruti",
+ "y": 1983,
+ "m": 11,
+ "country": "in",
+ "parts": {
+  "situation": [
+   {
+    "say": "Индия, декабрь 1983 года. Машина — роскошь, и очередь за ней стоит с пятидесятых.",
+    "src": [
+     "https://www.businesstoday.in/magazine/book/story/how-suzuki-got-maruti-17527-2010-02-14",
+     "https://www.tandfonline.com/doi/full/10.1080/09584935.2022.2091518"
+    ],
+    "img": null
+   },
+   {
+    "say": "Рынок поделили двое: «Амбассадор» у «Хиндустана» и «Падмини» у «Премьера». Почти поровну.",
+    "src": [
+     "https://documents1.worldbank.org/curated/en/226531468040569168/pdf/66670ESW0green0disclosed04023020120.pdf"
+    ],
+    "img": "wiki:Hindustan Ambassador"
+   },
+   {
+    "say": "Обе машины — старые модели Европы. Опрос показал: стране нужно дёшево и мало бензина.",
+    "src": [
+     "https://reuters.com/article/maruti-stake-history/maruti-udyog-a-godsend-for-suzuki-and-india-idUST17403220061221",
+     "https://en.wikipedia.org/wiki/Premier_Padmini",
+     "https://en.wikipedia.org/wiki/Hindustan_Ambassador"
+    ],
+    "img": "wiki:Premier Padmini"
+   }
+  ],
+  "who": [
+   {
+    "say": "В. Кришнамурти, 58 лет, инженер. Поднял государственный завод «БХЕЛ», его выбрала Индира Ганди.",
+    "src": [
+     "https://www.thehindu.com/news/national/tamil-nadu/ex-bhel-maruti-chairman-v-krishnamurthy-no-more/article65567687.ece",
+     "https://frontline.thehindu.com/the-nation/india-at-75-epochal-moments-1983-small-car-big-dreams-first-maruti-800-car-rolls-out/article65727336.ece"
+    ],
+    "img": null
+   },
+   {
+    "say": "«Марути» — бывшая фирма её сына Санджая. Его малая машина так и не пошла, фирму взяла казна.",
+    "src": [
+     "https://frontline.thehindu.com/the-nation/india-at-75-epochal-moments-1983-small-car-big-dreams-first-maruti-800-car-rolls-out/article65727336.ece",
+     "https://en.wikipedia.org/wiki/Maruti_Udyog"
+    ],
+    "img": null
+   },
+   {
+    "say": "Партнёр — «Судзуки»: сперва отказалась, потом прислала телекс. Её доля — 26 процентов.",
+    "src": [
+     "https://reuters.com/article/maruti-stake-history/maruti-udyog-a-godsend-for-suzuki-and-india-idUST17403220061221",
+     "https://www.businesstoday.in/magazine/book/story/how-suzuki-got-maruti-17527-2010-02-14"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Срок первой машины — 14 декабря 1983 года. Договор подписан только в октябре 1982 года.",
+    "src": [
+     "https://reuters.com/article/maruti-stake-history/maruti-udyog-a-godsend-for-suzuki-and-india-idUST17403220061221",
+     "https://frontline.thehindu.com/the-nation/india-at-75-epochal-moments-1983-small-car-big-dreams-first-maruti-800-car-rolls-out/article65727336.ece"
+    ],
+    "img": null
+   },
+   {
+    "say": "Заказов 135 000 за два месяца, а в первый год завод сделает не больше 20 000.",
+    "src": [
+     "https://m.economictimes.com/industry/auto/cars-uvs/maruti-800-the-small-car-that-started-an-automotive-revolution-in-india/articleshow/105980502.cms",
+     "https://www.autocarpro.in/interview/we-could-only-produce-20000-maruti-800s-in-the-first-year-but-got-120000-bookings-rc-bhargava-118252"
+    ],
+    "img": null
+   },
+   {
+    "say": "Детали пока везут из Японии. Через пять лет почти всё должно быть своим.",
+    "src": [
+     "https://www.businesstoday.in/magazine/book/story/how-suzuki-got-maruti-17527-2010-02-14"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "say": "800 кубиков за 47 500 рупий. Плюс: очередь на годы. Минус: чужие детали и чужой чертёж.",
+    "src": [
+     "https://frontline.thehindu.com/the-nation/india-at-75-epochal-moments-1983-small-car-big-dreams-first-maruti-800-car-rolls-out/article65727336.ece",
+     "https://m.economictimes.com/industry/auto/cars-uvs/maruti-800-the-small-car-that-started-an-automotive-revolution-in-india/articleshow/105980502.cms"
+    ],
+    "img": "wiki:Maruti 800",
+    "t": "Малая машина «Судзуки»",
+    "hist": true
+   },
+   {
+    "say": "Просторная машина из Франции. Плюс: почти договорились. Минус: дорога и любит бензин.",
+    "src": [
+     "https://reuters.com/article/maruti-stake-history/maruti-udyog-a-godsend-for-suzuki-and-india-idUST17403220061221"
+    ],
+    "img": null,
+    "t": "Седан «Рено»",
+    "hist": false
+   },
+   {
+    "say": "Построить всё самим, как хотел Санджай Ганди. Плюс: ничей указ. Минус: годы и риск провала.",
+    "src": [
+     "https://frontline.thehindu.com/the-nation/india-at-75-epochal-moments-1983-small-car-big-dreams-first-maruti-800-car-rolls-out/article65727336.ece",
+     "https://www.ebsco.com/research-starters/history/maruti-suzuki-india-limited"
+    ],
+    "img": null,
+    "t": "Свой чертёж",
+    "hist": false
+   }
+  ],
+  "ambition": {
+   "say": "Кришнамурти взялся поднять упавшую фирму и дать стране обещанную народную машину.",
+   "src": [
+    "https://frontline.thehindu.com/the-nation/india-at-75-epochal-moments-1983-small-car-big-dreams-first-maruti-800-car-rolls-out/article65727336.ece",
+    "https://www.thehindu.com/news/national/tamil-nadu/ex-bhel-maruti-chairman-v-krishnamurthy-no-more/article65567687.ece"
+   ],
+   "img": "wiki:Maruti 800"
+  }
+ },
+ "note": "0.85: клип позднего героя; факты — research/0.81/econ/heroes81.jsonl и поиск 27.12.2026"
+}

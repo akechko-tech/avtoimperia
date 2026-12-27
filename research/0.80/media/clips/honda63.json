@@ -1,0 +1,122 @@
+{
+ "hero": "honda63",
+ "y": 1963,
+ "m": 7,
+ "country": "jp",
+ "parts": {
+  "situation": [
+   {
+    "say": "Япония, август 1963 года. Рынок вот-вот откроют для ввозных машин, и министерство боится за своих.",
+    "src": [
+     "https://global.honda/en/about/history-digest/75years-history/chapter3/section2_1"
+    ],
+    "img": null
+   },
+   {
+    "say": "Проект закона делит автозаводы на три группы. Новичкам без опыта в автомобилях вход закрывают.",
+    "src": [
+     "https://global.honda/en/about/history-digest/75years-history/chapter3/section2_1"
+    ],
+    "img": null
+   },
+   {
+    "say": "Закон уже был в парламенте весной, но до июля его не приняли. В январе внесут снова.",
+    "src": [
+     "https://global.honda/en/heritage/episodes/1962autoproduction.html"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Соитиро Хонда, 56 лет. Его мотоциклы — первые в Японии и берут Гран-при, а машин он ещё не делал.",
+    "src": [
+     "https://www.honda.co.jp/sportscar/sportscar/S500-600-800",
+     "https://the-shashi.com/tse/7267/decisions/four-wheel-entry-1963/"
+    ],
+    "img": "wiki:Soichiro Honda"
+   },
+   {
+    "say": "Такэо Фудзисава ведёт деньги и сбыт. Хонда просит спортивную машину, Фудзисава — грузовичок.",
+    "src": [
+     "https://www.honda.co.jp/sportscar/sportscar/S500-600-800"
+    ],
+    "img": "wiki:Takeo Fujisawa"
+   },
+   {
+    "say": "Почти все деньги фирмы — от мотоциклов. В «Хонде» 5 798 человек, капитал — 9 миллиардов иен.",
+    "src": [
+     "https://the-shashi.com/tse/7267/decisions/four-wheel-entry-1963/"
+    ],
+    "img": "wiki:Honda Super Cub"
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Надо успеть стать автозаводом, пока закон не принят: малый класс и легковой — сразу.",
+    "src": [
+     "https://global.honda/en/about/history-digest/75years-history/chapter3/section2_1",
+     "https://global.honda/en/heritage/episodes/1962autoproduction.html"
+    ],
+    "img": null
+   },
+   {
+    "say": "Моторы от гонок: 354 кубика, 30 сил, четыре карбюратора. Обычной мастерской такое не по зубам.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Honda_T360",
+     "https://the-shashi.com/tse/7267/decisions/four-wheel-entry-1963/"
+    ],
+    "img": "wiki:Honda T360"
+   },
+   {
+    "say": "Угадать цену родстера взялись 5,7 миллиона человек. Ждали дорого, а вышло 459 000 иен.",
+    "src": [
+     "https://global.honda/en/heritage/episodes/1962autoproduction.html"
+    ],
+    "img": "wiki:Honda S500"
+   }
+  ],
+  "paths": [
+   {
+    "say": "Войти в оба класса сразу. Плюс: закон уже не закроет дверь. Минус: два завода и два мотора.",
+    "src": [
+     "https://global.honda/en/about/history-digest/75years-history/chapter3/section2_1",
+     "https://global.honda/en/heritage/episodes/1962autoproduction.html"
+    ],
+    "img": "wiki:Honda S500",
+    "t": "Грузовичок и родстер",
+    "hist": true
+   },
+   {
+    "say": "Дешёвая машина для лавок и ферм. Плюс: спрос большой. Минус: в легковые потом не пустят.",
+    "src": [
+     "https://global.honda/en/about/history-digest/75years-history/chapter3/section2_1"
+    ],
+    "img": "wiki:Honda T360",
+    "t": "Только грузовички",
+    "hist": false
+   },
+   {
+    "say": "Делать быстрые машины для мира. Плюс: слава мотогонок. Минус: в Японии их покупают мало.",
+    "src": [
+     "https://www.honda.co.jp/sportscar/sportscar/S500-600-800"
+    ],
+    "img": null,
+    "t": "Гонки и вывоз",
+    "hist": false
+   }
+  ],
+  "ambition": {
+   "who": "Соитиро Хонда",
+   "line": "Я имел право делать автомобили. Правительство не могло указывать мне, что делать.",
+   "orig": "I had the right to manufacture automobiles… The government couldn't tell me what to do.",
+   "when": "1983 год, о законе 1961–1963 годов",
+   "src": [
+    "https://www.asianstudies.org/publications/eaa/archives/honda-soichiro-and-the-rise-of-japans-postwar-motor-vehicle-industry",
+    "https://global.honda/en/heritage/episodes/1962autoproduction.html"
+   ],
+   "img": "wiki:Soichiro Honda"
+  }
+ },
+ "note": "0.85: клип позднего героя; факты — research/0.81/econ/heroes81.jsonl и поиск 27.12.2026"
+}

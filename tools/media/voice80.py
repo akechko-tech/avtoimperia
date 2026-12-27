@@ -54,11 +54,12 @@ def accent(t):
 def voice80():
     import numpy as np
     sys.path.insert(0, HERE)
-    from ru_norm import norm
+    try: from norm85 import read85 as norm   # 0.85: дроби с сотыми, диапазоны, «млн», «см³», «…» — раньше такие фразы не записывались
+    except Exception as e: log('norm85', e); from ru_norm import norm
     try:
         from vosk_tts import Model, Synth
     except Exception:
-        _pip('vosk-tts')
+        _pip('vosk-tts', 'tokenizers<1')   # tokenizers 1.0 убрал implementations
         from vosk_tts import Model, Synth
     L = json.load(open(os.path.join(HERE, 'voice_lines.json'), encoding='utf-8'))
     D = os.path.join(MEDIA, 'voice'); os.makedirs(D, exist_ok=True)
