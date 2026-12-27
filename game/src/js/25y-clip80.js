@@ -206,3 +206,5 @@ function saga80Catch(s){if(!s||!SAGA80_NEW.includes(s.pioneer))return;const S=s.
   if(L[0]&&s.y>L[0].y+2&&!S.seen.includes(L[0].id)){S.seen.push(L[0].id);n++;}
   if(n)try{addLog(`🎬 Фильм «${PIONEERS[s.pioneer].name}»: ${n} ${plural(n,'глава','главы','глав')} о прошлых годах — в «Империи», дальше фильм пойдёт по ходу партии.`,'hist');}catch(e){errQuiet(e);}}
 {const c1=sagaCheck;sagaCheck=function(s){try{saga80Catch(s);}catch(e){errQuiet(e);}return c1.apply(this,arguments);};}
+// 0.85: снимки кадров клипов — тоже в списке фото (раньше кадр оставался без снимка, если статьи не было в других списках)
+{const t0=allTitles;allTitles=function(){const S=new Set(t0.apply(this,arguments));for(const k in CLIP80){const P=CLIP80[k].parts||{};['situation','who','challenge','paths'].forEach(q=>(P[q]||[]).forEach(x=>{if(x.img)S.add(x.img);}));if(P.ambition&&P.ambition.img)S.add(P.ambition.img);}return [...S];};}

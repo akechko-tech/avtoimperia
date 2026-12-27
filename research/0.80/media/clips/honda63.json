@@ -66,14 +66,14 @@
      "https://en.wikipedia.org/wiki/Honda_T360",
      "https://the-shashi.com/tse/7267/decisions/four-wheel-entry-1963/"
     ],
-    "img": null
+    "img": "wiki:Honda T360"
    },
    {
     "say": "Угадать цену родстера взялись 5,7 миллиона человек. Ждали дорого, а вышло 459 000 иен.",
     "src": [
      "https://global.honda/en/heritage/episodes/1962autoproduction.html"
     ],
-    "img": null
+    "img": "wiki:Honda S500"
    }
   ],
   "paths": [
@@ -83,7 +83,7 @@
      "https://global.honda/en/about/history-digest/75years-history/chapter3/section2_1",
      "https://global.honda/en/heritage/episodes/1962autoproduction.html"
     ],
-    "img": null,
+    "img": "wiki:Honda S500",
     "t": "Грузовичок и родстер",
     "hist": true
    },
@@ -92,7 +92,7 @@
     "src": [
      "https://global.honda/en/about/history-digest/75years-history/chapter3/section2_1"
     ],
-    "img": null,
+    "img": "wiki:Honda T360",
     "t": "Только грузовички",
     "hist": false
    },

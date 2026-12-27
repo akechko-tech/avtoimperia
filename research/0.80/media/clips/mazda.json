@@ -68,7 +68,7 @@
      "https://www2.mazda.com/en/100th/history",
      "https://www.mazda.com/en/about/history/greatcar/mazda-go"
     ],
-    "img": null
+    "img": "wiki:Mazda-Go"
    },
    {
     "say": "Первая партия — 66 машин: 482 кубика, 9,4 силы, 200 килограммов груза.",
@@ -76,7 +76,7 @@
      "https://www.mazda.com/en/about/history/1920-1979",
      "https://microcarfan.com/mazda-go"
     ],
-    "img": null
+    "img": "wiki:Mazda-Go"
    }
   ],
   "paths": [
@@ -86,7 +86,7 @@
      "https://www2.mazda.com/en/100th/history",
      "https://libir.josai.ac.jp/il/user_contents/02/G0000284repository/pdf/JOS-02872072-3703.pdf"
     ],
-    "img": null,
+    "img": "wiki:Mazda-Go",
     "t": "Трёхколёсный грузовичок",
     "hist": true
    },
@@ -115,7 +115,7 @@
    "src": [
     "https://www2.mazda.com/en/100th/history"
    ],
-   "img": null
+   "img": "wiki:Mazda-Go"
   }
  },
  "note": "0.85: клип позднего героя; факты — research/0.81/econ/heroes81.jsonl и поиск 27.12.2026"
