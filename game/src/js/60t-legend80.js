@@ -289,7 +289,7 @@ function legCheck(s,g,pi){const A=s.leg.acc,py=Math.floor(pi/12),y0=Math.floor(s
    case 'profitY':return Object.keys(A.pr).some(y=>+y<py&&+y>=y0&&A.pr[y]>0)||(pi%12===11&&(A.pr[py]||0)>0);
    case 'noLossY':{if(pi<legByI(g))return false;for(let y=y0+1;y<=g.by[0];y++)if((A.pr[y]||0)<=0)return false;return true;}
    case 'beat':{if(pi%12!==11)return false;const me=A.y[py]||0;let rv=0;for(const k in A.rv)if(k.startsWith(g.rv)&&k.endsWith('|'+py))rv=Math.max(rv,A.rv[k]);return me>0&&me>rv*(g.sc||1);}
-   case 'win':return (s.raceLog||[]).some(e=>e.place===1&&g.keys.includes(e.key));
+   case 'win':return (s.raceLog||[]).some(e=>e.place===1&&g.keys.includes(String(e.key).split('~')[0]));
    case 'winAll':return g.keys.every(k=>(s.raceLog||[]).some(e=>e.place===1&&e.key===k));
    case 'modelY':return Object.values(A.md).some(d=>Object.keys(d.y).some(y=>d.y[y]>=V));
    case 'modelCum':return Object.values(A.md).some(d=>Object.values(d.y).reduce((a,b)=>a+b,0)>=V);
