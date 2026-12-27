@@ -1,0 +1,11 @@
+// 0.85: путь лётчика — карьера ботом 1909–1939, состязания, договоры, итог
+require('./_sv83.js');
+require('./harness.js')(`{${PRE83}
+try{DISC85='air';for(const [c,y,z] of [['fr',1909,3],['uk',1911,5],['us',1919,7],['it',1923,9],['ru',1911,2],['de',1931,4]]){SEED(z*991);SCN_OFF=true;racerNew('custom',c,y,'Тест','normal');racerIntro(G);const er=[];let g=0,fin=null;const ev=()=>{let q=0;while(G.pending.length&&q++<20){const e=G.pending[0],K=e.choices.map(c=>c[1]);const k=K.find(x=>/a85:0/.test(x))||K.find(x=>/peace85/.test(x))||K[0];if(/restart/.test(k)){fin=e;G.pending.shift();continue;}resolve(k);if(G.pending[0]===e)G.pending.shift();}};
+  while(!G.over&&g++<400){ev();try{step();}catch(e){er.push(e.stack.split('\\n').slice(0,3).join('|'));break;}}ev();const X=G.racer,n=c+' '+y;CK(!er.length,n+': без ошибок '+er.join().slice(0,300));CK(G.y>=1939||G.cash<0,n+': дошёл до '+G.y);CK(X.starts>=(1939-y)*1.5,n+': полётов '+X.starts);CK(X.wins>=1&&X.wins<X.starts*.5,n+': побед '+X.wins);CK(fin&&/среди лётчиков эпохи/.test(fin.title),n+': итог '+(fin&&fin.title));CK((X.seas||[]).every(e=>!/излишк|казён/i.test(e.n)),n+': фирмы настоящие');CK(!X.car&&!Object.keys(G.raceDone||{}).length,n+': автогонок нет');}
+ // результат живого полёта идёт в карьеру, а не в кассу авиазавода
+ SEED(5);racerNew('custom','fr',1911,'Тест','normal');G.pending=[];sign85(G,offers85(G,1911)[0],1);const e=evs85(G,1911).find(e=>e.kind==='speed'&&!e.meet85);G.m=e.m;CK(evSt85(G,e)[2],'в свой месяц лететь можно');const d=md85(G,e);CK(airStats(d,1911.5).v>50,'аэроплан фирмы летает: '+Math.round(airStats(d,1911.5).v));const M=flMission({kind:e.kind,md:d,pil:pil85(G),ev:e});CK(M&&M.F.length>2,'задание строится');M.res={ev:e.key,md:9850,pil:'me85',field:M.F,place:1,v:130,txt:'130 км/ч'};M.apply();CK(G.racer.wins===1&&G.racer.aev[e.key].place===1&&!G.air,'победа записана');CK(G.racer.rate>6&&G.racer.earn>0,'оценка и приз');
+ CK(vPil85(G).length>500&&vAir85(G).includes('Состязания')&&vEmp85(G).includes('Лётчики эпохи'),'экраны строятся');const j=migrate(JSON.parse(JSON.stringify(G)));CK(j.racer.disc==='air'&&j.racer.aev[e.key],'сохранение цело');
+ DISC85='car';
+}catch(e){CK(false,'ошибка: '+(e&&e.stack||e));}
+END('aircar85');}`);
