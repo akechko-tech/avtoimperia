@@ -62931,7 +62931,7 @@ function r3dRender(dt){
   r3dTrainTick(dt);r3dTrainDraw(E,bw,bh);if(R.dx)try{r3dDxDraw(E,bw,bh,dt);}catch(e){console.warn('dx3d',e);}if(R3.chron)try{r3dChronDraw(E,bw,bh,dt);}catch(e){console.warn('chron3d',e);R3.chron=null;}P=r3dUse('lit',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());
   // листва: карточки с прозрачностью (сглаженный край — «прозрачность в покрытие»)
   P=r3dUse('leaf',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,G3.cache.tx.fol);gl.activeTexture(gl.TEXTURE0);if(P.u.u_clr){const F=R.follow,on=F&&!R3.camHook&&!R.film?1:0,s=on&&r3dCarState(F);gl.uniform4f(P.u.u_clr,on?F.x:0,on?(s.y===null||s.y===undefined?F.y:s.y)+0.8:0,on?F.z:0,on);}
-  gl.disable(gl.CULL_FACE);gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);vis.forEach(([,ch])=>g3Draw(ch.leaf));tiles.forEach(([,t])=>g3Draw(t.l));(R3.tuns||[]).forEach(t=>{if(t.l&&inFrustum(R3.fr,t.l.c,t.l.r))g3Draw(t.l);});gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);gl.enable(gl.CULL_FACE);
+  gl.disable(gl.CULL_FACE);gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);vis.forEach(([d,ch])=>g3DrawLeaf85(ch.leaf,d));tiles.forEach(([d,t])=>g3DrawLeaf85(t.l,d-60));/* 0.85: вдали — часть карточек (68i-leaf85.js) */(R3.tuns||[]).forEach(t=>{if(t.l&&inFrustum(R3.fr,t.l.c,t.l.r))g3Draw(t.l);});gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);gl.enable(gl.CULL_FACE);
   // земля: рядом — подробная, дальше — грубая сетка и горы до горизонта
   P=r3dUse('terr',E,bw,bh);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,R3.texCM);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,R3.texSM);gl.activeTexture(gl.TEXTURE0);
   gl.uniform4fv(P.u.u_cm,R3.cmU);gl.uniform4fv(P.u.u_tl,R3.lays.tl);gl.uniform4fv(P.u.u_tl2,R3.lays.tl2);gl.uniform4fv(P.u.u_tp,R3.lays.tp);
@@ -72843,6 +72843,16 @@ function adJob85(s){const key=adKey85(s);if(ADJOB85&&ADJOB85.key===key&&ADJOB85.
 const LAZY85=typeof document!=='undefined'&&typeof window!=='undefined'&&!!document.getElementById&&typeof setTimeout==='function'&&!globalThis.NOLAZY85&&typeof navigator!=='undefined'&&/Mozilla|Android/i.test(navigator.userAgent||'');
 for(const n of ['adviceList','adCardHTML80']){const f0=n==='adviceList'?adviceList:adCardHTML80,w=function(s){if(!LAZY85)return f0.apply(this,arguments);const p=ADLAZY85;ADLAZY85=1;try{return f0.apply(this,arguments);}finally{ADLAZY85=p;}};w.orig=f0.orig||f0;if(n==='adviceList')adviceList=w;else adCardHTML80=w;}
 {const f0=rwNeed80,M={k:'',v:null};rwNeed80=function(s){let k='';try{const A=s.air||{};k=mi(s)+'|'+s.y+'|'+(A.models||[]).map(m=>m.id+':'+(m.status||'')+':'+(m.rev||0)+':'+(m.e||'')).join(',')+'|'+(A.fleet?JSON.stringify(A.fleet).length:0);}catch(e){return f0.apply(this,arguments);}if(M.k===k&&M.s===s)return M.v;const v=f0.apply(this,arguments);M.k=k;M.v=v;M.s=s;return v;};}
+
+/* ================= 0.85 · ДАЛЬНЯЯ ЛИСТВА ЛЕГЧЕ (83.38 п. 5) =================
+   Было: дерево у дороги рисуется всеми карточками листвы и в пяти метрах, и в пятистах — в лесу «Тарги» 240 тысяч треугольников на кадр.
+   Стало: карточки каждого куска перемешаны, и чем дальше кусок, тем меньшая их часть рисуется — по одной карточке, без скачка: до 70 м — все,
+   к 260 м — половина («Экономно» — от 45 м, до трети). Готовые картинки деревьев вместо этого дали бы видимый щелчок при смене и ещё одну фактуру в памяти. */
+const LEAF85={a:[70,260,.5],lo:[45,190,.34],hd:[110,360,.6]};
+function leafK85(d){const q=R3&&R3.lowQ?LEAF85.lo:gfxQ()==='cine'?LEAF85.hd:LEAF85.a;return d<=q[0]?1:d>=q[1]?q[2]:1-(1-q[2])*(d-q[0])/(q[1]-q[0]);}
+{const f0=g3Mesh;g3Mesh=function(mb){if(mb&&mb.uvOn&&mb.leaf85!==0&&mb.ix.length>600&&mb.ix.length%6===0&&R3&&R3.on!==undefined){const ix=mb.ix,n=ix.length/6;let q=true;for(let i=0;i<Math.min(n,40)&&q;i++)q=ix[i*6]===ix[i*6+3];
+      if(q){const r=mulberry32(n*7919+mb.n);for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));if(i!==j)for(let k=0;k<6;k++){const t=ix[i*6+k];ix[i*6+k]=ix[j*6+k];ix[j*6+k]=t;}}const m=f0.apply(this,arguments);if(m)m.quad85=n;return m;}}return f0.apply(this,arguments);};}
+function g3DrawLeaf85(m,d){if(!m)return;const k=m.quad85?leafK85(d):1;if(k>=1){g3Draw(m);return;}const c0=m.cnt,t0=m.tri,n=Math.max(1,Math.round(m.quad85*k));m.cnt=n*6;m.tri=n*2;try{g3Draw(m);}finally{m.cnt=c0;m.tri=t0;}}
 
 /* ================= 0.80: ОДНА СЛОМАННАЯ КАРТОЧКА НЕ ЗАКРЫВАЕТ РАЗДЕЛ (ТЗ 8.18, 8.37) =================
    Каждая функция, которая строит карточку или лист (имя кончается на HTML или Card), обёрнута: если внутри ошибка, на её месте —
