@@ -1,0 +1,123 @@
+{
+ "hero": "kia",
+ "y": 1962,
+ "m": 0,
+ "country": "kr",
+ "parts": {
+  "situation": [
+   {
+    "say": "Корея, январь 1962 года. После войны не прошло и десяти лет, у власти — военные.",
+    "src": [
+     "https://worldwide.kia.com/ko/brand/our-brand/heritage/pdf/Kia_80_Years.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "Начата первая пятилетка. Грузов всё больше, а дороги узкие, крутые и разбитые.",
+    "src": [
+     "https://worldwide.kia.com/ko/brand/our-brand/heritage/pdf/Kia_80_Years.pdf",
+     "https://worldwide.kia.com/en/brand/our-brand/heritage/history/chapter-1"
+    ],
+    "img": null
+   },
+   {
+    "say": "Машины собирают руками из частей военных джипов. Главная из них — «Сибаль».",
+    "src": [
+     "https://encykorea.aks.ac.kr/Article/E0080932",
+     "http://www.archives.go.kr/next/newsearch/listSubjectDescription.do?id=007360&pageFlag=&sitePage="
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Ким Чхоль Хо, 57 лет. Учился делу в Осаке, держал там мастерскую болтов и гаек.",
+    "src": [
+     "https://worldwide.kia.com/en/brand/our-brand/heritage/stories/from-moments-to-movement",
+     "https://maz.daa.jp/world/03kia.html"
+    ],
+    "img": "wiki:Kia"
+   },
+   {
+    "say": "В 1952 году он сделал первый корейский велосипед «Самчхолли» и назвал фирму «Киа».",
+    "src": [
+     "https://worldwide.kia.com/en/brand/our-brand/heritage/stories/from-moments-to-movement",
+     "https://encykorea.aks.ac.kr/Article/E0008319"
+    ],
+    "img": null
+   },
+   {
+    "say": "Осенью 1960-го «Киа» не смогла заплатить по векселям. Теперь ею управляет банк.",
+    "src": [
+     "https://worldwide.kia.com/ko/brand/our-brand/heritage/pdf/Kia_80_Years.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "Рядом строят завод «Сэнара»: с ноября там будут собирать «Блюбёрд» от «Ниссана».",
+    "src": [
+     "http://www.archives.go.kr/next/newsearch/listSubjectDescription.do?id=007360&pageFlag=&sitePage=",
+     "https://www.koreajoongangdaily.com/korea/shortlived-saenara-sedan-earned-a-place-in-history-books/10996770"
+    ],
+    "img": "wiki:Datsun Bluebird (310)"
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Чертежей своих нет: трёхколёсник К-360 собирают из комплектов «Мазды». Мотор — 356 кубиков.",
+    "src": [
+     "https://worldwide.kia.com/ko/brand/our-brand/heritage/pdf/Kia_80_Years.pdf",
+     "https://encykorea.aks.ac.kr/Article/E0008319"
+    ],
+    "img": null
+   },
+   {
+    "say": "Покупатели холодны. За весь первый год продадут всего 67 машин.",
+    "src": [
+     "https://worldwide.kia.com/ko/brand/our-brand/heritage/pdf/Kia_80_Years.pdf"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "say": "Собирать и учиться у «Мазды». Плюс: пройдёт по любой улочке. Минус: рынка пока нет.",
+    "src": [
+     "https://worldwide.kia.com/ko/brand/our-brand/heritage/pdf/Kia_80_Years.pdf",
+     "https://worldwide.kia.com/en/brand/our-brand/heritage/history/chapter-1"
+    ],
+    "img": null,
+    "t": "Трёхколёсный грузовик",
+    "hist": true
+   },
+   {
+    "say": "С мая — сборка «Хонды» С-100. Плюс: дёшево и быстро. Минус: до автомобиля далеко.",
+    "src": [
+     "https://worldwide.kia.com/ko/brand/our-brand/heritage/pdf/Kia_80_Years.pdf",
+     "https://encykorea.aks.ac.kr/Article/E0008319"
+    ],
+    "img": "wiki:Honda Super Cub",
+    "t": "Мотоциклы",
+    "hist": false
+   },
+   {
+    "say": "Как «Сэнара», — чужая машина целиком. Плюс: такси купят. Минус: нужны валюта и связи.",
+    "src": [
+     "http://www.archives.go.kr/next/newsearch/listSubjectDescription.do?id=007360&pageFlag=&sitePage=",
+     "https://www.koreajoongangdaily.com/korea/shortlived-saenara-sedan-earned-a-place-in-history-books/10996770"
+    ],
+    "img": null,
+    "t": "Сразу легковая",
+    "hist": false
+   }
+  ],
+  "ambition": {
+   "say": "Он говорил: в технике нельзя шагнуть сразу через две ступени — только по одной.",
+   "src": [
+    "https://worldwide.kia.com/ko/brand/our-brand/heritage/pdf/Kia_80_Years.pdf"
+   ],
+   "img": "wiki:Kia"
+  }
+ },
+ "note": "0.85: клип позднего героя; факты — research/0.81/econ/heroes81.jsonl и поиск 27.12.2026"
+}

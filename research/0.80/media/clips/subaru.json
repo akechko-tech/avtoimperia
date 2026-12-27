@@ -1,0 +1,119 @@
+{
+ "hero": "subaru",
+ "y": 1958,
+ "m": 4,
+ "country": "jp",
+ "parts": {
+  "situation": [
+   {
+    "say": "Япония, май 1958 года. Легковая — мечта: «Датсун» стоит 675 000 иен, «Краун» — почти миллион.",
+    "src": [
+     "https://koueki.jiii.or.jp/innovation100/innovation_detail.php?age=high-growth&eid=00029&page=keii"
+    ],
+    "img": "wiki:Toyota Crown"
+   },
+   {
+    "say": "Для машин до 360 кубиков правила мягче, но и кузов мал: длина — три метра, ширина — 130 сантиметров.",
+    "src": [
+     "https://koueki.jiii.or.jp/innovation100/innovation_detail.php?age=high-growth&eid=00029&page=keii"
+    ],
+    "img": null
+   },
+   {
+    "say": "Министерство мечтает о «народной машине»: четыре места, 100 километров в час. Заводы не верят.",
+    "src": [
+     "https://merc.e.u-tokyo.ac.jp/mmrc/dp/pdf/MMRC194_2008.pdf"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Синроку Момосэ, 39 лет. В войну служил у «Накадзимы», делавшей самолёты, теперь строит автобусы.",
+    "src": [
+     "https://www.jsae.or.jp/files_publish/page/180/interview17.pdf",
+     "https://the-shashi.com/tse/7270/chapter-1"
+    ],
+    "img": null
+   },
+   {
+    "say": "«Фудзи» собрали в 1953 году из пяти осколков «Накадзимы». Кормят её мотороллеры и автобусы.",
+    "src": [
+     "https://www.subaru.jp/manufacturing/history",
+     "https://the-shashi.com/tse/7270/chapter-1"
+    ],
+    "img": "wiki:Fuji Rabbit"
+   },
+   {
+    "say": "Соперник один — «Сузулайт» от «Судзуки»: 420 000 иен, но с 1957 года — только фургон.",
+    "src": [
+     "https://www.suzuki.co.jp/suzuki_digital_library/1_auto/suzulight.html",
+     "https://www.mikipress.com/m-base-archive/2012/01/3.html"
+    ],
+    "img": "wiki:Suzuki Suzulight"
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Посадить четверых взрослых в три метра длины. Момосэ сначала расставил кресла, потом — всё прочее.",
+    "src": [
+     "https://dl.ndl.go.jp/view/prepareDownload?contentNo=1&itemId=info%3Andljp%2Fpid%2F4020205"
+    ],
+    "img": null
+   },
+   {
+    "say": "Лёгкость — по-самолётному: несущий кузов, плоские заклёпки. Вышло 385 килограммов.",
+    "src": [
+     "https://faq.subaru.jp/faq/show/9724"
+    ],
+    "img": "wiki:Subaru 360"
+   },
+   {
+    "say": "Цена — 425 000 иен, а жалованье выпускника — около 15 000 в месяц. Купят немногие.",
+    "src": [
+     "https://www.mikipress.com/m-base-archive/2012/01/3.html"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "say": "Своя машина на четверых. Плюс: соперников нет. Минус: дорого для семьи и мало торговых точек.",
+    "src": [
+     "https://www.mikipress.com/m-base-archive/2012/01/3.html",
+     "https://the-shashi.com/tse/7270/chapter-1"
+    ],
+    "img": "wiki:Subaru 360",
+    "t": "Малолитражка для семьи",
+    "hist": true
+   },
+   {
+    "say": "Остаться при своём деле. Плюс: верные деньги. Минус: страна пересаживается на машины.",
+    "src": [
+     "https://the-shashi.com/tse/7270/chapter-1"
+    ],
+    "img": "wiki:Fuji Rabbit",
+    "t": "Мотороллеры и автобусы",
+    "hist": false
+   },
+   {
+    "say": "Вернуться к опытной машине на полтора литра. Плюс: она уже возила такси. Минус: банк денег не дал.",
+    "src": [
+     "https://www.jsae.or.jp/files_publish/page/180/interview17.pdf",
+     "https://the-shashi.com/tse/7270/chapter-1"
+    ],
+    "img": null,
+    "t": "Большая легковая",
+    "hist": false
+   }
+  ],
+  "ambition": {
+   "say": "Момосэ хотел малую машину, на которой не страшно ехать куда угодно — наравне с большими.",
+   "src": [
+    "https://www.jsae.or.jp/files_publish/page/180/interview17.pdf"
+   ],
+   "img": "wiki:Subaru 360"
+  }
+ },
+ "note": "0.85: клип позднего героя; факты — research/0.81/econ/heroes81.jsonl и поиск 27.12.2026"
+}

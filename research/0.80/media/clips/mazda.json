@@ -1,0 +1,122 @@
+{
+ "hero": "mazda",
+ "y": 1931,
+ "m": 9,
+ "country": "jp",
+ "parts": {
+  "situation": [
+   {
+    "say": "Хиросима, октябрь 1931 года. Кризис; в сентябре началась война в Маньчжурии.",
+    "src": [
+     "https://da.lib.kobe-u.ac.jp/da/kernel/81005206/81005206.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "Рынок легковых держат «Форд» в Иокогаме и «Дженерал моторс» в Осаке. Своих заводов почти нет.",
+    "src": [
+     "https://d-arch.ide.go.jp/je_archive/english/society/book_jes6_d05_03.html",
+     "https://www.jstage.jst.go.jp/article/jrsj/27/1/27_1_12/_pdf/-char/en"
+    ],
+    "img": null
+   },
+   {
+    "say": "Зато на трёх колёсах ездят без прав, если мотор не больше 500 кубиков. Таких машин уже 8 000.",
+    "src": [
+     "https://libir.josai.ac.jp/il/user_contents/02/G0000284repository/pdf/JOS-02872072-3703.pdf",
+     "https://www.jstage.jst.go.jp/article/jrsj/27/1/27_1_12/_pdf/-char/en"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Дзюдзиро Мацуда, 56 лет, кузнец-самоучка. Разбогател на насосе своей конструкции.",
+    "src": [
+     "https://www2.mazda.com/en/100th/history",
+     "https://en.wikipedia.org/wiki/Jujiro_Matsuda"
+    ],
+    "img": null
+   },
+   {
+    "say": "Его завод делал пробку. В 1925 году всё сгорело, и Мацуда ушёл в станки и моторы.",
+    "src": [
+     "https://www2.mazda.com/en/100th/history"
+    ],
+    "img": null
+   },
+   {
+    "say": "Продаёт машины «Мицубиси»: её три ромба — прямо на бензобаке. Своей сети у завода нет.",
+    "src": [
+     "https://www.mazda.com/en/about/history/1920-1979",
+     "https://microcarfan.com/mazda-go"
+    ],
+    "img": null
+   },
+   {
+    "say": "Соперник — «Дайхацу» из Осаки: с марта продаёт свой трёхколёсник и мотор делает сам.",
+    "src": [
+     "https://www.daihatsu.com/jp/company/know/history110/index.html"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Другие ставят заграничные моторы. Мацуда решил делать сам всё, что можно, — и мотор, и коробку.",
+    "src": [
+     "https://www2.mazda.com/en/100th/history",
+     "https://www.mazda.com/en/about/history/greatcar/mazda-go"
+    ],
+    "img": null
+   },
+   {
+    "say": "Первая партия — 66 машин: 482 кубика, 9,4 силы, 200 килограммов груза.",
+    "src": [
+     "https://www.mazda.com/en/about/history/1920-1979",
+     "https://microcarfan.com/mazda-go"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "say": "Дешёвая машина для лавок. Плюс: ездят без прав. Минус: чужой сбыт и тесный рынок.",
+    "src": [
+     "https://www2.mazda.com/en/100th/history",
+     "https://libir.josai.ac.jp/il/user_contents/02/G0000284repository/pdf/JOS-02872072-3703.pdf"
+    ],
+    "img": null,
+    "t": "Трёхколёсный грузовичок",
+    "hist": true
+   },
+   {
+    "say": "Завод уже собрал три десятка и выиграл гонку. Плюс: опыт есть. Минус: прибыли мало.",
+    "src": [
+     "https://www.mazda.com/en/about/history/1920-1979",
+     "https://microcarfan.com/mazda-go"
+    ],
+    "img": null,
+    "t": "Мотоциклы",
+    "hist": false
+   },
+   {
+    "say": "Четыре колеса, как у «Форда». Плюс: большой рынок. Минус: против сборочных заводов Америки.",
+    "src": [
+     "https://www.jstage.jst.go.jp/article/jrsj/27/1/27_1_12/_pdf/-char/en"
+    ],
+    "img": null,
+    "t": "Настоящий автомобиль",
+    "hist": false
+   }
+  ],
+  "ambition": {
+   "say": "Он хотел, чтобы его грузовички сделали жизнь людей лучше, а страну — сильнее.",
+   "src": [
+    "https://www2.mazda.com/en/100th/history"
+   ],
+   "img": null
+  }
+ },
+ "note": "0.85: клип позднего героя; факты — research/0.81/econ/heroes81.jsonl и поиск 27.12.2026"
+}
