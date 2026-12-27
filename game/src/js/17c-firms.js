@@ -100,7 +100,7 @@ function firmsDom(s,r,D){const t=mi(s),y=yf(s),SK=firmSkill(),MU=nestMu(s),ALL=D
         F.rg[g]=hu>0.05?(F.rg[g]==null?1:F.rg[g])*11/12+Math.min(4,u/hu)/12:1;F.sh[g]=z&&z.size>0?Math.min(0.95,u/z.size):0;
         (F.rs=F.rs||{})[g]=wh>0.001&&z&&z.size>0?(F.rs[g]==null?1:F.rs[g])*5/6+Math.min(4,F.sh[g]/wh)/6:1;});
       const pft=gross-fixed-(firmFin(F,t)?rev*0.01:0);
-      F.r12=(F.r12==null?hrev*12:F.r12)*11/12+rev;F.h12=(F.h12==null?hrev*12:F.h12)*11/12+hrev;F.p12=(F.p12==null?hrev*12*FIRM_NET:F.p12)*11/12+pft;F.u12=(F.u12==null?units*12:F.u12)*11/12+units;
+      F.r12=(F.r12==null?hrev*12:F.r12)*11/12+rev;F.h12=(F.h12==null?hrev*12:F.h12)*11/12+hrev;F.p12=(F.p12==null?hrev*12*FIRM_NET:F.p12)*11/12+pft;F.u12=(F.u12==null?units*12:F.u12)*11/12+units;F.x12=(F.x12==null?fixed*12:F.x12)*11/12+fixed;   /* 0.85: постоянные расходы — для отчёта в карточке */
       F.ld=F.h12>0?clamp((F.ld==null?1:F.ld)*0.8+0.2*(F.r12/F.h12),0.1,4):1;
       if(F.cash==null)F.cash=F.h12*0.2;F.cash+=pft>0?pft*0.5*SK.bonus:pft;   // половина прибыли уходит хозяевам и в налоги
       if(F.gr)F.gr=F.gr>0.02?F.gr*0.985:0;   // обида сходит наполовину за четыре года

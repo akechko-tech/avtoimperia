@@ -3243,9 +3243,9 @@ const HERO_PATH80={"ford":{"p":"Одна дешёвая машина для вс
    множители героя (b) — оценка игры по сильным и слабым сторонам из источников, как у прежних героев.
    Proton не сделан: Малайзии нет среди 12 стран игры — новая страна решается автором (на проверку). */
 /* Герои включаются флагом HERO81_ON: по 8.21 у каждого героя есть клип погружения с голосом (проверка media80) — клип и голос
-   делает сессия «0.81 · сценарии и медиа» (заказ в статусе); до тех пор герои выключены. Проверка героев — game/test/heroes81.js
+   делает сессия «0.81 · сценарии и медиа» (заказ в статусе); до 0.85 герои были выключены. Проверка героев — game/test/heroes81.js
    (включает флаг сама). Включить: HERO81_ON=true до загрузки (или поменять значение ниже, когда клипы и голос готовы). */
-const HERO81=typeof HERO81_ON!=='undefined'?!!HERO81_ON:false;
+const HERO81=typeof HERO81_ON!=='undefined'?!!HERO81_ON:true;   // 0.85: включены — старт с письмом-вступлением; клип с голосом появится, когда автор разрешит озвучку новых фраз
 if(HERO81){
 Object.assign(PIONEERS,{
   honda63:{role:'maker',wiki:'Soichiro Honda',name:'Соитиро Хонда',yrs:'1906–1991',c:'jp',co:'Хонда (автомобили)',beard:0,
@@ -19710,7 +19710,7 @@ function firmsDom(s,r,D){const t=mi(s),y=yf(s),SK=firmSkill(),MU=nestMu(s),ALL=D
         F.rg[g]=hu>0.05?(F.rg[g]==null?1:F.rg[g])*11/12+Math.min(4,u/hu)/12:1;F.sh[g]=z&&z.size>0?Math.min(0.95,u/z.size):0;
         (F.rs=F.rs||{})[g]=wh>0.001&&z&&z.size>0?(F.rs[g]==null?1:F.rs[g])*5/6+Math.min(4,F.sh[g]/wh)/6:1;});
       const pft=gross-fixed-(firmFin(F,t)?rev*0.01:0);
-      F.r12=(F.r12==null?hrev*12:F.r12)*11/12+rev;F.h12=(F.h12==null?hrev*12:F.h12)*11/12+hrev;F.p12=(F.p12==null?hrev*12*FIRM_NET:F.p12)*11/12+pft;F.u12=(F.u12==null?units*12:F.u12)*11/12+units;
+      F.r12=(F.r12==null?hrev*12:F.r12)*11/12+rev;F.h12=(F.h12==null?hrev*12:F.h12)*11/12+hrev;F.p12=(F.p12==null?hrev*12*FIRM_NET:F.p12)*11/12+pft;F.u12=(F.u12==null?units*12:F.u12)*11/12+units;F.x12=(F.x12==null?fixed*12:F.x12)*11/12+fixed;   /* 0.85: постоянные расходы — для отчёта в карточке */
       F.ld=F.h12>0?clamp((F.ld==null?1:F.ld)*0.8+0.2*(F.r12/F.h12),0.1,4):1;
       if(F.cash==null)F.cash=F.h12*0.2;F.cash+=pft>0?pft*0.5*SK.bonus:pft;   // половина прибыли уходит хозяевам и в налоги
       if(F.gr)F.gr=F.gr>0.02?F.gr*0.985:0;   // обида сходит наполовину за четыре года
@@ -72759,6 +72759,25 @@ function mqCar85(mq,y){if(!mq)return null;const A=(MQ85_AL[mq]||[String(mq).spli
 {const f0=rivalHead;rivalHead=function(mq,y){const h=f0.apply(this,arguments);return h?Object.assign({},h,{mq85:mq,y85:y}):h;};}
 {const f0=headPhoto;headPhoto=function(h,cls){if(h&&!(h.wiki&&IMG[h.wiki])&&h.mq85){const c=mqCar85(h.mq85,h.y85);if(c)return `<img class="${cls||'drv-ph'} car85" src="${c.im.src}" alt="${esc(c.n)}, ${c.y} — фото главы марки со свободной лицензией не найдено" title="${esc(c.n)}, ${c.y}" loading="lazy" referrerpolicy="no-referrer">`;}return f0.apply(this,arguments);};}
 {const f0=allTitles;allTitles=function(){const S=new Set(f0.apply(this,arguments));Object.values(MQ85_CAR).forEach(L=>L.forEach(x=>S.add(x[1])));return [...S];};}
+
+/* ================= 0.85 · ОТЧЁТ СОПЕРНИКА — С ЗАРПЛАТАМИ И ДЕТАЛЯМИ (81.47 п. 2) =================
+   «Соперник — та же экономика, что у игрока: отчёт о прибылях с выручкой, зарплатами, деталями, амортизацией, налогом».
+   Итоги — те, по которым фирма и живёт (17c-firms.js: выручка r12, постоянные расходы x12, прибыль p12): отчёт их не выдумывает, а раскладывает.
+   • себестоимость (выручка − постоянные − прибыль) — детали и материалы, зарплаты цехов, износ оборудования. Доля зарплат — оценка по годам:
+     ручная сборка до потока — около трети, с потоком — четверть, к концу века — шестая часть;
+   • рабочих — зарплаты, делённые на заработок страны (таблица WAGE, та же, что у игрока);
+   • постоянные расходы — контора, новые модели и КБ, реклама и гонки, дилеры; характер марки (17g) сдвигает доли: ставка на гонки — больше на гонки;
+   • налог — по той же ставке, что у игрока (taxRate); проценты банку и купоны — из 17f. */
+const FPL85_W=[[1895,.36],[1913,.32],[1925,.26],[1950,.27],[1970,.24],[1985,.19],[2000,.16]];
+function firmPL85(s,F){if(!F||F.st==='dead'||!(F.r12>0)||!(F.x12>=0)||F.p12==null)return null;const y=yf(s),rev=F.r12,op=F.p12,fix=Math.min(F.x12,Math.max(0,(rev-op)*.8)),cogs=Math.max(0,rev-fix-op),dep=cogs*(y<1914?.03:y<1960?.05:.07),wage=(cogs-dep)*tab82(FPL85_W,y),mat=cogs-dep-wage;
+  const c=COUNTRIES[F.c]?F.c:s.country,w0=wageBase(s,c)*12,men=w0>0?wage/w0:0,C=typeof firmChar81==='function'?firmChar81(F):null;
+  const K={adm:.34,rd:.24,ad:.18,dlr:.24};if(C&&C.f==='quality')K.rd+=.08;if(C&&(C.f==='race'||C.f==='style'))K.ad+=.08;if(C&&C.f==='export')K.dlr+=.08;const ks=K.adm+K.rd+K.ad+K.dlr;
+  const int=(F.int81||0)*12,pre=op-int,tax=pre>0?pre*taxRate(s.y):0;return {rev,mat,wage,dep,men,adm:fix*K.adm/ks,rd:fix*K.rd/ks,ad:fix*K.ad/ks,dlr:fix*K.dlr/ks,int,pre,tax,net:pre-tax};}
+function firmPLHTML85(s,F){const P=firmPL85(s,F);if(!P)return '';const pc=v=>`<small class="muted">${pct(Math.abs(v)/P.rev,0)}</small>`,row=(n,v,b)=>`<tr${b?' class="sum"':''}><td>${b?'<b>':''}${n}${b?'</b>':''}</td><td class="n num">${v<0?'−':''}${money(Math.abs(Math.round(v)))}</td><td class="n">${pc(v)}</td></tr>`;
+  return `<details class="fpl85" style="margin-top:6px"><summary class="small" style="cursor:pointer;color:var(--brass)">Отчёт за год: ${P.net>=0?'прибыль':'убыток'} ${money(Math.abs(Math.round(P.net)))}</summary>
+   <table class="pl small" style="margin-top:4px">${row('Выручка',P.rev,1)}${row('Детали и материалы',-P.mat)}${row(`Зарплаты цехов — ${fmtN(Math.max(1,Math.round(P.men/10)*10))} чел.`,-P.wage)}${row('Износ оборудования',-P.dep)}${row('Контора и цеховые расходы',-P.adm)}${row('Новые модели и КБ',-P.rd)}${row('Реклама и гонки',-P.ad)}${row('Дилеры и доставка',-P.dlr)}${P.int>0?row('Проценты и купоны',-P.int):''}${P.tax>0?row('Налог на прибыль',-P.tax):''}${row(P.net>=0?'Чистая прибыль':'Убыток',P.net,1)}</table>
+   <p class="small muted" style="margin-top:4px">Разбивка себестоимости и расходов — оценка по году и характеру марки; выручка и прибыль — её настоящие в игре.</p></details>`;}
+{const f0=firmCardHTML;firmCardHTML=function(s,c,i,open,mo){const h=f0.apply(this,arguments);try{if(!h)return h;const F=firmGet(s,c,i,mo),t=F&&firmPLHTML85(s,F);return t?h.replace(/<\/div>\s*$/,t+'</div>'):h;}catch(e){errQuiet(e);return h;}};}
 
 /* ================= 0.80: ОДНА СЛОМАННАЯ КАРТОЧКА НЕ ЗАКРЫВАЕТ РАЗДЕЛ (ТЗ 8.18, 8.37) =================
    Каждая функция, которая строит карточку или лист (имя кончается на HTML или Card), обёрнута: если внутри ошибка, на её месте —
