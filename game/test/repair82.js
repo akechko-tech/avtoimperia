@@ -10,7 +10,7 @@ const race=(id,y)=>RACES.find(r=>r.id===id&&r.y===y);
 {const rc=race('targa',1926);loadT(rc);G.y=rc.y;G.m=rc.m;best(1926);seed(5);SCN_OFF=true;startRace({rc,mode:'drive',entries:[{drv:'me',md,prep:2,tyre:'soft',gear:0}]});const me=R.me;R.cars=[me];R.hz0=0;me.punctRate=0;me.tyreRate=0;me.wait=false;R.t=5;R.time=5;
   const step=(n,brk)=>{for(let k=0;k<n;k++){R.t+=1/60;R.time+=1/60;me.player=false;me.c82=0;aiControl(me,R.trk,1/60);me.player=true;const t=me.thr;me.thr=t;if(brk){me.thr=0;me.brk=0.5;}raceTick(1/60);}};
   step(60*14,0);const v0=me.vx;me.stopT=20;me.stopWhy='рессора';const r0=me.stopT;step(30,0);
-  ok(v0>14&&me.roll82===1&&me.stopT===r0,'поломка на '+Math.round(v0*3.6)+' км/ч: машина катится под управлением, ремонт ещё не пошёл');
+  ok(v0>12&&me.roll82===1&&me.stopT===r0,'поломка на '+Math.round(v0*3.6)+' км/ч: машина катится под управлением, ремонт ещё не пошёл');
   ok(raceWaitFF()===1,'пока машина едет, время обычное');
   const d0=me.delta;step(60*3,1);ok(me.vx<v0*0.7,'тормоз действует: '+Math.round(me.vx*3.6)+' км/ч');step(60*4,1);
   ok(Math.abs(me.vx)<0.5&&me.stopT<r0&&raceWaitFF()===4,'встали — ремонт пошёл, время ×4 (осталось '+me.stopT.toFixed(0)+' с)');

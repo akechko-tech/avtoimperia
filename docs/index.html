@@ -69588,7 +69588,7 @@ Object.assign(LEG81_K,{
    jet85:'Реактивный мотор: «КБ» → «✈ Авиамотор» → «Турбореактивный», потом доводка «Мощнее».'};
  const f0=legTip;legTip=function(s,L){const i=s.leg.st.findIndex(x=>x===0),g=i>=0?L.goals[i]:null;return g&&T[g.k]?'Помощник: '+T[g.k]:f0.apply(this,arguments);};}
 /* ---------- старт: формульная машина, лаборатория Уиттла, мотозавод без машин ---------- */
-{const f0=legMake;legMake=function(L){const s=f0.apply(this,arguments);try{leg85Start(s||G,L);}catch(e){errNote(e,'сценарий 0.85');}return s;};}
+{const f0=legMake;legMake=function(L){const s=f0.apply(this,arguments);try{if(L&&VID85[L.id]&&typeof listed83==='function')listed83(s||G);leg85Start(s||G,L);}catch(e){errNote(e,'сценарий 0.85');}return s;};}
 function leg85Start(s,L){if(!s||!L||!s.leg)return;
   if(L.race&&L.race.f1){const F=formulaAt(s.y);if(F){s.formula=s.formula||{};s.formula[F.id]=s.formula[F.id]||{y:s.y,m:s.m,lv:1};}}
   if(L.id==='traction34'){s.loan=Math.round(s.cash*.65);s.cash=Math.round(s.cash*.4);addLog('Перестройка завода на набережной Жавель — в долг: банки и Michelin ждут платежей.','bad');}
@@ -72865,6 +72865,11 @@ function leafK85(d){const q=R3&&R3.lowQ?LEAF85.lo:gfxQ()==='cine'?LEAF85.hd:LEAF
 {const f0=g3Mesh;g3Mesh=function(mb){if(mb&&mb.uvOn&&mb.leaf85!==0&&mb.ix.length>600&&mb.ix.length%6===0&&R3&&R3.on!==undefined){const ix=mb.ix,n=ix.length/6;let q=true;for(let i=0;i<Math.min(n,40)&&q;i++)q=ix[i*6]===ix[i*6+3];
       if(q){const r=mulberry32(n*7919+mb.n);for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));if(i!==j)for(let k=0;k<6;k++){const t=ix[i*6+k];ix[i*6+k]=ix[j*6+k];ix[j*6+k]=t;}}const m=f0.apply(this,arguments);if(m)m.quad85=n;return m;}}return f0.apply(this,arguments);};}
 function g3DrawLeaf85(m,d){if(!m)return;const k=m.quad85?leafK85(d):1;if(k>=1){g3Draw(m);return;}const c0=m.cnt,t0=m.tri,n=Math.max(1,Math.round(m.quad85*k));m.cnt=n*6;m.tri=n*2;try{g3Draw(m);}finally{m.cnt=c0;m.tri=t0;}}
+
+/* 0.85: поздние герои (01i5-heroes81.js) включены — отделения их марок за рубежом принадлежат им, а не сопернику.
+   «Хонда (автомобили)» 1963 года — те же строки, что у Honda 1948-го. «Mazda и Subaru (США)»: доли по продажам 1980-х — оценка; Kia-Honda — пополам. */
+if(typeof HERO81!=='undefined'&&HERO81){for(const T of [COMPS,MCOMPS])for(const c in T)for(const cp of T[c]){if(cp.pk==='honda'||Array.isArray(cp.pks)&&cp.pks.includes('honda'))if(!(cp.pks||[]).includes('honda63'))cp.pks=(cp.pks||[]).concat('honda63');if(cp.hs&&cp.hs.honda!=null)cp.hs.honda63=cp.hs.honda;
+    if(cp.n==='Mazda и Subaru (США)'){cp.hs=cp.hs||{};cp.hs.mazda=.65;cp.hs.subaru=.35;}if(cp.n==='Kia-Honda'){cp.hs=cp.hs||{};cp.hs.kia=.5;}}}
 
 /* ================= 0.85: ПУТЬ ГОНЩИКА НА МОТОЦИКЛЕ, 1950–1999 (ТЗ 0.84, ступень 4) =================
    Та же карьера, что на автомобиле (65a-career84.js): места в командах, оценка пилота, напарник, осенние предложения, травмы. Серии — чемпионат

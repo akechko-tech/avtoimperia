@@ -97,7 +97,7 @@ Object.assign(LEG81_K,{
    jet85:'Реактивный мотор: «КБ» → «✈ Авиамотор» → «Турбореактивный», потом доводка «Мощнее».'};
  const f0=legTip;legTip=function(s,L){const i=s.leg.st.findIndex(x=>x===0),g=i>=0?L.goals[i]:null;return g&&T[g.k]?'Помощник: '+T[g.k]:f0.apply(this,arguments);};}
 /* ---------- старт: формульная машина, лаборатория Уиттла, мотозавод без машин ---------- */
-{const f0=legMake;legMake=function(L){const s=f0.apply(this,arguments);try{leg85Start(s||G,L);}catch(e){errNote(e,'сценарий 0.85');}return s;};}
+{const f0=legMake;legMake=function(L){const s=f0.apply(this,arguments);try{if(L&&VID85[L.id]&&typeof listed83==='function')listed83(s||G);leg85Start(s||G,L);}catch(e){errNote(e,'сценарий 0.85');}return s;};}
 function leg85Start(s,L){if(!s||!L||!s.leg)return;
   if(L.race&&L.race.f1){const F=formulaAt(s.y);if(F){s.formula=s.formula||{};s.formula[F.id]=s.formula[F.id]||{y:s.y,m:s.m,lv:1};}}
   if(L.id==='traction34'){s.loan=Math.round(s.cash*.65);s.cash=Math.round(s.cash*.4);addLog('Перестройка завода на набережной Жавель — в долг: банки и Michelin ждут платежей.','bad');}

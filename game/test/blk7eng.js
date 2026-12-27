@@ -77,7 +77,7 @@ AU.on.gas83='off';/* 0.83 (83.35): без помощника с газом — �
   ok(outFuel>=99&&fuelIn<60&&me.pitN===1,'выехал из боксов с полным баком: '+Math.round(fuelIn)+' → '+Math.round(outFuel)+' %');
   ok(Math.abs(me.lat)<W/2&&me.vx>5&&!me.pitRail,'после боксов машина на трассе, руль снова у игрока (скорость '+Math.round(me.vx*3.6)+' км/ч)');
   // остановка на трассе с 🔧: бензина не добавляет, стёртые шины не меняет
-  {for(let f=0;f<60*12;f++){botKeys(me,T,{k:0.8});tick(1/60);}me.fuel=40;me.tw=[60,60,60,60];twSync(me);RW.drag=null;rKeys.gas=false;me.svc=1;let t=0,saw2=false;while(me.svc&&t<40){tick(1/60);t+=1/60;if(me.svc===2)saw2=true;}
+  {for(let f=0;f<60*12;f++){botKeys(me,T,{k:0.8});tick(1/60);}me.fuel=40;me.tw=[60,60,60,60];twSync(me);RW.drag=null;rKeys.gas=false;me.svc=1;let t=0,saw2=false;while(me.svc&&t<40){botKeys(me,T,{k:0.8});rKeys.gas=false;tick(1/60);if(!R)break;t+=1/60;if(me.svc===2)saw2=true;}
     ok(saw2&&me.fuel<=40&&me.tyre>=59,'🔧 на трассе: машина осмотрена за '+t.toFixed(1)+' с, бензин '+Math.round(me.fuel)+' % — не добавлен, шины '+Math.round(me.tyre)+' % — не сменены ('+me.svcWhat+')');}
   // проехал съезд мимо — сигнал остаётся, расстояние — до съезда следующего круга
   {me.fuel=Math.min(30,me.fuelRate*T.len*0.5);me.lap=0;me.idx=3;respawn(me);trackLocal(T,me);me.lap=0;trackLocal(T,me);pitSignal(me,T);
