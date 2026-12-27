@@ -33,7 +33,7 @@ require('./harness.js')(`{
     for(let k=0;k<seeds;k++){let a=(11+k*7)*7919%2147483647||1;Math.random=()=>{a=(a*16807)%2147483647;return a/2147483647;};
       legMake(L);const s=G;s.helper={on:1};const end=Math.max(...L.goals.map(legByI));let n=0;
       while(!s.leg.done&&!s.over&&n<600){s.pending=[];try{step();}catch(e){console.log('ошибка',e.message);break;}n++;}
-      res.push(legStarN(s));console.log(L.id,'зерно',k,'звёзды',s.leg.st.join(','),'выпуск',JSON.stringify(s.leg.acc.y));}
+      res.push(legStarN(s));console.log(L.id,'зерно',k,'звёзды',s.leg.st.join(','),'выпуск',JSON.stringify(s.leg.acc.y),process.env.MK?Object.keys(s.leg.acc.mk).filter(k=>k.startsWith(process.env.MK+'|')&&!k.includes('|m')).map(k=>k+':'+s.leg.acc.mk[k]).join(' '):'',(s.aeng||[]).map(e=>e.name+' '+e.hp+' '+(e.rev||1)).join(';'),(s.raceLog||[]).filter(e=>e.place===1).map(e=>e.key).join(' ').slice(0,600),(s.titles||[]).map(t=>t.id+t.y).join(' '),'касса',Math.round(s.cash),'долг',Math.round(s.loan||0));}
     const won=res.filter(x=>x>0).length;CK(won*2>seeds,L.id+': помощник берёт звезду в большинстве зёрен ('+won+' из '+seeds+')');}
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);

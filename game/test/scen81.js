@@ -4,14 +4,14 @@ require('./harness.js')(`{
   let ok=0,bad=0;const CK=(c,n)=>{if(c)ok++;else{bad++;console.log('ПРОВАЛ: '+n);}};
   console.warn=function(){};console.error=function(){};ERRLOG.mute=1;BOTS_OFF=true;START1895=false;
   // 81.41 п. 1: у каждой звезды свой фронт; штуки первой звездой — только в историях о выпуске
-  const QTY=['outY','cum','outM','modelY','modelCum'],PROD=['ford08','vw45','vaz66','rao56','mini59','toyota49','tata54'];
-  CK(LEG80.length===19,'сценариев с вторыми сторонами: '+LEG80.length);
+  const QTY=['outY','cum','outM','modelY','modelCum'],PROD=['ford08','vw45','vaz66','rao56','mini59','toyota49','tata54','corolla66'];
+  CK(LEG80.length===29,'сценариев с вторыми сторонами: '+LEG80.length);
   const qtyFirst=LEG80.filter(L=>QTY.includes(L.goals[0].k)).map(L=>L.id);
   CK(qtyFirst.every(id=>PROD.includes(id)),'первая звезда в штуках — только в историях о выпуске: '+qtyFirst.join(','));
   CK(!QTY.includes(legById('lambo63').goals[0].k)&&legById('lambo63').goals.every(g=>!(g.v===353)),'«Ламборгини против Феррари»: не 353 машины — скорость, салон, деньги');
-  CK(legById('honda58').goals[0].k==='all'&&legById('honda58').goals[0].of.some(x=>x.k==='raceFin'&&x.keys.includes('mr|tt-1961')),'Super Cub: первая звезда — выпуск и TT 1961');
+  CK(legById('honda58').goals[0].k==='all'&&legById('honda58').goals[0].of.some(x=>x.k==='win'&&x.keys.includes('mr|tt-1961')),'Super Cub: первая звезда — выпуск и TT 1961');
   CK(legById('bleriot09').goals.some(g=>g.k==='airEv')&&legById('bleriot09').goals[0].k==='all','Блерио: Ла-Манш, Реймс, военный конкурс');
-  {const one=LEG80.filter(L=>new Set(L.goals.map(g=>g.k==='all'?'all':QTY.includes(g.k)?'qty':g.k==='winAll'?'win':g.k)).size<2).map(L=>L.id);CK(one.every(id=>['gt40','fer64','vaz66','chev21'].includes(id)),'хотя бы два фронта, кроме Ле-Мана (гонка), ВАЗа (план) и Слоуна (выпуск — по слову автора): '+one.join(','));}
+  {const one=LEG80.filter(L=>new Set(L.goals.map(g=>g.k==='all'?'all':QTY.includes(g.k)?'qty':g.k==='winAll'?'win':g.k)).size<2).map(L=>L.id);CK(one.every(id=>['gt40','fer64','vaz66','chev21','jet36'].includes(id)),'хотя бы два фронта, кроме Ле-Мана (гонка), ВАЗа (план) и Слоуна (выпуск — по слову автора) и Уиттла (один мотор): '+one.join(','));}
   CK(LEG80.every(L=>L.goals.length===3&&L.goals.every(g=>g.t&&g.by)),'у каждого три цели со сроком');
   // 81.41 п. 2: четыре пары, у каждой две стороны
   for(const p of RIV81_ORDER){const S=LEG80.filter(L=>L.pair===p);CK(S.length===2,p+': две стороны ('+S.map(L=>L.id).join(',')+')');
@@ -56,7 +56,7 @@ require('./harness.js')(`{
    addLog('Заказ выполнен: Армия США (спецзаказ, Корея) — сданы все 1 000 грузовиков.','good');CK(legCheck(s,legById('toyota49').goals[1],1950*12+11),'ordDone: заказ сдан');}
   {legMake(legById('bleriot09'));const s=G;s.air.ev={'channel-1909':{place:1}};s.leg.acc.cum=150;CK(legCheck(s,legById('bleriot09').goals[0],1910*12+5),'all: Ла-Манш и 140 аэропланов');}
   // меню: раздел «Противостояния», выбор стороны, сцена
-  {const h=RIV81_ORDER.map(leg81PairHTML).join('');CK((h.match(/Играть за /g)||[]).length===8,'восемь кнопок «Играть за …»');
+  {const h=RIV81_ORDER.map(leg81PairHTML).join('');CK((h.match(/Играть за /g)||[]).length===10,'десять кнопок «Играть за …»');
    CK(/data-sc81="fordfer"/.test(h)&&/Ле-Ман · 1966/.test(h),'сцена противостояния на карточке');
    CK(/Ходы соперника/.test(leg81PassHTML('lambofer')),'паспорт пары: ходы соперника');
    CK(LEG80.filter(L=>!L.pair).every(L=>SCENE81[L.id]),'у каждого сценария без пары — своя сцена');}

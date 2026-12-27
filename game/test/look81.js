@@ -121,7 +121,7 @@ S5.forEach(([k,S0],ix)=>{const S=Object.assign({key:'t81'+k+ix,color:'#9e2b25',n
    if(S.y>=1946&&!ONE[b]){const T1=cl(1,1),T2=cl(1,-1);if(!T1||!T2)P.push('нет пары задних фонарей');else{nT++;if(Math.abs(T1.c[0]+T2.c[0])>0.05||Math.abs(T1.c[1]-T2.c[1])>0.05)P.push('задние фонари несимметричны');if(T1.c[2]-z0>(truck?0.75:0.6))P.push('задний фонарь далеко от кормы: '+(T1.c[2]-z0).toFixed(2));}}
    const e=P.filter(Boolean);CK(!e.length,tag+' ['+(M.b81||'старый')+']: '+e.join('; '));};
  for(const B of BODIES){if(B.moto||B.own||B.trk||B.air)continue;for(const y of YS){if(y<(B.y||1895)||y>(B.y||1895)+45)continue;chk({style:carStyle({b:B.id,...D0},0,y,true),b:B.id,y},B.id,B.id+' '+y,B.truck);}}
- for(const id in LEGEND_BY){const L=LEGEND_BY[id];if(!L.d||!L.d.b||L.y<1896||/^h80_janecek_199$/.test(id))continue;/* Jawa 350 — мотоцикл, записанный на кузов b35 */const B=byId(BODIES,L.d.b);if(!B||B.trk||B.moto)continue;if((legendTraits(id)||{}).l===undefined&&L.y<1905)continue;if(L.y<1905)continue;chk({style:carStyle({b:B.id,...D0},0,L.y,true),b:B.id,y:L.y,lg:id},B.id,'легенда '+id+' «'+L.name+'» '+L.y,B.truck);}
+ for(const id in LEGEND_BY){const L=LEGEND_BY[id];if(!L.d||!L.d.b||L.y<1896)continue;const B=byId(BODIES,L.d.b);if(!B||B.trk||B.moto)continue;if((legendTraits(id)||{}).l===undefined&&L.y<1905)continue;if(L.y<1905)continue;chk({style:carStyle({b:B.id,...D0},0,L.y,true),b:B.id,y:L.y,lg:id},B.id,'легенда '+id+' «'+L.name+'» '+L.y,B.truck);}
  console.log('  фары: '+nL+' обликов, задние фонари: '+nT);}
 // вид «За рулём» в фотоальбоме — изнутри у новых кузовов
 const d=CAR_VIEWS.find(v=>v.k==='d');CK(d&&d.yaw>=8,'вид «За рулём» отмечен как вид изнутри');

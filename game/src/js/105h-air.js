@@ -11,9 +11,9 @@ function airParts(md){return {f:byId(AIR_FRAME,md.f)||AIR_FRAME[1],m:byId(AIR_MA
 function airPowK(e,h){const s=airSig(h),k=1.132*s-0.132;return clamp(e&&e.alt?k*e.alt:k,0,1);}
 // аэродинамика и вес — основа и для экономики, и для 3D-полёта
 function airAero(md,y){const P=airParts(md),n=Math.max(1,md.n||1),role=md.role||'sport';
-  const hp=P.e.hp*n,engKg=P.e.kg*n,seats=Math.max(P.k.seats,P.a.obs?2:1),fuelH=(AIR_END[role]||2)*(P.k.fuel||1)*(P.e.jet?0.5:1);
-  const crew=P.f.ne[1]>1&&n>1&&role==='bomb'?2+n:seats,fuel=hp*0.75*P.e.sfc*fuelH,pay=crew*80+(P.k.mail||0)+(P.a.bomb||0)+P.a.kg+P.k.kg+10;
-  const gw=P.f.boat?0:P.g.wf,gd=P.f.boat?0:P.g.drag,af=Math.min(0.62,P.f.af*P.m.wk+gw+(n>1?0.01*(n-1):0)+airAfTrain81(P,role,y)),W=(engKg+fuel+pay)/(1-af);
+  const hp=P.e.hp*n,engKg=P.e.kg*n,seats=Math.max(P.k.seats,P.a.obs?2:1),lt=airLt85(P,role,y),fuelH=(AIR_END[role]||2)*(P.k.fuel||1)*(P.e.jet?0.5:1)*lt.h;
+  const crew=P.f.ne[1]>1&&n>1&&role==='bomb'?2+n:seats,fuel=hp*0.75*P.e.sfc*fuelH,pay=crew*80+(P.k.mail||0)+(P.a.bomb||0)+P.a.kg+P.k.kg+10+lt.kg*seats;
+  const gw=P.f.boat?0:P.g.wf,gd=P.f.boat?0:P.g.drag,af=Math.min(0.62,P.f.af*P.m.wk+gw+(n>1?0.01*(n-1):0)+airAfTrain81(P,role,y)+lt.af),W=(engKg+fuel+pay)/(1-af);
   const wl=(P.f.wlY?(AIR_LIGHT81[role]?Math.min(tabAt(P.f.wlY,y),tabAt(AIR_WL_LT81,y)):tabAt(P.f.wlY,y)):P.f.wl||tabAt(AIR_WL,y)*(AIR_WL_R[role]||1))*P.w.wl*(P.f.race?1.25:1),S=W/wl;   /* 0.81 (81.35): спортивный и учебный на схеме 1930-х — нагрузка лёгкого самолёта своего года, а не лайнера */   /* 0.60, этап 10: у схем 1930-х и позже — своя нагрузка на крыло */
   const clm=tabAt(AIR_CLM,y)+P.f.clm+(P.w.id==='big'?0.05:0);
   const cd0=(1+4/Math.max(4,S))*P.f.cd0*tabAt(AIR_CDE,y)*P.m.cd+gd+(P.a.bomb>0?0.004:0)+(P.e.cool==='w'?0.004:P.e.cool==='a'?0.003:0.002)+(n>1?(P.e.jet?0.0025:0.004)*(n-1):0)+(P.k.closed?0.002:0);   /* 0.81 (81.35): у реактивных моторы в крыле или в узких гондолах — сопротивление на мотор меньше, чем у поршневой гондолы */

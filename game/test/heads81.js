@@ -17,7 +17,7 @@ require('./harness.js')(`{
   CK(an===0,'глава вёл марку в этот год (±2): исключений '+an+(ex?' — '+ex:''));
   let lap=0;for(const k in RIVAL_HEADS){const L=RIVAL_HEADS[k];if(!Array.isArray(L))continue;for(let i=1;i<L.length;i++)if(L[i][0]<=L[i-1][1])lap++;}
   CK(lap===0,'периоды глав не перекрываются: '+lap);
-  CK(Object.values(RIVAL_HEADS81).flat().every(r=>r[3]===''),'портретов после 1929 года нет (решение автора — на проверку)');
+  CK(Object.values(RIVAL_HEADS81).flat().filter(r=>r[3]).length>250&&/car85/.test(String(headPhoto))&&mqCar85('Toyota',1970)!==undefined,'портреты после 1929 года — свободное фото, иначе машина марки (решение автора 14 декабря)');
   START1895=false;newGame('ford','us','','normal','Т');G.y=1962;
   const C={mq:'Ferrari',y:1962};let html='';try{html=chalHeadRow(C,G);}catch(e){html='ERR '+e.message;}
   CK(/Энцо Феррари/.test(html),'строка вызова 1962 года: '+html.replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').slice(0,90));

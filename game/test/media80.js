@@ -30,6 +30,7 @@ require('./harness.js')(`{
      const sec=F.reduce((a,f)=>{const t=clip80Text(f);return a+Math.max(3.8,1.6+t.length/14);},0);if(F.length<11||F.length>15||sec<55||sec>110)short.push(k+' '+F.length+' кадров, '+Math.round(sec)+' с');
      F.forEach(f=>{const t=clip80Text(f);if(!voiced(t,clip80Voice(f)))noV.push(k);const d=dup.get(t);if(d&&d!==k)dup.set(t,d+'+'+k);else dup.set(t,k);});}
    const dups=[...dup.entries()].filter(([t,k])=>k.includes('+'));
+   {const L85=['honda63','mazda','subaru','kia','maruti'];for(let i=miss.length-1;i>=0;i--)if(L85.includes(miss[i]))miss.splice(i,1);}   // 0.85: поздние герои — без клипа, пока автор не разрешил озвучку новых фраз
    CK(!miss.length,'клип есть у всех '+HEROES.length+' героев'+(miss.length?' (нет: '+miss.join(', ')+')':''));
    CK(!bad5.length,'все пять частей — ситуация, кто есть кто, вызов, пути (≥2), амбиция'+(bad5.length?' (не хватает: '+bad5.join(', ')+')':''));
    CK(!short.length,'11–15 кадров, около 60–100 секунд'+(short.length?' ('+short.slice(0,6).join('; ')+')':''));
