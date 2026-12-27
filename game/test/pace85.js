@@ -9,4 +9,8 @@ for(const [rc,h] of L){const id=realIdOf(rc),f=__TER+'/'+id+'.js';if(id&&__FS.ex
   while(R&&!R.done&&fr<30*1500&&laps.length<2){fr++;R.t+=1/30;if(R.t>0)R.time+=1/30;delete R.endT;c.stopT=0;R.wetK=0;raceTick(1/30);if(!R)break;const lp=Math.floor(c.prog/T.len);if(lp!==last){if(last!==null&&last>=0)laps.push(R.time-t0);t0=R.time;last=lp;}if(c.dnf)break;}
   if(laps.length)out.push(T.len/laps[laps.length-1]*3.6);R=null;}
  if(out.length){const q=Math.max(...out)/h,w=want[rc.key];if(q>=w[0]&&q<=w[1])ok++;else{bad++;console.log('ПРОВАЛ: '+rc.key+' '+q.toFixed(2)+' вместо '+w.join('–'));}}if(out.length)console.log([rc.key,rc.t,out.map(v=>v.toFixed(0)).join('/'),'ист '+h.toFixed(0),(Math.max(...out)/h).toFixed(2),info].join(' | '));}
+// 83.36: вираж Монцы — тряска и нагрев задних шин
+{const rc=SER81_R.map((r,i)=>ser81Play(r,i)?ser81Race(r,i):null).filter(Boolean).find(r=>/Монц/.test(r.name)&&r.y===1969&&r.ser81==='wsc'),id=realIdOf(rc),f=__TER+'/'+id+'.js';if(__FS.existsSync(f)&&!window.REAL_TRACKS[id])eval(__FS.readFileSync(f,'utf8'));
+ G.y=1969;G.m=3;Math.random=mulberry32(7);startRace({rc,mode:'watch',entries:[]});const T=R.trk,b=bank82(T),c=R.cars[0];let i=0;while(i<T.n&&!(b.B[i]>.4))i++;R.follow=c;c.noStop82=0;c.tyreRate=c.tyreRate||.001;c.idx=i+5;const p=T.pts[c.idx],t=T.T[c.idx];c.x=p[0];c.z=p[2];c.yaw=Math.atan2(t[0],t[1]);c.vx=62;R.t=6;R.shake=0;trackLocal(T,c);const w0=c.tw.slice();for(let k=0;k<30;k++)carStep(c,T,1/60);
+ const dF=c.tw[0]-w0[0],dR=c.tw[2]-w0[2];if(R.shake>.04&&dR>dF)ok++;else{bad++;console.log('ПРОВАЛ: вираж Монцы — тряска '+R.shake.toFixed(3)+', износ перед '+dF.toFixed(3)+' зад '+dR.toFixed(3));}R=null;}
 console.log(bad?'pace85: ПРОВАЛОВ: '+bad:'pace85: ok '+ok);if(bad)process.exitCode=1;}`);
