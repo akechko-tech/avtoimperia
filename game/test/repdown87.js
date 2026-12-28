@@ -7,7 +7,7 @@ for(const n of ['ford-1968-07','volvo-1931-12','toyoda-1960-04','tata-1961-05','
 const F=(rep,diff)=>{LOAD('ford-1968-07');if(diff)G.diff=diff;G.rep=rep;G.rb87=rep;G.rlog87=[];G.scar87=null;G.hid87=[];G.rt87={};G.def87=null;REPW87='';return G;};
 // прибавка вне месяца тоже затухает
 F(90);G.rep=clamp(G.rep+9,0,100);addLog('Победа в большой гонке.');CK(near(G.rep,92.25),'+9 у девяноста — это '+(G.rep-90).toFixed(2));F(40);G.rep+=9;addLog('Победа.');CK(near(G.rep,49),'+9 у сорока — девять');
-F(95);G.rep-=4;addLog('Сорван заказ. Армия.');const hi=95-G.rep;F(50);G.rep-=4;addLog('Сорван заказ.');CK(hi>6&&near(G.rep,46),'потеря у имени 95 больше: '+hi.toFixed(1)+' против 4');CK(G.rlog87[0].w==='Сорван заказ','причина — из журнала');
+F(95);G.rep-=4;addLog('Сорван заказ. Армия.');const hi=95-G.rep;F(50);G.rep-=4;addLog('Сорван заказ.');{const k=REP87.k[G.diff];CK(near(G.rep,50-4*k)&&hi>4*k*1.4,'потеря у имени 95 больше: '+hi.toFixed(1)+' против '+(4*k).toFixed(1));};CK(G.rlog87[0].w==='Сорван заказ','причина — из журнала');
 F(95,'easy');G.rep-=4;addLog('x');CK(95-G.rep<hi,'на лёгком уровне мягче');F(80);G.rep=30;addLog('Национализация');CK(G.rep===30,'большой сброс не умножается');
 // опасный дефект: три ответа
 const D=()=>{const m=G.models.filter(m=>m.status==='prod').sort((a,b)=>b.lastSold-a.lastSold)[0],C=defCost87(G,m);G.def87={id:m.id,n:m.name,what:'отказывают тормоза',c:defWhere87(m,G),all:C.all,quiet:C.quiet,dead:3,t:mi(G)};G.pending=[{title:'x',choices:[]}];return C;};
