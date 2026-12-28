@@ -33,10 +33,10 @@ require('./harness.js')(`
 globalThis.MGRSIMS=+process.env.MGRSIMS||70;   // прикидка менеджера по 70 розыгрышам вместо 260 — боту хватает, партия втрое быстрее
 BOTS_OFF=!!process.env.NOBOTS;   // NOBOTS=1 — без живых соперников (сравнение: что они отнимают)
 Math.random=(()=>{let a=${seed}*7919%2147483647||1;return()=>{a=(a*16807)%2147483647;return a/2147483647;};})();
+if(process.env.REPOFF&&typeof REP87!=='undefined')REP87.off=1;if(process.env.EROFF&&typeof KREP==='undefined'){}
 save=function(){};try{render=function(){};}catch(_){}
 const U0=process.env.SK!=null?+process.env.SK:0.9,UB=process.env.UBASE?(JSON.parse(process.env.UBASE)['${diff}']||0):0,U=UB+(1-UB)*U0;const rs=k=>{let a=(${seed}*131+k*7919+17)%2147483647;for(let i=0;i<5;i++)a=(a*48271)%2147483647;return a/2147483647;};
 const P={lines:1+Math.floor(U*3.99)+(U>0.7?Math.floor((U-0.7)/0.3*4.99):0),gap:Math.round(66-36*U),race:rs(1)<0.35+U*0.6,lab:rs(2)<0.25+U*0.8,sup:rs(3)<U*1.1,low:rs(4)<0.4,skip:(1-U)*0.45,funds:rs(5)<0.35+0.6*U?'Y':rs(5)<0.6+0.4*U?'H':'N',races:1+Math.round(U*2),acq:rs(6)<(U-0.35)*1.4,moto:rs(7)<U-0.3,trk:rs(8)<U};
-const REPH=[];let DEFN=0;if(typeof repPick87==='function'){const p0=repPick87;repPick87=function(){DEFN++;return p0.apply(this,arguments);};}
 const STYLE=${JSON.stringify(style)},CC=${JSON.stringify(country)},QUIET=!!process.env.QUIET;
 const FORD=true,RACE=P.race&&!process.env.NORACE,RDX=P.lab,LOW=P.low;
 globalThis.ERAK=+process.env.ERAK||1;   // ERAK=4 — замер: во сколько раз крупнее обычного старт своего персонажа
@@ -52,22 +52,22 @@ const cls0=()=>CC==='us'?(G.y>=1903?'people':'middle'):(G.y>=1912?'people':'midd
 // (маленькой фирме 1905 года народная машина не по силам: её берут большим выпуском). Партии с 1895 года идут по прежнему правилу — ряд замеров не рвётся.
 // (и не бросает свой класс: у фирмы грузовиков или дорогих машин в сравнение идёт и класс её самой прибыльной модели)
 const cls=()=>{if(G.y0==null)return cls0();let bk=cls0(),bv=-Infinity;const top=G.models.filter(m=>m.status==='prod').sort((a,b)=>(b.pf6||0)-(a.pf6||0))[0];let k0=null;try{k0=top?designKind(top):null;}catch(_){}
-  const KS=['people','middle'];if(k0&&!KS.includes(k0)&&KIND_TRIM[k0])KS.push(k0);for(const k of KS){let v=-Infinity;try{v=designValue(autoDesign(k,G,null,{cap:true}),G,designRoom(G,k));}catch(_){}if(v>bv){bv=v;bk=k;}}return bk;};
+  const KS=['people','middle'];if(k0&&!KS.includes(k0)&&KIND_TRIM[k0])KS.push(k0);for(const k of KS){let v=-Infinity;try{const d=autoDesign(k,G,null,{cap:true});clsMd[k]=d;v=designValue(d,G,designRoom(G,k));}catch(_){}if(v>bv){bv=v;bk=k;}}return bk;};
 function pAvg(){const pr=G.hist.profit.slice(-12);return pr.length>=6?pr.reduce((a,b)=>a+b,0)/pr.length:0;}
 // запас: два месяца постоянных расходов и (0.51) двенадцатая часть годового оборота — без него спад 1920–1921 годов разоряет
 function reserve(){const L=G.last;return Math.max(3000*cpi(G),L?((L.wage||0)+(L.ovh||0)+(L.dlr||0)+(L.ad||0)+(L.rd||0)+(L.int||0))*2:0)+(FORD?bizRev(G)/12:0);}
 function free(){return G.cash-reserve();}
 // новая модель: сборка по образцу эпохи, затем — стиль автора: всё новейшее, что дало КБ раньше истории, если рама выдержит и оценка не падает
 function gain(d){const m=designMd(G,d);return (m.price*(1-dMargin(G))-unitCost(m,G))*m.vol;}
-function newModel(kind){let md=autoDesign(kind,G,null,process.env.NOCAPD?null:{cap:true});   // 0.51, этап 4б: кнопка «Самая прибыльная» считает с мощностью завода
+let clsMd={},nmFail=-9,nmFailN=0;function newModel(kind){let md=newModel.md||clsMd[kind]||autoDesign(kind,G,null,{cap:true});clsMd={};   // 0.51, этап 4б: кнопка «Самая прибыльная» считает с мощностью завода
   if(RDX&&!['moto','moped','scooter','moside'].includes(kind))['e','g','c','k','w'].forEach(k=>{const arr=PART_CATS.find(c=>c.k===k).arr().filter(x=>!x.moto&&x.y>G.y&&G.rd.early.includes(x.id)).sort((a,b)=>b.y-a.y);
     // 0.51, этап 2: «запас» больше не окупается сам — новинку ставим, только если с ней модель приносит больше (цена по достоинству минус себестоимость, на ожидаемый выпуск)
     for(const x of arr){const t={...md,[k]:x.id};if(overpower(t))continue;let a=0,b=0;try{a=gain(md);b=gain(t);}catch(_){}if(b>a*1.02){md=t;break;}}});
   let tc=0;try{tc=toolingCost(md,G);}catch(_){}   // 0.51: оснастка при запуске — по масштабу завода
   const dc=devCost(md,G),need=dc*1.3+tc;if(G.cash<need&&loanOpen(G)){const n=Math.min(Math.max(0,maxLoan(G)-G.loan),Math.ceil((need*1.1-G.cash)/1000)*1000);if(n>0){G.loan+=n;G.cash+=n;}}
-  if(G.cash<need)return null;G.cash-=dc;
+  if(G.cash<need){nmFail=mi(G);nmFailN=Math.min(12,(nmFailN||3)*2);return null;}nmFailN=0;G.cash-=dc;
   const m={...md,id:G.nextId++,name:'Модель '+G.nextId,paint:'#333',plan:'auto',status:'dev',devLeft:devMonths(md),launched:0,stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:0};
-  m.price=Math.round(refPrice(m,G)/10)*10;G.models.push(m);lastDesign=mi(G);return m;}   // линия — по решению помощника, как при запуске из конструктора
+  m.price=Math.round(refPrice(m,G)/10)*10;G.models.push(m);if(kind===cls0()||!newModel.ln)lastDesign=mi(G);return m;}   // линия — по решению помощника, как при запуске из конструктора
 // гоночная машина стилем автора: лучшая рама, самый сильный мотор, который она выдержит (и прототипы КБ), лучшие шины, тормоза, коробка, спортивный кузов
 let lastRaceCar=-99;
 function raceDesign(){let md=autoDesign('sport',G);const U=k=>unlockedP(PART_CATS.find(c=>c.k===k).arr(),G,false),rk=t=>{try{return rankOf(t,2,G.y);}catch(_){return 0;}};
@@ -81,7 +81,7 @@ function raceCarMonth(){if(pAvg()<=0||G.models.some(m=>m.status==='dev'))return;
   let tc=0;try{tc=toolingCost(md,G);}catch(_){}const dc=devCost(md,G);if(free()<dc*2.5+tc*1.5)return;G.cash-=dc;
   const m={...md,id:G.nextId++,name:'Гоночная '+G.nextId,paint:'#a00',plan:'auto',status:'dev',devLeft:devMonths(md),launched:0,stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:0,racer:1};
   m.price=Math.round(refPrice(m,G)/10)*10;G.models.push(m);lastRaceCar=mi(G);if(cur){cur.status='off';cur.stock=0;}}
-function retireOld(){G.models.filter(m=>m.status==='prod'&&!m.from&&!m.racer).forEach(m=>{const newer=G.models.some(x=>x.status==='prod'&&!x.from&&!x.racer&&x.id>m.id&&mi(G)-x.launched>=4&&(!LINE81_K||line81Is(x)===line81Is(m)));if(newer){m.status='off';G.cash+=m.stock*m.price*0.6;m.stock=0;}});}
+function retireOld(){G.models.filter(m=>m.status==='prod'&&!m.from&&!m.racer&&!m.lineK).forEach(m=>{const newer=G.models.some(x=>x.status==='prod'&&!x.from&&!x.racer&&!x.lineK&&x.id>m.id&&mi(G)-x.launched>=4&&(!LINE81_K||line81Is(x)===line81Is(m)));if(newer){m.status='off';G.cash+=m.stock*m.price*0.6;m.stock=0;}});}
 // КБ стилем автора: бюро растёт, пока хватает денег; все места заняты; сначала — прототипы будущих деталей, потом улучшения своих
 function labMonth(){
   const pa=pAvg();if(pa<=0)return;   // пока завод не кормит себя — как помощник: без опережающих трат
@@ -125,11 +125,21 @@ function line81Month(){if(!LINE81_K)return;const mine=G.models.filter(m=>(m.stat
   let bk=null,bv=-Infinity;for(const k of LINE81_K){if(k==='tri'&&!(TRI_MKT81&&TRI_MKT81[G.country]))continue;let v=-Infinity;try{v=designValue(autoDesign(k,G,null,{cap:true}),G,designRoom(G,k));}catch(_){}if(v>bv){bv=v;bk=k;}}
   if(!bk)return;const m=newModel(bk);if(m){m.line81=1;line81Last=mi(G);}}
 let accM={};
+let deals=0;function motoOpen83(){if(!G.mshopB&&mshopCan(G)&&free()>mshopCost(G)*4)mshopStart(G);}
+function acqMonth(){if(G.m%3!==2||pAvg()<=0||mi(G)<48)return;if(P.moto&&!(G.lines&&G.lines.moto)){try{motoOpen83();}catch(e){if(!QUIET)console.log('moto',e.message);}}
+  if(!P.acq||G.y<1905)return;const cv=companyValue(G),L=[];for(const c of Object.keys(COMPS)){if(c!==G.country&&G.y<1919)continue;COMPS[c].forEach((cp,i)=>{try{if(holdOf(G,c,i)||dealBlock(G,c,i)||!compAlive(cp,G))return;const V=dealValue(G,c,i);if(V>0&&V*1.8<free()&&V>cv*0.01)L.push([V,c,i]);}catch(_){}});}
+  L.sort((a,b)=>b[0]-a[0]);for(const x of L.slice(0,3)){let d=null;try{d=dealDo(G,x[1],x[2],'buy',1.4);}catch(e){if(!QUIET)console.log('deal',e.message);}if(d&&d.ok!==false&&holdOf(G,x[1],x[2])){deals++;return;}}}
+function linesMonth(){if(P.lines<2||G.m%3!==1||pAvg()<=0||G.models.some(m=>m.status==='dev'&&!m.racer))return;const mainK=cls0();const KS=['middle','people','lux','truck',...(P.trk?['van']:[]),'sport',...(P.moto&&G.lines&&G.lines.moto?['moto','moside']:[])].filter(k=>k!==mainK);
+  const cur=k=>G.models.filter(m=>m.lineK===k&&m.status==='prod').sort((a,b)=>b.id-a.id)[0];const have=KS.filter(k=>cur(k)).length;
+  for(const k of KS){const c=cur(k);if(!c&&have>=P.lines-1)continue;if(c&&mi(G)-c.launched<P.gap)continue;const kk='ln'+k;if(mi(G)-(linesMonth[kk]||-99)<(linesMonth.n&&linesMonth.n[kk]||12))continue;if(free()<capUnitCost(G)*G.cap*0.05+3000*cpi(G))continue;linesMonth[kk]=mi(G);
+    let md=null,v=0;try{md=autoDesign(k,G,null,{cap:true});v=designValue(md,G,designRoom(G,k));}catch(_){}if(!md||!(v>0)){(linesMonth.n=linesMonth.n||{})[kk]=Math.min(48,((linesMonth.n||{})[kk]||12)*2);if(c&&mi(G)-c.launched>P.gap*2){c.status='off';}continue;}
+    newModel.ln=1;newModel.md=md;const m=newModel(k);newModel.ln=0;newModel.md=null;(linesMonth.n=linesMonth.n||{})[kk]=m?12:18;if(m){m.lineK=k;if(c)c.dieFor=m.id;return;}}
+  G.models.forEach(c=>{if(c.dieFor){const n=G.models.find(x=>x.id===c.dieFor);if(n&&n.status==='prod'&&mi(G)-n.launched>=3){c.status='off';G.cash+=c.stock*c.price*0.6;c.stock=0;c.dieFor=0;}}});}
 function month(){const act=G.models.filter(m=>m.status==='prod'),dev=G.models.filter(m=>m.status==='dev');
   const gap=pAvg()>0?P.gap:Math.max(48,P.gap);if(Math.random()<P.skip)return;// 0.60, этап 6, часть 2: партия с историческим стартом слушает совет «ловушка класса» (17-advisor.js, classTrap) — полгода убытка и
   // в другом классе «Самая прибыльная» окупается: новая модель в этом классе, не раньше чем через год после прошлой
   const CT=G.y0!=null&&!dev.length&&mi(G)-lastDesign>=12&&!process.env.NOCT?classTrap(G):null;if(CT)ctN++;
-  if(!dev.length&&(CT||mi(G)-lastDesign>=gap)&&mi(G)>=6)newModel(CT?CT.k:cls());retireOld();
+  if(!dev.length&&(CT||mi(G)-lastDesign>=gap)&&mi(G)>=6&&mi(G)-nmFail>=(nmFailN||3))newModel(CT?CT.k:cls());retireOld();linesMonth();acqMonth();
   if(LINE81)line81Month();   // 0.81 (5.13): бот своего дела — модель своего ряда (грузовики, мотоциклы) живёт рядом с легковыми
   if(FORD)try{trimMonth();}catch(e){if(!QUIET)console.log('trim',e.message);}
   if(RDX)labMonth();if(RACE){raceCarMonth();raceMonth();}
@@ -184,9 +194,8 @@ for(let k=0;k<(END_Y-1895)*12+6&&G.y<ENDY;k++){
     for(const k in devA)devA[k]=0;
     if(!QUIET)console.log(G.y-1,'касса',(G.cash/1e6).toFixed(2),'выр12',(rev12/1e6).toFixed(2),'доля',Math.round(hs*100)+'%','КБ',G.rd.lvl,'гонки',wins+'/'+starts,'|',DOM_K.map(k=>k.slice(0,3)+' '+S[k].sh+'%/'+(S[k].hist===null?'—':S[k].hist+'%')+(S[k].ok?'✔':S[k].dom?'·':'')).join('  '));}
   if(G.over)break;
-  if(G.m===0&&G.y%5===0)REPH.push(Math.round(G.rep));
   if(G.leg&&G.leg.done)break;if((G.dom&&!process.env.GOON)||STOPIT)break;
 }
-{const S=snap()||{};console.log('RES '+JSON.stringify({d:'${diff}',i:${seed},u:U,win:winAt,lost:lostAt,over:!!G.over&&G.y<END_Y,end:G.y,sh:DOM_K.map(k=>S[k]?S[k].sh:0),val:Math.round(companyValue(G)/1e6),wins,starts,cash:Math.round(G.cash/1e6),rep:REPH,def:DEFN}));}
+{const S=snap()||{};console.log('RES '+JSON.stringify({d:'${diff}',i:${seed},u:U,deals,nm:G.models.filter(m=>m.status==='prod').length,win:winAt,lost:lostAt,over:!!G.over&&G.y<END_Y,end:G.y,sh:DOM_K.map(k=>S[k]?S[k].sh:0),val:Math.round(companyValue(G)/1e6),wins,starts,rep:Math.round(G.rep),mg:(G.mg83&&(G.mg83.n||G.mg83))||0}));}
 console.log(JSON.stringify({leg:G.leg?{id:G.leg.id,st:G.leg.st,y:G.leg.acc.y}:null,ct:ctN,stake:+(typeof heroStake==='function'?heroStake(G):0).toFixed(2),buys,buyY,style:STYLE,diff:'${diff}',seed:${seed},pio:${JSON.stringify(pio)},win:winAt,lost:lostAt,first,firstDom,cashRev1915,share1915,wins,majors,starts,spentRace:Math.round(spentRace),endY:G.y,over:!!G.over&&G.y<END_Y,value:Math.round(companyValue(G)),cash:Math.round(G.cash),rd:G.rd.lvl,rdept:G.rdept||0,trims,supN,supSpent:Math.round(supSpent),supK:+supK(G).toFixed(3),firsts:firstsLive(G),yr}));
 `);
