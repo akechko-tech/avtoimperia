@@ -24,7 +24,7 @@ function breachEv87(s,rc,B){if(!B)return;pushEvent({kicker:'Договор',own:
 // выгнанного год зовут реже
 {const f0=racerOfferTeam;racerOfferTeam=function(s){const X=s.racer;if(X.fired87!=null&&mi(s)-X.fired87<12&&Math.random()<.6)return null;return f0.apply(this,arguments);};}
 /* ---------- конец месяца: гонка команды без вас ---------- */
-function dutyDue87(s){return s.y>=Y84?[]:RACES.filter(rc=>rc.y===s.y&&rc.m===s.m&&duty87(s,rc)&&!dtOf87(s)[rc.key]&&!raceWarBlocked(rc,s)&&racerStatus(rc,s)[2]);}
+function dutyDue87(s){return e84(s)?[]:RACES.filter(rc=>rc.y===s.y&&rc.m===s.m&&duty87(s,rc)&&!dtOf87(s)[rc.key]&&!raceWarBlocked(rc,s)&&racerStatus(rc,s)[2]);}
 function dutyAsk87(s,rc){const c=s.racer.team,B=breach87(s,rc),w=leaveWhy87(s,rc);s.racer.dq87={k:rc.key,t:mi(s)};
   pushEvent({kicker:'Гонка команды',own:1,title:`«${rc.name}»: ${c.n} ждёт вас`,deck:`Последний срок — ${MONTHS_N[s.m]} ${s.y}`,text:`По договору гонки команды обязательны. Если не выйти на старт: ${breachTxt87(B)}.${w?`\nОтпроситься нельзя: ${w}.`:''}`,
     choices:[['Ехать','rx:dt:go'],['Рассчитать без заезда','rx:dt:calc'],...(w?[]:[[`Отпроситься (осталось ${leaveMax87(s)-leaveN87(s)})`,'rx:dt:leave']]),['Не ехать','rx:dt:skip']]},true);}
@@ -38,7 +38,7 @@ function dutyAsk87(s,rc){const c=s.racer.team,B=breach87(s,rc),w=leaveWhy87(s,rc
   else if(m[1]==='leave')leave87(s,rc);else if(m[1]==='skip'){const B=breachDo87(s,rc,0);breachEv87(s,rc,B);}
   if(m[1]==='go')s.racer.dq87=null;return false;};}
 /* ---------- расчёт без заезда до 1950 года: гонка команды — на машине команды ---------- */
-{const f0=run84;run84=function(s,rc,quiet){if(s.y>=Y84||!s.racer||deal84(s,rc)||pilot85(s)||dutyOff87(s,rc))return f0.apply(this,arguments);const w=racerStatus(rc,s)[2]&&racerWorksIn(rc,s);if(!w)return f0.apply(this,arguments);
+{const f0=run84;run84=function(s,rc,quiet){if(!s.racer||e84(s)||deal84(s,rc)||pilot85(s)||dutyOff87(s,rc))return f0.apply(this,arguments);const w=racerStatus(rc,s)[2]&&racerWorksIn(rc,s);if(!w)return f0.apply(this,arguments);
   const X=s.racer,h=RRS,e0=evHold,q=Q84;RACE84=rc;RRS={key:rc.key,works:w.n,prep:aiPrep(rc),tyre:'soft',gear:0,mode:'calc'};const md=racerRaceMd(s,rc),setup={rc,mode:'calc',racer:1,entries:[{drv:'me',md,prep:RRS.prep,tyre:'soft',gear:0,works:w.n}]};
   const sm=racerStartMoney(rc,s);if(sm){s.cash+=sm;X.earn+=sm;}RRS=h;if(quiet)Q84=1;try{startRace(setup);}finally{Q84=q;if(quiet)evHold=e0;}return true;};}
 /* ---------- заявка: что обещано, что выгоднее, обе машины рядом ---------- */
