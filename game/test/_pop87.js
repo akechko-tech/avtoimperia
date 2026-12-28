@@ -34,9 +34,9 @@ globalThis.MGRSIMS=+process.env.MGRSIMS||70;   // прикидка менедж�
 BOTS_OFF=!!process.env.NOBOTS;   // NOBOTS=1 — без живых соперников (сравнение: что они отнимают)
 Math.random=(()=>{let a=${seed}*7919%2147483647||1;return()=>{a=(a*16807)%2147483647;return a/2147483647;};})();
 save=function(){};try{render=function(){};}catch(_){}
-if(process.env.REPOFF)REP87.off=1;const U0=process.env.SK!=null?+process.env.SK:0.9,UB=process.env.UBASE?(JSON.parse(process.env.UBASE)['${diff}']||0):0,U=UB+(1-UB)*U0;const rs=k=>{let a=(${seed}*131+k*7919+17)%2147483647;for(let i=0;i<5;i++)a=(a*48271)%2147483647;return a/2147483647;};
+const U0=process.env.SK!=null?+process.env.SK:0.9,UB=process.env.UBASE?(JSON.parse(process.env.UBASE)['${diff}']||0):0,U=UB+(1-UB)*U0;const rs=k=>{let a=(${seed}*131+k*7919+17)%2147483647;for(let i=0;i<5;i++)a=(a*48271)%2147483647;return a/2147483647;};
 const P={lines:1+Math.floor(U*3.99)+(U>0.7?Math.floor((U-0.7)/0.3*4.99):0),gap:Math.round(66-36*U),race:rs(1)<0.35+U*0.6,lab:rs(2)<0.25+U*0.8,sup:rs(3)<U*1.1,low:rs(4)<0.4,skip:(1-U)*0.45,funds:rs(5)<0.35+0.6*U?'Y':rs(5)<0.6+0.4*U?'H':'N',races:1+Math.round(U*2),acq:rs(6)<(U-0.35)*1.4,moto:rs(7)<U-0.3,trk:rs(8)<U};
-const REPH=[];let DEFN=0;{const p0=repPick87;repPick87=function(){DEFN++;return p0.apply(this,arguments);};}
+const REPH=[];let DEFN=0;if(typeof repPick87==='function'){const p0=repPick87;repPick87=function(){DEFN++;return p0.apply(this,arguments);};}
 const STYLE=${JSON.stringify(style)},CC=${JSON.stringify(country)},QUIET=!!process.env.QUIET;
 const FORD=true,RACE=P.race&&!process.env.NORACE,RDX=P.lab,LOW=P.low;
 globalThis.ERAK=+process.env.ERAK||1;   // ERAK=4 — замер: во сколько раз крупнее обычного старт своего персонажа
