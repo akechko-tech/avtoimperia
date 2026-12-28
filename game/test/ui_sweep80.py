@@ -27,7 +27,7 @@ async ([kind,id,code,months])=>{
   function sweep(){
     const lines=typeof airSwitchOn==='function'&&airSwitchOn(s)?['car','air']:[null];
     for(const L of lines){if(L)uiLine=L;
-      for(const t of ['plant','models','market','race','log']){const b=document.querySelector('.tab[data-t="'+t+'"]');
+      for(const t of ['plant','models','market','race','log']){const b=document.querySelector('.tab[data-t="'+t+'"]');if(b&&b.hidden)continue;/* у гонщика «Рынка» нет */
         try{view().innerHTML='';b.click();}catch(e){note('вкладка '+t,e);}
         const on=(document.querySelector('.tab.on')||{dataset:{}}).dataset.t,len=view().innerHTML.length;
         if(on!==t)note('вкладка '+t+(L?'/'+L:''),'нажата, а подсвечена «'+on+'»');
