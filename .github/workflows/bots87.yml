@@ -12,12 +12,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        v: [c926bb1, 7c43e5b0]
-        off: ['', '1']
-        exclude:
-          - v: c926bb1
-            off: '1'
-        part: [0, 1, 2, 3, 4]
+        v: [35c39f91]
+        off: ['A', 'B']
+        part: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,9 +24,9 @@ jobs:
           node-version: '22'
       - name: Боты
         run: |
-          cp game/test/_pop87.js /tmp/_pop87.js; git checkout -q ${{ matrix.v }}; cp /tmp/_pop87.js game/test/_pop87.js; python3 game/build.py | tail -1; cd game
-          export REPOFF=${{ matrix.off }}
+          cp game/test/_pop87.js /tmp/_pop87.js; git checkout -q ${{ matrix.v }}; cp /tmp/_pop87.js game/test/_pop87.js; if [ ${{ matrix.off }} = A ]; then sed -i 's/easy:.7,normal:1,hard:1.1,hist:1.2/easy:.6,normal:.8,hard:.85,hist:.95/' game/src/js/70b-rep87.js; else sed -i 's/easy:.7,normal:1,hard:1.1,hist:1.2/easy:.55,normal:.65,hard:.7,hist:.8/' game/src/js/70b-rep87.js; fi; grep -o 'hist:[.0-9]*}' game/src/js/70b-rep87.js | head -1; python3 game/build.py | tail -1; cd game
+          true
           one(){ d=$1; i=$2; sk=$(python3 -c "import random;random.seed($i);print(round(random.random(),3))")
             END=1924 HIST_START=1 UBASE='{"normal":0.1}' SK=$sk QUIET=1 timeout 2400 node test/_pop87.js ford $d $((1000+i)) 2>/tmp/err$d$i | grep '^RES' | sed "s/^RES/V${{ matrix.v }}${{ matrix.off }}/" || { echo "FAIL $d $i"; tail -3 /tmp/err$d$i; }; }
           export -f one
-          for i in $(seq 1 40); do for d in normal hard; do echo "$d $i"; done; done | awk "NR%5==${{ matrix.part }}" | xargs -P 4 -L 1 bash -c 'one "$0" "$1"'
+          for i in $(seq 1 60); do for d in normal hard; do echo "$d $i"; done; done | awk "NR%6==${{ matrix.part }}" | xargs -P 4 -L 1 bash -c 'one "$0" "$1"'
