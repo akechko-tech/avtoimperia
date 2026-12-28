@@ -667,7 +667,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
     const P1=recPreview(G,{eng:'one',body:'std'}),P2=recPreview(G,{eng:'two',body:'std'}),P3=recPreview(G,{eng:'two',body:'stream'}),P4=recPreview(G,{eng:'ae',body:'std'});
     CK(P1.x.v>B.st.vmax*3.6&&P2.x.v>P1.x.v*1.15&&P2.x.hp>P1.x.hp*1.8&&P2.x.kg>P1.x.kg&&P2.x.rel<P1.x.rel&&P2.cost>P1.cost&&P2.need>P1.need,'два мотора: быстрее ('+P1.x.v+' → '+P2.x.v+' км/ч), тяжелее, капризнее, дороже ('+money(P1.cost)+' → '+money(P2.cost)+')');
     CK(P3.why&&/1924/.test(P3.why)&&P4.why&&/авиамотор/.test(P4.why),'обтекаемый кузов — с 1924 года или с опытом; авиамотор — у марки с авиацией: '+P3.why);
-    G.xp={aero:45};CK(!recPreview(G,{eng:'two',body:'stream'}).why&&recPreview(G,{eng:'two',body:'stream'}).x.v>P2.x.v*1.05,'с опытом аэродинамики обтекаемый кузов доступен раньше и добавляет скорости');G.xp={};
+    G.xp={aero:45};CK(!recPreview(G,{eng:'two',body:'stream'}).why&&(x=>x.raw||x.v)(recPreview(G,{eng:'two',body:'stream'}).x)>(P2.x.raw||P2.x.v)*1.05,'с опытом аэродинамики обтекаемый кузов доступен раньше и добавляет скорости');G.xp={};
     CK(P2.chance>0.5&&P1.chance<0.1,'шанс рекорда виден до начала работ: один мотор '+pct(P1.chance,0)+', два — '+pct(P2.chance,0));
     const c0=G.cash;CK(recStart(G,{eng:'two',body:'std',name:'Молния'})&&near(c0-G.cash,P2.cost)&&G.rd.projs.some(p=>p.kind==='rec'&&p.name==='Молния'),'проект «Молния» начат: '+money(P2.cost));
     const pj=G.rd.projs.find(p=>p.kind==='rec');CK(rdCost(pj,G)===recRdCost(pj,G)&&protoRisk(pj)>=0.15,'цена и риск — как у особого проекта КБ');

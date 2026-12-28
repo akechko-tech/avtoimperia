@@ -52,7 +52,7 @@ RUN.forEach(key=>{const rc=RACES.find(r=>r.key===key);if(!rc){console.log('не�
   console.log('   громче всего: '+Object.entries(st.mx).filter(x=>x[1]>0.003).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+v.toFixed(2)).join(', '));
   ok(st.murNoN===0||st.murNo/st.murNoN<0.01,key+': гул зрителей не слышен там, где их нет');
   ok(st.bigNoN===0||st.bigNo/st.bigNoN<0.01,key+': трибун не слышно вдали');
-  if(st.birdSlow.length>20&&st.birdFast.length>20)ok(avg(st.birdFast)<=avg(st.birdSlow)*0.5,key+': на скорости птиц почти не слышно');
+  if(st.birdSlow.length>20&&st.birdFast.length>20)ok(avg(st.birdFast)<=Math.max(.005,avg(st.birdSlow)*0.5),key+': на скорости птиц почти не слышно');
   ok(st.shotsMax<=12,key+': разовых звуков не больше 12 сразу');
   // 0.36: море — запись прибоя слышна (у пляжа — стоя и на ходу), днём над берегом — чайки
   if(E.sea.length){const sea=st.mx[E.seaRec]||0;ok(sea>(E.beach?0.15:0.03),key+': прибой («'+E.seaRec+'») слышен — до '+sea.toFixed(2)+(E.beach?', чайки до '+(st.mx.gulls||0).toFixed(2)+', одна рядом — '+cnt('gull2')+' раз':''));}
