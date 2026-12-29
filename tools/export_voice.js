@@ -13,6 +13,8 @@ const chv=ch=>{(ch.sc||[]).forEach(sc=>{if(sc.who)addP(sc.line,voiceOfWho(sc.who
 for(let y=1880;y<=1960;y++)add(y+' год.',SAGA_NARR);/* 0.60: годы до 1960 */
 for(const p in SAGA)SAGA[p].forEach(ch=>{chv(ch);(ch.v||[]).forEach(chv);});
 RACES.forEach(rc=>add(raceIntroText(rc),'aidar'));
+// 0.87: этапы серий, мотогонки и клубные старты — по частям: серия, год, место
+if(typeof introLines87==='function')introLines87().forEach(t=>add(t,'aidar'));
 // 0.19: исторические сценарии (рассказ перед стартом и титры с голосом) и диктор с трибуны
 for(const id in SCN){const S=SCN[id];if(S.b)add(S.b,'aidar');(S.ev||[]).forEach(e=>{if(e.v)add(scnSpeech(e.t),'aidar');});}
 annLines().forEach(t=>add(t,'eugene'));

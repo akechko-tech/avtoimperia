@@ -21186,7 +21186,8 @@ function racerTips(s){const X=s.racer,T=[],add=(p,i,t,btn,act)=>T.push({p,i,t,bt
   if(X.car&&(X.car.cond||100)<60)add(80,'🔧',`Машина изношена (${Math.round(X.car.cond)}%): ломается чаще и едет медленнее. Ремонт — ${money(racerRepairCost(s))}.`,'Ремонт','rxRepair');
   if(!X.team&&X.fame<12&&X.starts>=2)add(55,'📰','Заводы зовут тех, о ком пишут газеты: подиумы в больших гонках (★) прибавляют больше всего славы.');
   if(!X.mech&&X.car&&s.cash>racerMechPay(s)*12)add(50,'🧰',`Механик рядом с гонщиком чинит поломки на трассе: машина надёжнее, ремонт в пути быстрее. ${money(racerMechPay(s))} в месяц.`,'Нанять','rxMech');
-  const need=racerFoundNeed(s,'scratch');if(s.cash+racerLoanMax(s)>=need&&X.fame>=20)add(60,'🏭',`Капитала уже хватает на своё дело: мастерская и оборотные деньги — ${money(need)}. Так и Лянча в 1906 году основал свою марку, не бросая гонок.`,'Своё дело','tab:log');
+  const need=racerFoundNeed(s,'scratch');if(s.cash+racerLoanMax(s)>=need&&X.fame>=20)add(60,'🏭',`С кредитом под ваше имя капитала уже хватает на своё дело: мастерская и оборотные деньги — ${money(need)}. Так и Лянча в 1906 году основал свою марку, не бросая гонок.`,'Основать','biz87go:found');
+  if(X.fame>=20&&typeof bizMine87==='function'&&!s.pending.length){const M=bizMine87(s).filter(o=>bizOwn87(s)>=o.price);if(M.length)add(59,'🤝',`По карману ${M.length===1?'готовая фирма':'готовые фирмы: '+M.length}, самая дорогая — «${M[0].n}» за ${money(M[0].price)}. Управлять будет директор, вы гоняетесь дальше и получаете дивиденды.`,'Купить','biz87go:buy');}
   if(!X.job&&!X.team&&s.cash>=0&&s.cash<racerLiving(s)*12)add(70,'🔧','Денег мало. Место испытателя на заводе даёт жалованье и опыт: заводы ищут испытателей время от времени — соглашайтесь.');
   if(s.cash<0&&s.racer.tm)add(95,'⚠️',`Команда в долгах: ${money(-s.cash)}. При долге ${money(tmDebt84(s))} её заберут. Продайте машину или отпустите пилота.`,'К машинам','tab:models');else if(s.cash<0)add(95,'⚠️',`Долги ${money(-s.cash)}: при долге больше ${money(Math.round(600*cpi(s)))} карьера окончится. Продайте машину или поменяйте на дешёвую.`,'В гараж','tab:models');
   return T.sort((a,b)=>b.p-a.p);}
@@ -45157,7 +45158,7 @@ function filmStart(){if(!R||!R.gl||R.mode==='sim'){driveTipsAtStart();return;}
   if(T.real){const svg=realMapSVG(T),notes=realNotes(T);if(svg)shots.push({d:5.2,cap:{kick:'По настоящей карте · '+rc.y,map:svg,list:notes.length?['Впереди:',...notes.map(q=>(q.km?q.km.toFixed(1).replace('.',',')+' км — ':'')+q.t)]:[]},
     cam:u=>{const e=ease(u),a=trkSmooth(s0,-260+60*e,-60),look=trkSmooth(s0,160);return {eye:[a.p[0],a.p[1]+210-40*e,a.p[2]],look:[look.p[0],look.p[1],look.p[2]],fov:0.9};}});}
   // 1) над стартом: высоко сзади — плавно вниз к машинам
-  const brief=typeof scnBrief==='function'?scnBrief():'',dIn=voiceDur(raceIntroText(rc),'aidar'),dB=brief?voiceDur(brief,'aidar'):0;
+  const brief=typeof scnBrief==='function'?scnBrief():'',dIn=introDur87(rc),dB=brief?voiceDur(brief,'aidar'):0;
   shots.push({d:4.6,cap:{kick:`${hostName(rc.c)} · ${raceWhen80(rc)}${R.scn?' · '+scnClockTxt():''}`,big:rc.name,sub:`${fmtN(rc.km)} км · ${terrName(cfg)} · ${WX_NAME[W.mood]||''}${W.rain?', дождь':''}`},
     cam:u=>{const e=ease(u),a=trkSmooth(s0,-150+70*e,-40+25*e),look=trkSmooth(s0,40+30*e);return {eye:[a.p[0],a.p[1]+95-60*e,a.p[2]],look:[look.p[0],look.p[1]+2,look.p[2]],fov:0.85};}});
   // 2) самое интересное впереди: пролёт вдоль дороги
@@ -45185,7 +45186,7 @@ function filmStart(){if(!R||!R.gl||R.mode==='sim'){driveTipsAtStart();return;}
   document.getElementById('raceScreen').classList.add('filming');document.getElementById('rfSkip').onclick=filmSkip;el.onclick=e=>{if(e.target===el)filmSkip();};
   auReelFanfare();
   // диктор: записанный голос — каждый раз; синтезатор устройства — только первые шесть гонок
-  {const say=raceIntroText(rc);if(reelVoiceOn()&&(voiceDur(say,'aidar')||n<6))setTimeout(()=>{if(R&&R.film)voiceSay(say,'aidar',()=>{if(R&&R.film&&brief&&dB)setTimeout(()=>{if(R&&R.film)voiceSay(brief,'aidar');},250);});},500);}
+  {if(reelVoiceOn()&&(introDur87(rc)||n<6))setTimeout(()=>{if(R&&R.film)introSay87(rc,()=>{if(R&&R.film&&brief&&dB)setTimeout(()=>{if(R&&R.film)voiceSay(brief,'aidar');},250);});},500);}
   try{localStorage.setItem('avt-film',n+1);}catch(_){errQuiet(_);}}
 function filmCaption(c){const el=document.getElementById('rfCard');if(!el)return;
   el.classList.remove('in');void el.offsetWidth;
@@ -72421,7 +72422,7 @@ function vRxLog84(s){const X=s.racer,f=vRxFound(s),j=f.indexOf('</section>')+10,
   ${(s.titles||[]).length?`<section class="card"><h2>Титулы</h2><ul class="log" style="margin-top:6px">${s.titles.map(t=>`<li class="good"><time>${t.y}</time><p>${esc(t.name)}</p></li>`).join('')}</ul></section>`:''}
   ${foldCard('rank84',true,'<h2>Гонщики эпохи</h2>',vRxRank(s).replace(/^<section class="card"><h2>Гонщики эпохи<\/h2>/,'<div>').replace(/<\/section>\s*/,'</div>'),'')}
   ${(()=>{try{return (s.trophies||[]).length?trophyCabinetCard(s):'';}catch(_){return '';}})()}
-  ${foldCard('found84',s.cash+racerLoanMax(s)>=racerFoundNeed(s,'scratch'),'<h2>Своя марка</h2>',own.replace(/^<section class="card"><h2>Своё дело<\/h2>/,'<div>').replace(/<\/section>\s*$/,'</div>'),`нужно ${money(racerFoundNeed(s,'scratch'))}`)}${log}`;}
+  ${foldCard('found84',s.cash+racerLoanMax(s)>=racerFoundNeed(s,'scratch'),'<h2>Своя марка</h2>',own.replace(/^<section class="card"[^>]*><h2>Своё дело<\/h2>/,'<div id="sec-biz87">').replace(/<\/section>\s*$/,'</div>'),`нужно ${money(racerFoundNeed(s,'scratch'))}`)}${log}`;}
 {const f0=racerRender;racerRender=function(s){const t=tab;f0.apply(this,arguments);if(t!=='fin'&&t!=='log')return;try{document.getElementById('view').innerHTML=typo82(t==='fin'?vRxFin84(s):vRxLog84(s));}catch(e){document.getElementById('view').innerHTML=tabErrHTML(t,errNote(e,'раздел гонщика'));}};}
 try{if(typeof document!=='undefined'&&!document.getElementById('at84css')){const st=document.createElement('style');st.id='at84css';st.textContent='.at84{display:grid;gap:7px;margin-top:10px}.at84>div{display:grid;grid-template-columns:118px 1fr 44px;align-items:center;gap:8px;font-size:13.5px}.at84 i{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}.at84 i b{display:block;height:100%}.at84 em{font-style:normal;font-variant-numeric:tabular-nums;text-align:right}.at84 small{margin-left:3px;font-size:9px}';document.head.appendChild(st);}}catch(e){errQuiet(e);}
 
@@ -73526,41 +73527,64 @@ function firmSell87(s,i){const X=s.racer,f=(X.firms87||[])[i];if(!f)return false
 /* ---------- экран ---------- */
 /* страна под именем своего года */
 function cn87(s,c){return c==='cz'&&s.y<1918?'Чехия':c==='kr'&&s.y<1948?'Корея':COUNTRIES[c].name;}
-let BIZUI87={kind:'car',c:'',all:0};
-function bizTop87(s){return Math.max(0,s.cash)+racerLoanMax(s);}
-function bizRow87(s,o){const w=bizWork87(s,o),can=bizTop87(s)+racerInvestor(s)>=o.price+w,sz=o.kind==='air'?word82(Math.round(o.v),'аэропланов'):o.kind==='moto'?word82(Math.round(o.v),'мотоциклов'):word82(Math.round(o.v),'машин');
-  return `<div class="race-item"><div class="row"><div><h3>${esc(o.n)}</h3><p class="small muted">${fmtN(Math.round(o.v))} ${sz} в год${o.mdl?` · ${esc(o.mdl)}`:''} · ${esc(o.why)}</p></div><b class="num">${money(o.price)}</b></div>
-    <div class="btns" style="margin-top:6px"><button class="btn sm" data-act="biz87" data-v="buy" data-k="${o.kind}" data-c="${o.c}" data-i="${o.i}" ${s.cash<o.price||s.pending.length?'disabled':''}>Купить</button><button class="btn sm ${can?'primary':''}" data-act="biz87" data-v="lead" data-k="${o.kind}" data-c="${o.c}" data-i="${o.i}" ${can&&!s.pending.length?'':'disabled'}>Купить и возглавить</button></div></div>`;}
+let BIZUI87={kind:'car',c:'',all:0,mode:'found'};
+// 84.13: что по карману — во всех видах и открытых странах; дороже — выше
+function bizMine87(s){const L=[],lead=bizTop87(s)+racerInvestor(s);for(const k in BIZ_K87)for(const c in COUNTRIES)bizList87(s,k,c).forEach(o=>{if(bizOwn87(s)>=o.price||lead>=o.price+bizWork87(s,o))L.push(o);});return L.sort((a,b)=>b.price-a.price);}
+// 84.14: вложения — тоже деньги на покупку: сколько выручим, продав всё, что сейчас продаётся; продаём ровно недостающее, спокойное — первым
+function invLiqL87(s){if(!s.inv)return [];const R=k=>k==='dep'?0:k==='st'?1:k==='ls'?2:k==='lot'?4:k==='term'?5:3;return invItems87(s).filter(o=>o.v>1&&!o.lock).map(o=>({k:o.k,v:o.k==='term'?(s.inv.td||[]).reduce((a,d)=>a+Math.min(d.v,d.p),0):o.v*(o.k==='dep'?1:o.k==='st'||o.k==='ls'?.99:.995)})).sort((a,b)=>R(a.k)-R(b.k));}
+function invLiq87(s){try{return Math.floor(invLiqL87(s).reduce((a,o)=>a+o.v,0));}catch(e){errQuiet(e);return 0;}}
+function invRaise87(s,need){const c0=s.cash;for(const o of invLiqL87(s)){const left=need-(s.cash-c0);if(left<=0)break;invDo87(s,o.k,'sell',Math.min(1,(left+1)/o.v));}return s.cash-c0;}
+function bizOwn87(s){return Math.max(0,s.cash)+invLiq87(s);}
+function bizTop87(s){return bizOwn87(s)+racerLoanMax(s);}
+const bizSz87=o=>`${fmtN(Math.round(o.v))} ${word82(Math.round(o.v),o.kind==='air'?'аэропланов':o.kind==='moto'?'мотоциклов':'машин')} в год`,bizDiv87=o=>Math.round(o.price*.055/10)*10;
+// сколько вложений продать: недостающее и около тысячи (в ценах 1900-х) на взносы и ремонт, если вложений хватает
+const bizSell87=(s,o)=>s.cash>=o.price?0:Math.min(invLiq87(s),Math.ceil(o.price-Math.max(0,s.cash)+1000*cpi(s)));
+const bizCan87=(s,o)=>({own:bizOwn87(s)>=o.price,lead:bizTop87(s)+racerInvestor(s)>=o.price+bizWork87(s,o)});
+// 84.16: одна кнопка на фирму; оставить директора или возглавить — на листе покупки
+function bizRow87(s,o,wh,short){const c=bizCan87(s,o),ok=c.own||c.lead;
+  return `<div class="race-item"><div class="row"><div>${wh?`<span class="mo">${esc(BIZ_K87[o.kind][0].toLowerCase())} · ${esc(cn87(s,o.c))}</span>`:''}<h3>${esc(o.n)} · <span class="num">${money(o.price)}</span></h3><p class="small muted">${bizSz87(o)}${short?` · дивиденды ≈ ${money(bizDiv87(o))} в год`:`${o.mdl?` · ${esc(o.mdl)}`:''} · ${esc(o.why)}`}</p>${ok?'':`<p class="small muted">Не хватает ${money(o.price-bizOwn87(s))}.</p>`}</div><button class="btn sm ${ok?'primary':''}" data-act="biz87" data-v="buy" data-k="${o.kind}" data-c="${o.c}" data-i="${o.i}" ${ok&&!s.pending.length?'':'disabled'}>Купить</button></div></div>`;}
+function bizBuySheet87(s,o){const c=bizCan87(s,o),w=bizWork87(s,o),sh=bizSell87(s,o),b=(v,t,on,pr)=>`<button class="btn ${pr?'primary':''} block" style="margin-top:12px" data-act="biz87" data-v="${v}" data-k="${o.kind}" data-c="${o.c}" data-i="${o.i}" ${on?'':'disabled'}>${t}</button>`;
+  openSheet(`<div class="row"><h2>Купить «${esc(o.n)}»</h2>${RX_CLOSE}</div><p style="margin-top:8px">${esc(BIZ_K87[o.kind][0])}, ${esc(cn87(s,o.c))}. ${bizSz87(o)}, ${esc(o.why)}. Цена — <b>${money(o.price)}</b>.</p>
+    ${b('buygo','Купить и гоняться дальше',c.own,1)}<p class="small muted" style="margin-top:6px">${c.own?`Управляет директор. Дивиденды — около ${money(bizDiv87(o))} в год.${sh>0?` Продадим вложения на ${money(sh)}.`:''} После покупки на руках — ${money(Math.max(0,s.cash+sh-o.price))}.`:`Не хватает ${money(o.price-bizOwn87(s))}: здесь — только свои деньги.`}</p>
+    ${b('lead','Купить и возглавить',c.lead,!c.own)}<p class="small muted" style="margin-top:6px">${c.lead?`Вы — глава фирмы, игра продолжится в режиме магната. Можно с кредитом и партнёром; на оборот нужно ещё ${money(w)}.`:`Не хватает ${money(o.price+w-bizTop87(s)-racerInvestor(s))}, даже с кредитом и партнёром: нужно ещё ${money(w)} на оборот.`}</p>`);}
+// карточка в «Финансах»: три фирмы по карману и ссылка на все
+function finBiz87(s){const M=bizMine87(s),O=M.filter(o=>bizOwn87(s)>=o.price),S=(O.length?O:M).slice(0,3);let x='';
+  if(!S.length){let q=null;for(const k in BIZ_K87)for(const c in COUNTRIES)bizList87(s,k,c).forEach(o=>{if(!q||o.price<q.price)q=o;});if(!q)return '';x=`<p class="small muted" style="margin-top:6px">Самая недорогая сейчас — «${esc(q.n)}» за ${money(q.price)}. Не хватает ${money(q.price-bizOwn87(s))}.</p>`;}
+  return `<section class="card" id="sec-finbiz87"><h2>Купить фирму</h2>${S.length?`<p class="small muted" style="margin-top:4px">Управляет директор, вы гоняетесь дальше и получаете дивиденды.</p>${S.map(o=>bizRow87(s,o,1,1)).join('')}`:x}<div class="btns" style="margin-top:10px"><button class="btn sm" data-act="biz87go" data-k="buy">${M.length>3?`Все по карману: ${M.length}`:'Все фирмы'}</button><button class="btn sm" data-act="biz87go" data-k="found">Основать своё</button></div></section>`;}
 function firmsCard87(s){const F=(s.racer.firms87||[]);if(!F.length)return '';return `<section class="card"><h2>Мои фирмы</h2>${F.map((f,i)=>{const V=firmVal87(s,f);return `<div class="race-item"><div class="row"><div><span class="mo">${esc(BIZ_K87[f.kind][0].toLowerCase())} · ${esc(cn87(s,f.c))}</span><h3 style="margin-top:2px">${esc(f.nm)}</h3><p class="small muted">${fmtN(Math.round(V.v))} в год · дивидендами получено ${money(f.div)}</p></div><b class="num ${V.val<f.paid*.95?'bad':''}">${money(V.val)}</b></div><div class="btns" style="margin-top:6px"><button class="btn sm" data-act="biz87" data-v="sell" data-i="${i}">Продать</button><button class="btn sm primary" data-act="biz87" data-v="head" data-i="${i}" ${s.pending.length?'disabled':''}>Возглавить</button></div></div>`;}).join('')}</section>`;}
-function bizCard87(s){const X=s.racer,U=BIZUI87;if(!COUNTRIES[U.c])U.c=X.nat;const k=U.kind,early=s.y<bizFrom87(k,s),inv=racerInvestor(s),work=bizNeedWork87(s,k),lmax=racerLoanMax(s),have=bizTop87(s),a=bizCost87(s,k,'scratch'),b=bizCost87(s,k,'partner'),pl=plan87(X.nat,yf(s)),O=open87(s,U.c),L=bizList87(s,k,U.c),S=U.all?L:L.slice(0,4);
+function bizCard87(s){const X=s.racer,U=BIZUI87,buy=U.mode==='buy',mine=buy&&U.c==='*';if(!mine&&!COUNTRIES[U.c])U.c=buy&&bizMine87(s).length?'*':X.nat;if(buy&&U.c==='*'&&!mine)return bizCard87(s);const k=U.kind,early=s.y<bizFrom87(k,s),inv=racerInvestor(s),work=bizNeedWork87(s,k),lmax=racerLoanMax(s),have=bizTop87(s),a=bizCost87(s,k,'scratch'),b=bizCost87(s,k,'partner'),pl=plan87(X.nat,yf(s)),O=mine?{why:'',note:''}:open87(s,U.c),L=mine?bizMine87(s):bizList87(s,k,U.c),S=U.all?L:L.slice(0,4);
   const chip=(on,act,v,t,sub)=>`<button class="chip ${on?'on':''}" data-act="${act}" data-v="${v}">${t}${sub?`<small>${sub}</small>`:''}</button>`;
   const opt=(o,t,p,tx,ok)=>`<div class="race-item"><div class="row"><div><span class="mo">${esc(p)}</span><h3 style="margin-top:2px">${esc(t)}</h3></div><button class="btn sm ${ok?'primary':''}" data-act="biz87" data-v="found" data-k="${k}" data-o="${o}" ${ok&&!s.pending.length?'':'disabled'}>Основать</button></div><p class="small muted" style="margin-top:4px">${tx}</p></div>`;
   const kt={car:['Мастерская на 3 машины в месяц и дилер в своём городе.','Мастерская вдвое больше, дилеров больше.'],moto:['Мастерская и агент в своём городе. Дешевле автомобильной втрое.','Мастерская вдвое больше и три агента.'],air:['Ангар, десяток мастеров и первый аэроплан. Продажи, призы, заказы армии.','Ангар и людей вдвое больше.']}[k];
-  return `<div class="chips" style="margin-top:10px">${Object.keys(BIZ_K87).map(q=>chip(q===k,'bizk87',q,BIZ_K87[q][0],s.y<bizFrom87(q,s)?`с ${bizFrom87(q,s)} года`:'')).join('')}</div>
-    <div class="meta" style="margin-top:10px"><div>На руках<b>${money(Math.max(0,s.cash))}</b></div><div>Кредит под имя<b>${money(lmax)}</b></div><div>Слава<b>${Math.round(X.fame||0)}</b></div></div>
-    <p class="small" style="margin-top:8px">${esc(repTxt87(s,k,X.nat,0))}</p>
+  const modes=`<div class="chips" style="margin-top:10px">${chip(!buy,'bizm87','found','Основать своё')}${chip(buy,'bizm87','buy','Купить готовое')}</div>`;
+  return `${modes}<div class="chips" style="margin-top:10px">${buy?chip(mine,'bizc87','*','По карману',String(bizMine87(s).length)):''}${Object.keys(BIZ_K87).map(q=>chip(q===k&&!mine,'bizk87',q,BIZ_K87[q][0],s.y<bizFrom87(q,s)?`с ${bizFrom87(q,s)} года`:'')).join('')}</div>
+    <div class="meta" style="margin-top:10px"><div>На руках<b>${money(Math.max(0,s.cash))}</b></div>${invLiq87(s)>0?`<div>Во вложениях<b>${money(invLiq87(s))}</b></div>`:''}<div>Кредит под имя<b>${money(lmax)}</b></div><div>Слава<b>${Math.round(X.fame||0)}</b></div></div>
+    ${buy?'':`<p class="small" style="margin-top:8px">${esc(repTxt87(s,k,X.nat,0))}</p>
     ${pl?'<p class="small warn" style="margin-top:8px">Частных фирм в стране сейчас нет: заводы — государственные.</p>':early?`<p class="small muted" style="margin-top:8px">${BIZ_K87[k][0]}: время придёт в ${bizFrom87(k,s)} году.</p>`:`<label class="label" for="rxName" style="display:block;margin-top:12px">Название</label><input type="text" id="rxName" value="${esc(racerFoundName(s))}" maxlength="24" style="margin-top:6px">
     ${opt('scratch','С нуля',`${money(a)} + ${money(work)} оборотных`,kt[0],have>=a+work)}
-    ${opt('partner','С партнёром',inv?`${money(b)} + ${money(work)} · партнёр вложит ${money(inv)}`:'нужна слава 35',`${kt[1]} Партнёр получает 35% прибыли восемь лет.`,inv>0&&have+inv>=b+work)}`}
-    <h3 style="margin-top:16px">Купить фирму</h3><div class="chips" style="margin-top:6px">${Object.keys(COUNTRIES).map(c=>{const w=open87(s,c).why;if(!w&&c!==U.c&&c!==X.nat&&!bizList87(s,k,c).length)return '';return chip(c===U.c,'bizc87',c,cn87(s,c),w?'закрыта':c===X.nat?'дома':'');}).join('')}</div>
-    ${O.why?`<p class="small warn" style="margin-top:8px">${esc(cn87(s,U.c))}: ${esc(O.why)}.</p>`:`${O.note?`<p class="small muted" style="margin-top:8px">В цене — ${esc(O.note)}.</p>`:''}${L.length?`<p class="small muted" style="margin-top:8px">«Купить» — фирмой управляет директор, вы получаете дивиденды и гоняетесь дальше. «Возглавить» — вы сами магнат.</p>${S.map(o=>bizRow87(s,o)).join('')}${L.length>4?`<button class="linkbtn" style="margin-top:6px" data-act="bizall87">${U.all?'Свернуть':`Все фирмы: ${L.length}`}</button>`:''}`:'<p class="small muted" style="margin-top:8px">Здесь сейчас никто не продаётся.</p>'}`}`;}
-function bizAsk87(s,d){const buy=d.opt==='buy',o=d.o,c=buy?o.c:s.racer.nat,price=d.paid?0:buy?o.price:bizCost87(s,d.kind,d.opt),work=buy?bizWork87(s,o):bizNeedWork87(s,d.kind),lmax=racerLoanMax(s);let inv=d.opt==='partner'?racerInvestor(s):0;if(buy&&Math.max(0,s.cash)+lmax<price+work){inv=racerInvestor(s);d.part=1;}
-  const need=Math.max(0,price+work-inv-Math.max(0,s.cash)),loan=d.loan=Math.min(lmax,Math.ceil(need/500)*500),left=Math.max(0,s.cash)+loan+inv-price;BIZUI87.d=d;
+    ${opt('partner','С партнёром',inv?`${money(b)} + ${money(work)} · партнёр вложит ${money(inv)}`:'нужна слава 35',`${kt[1]} Партнёр получает 35% прибыли восемь лет.`,inv>0&&have+inv>=b+work)}`}`}
+    ${!buy?'':`${mine?'':`<div class="chips" style="margin-top:10px">${Object.keys(COUNTRIES).map(c=>{const w=open87(s,c).why;if(!w&&c!==U.c&&c!==X.nat&&!bizList87(s,k,c).length)return '';return chip(c===U.c,'bizc87',c,cn87(s,c),w?'закрыта':c===X.nat?'дома':'');}).join('')}</div>`}
+    ${O.why?`<p class="small warn" style="margin-top:8px">${esc(cn87(s,U.c))}: ${esc(O.why)}.</p>`:`${O.note?`<p class="small muted" style="margin-top:8px">В цене — ${esc(O.note)}.</p>`:''}${L.length?`${S.map(o=>bizRow87(s,o,mine)).join('')}${L.length>4?`<button class="linkbtn" style="margin-top:6px" data-act="bizall87">${U.all?'Свернуть':`Все фирмы: ${L.length}`}</button>`:''}`:`<p class="small muted" style="margin-top:8px">${mine?'Пока ни одной: цены — в разделах «Автомобили» и «Мотоциклы».':'Здесь сейчас никто не продаётся.'}</p>`}`}`}`;}
+function bizAsk87(s,d){const buy=d.opt==='buy',o=d.o,c=buy?o.c:s.racer.nat,price=d.paid?0:buy?o.price:bizCost87(s,d.kind,d.opt),work=buy?bizWork87(s,o):bizNeedWork87(s,d.kind),lmax=racerLoanMax(s),c0=Math.max(0,s.cash),sell=d.sell=Math.min(invLiq87(s),Math.max(0,Math.ceil(price+work-c0))),own=c0+sell;let inv=d.opt==='partner'?racerInvestor(s):0;if(buy&&own+lmax<price+work){inv=racerInvestor(s);d.part=1;}
+  const need=Math.max(0,price+work-inv-own),loan=d.loan=Math.min(lmax,Math.ceil(need/500)*500),left=own+loan+inv-price;BIZUI87.d=d;
   openSheet(`<div class="row"><h2>${buy?`${d.paid?'Возглавить':'Купить'} «${esc(o.n)}»`:`Основать «${esc(d.name)}»`}</h2>${RX_CLOSE}</div>
-    <p style="margin-top:8px">${price?`${buy?'Цена':'Мастерская'} — ${money(price)}. `:''}${inv?`Партнёр вкладывает ${money(inv)} за 35% прибыли на восемь лет. `:''}Ваши деньги — ${money(Math.max(0,s.cash))}${loan?`, кредит — ${money(loan)}`:''}. В кассе фирмы останется ${money(left)}${left<work?` — мало: нужно ${money(work)}`:''}.</p>
+    <p style="margin-top:8px">${price?`${buy?'Цена':'Мастерская'} — ${money(price)}. `:''}${inv?`Партнёр вкладывает ${money(inv)} за 35% прибыли на восемь лет. `:''}Ваши деньги — ${money(c0)}${sell?`, продадим вложения на ${money(sell)}`:''}${loan?`, кредит — ${money(loan)}`:''}. В кассе фирмы останется ${money(left)}${left<work?` — мало: нужно ${money(work)}`:''}.</p>
     <p class="small" style="margin-top:8px">${esc(repTxt87(s,d.kind,c,buy))}</p>
-    <p class="small muted" style="margin-top:6px">Игра продолжится в режиме магната${c!==s.racer.nat?`, фирма останется в стране «${esc(cn87(s,c))}»`:''}. Титулы и трофеи — с вами, за руль можно садиться самому.${priv0_87(s)}</p>
+    <p class="small muted" style="margin-top:6px">Игра продолжится в режиме магната${c!==s.racer.nat?`, фирма останется в стране «${esc(cn87(s,c))}»`:''}. Титулы и трофеи — с вами, за руль можно садиться самому.${priv0_87(s,sell)}</p>
     <button class="btn primary block" style="margin-top:14px" data-act="bizgo87" ${left<work?'disabled':''}>${buy?'Возглавить':'Основать'}</button>`);}
-function priv0_87(s){const v=s.inv?invVal87(s):0;return v>=1?` Вложения (${money(v)}) остаются личными.`:'';}
-Object.assign(ACT,{bizk87:d=>{BIZUI87.kind=d.v;BIZUI87.all=0;render();},bizc87:d=>{BIZUI87.c=d.v;BIZUI87.all=0;render();},bizall87:()=>{BIZUI87.all=BIZUI87.all?0:1;render();},
+function priv0_87(s,sell){const v=(s.inv?invVal87(s):0)-(sell||0);return v>=100?` ${sell?'Остальные вложения':'Вложения'} (${money(v)}) остаются личными.`:'';}
+Object.assign(ACT,{bizm87:d=>{BIZUI87.mode=d.v;BIZUI87.c='';BIZUI87.all=0;render();},
+  biz87go:d=>{BIZUI87.mode=d.k==='buy'?'buy':'found';BIZUI87.c='';BIZUI87.all=0;setOpen('found84',true);ACT.tab({t:'log',sec:'sec-biz87'});},
+  bizk87:d=>{BIZUI87.kind=d.v;if(BIZUI87.c==='*')BIZUI87.c=G.racer.nat;BIZUI87.all=0;render();},bizc87:d=>{BIZUI87.c=d.v;BIZUI87.all=0;render();},bizall87:()=>{BIZUI87.all=BIZUI87.all?0:1;render();},
   biz87:d=>{const s=G;if(!s||!isRacer(s)||s.pending.length)return;const X=s.racer;if(d.v==='sell'){if(!confirmOnce('biz87s'+d.i,'Нажмите ещё раз: продать фирму'))return;if(firmSell87(s,+d.i)){save();render();}return;}
     if(d.v==='head'){const f=X.firms87[+d.i],V=firmVal87(s,f);bizAsk87(s,{kind:f.kind,opt:'buy',paid:1,firm:f,o:{kind:f.kind,c:f.c,i:f.i,key:f.n,n:f.nm,mdl:f.mdl,v:V.v,price:0,full:V.val}});return;}
     if(d.v==='found'){bizAsk87(s,{kind:d.k,opt:d.o,name:((document.getElementById('rxName')||{}).value||'').trim()||racerFoundName(s)});return;}
-    const o=bizList87(s,d.k,d.c).find(x=>x.i===+d.i);if(!o)return;if(d.v==='lead')bizAsk87(s,{kind:d.k,opt:'buy',o});else{if(!confirmOnce('biz87b'+d.c+d.i,`Нажмите ещё раз: купить «${o.n}» за ${money(o.price)}`))return;if(firmBuy87(s,o)){save();render();}}},
-  bizgo87:()=>{const d=BIZUI87.d;if(!d)return;if(bizFound87(d)){closeSheet();tab='plant';shownCash=null;lastDate='';save();render();}}});
-{const f0=vRxFound;vRxFound=function(s){const h=f0.apply(this,arguments);try{const i=h.indexOf('</section>');if(i<0)return h;return `<section class="card"><h2>Своё дело</h2>${bizCard87(s)}${h.slice(i)}`;}catch(e){errQuiet(e);return h;}};}
+    const o=bizList87(s,d.k,d.c).find(x=>x.i===+d.i);if(!o)return;if(d.v==='lead'){bizAsk87(s,{kind:d.k,opt:'buy',o});return;}if(d.v!=='buygo'){bizBuySheet87(s,o);return;}
+    const sh=bizSell87(s,o);if(bizOwn87(s)<o.price)return;if(sh>0)invRaise87(s,sh);if(firmBuy87(s,o)){closeSheet();toast(`Фирма ваша: «${o.n}»`);save();render();}},
+  bizgo87:()=>{const d=BIZUI87.d;if(!d)return;if(d.sell>0){invRaise87(G,d.sell);d.sell=0;}if(bizFound87(d)){closeSheet();tab='plant';shownCash=null;lastDate='';save();render();}}});
+{const f0=vRxFound;vRxFound=function(s){const h=f0.apply(this,arguments);try{const i=h.indexOf('</section>');if(i<0)return h;return `<section class="card" id="sec-biz87"><h2>Своё дело</h2>${bizCard87(s)}${h.slice(i)}`;}catch(e){errQuiet(e);return h;}};}
 {const f0=vRxLog84;vRxLog84=function(s){let h=f0.apply(this,arguments);try{h=h.replace('<h2>Своя марка</h2>','<h2>Своё дело: основать или купить</h2>');const f=firmsCard87(s);if(f)h=f+h;}catch(e){errQuiet(e);}return h;};}
-{const f0=vRxFin84;vRxFin84=function(s){let h=f0.apply(this,arguments);try{const v=(s.racer.last||{}).firm87;if(v)h=h.replace('<tr><td><b>Итого</b>',()=>`<tr><td>Дивиденды своих фирм</td><td class="n good">+${money(v)}</td></tr><tr><td><b>Итого</b>`);const f=firmsCard87(s);if(f)h+=f;}catch(e){errQuiet(e);}return h;};}
+{const f0=vRxFin84;vRxFin84=function(s){let h=f0.apply(this,arguments);try{const v=(s.racer.last||{}).firm87;if(v)h=h.replace('<tr><td><b>Итого</b>',()=>`<tr><td>Дивиденды своих фирм</td><td class="n good">+${money(v)}</td></tr><tr><td><b>Итого</b>`);const i=h.indexOf('</section>');if(i>0)h=h.slice(0,i+10)+firmsCard87(s)+finBiz87(s)+h.slice(i+10);}catch(e){errQuiet(e);}return h;};}
 
 /* ================= 0.86: СМЕНА ДИСЦИПЛИНЫ — АВТО, МОТО, АВИА В ОДНОЙ КАРЬЕРЕ (ТЗ 84.6) =================
    Слово автора 28 декабря 2026: «На своём пути гонщик может пробовать себя в разных дисциплинах — авто, мото и авиа?.. Да, запиши».
@@ -73647,6 +73671,66 @@ Object.assign(ACT,{sw87:d=>{const s=G;if(!s||!isRacer(s)||s.pending.length||swWh
 // итог карьеры — по видам
 function sum87(s){const X=s.racer,D=X.dr87||{},L=['car','moto','air'].filter(d=>D[d]&&D[d].st);return L.length<2?'':`По видам: ${L.map(d=>`${DN87[d][0].toLowerCase()} — ${D[d].st} ${plural(D[d].st,'старт','старта','стартов')}, ${D[d].w} ${plural(D[d].w,'победа','победы','побед')}`).join('; ')}.\n`;}
 for(const n of ['racerFinal','final85']){const f0=n==='racerFinal'?racerFinal:final85,w=function(s){const r=f0.apply(this,arguments);try{const t=sum87(s),e=s.pending[s.pending.length-1];if(t&&e&&!e.s87){e.s87=1;e.text=t+e.text;}}catch(x){errQuiet(x);}return r;};if(n==='racerFinal')racerFinal=w;else final85=w;}
+
+/* ================= 0.87: ДИКТОР ПЕРЕД ГОНКАМИ СЕРИЙ И КАРЬЕРЫ =================
+   Записи были только у гонок основного календаря. У этапов серий, мотогонок и клубных стартов (около 7 300) диктора не было: первые шесть гонок
+   читал голос телефона, дальше — тишина. Вступление собрано из частей: «серия» · «год» · «место», каждая записана один раз (около 400 фраз).
+   Места — по карте трассы; иностранные названия — по-русски, как их произносят. Экран не меняется: это только то, что звучит. */
+const SERV87={'NASCAR Strictly Stock':'Наскар, серийные машины','NASCAR Grand National':'Наскар, Гранд Нэшнл','NASCAR Winston Cup':'Наскар, Кубок Уинстона','NASCAR Busch Series':'Наскар, серия Буш','NASCAR «Спортсмен»':'Наскар, класс «Спортсмен»',
+  'Чемпионат AAA':'Чемпионат Американской автомобильной ассоциации','Чемпионат USAC':'Чемпионат Автоклуба Соединённых Штатов','CART':'Чемпионат Карт','Indy Racing League':'Гоночная лига Инди','Trans-Am':'Серия Транс-Ам','Can-Am':'Серия Кан-Ам','IMSA GT':'Чемпионат ИМСА',
+  'Чемпионат Британии среди легковых машин (BSCC/BTCC)':'Чемпионат Британии среди легковых машин','Чемпионат Австралии среди туринговых машин (ATCC)':'Чемпионат Австралии среди туринговых машин','Немецкий чемпионат по гонкам (DRM)':'Немецкий чемпионат по гонкам',
+  'Немецкий чемпионат туринговых машин (DTM)':'Немецкий чемпионат туринговых машин','Чемпионат Японии F2000/F2':'Чемпионат Японии, Формула-два','Чемпионат Японии среди туринговых машин (JTC)':'Чемпионат Японии среди туринговых машин',
+  'Чемпионат Японии «Формула-3000»':'Чемпионат Японии, Формула-три тысячи','Чемпионат Франции среди серийных машин / Супертуризм':'Чемпионат Франции среди серийных машин','Формула-2':'Формула-два','Формула-3':'Формула-три','Формула-3000':'Формула-три тысячи'};
+// карта трассы → как называет место диктор
+const PLV87=[[/^brooklands/,'Бруклендс'],[/^evanston/,'Чикаго — Эванстон'],[/brands/i,'Брэндс-Хэтч'],[/fuji/,'Фудзи'],[/alemannenring/,'Алеманненринг'],[/altoona/,'Алтуна'],[/bathurst/,'Батерст'],[/belle_isle|detroit/,'Детройт'],[/bremgarten/,'Бремгартен'],[/brescia/,'Брешия'],
+  [/burke_lakefront/,'Кливленд'],[/crystal_palace/,'Кристал-Пэлас'],[/culver/,'Калвер-Сити'],[/diepholz/,'Дипхольц'],[/fresno/,'Фресно'],[/long_beach/,'Лонг-Бич'],[/magione/,'Маджоне'],[/mantorp/,'Манторп'],[/norisring/,'Норисринг'],[/_pau/,'Город По'],[/surfers/,'Серферс-Парадайс'],
+  [/toronto/,'Торонто'],[/wunstorf/,'Вунсторф'],[/brunn|brno/,'Брно'],[/24_hours_of_spa|_spa/,'Спа-Франкоршам'],[/vallelunga/,'Валлелунга'],[/adelaide/,'Аделаида'],[/alabama/,'Талладега'],[/albacete/,'Альбасете'],[/albany/,'Олбани'],[/altamont/,'Алтамонт'],[/anderstorp/,'Андерсторп'],
+  [/arctic/,'Полярный круг'],[/road_atlanta/,'Роуд Атланта'],[/atlanta/,'Атланта'],[/linas|montlhery/,'Монлери'],[/levante/,'Леванте'],[/pergusa/,'Пергуза'],[/enzo_e_dino|imola/,'Имола'],[/monza/,'Монца'],[/paletti/,'Варано'],[/autopolis/,'Аутополис'],[/barbagallo/,'Уоннеру'],
+  [/barcelona|cataluna/,'Каталунья'],[/zolder/,'Золдер'],[/bloomsburg/,'Блумсберг'],[/bowman/,'Уинстон-Сейлем'],[/brainerd/,'Брейнерд'],[/bridgeville/,'Бриджвилл'],[/bristol/,'Бристоль'],[/bryar|new_hampshire/,'Лаудон, Нью-Гэмпшир'],[/calafat/,'Калафат'],[/calder/,'Колдер-Парк'],
+  [/charade/,'Шарад'],[/charlotte/,'Шарлотт'],[/albi/,'Альби'],[/croix/,'Круа-ан-Тернуа'],[/dijon/,'Дижон'],[/magny/,'Маньи-Кур'],[/nogaro/,'Ногаро'],[/vienne/,'Валь-де-Вьен'],[/tremblant/,'Мон-Трамблан'],[/ricard/,'Поль-Рикар'],[/rivieres/,'Труа-Ривьер'],[/jerez/,'Херес'],[/jarama/,'Харама'],
+  [/estoril/,'Эшторил'],[/croft/,'Крофт'],[/darlington/,'Дарлингтон'],[/davenport/,'Давенпорт'],[/daytona/,'Дайтона'],[/donington/,'Донингтон'],[/dover/,'Довер'],[/duquoin/,'Дюкойн'],[/eastern_creek/,'Истерн-Крик'],[/falkenberg/,'Фалькенберг'],[/firebird/,'Файрбёрд'],[/five_flags/,'Пенсакола'],
+  [/fonda/,'Фонда'],[/gateway/,'Гейтвей'],[/goodwood/,'Гудвуд'],[/greenville/,'Гринвилл'],[/hallett/,'Халлетт'],[/harris_/,'Харрис'],[/heartland/,'Топика'],[/hickory/,'Хикори'],[/hockenheim|hocken/,'Хоккенхайм'],[/homestead/,'Хомстед, Майами'],[/hungaroring/,'Хунгароринг'],[/huntsville/,'Хантсвилл'],
+  [/indiana_state|indianapolis|^indy/,'Индианаполис'],[/jefco/,'Джефферсон'],[/karlskoga/,'Карлскуга'],[/kinnekulle/,'Киннекулле'],[/knockhill/,'Нокхилл'],[/laguna/,'Лагуна-Сека'],[/lakeside/,'Лейксайд'],[/langley/,'Лэнгли'],[/las_vegas/,'Лас-Вегас'],[/lime_rock/,'Лайм-Рок'],[/mallala/,'Маллала'],[/mallory/,'Мэллори-Парк'],
+  [/martinsville/,'Мартинсвилл'],[/memphis/,'Мемфис'],[/mexico/,'Мехико'],[/meyer/,'Хьюстон'],[/michigan/,'Мичиган'],[/mid_ohio/,'Мид-Огайо'],[/middle_georgia/,'Мейкон'],[/_mine/,'Минэ'],[/misano/,'Мизано'],[/monroe/,'Рочестер'],[/montgomery/,'Монтгомери'],[/mosport/,'Моспорт'],[/mugello/,'Муджелло'],
+  [/nashville/,'Нашвилл'],[/nazareth/,'Назарет, Пенсильвания'],[/north_carolina/,'Рокингем'],[/wilkesboro/,'Норт-Уилксборо'],[/nurburgring|_nord|_beton|^nurb|_gesamt|_sud|c_nurb/,'Нюрбургринг'],[/oglethorpe/,'Саванна'],[/old_bridge/,'Олд-Бридж'],[/old_dominion/,'Манассас'],[/oulton/,'Оултон-Парк'],[/oxford_plains/,'Оксфорд, штат Мэн'],
+  [/pacific_race/,'Сиэтл'],[/pembrey/,'Пембри'],[/phillip/,'Филлип-Айленд'],[/phoenix/,'Финикс'],[/pikes_peak/,'Пайкс-Пик'],[/pocono/,'Поконо'],[/portland/,'Портленд'],[/queensland/,'Квинсленд'],[/rafaela/,'Рафаэла'],[/richmond|southside/,'Ричмонд'],[/knutstorp/,'Кнутсторп'],[/road_america/,'Роуд Америка'],
+  [/salzburgring/,'Зальцбургринг'],[/sanair/,'Санэр'],[/sandown/,'Сэндаун'],[/sears_point/,'Сирс-Пойнт'],[/sebring/,'Себринг'],[/sedalia/,'Седалия'],[/shangri/,'Шангри-Ла'],[/sharon/,'Шарон'],[/silver/,'Сильверстоун'],[/snetterton/,'Снеттертон'],[/south_boston/,'Саут-Бостон'],[/sugo/,'Суго'],[/summit_point/,'Саммит-Пойнт'],
+  [/suzuka/,'Судзука'],[/symmons/,'Симмонс-Плейнс'],[/tar_heel/,'Рандлман'],[/texas/,'Техас'],[/thompson/,'Томпсон'],[/thruxton/,'Тракстон'],[/_ti_/,'Аида'],[/tokachi/,'Токати'],[/motegi/,'Мотеги'],[/vernon/,'Вернон'],[/virginia_international_raceway/,'Данвилл'],[/west_virginia/,'Хантингтон'],[/watkins/,'Уоткинс-Глен'],
+  [/williams_grove/,'Уильямс-Гров'],[/willow/,'Уиллоу-Спрингс'],[/winton/,'Уинтон'],[/wisconsin/,'Милуоки'],[/zandvoort/,'Зандворт'],[/aintree/,'Эйнтри'],[/river/,'Риверсайд']];
+const NOTRU87=/[A-Za-z\u00c0-\u024f\u3040-\u9fff]/;
+function serVoice87(rc){const n=ser81Name(rc.ser81,rc.y),t=SERV87[n]||n;return NOTRU87.test(t)?'':t+'.';}
+// название этапа без приставок («Клубная мотогонка — …», «… — гонка поддержки», «дорога «…»»); не по-русски — место по карте трассы
+function placeVoice87(rc){let n=String(rc.name||'');const s=ser81Name(rc.ser81,rc.y)+': ';if(n.startsWith(s))n=n.slice(s.length);
+  n=n.replace(/^(Клубная мотогонка|Национальная гонка|Клубная гонка) — /,'').replace(/^трасса /,'').replace(/ — гонка поддержки$/,'').replace(/ \(мото\)/,'').trim();const q=/^(?:дорога|трек|подъём|кольцо|овал) «(.*)»$/.exec(n);if(q)n=q[1];
+  if(n&&!NOTRU87.test(n))return n.replace(/Сузук/g,'Судзук').replace('Автополис','Аутополис').replace('Ниси-Нихон, ','').replace(/\s*\(([^)]*)\)/g,', $1').replace(/^(\d+) км /,(z,a)=>`${a} километров `)+'.';
+  let id='';try{id=String(realIdOf(rc)||'');}catch(e){errQuiet(e);}const p=PLV87.find(o=>o[0].test(id));return p?p[1]+'.':'';}
+function introParts87(rc){if(!rc)return [];const y=rc.y+' год.';if(rc.ser81&&typeof SER81_DEF!=='undefined'&&SER81_DEF[rc.ser81])return [serVoice87(rc),y,placeVoice87(rc)].filter(Boolean);
+  const n=String(rc.name||'').trim();return n&&!NOTRU87.test(n)?[n+'.',y]:[];}
+// сколько длится вступление: запись целиком, иначе сумма частей (все части записаны), иначе 0
+function introDur87(rc){const d=voiceDur(raceIntroText(rc),'aidar');if(d)return d;const P=introParts87(rc);return P.length>1&&P.every(p=>voiceDur(p,'aidar'))?P.reduce((a,p)=>a+voiceDur(p,'aidar'),0):0;}
+function introSay87(rc,onEnd){const t=raceIntroText(rc);if(!voiceDur(t,'aidar')&&introDur87(rc))return voiceSayParts(introParts87(rc),'aidar',onEnd);return voiceSay(t,'aidar',onEnd);}
+// все части — для списка записи (tools/export_voice.js): перебор этапов всех серий за все годы, партия не меняется
+function introLines87(){const S=new Set();for(let y=1895;y<=1999;y++)S.add(y+' год.');try{jr84On();if(typeof mwOn85==='function')mwOn85();}catch(e){errQuiet(e);}
+  SER81_R.forEach((r,i)=>{if(!ser81Play(r,i))return;const rc=ser81Race(r,i);introParts87(rc).forEach(p=>S.add(p));});
+  if(typeof REC_CLS!=='undefined')for(const k in REC_CLS)if(!NOTRU87.test(REC_CLS[k].n))S.add(REC_CLS[k].n+'.');return [...S];}
+
+/* ================= 0.87 (84.15): КЛУБНЫЕ ГОНКИ НЕ РЕШАЮТ СЕЗОН =================
+   Клубная гонка, куда игрок не поехал, досчитывалась как большая: побеждала «марка —» с великим гонщиком, и её очки шли в «Сезон великих гонок»
+   и в звание гонщика года (партия автора, 1904: чемпион — «—», гонщик года — Сис с 28 очками, все четыре победы — клубные). Теперь там выигрывает
+   любитель-частник, в сезон марок ступени карьеры не идут, а гонщика года решают настоящие гонки. */
+function club87r(rc){return !!rc&&(rc.ser81==='loc_84'||rc.ser81==='m_nat85');}
+{const f0=CHAMPS.gp.has;CHAMPS.gp.has=rc=>!(rc.ser81&&typeof GEN84!=='undefined'&&GEN84[rc.ser81])&&f0(rc);}
+{const f0=simRace;simRace=function(s,rc){if(!rc||rc.ser81!=='loc_84')return f0.apply(this,arguments);if(s.cres[rc.key])return;if(raceWarBlocked(rc,s)){s.cres[rc.key]={x:1};return;}
+  s.cres[rc.key]={w:'Частник',d:amName82(rc,Math.floor(Math.random()*6)),me:0,c:rc.host||rc.c||'',pv:1};};}
+{const f0=champFinish;champFinish=function(s,id,y){if(id==='loc_84'){const ch=s.season[champKey(id,y)];if(ch){ch.done=true;ch.win='';}return;}return f0.apply(this,arguments);};}
+// старая партия: убрать «марку —» из сезонов и из звания гонщика этого года; отнятое ею звание вернуть
+{const f0=migrate;migrate=function(o){const s=f0.apply(this,arguments);try{if(s&&s.mode==='racer'&&s.racer&&!s.racer.clubs87){s.racer.clubs87=1;
+  for(const k in s.season||{}){const ch=s.season[k];if(ch.rows&&ch.rows['—'])delete ch.rows['—'];if(ch.win==='—'){ch.win='';if(ch.id==='gp'){const w=champTable(s,'gp',ch.y).find(r=>r.pts>0);if(w)ch.win=w.n;}}}
+  const nm=racerKey(s),clubs=y=>(s.raceLog||[]).filter(r=>r.y===y&&/loc_84/.test(r.key)&&r.place>0).reduce((a,r)=>a+(r.place>6?0:[8,6,4,3,2,1][r.place-1]*.5),0);
+  for(const y in s.dch||{}){const D=s.dch[y];if(!D||!D.rows)continue;const lost=D.done&&D.wmq==='—';for(const k in D.rows)if(D.rows[k].mq==='—')if(!D.done||lost)delete D.rows[k];
+    if(lost){const w=dchTable(s,+y)[0],me=D.rows[nm];if(w&&me&&w.k===nm&&me.pts-clubs(+y)>=Math.max(0,...dchTable(s,+y).filter(r=>r.k!==nm).map(r=>r.pts))){D.win=me.n;D.wmq=me.mq;D.wid=me.id;D.mine=1;const t=`Гонщик года ${y}: ${me.n}`;
+      if(!(s.titles||[]).some(x=>x.name===t)){s.titles.push({y:+y,id:'dch',name:t,w:.25});try{trophyAdd(s,{kind:'medal',title:`Гонщик ${y} года`,sub:me.n,story:`${me.n} — лучший гонщик ${y} года по версии прессы.`,key:'dch|'+y,y:+y,m:11});}catch(e){errQuiet(e);}(s.log=s.log||[]).push({d:dstr(s),text:`🏆 Звание возвращено: гонщик ${y} года — ${me.n}. Раньше его решали клубные гонки, где вас не было.`,kind:'good'});}}
+      else if(w){D.win=w.n;D.wmq=w.mq;D.wid=w.id||'';D.mine=0;}}}}}catch(e){errQuiet(e);}return s;};}
 
 /* ================= 0.80: ОДНА СЛОМАННАЯ КАРТОЧКА НЕ ЗАКРЫВАЕТ РАЗДЕЛ (ТЗ 8.18, 8.37) =================
    Каждая функция, которая строит карточку или лист (имя кончается на HTML или Card), обёрнута: если внутри ошибка, на её месте —
