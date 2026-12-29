@@ -1,0 +1,15 @@
+// 0.87: клубные гонки не решают сезон (84.15); вложения — тоже деньги на покупку фирмы (84.14). Партия автора, июль 1905. node test/clubs87.js
+const fs=require('fs'),z=require('zlib'),path=require('path');{const t=fs.readFileSync(path.join(__dirname,'saves/ms-1905-07.txt'),'utf8').trim();global.__SV5=z.gunzipSync(Buffer.from(t.split(':')[1].replace(/\s+/g,''),'base64')).toString('utf8');}
+require('./harness.js')(`let ok=0,bad=0;const CK=(v,t)=>{if(v)ok++;else{bad++;console.log('  ПРОВАЛ: '+t);}},near=(a,b,d)=>Math.abs(a-b)<=(d||1);const LOAD5=()=>{G=migrate(JSON.parse(__SV5));G.pending=[];return G;};let SH='';openSheet=h=>{SH=h;};toast=t=>{SH=t;};
+{const s=LOAD5(),D=s.dch;CK(D[1904].win==='MS'&&s.titles.filter(t=>/1904: MS/.test(t.name)).length===1,'звание 1904 года возвращено');CK(!Object.values(D[1905].rows).some(r=>r.mq==='—'),'в 1905 году «марки —» нет');
+ CK(!Object.values(s.season).some(c=>c.win==='—'||c.rows['—']),'в сезонах «марки —» нет');CK(s.log.some(l=>/Звание возвращено/.test(l.text)),'сказано в хронике');
+ const s2=migrate(JSON.parse(JSON.stringify(s)));CK(s2.titles.length===s.titles.length&&s2.log.length===s.log.length,'второй раз не прибавляет');G=s2;G.pending=[];
+ const n0=G.log.length;for(let i=0;i<18;i++){step();G.pending=[];}CK(!G.log.slice(n0).some(l=>/марка —\\.|\\(—\\)/.test(l.text)),'полтора года: «марка —» не появляется: '+(G.log.slice(n0).find(l=>/марка —|\\(—\\)/.test(l.text))||{}).text);
+ CK(Object.keys(G.cres).filter(k=>/loc_84.*1906/.test(k)).every(k=>G.cres[k].x||G.cres[k].me||G.cres[k].w!=='—'),'в клубной гонке победил любитель');console.log('  ',G.log.slice(n0).filter(l=>/чемпионом|по версии/.test(l.text)).map(l=>l.text).join(' | '));}
+{const s=LOAD5(),c0=s.cash,v0=invVal87(s),L=bizMine87(s);CK(invLiq87(s)>55000,'вложения считаются: '+invLiq87(s));CK(L.some(o=>o.price>c0*2),'по карману — и дороже кассы: '+L.map(o=>o.n+' '+o.price).join(', '));
+ const o=L.find(o=>o.n==='Bianchi');ACT.biz87({v:'buy',k:o.kind,c:o.c,i:String(o.i)});CK(/продать вложения на/.test(SH)&&s.cash===c0,'сначала спросили: '+SH);ACT.biz87({v:'buy',k:o.kind,c:o.c,i:String(o.i)});
+ CK((s.racer.firms87||[]).length===1&&s.cash>=0&&s.cash<50,'куплено, проданы только недостающие: касса '+Math.round(s.cash));CK(near(invVal87(s),v0-(o.price-c0)/.99,60),'остальные вложения целы: '+Math.round(invVal87(s)));}
+{const s=LOAD5(),c0=s.cash,o=bizMine87(s).find(o=>o.n==='Norton'),lq=invLiq87(s);bizAsk87(s,{kind:'moto',opt:'buy',o});CK(/продадим вложения на/.test(SH)&&!/undefined|NaN/.test(SH)&&!/кредит/.test(SH),'возглавить: '+SH.replace(/<[^>]+>/g,' ').slice(0,300));const d=BIZUI87.d;ACT.bizgo87();
+ CK(G.mode!=='racer'&&G.loan===0&&near(G.cash,bizWork87(LOAD5(),o),200),'во главе, без кредита, оборотные на месте: '+Math.round(G.cash)+' '+G.loan);}
+{const s=LOAD5();s.inv=null;CK(invLiq87(s)===0&&bizMine87(s).every(o=>o.price<=s.cash+racerLoanMax(s)+racerInvestor(s)),'без вложений — как раньше');}
+console.log('clubs87: '+(bad?'ПРОВАЛОВ: '+bad+', ':'')+'ok '+ok);if(bad)process.exitCode=1;`);
