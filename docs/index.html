@@ -45164,7 +45164,7 @@ function filmStart(){if(!R||!R.gl||R.mode==='sim'){driveTipsAtStart();return;}
   if(T.real){const svg=realMapSVG(T),notes=realNotes(T);if(svg)shots.push({d:5.2,cap:{kick:'По настоящей карте · '+rc.y,map:svg,list:notes.length?['Впереди:',...notes.map(q=>(q.km?q.km.toFixed(1).replace('.',',')+' км — ':'')+q.t)]:[]},
     cam:u=>{const e=ease(u),a=trkSmooth(s0,-260+60*e,-60),look=trkSmooth(s0,160);return {eye:[a.p[0],a.p[1]+210-40*e,a.p[2]],look:[look.p[0],look.p[1],look.p[2]],fov:0.9};}});}
   // 1) над стартом: высоко сзади — плавно вниз к машинам
-  const brief=typeof scnBrief==='function'?scnBrief():'',dIn=voiceDur(raceIntroText(rc),'aidar'),dB=brief?voiceDur(brief,'aidar'):0;
+  const brief=typeof scnBrief==='function'?scnBrief():'',dIn=introDur87(rc),dB=brief?voiceDur(brief,'aidar'):0;
   shots.push({d:4.6,cap:{kick:`${hostName(rc.c)} · ${raceWhen80(rc)}${R.scn?' · '+scnClockTxt():''}`,big:rc.name,sub:`${fmtN(rc.km)} км · ${terrName(cfg)} · ${WX_NAME[W.mood]||''}${W.rain?', дождь':''}`},
     cam:u=>{const e=ease(u),a=trkSmooth(s0,-150+70*e,-40+25*e),look=trkSmooth(s0,40+30*e);return {eye:[a.p[0],a.p[1]+95-60*e,a.p[2]],look:[look.p[0],look.p[1]+2,look.p[2]],fov:0.85};}});
   // 2) самое интересное впереди: пролёт вдоль дороги
@@ -45192,7 +45192,7 @@ function filmStart(){if(!R||!R.gl||R.mode==='sim'){driveTipsAtStart();return;}
   document.getElementById('raceScreen').classList.add('filming');document.getElementById('rfSkip').onclick=filmSkip;el.onclick=e=>{if(e.target===el)filmSkip();};
   auReelFanfare();
   // диктор: записанный голос — каждый раз; синтезатор устройства — только первые шесть гонок
-  {const say=raceIntroText(rc);if(reelVoiceOn()&&(voiceDur(say,'aidar')||n<6))setTimeout(()=>{if(R&&R.film)voiceSay(say,'aidar',()=>{if(R&&R.film&&brief&&dB)setTimeout(()=>{if(R&&R.film)voiceSay(brief,'aidar');},250);});},500);}
+  {if(reelVoiceOn()&&(introDur87(rc)||n<6))setTimeout(()=>{if(R&&R.film)introSay87(rc,()=>{if(R&&R.film&&brief&&dB)setTimeout(()=>{if(R&&R.film)voiceSay(brief,'aidar');},250);});},500);}
   try{localStorage.setItem('avt-film',n+1);}catch(_){errQuiet(_);}}
 function filmCaption(c){const el=document.getElementById('rfCard');if(!el)return;
   el.classList.remove('in');void el.offsetWidth;
@@ -73654,6 +73654,48 @@ Object.assign(ACT,{sw87:d=>{const s=G;if(!s||!isRacer(s)||s.pending.length||swWh
 // итог карьеры — по видам
 function sum87(s){const X=s.racer,D=X.dr87||{},L=['car','moto','air'].filter(d=>D[d]&&D[d].st);return L.length<2?'':`По видам: ${L.map(d=>`${DN87[d][0].toLowerCase()} — ${D[d].st} ${plural(D[d].st,'старт','старта','стартов')}, ${D[d].w} ${plural(D[d].w,'победа','победы','побед')}`).join('; ')}.\n`;}
 for(const n of ['racerFinal','final85']){const f0=n==='racerFinal'?racerFinal:final85,w=function(s){const r=f0.apply(this,arguments);try{const t=sum87(s),e=s.pending[s.pending.length-1];if(t&&e&&!e.s87){e.s87=1;e.text=t+e.text;}}catch(x){errQuiet(x);}return r;};if(n==='racerFinal')racerFinal=w;else final85=w;}
+
+/* ================= 0.87: ДИКТОР ПЕРЕД ГОНКАМИ СЕРИЙ И КАРЬЕРЫ =================
+   Записи были только у гонок основного календаря. У этапов серий, мотогонок и клубных стартов (около 7 300) диктора не было: первые шесть гонок
+   читал голос телефона, дальше — тишина. Вступление собрано из частей: «серия» · «год» · «место», каждая записана один раз (около 400 фраз).
+   Места — по карте трассы; иностранные названия — по-русски, как их произносят. Экран не меняется: это только то, что звучит. */
+const SERV87={'NASCAR Strictly Stock':'Наскар, серийные машины','NASCAR Grand National':'Наскар, Гранд Нэшнл','NASCAR Winston Cup':'Наскар, Кубок Уинстона','NASCAR Busch Series':'Наскар, серия Буш','NASCAR «Спортсмен»':'Наскар, класс «Спортсмен»',
+  'Чемпионат AAA':'Чемпионат Американской автомобильной ассоциации','Чемпионат USAC':'Чемпионат Автоклуба Соединённых Штатов','CART':'Чемпионат Карт','Indy Racing League':'Гоночная лига Инди','Trans-Am':'Серия Транс-Ам','Can-Am':'Серия Кан-Ам','IMSA GT':'Чемпионат ИМСА',
+  'Чемпионат Британии среди легковых машин (BSCC/BTCC)':'Чемпионат Британии среди легковых машин','Чемпионат Австралии среди туринговых машин (ATCC)':'Чемпионат Австралии среди туринговых машин','Немецкий чемпионат по гонкам (DRM)':'Немецкий чемпионат по гонкам',
+  'Немецкий чемпионат туринговых машин (DTM)':'Немецкий чемпионат туринговых машин','Чемпионат Японии F2000/F2':'Чемпионат Японии, Формула-два','Чемпионат Японии среди туринговых машин (JTC)':'Чемпионат Японии среди туринговых машин',
+  'Чемпионат Японии «Формула-3000»':'Чемпионат Японии, Формула-три тысячи','Чемпионат Франции среди серийных машин / Супертуризм':'Чемпионат Франции среди серийных машин','Формула-2':'Формула-два','Формула-3':'Формула-три','Формула-3000':'Формула-три тысячи'};
+// карта трассы → как называет место диктор
+const PLV87=[[/^brooklands/,'Бруклендс'],[/^evanston/,'Чикаго — Эванстон'],[/brands/i,'Брэндс-Хэтч'],[/fuji/,'Фудзи'],[/alemannenring/,'Алеманненринг'],[/altoona/,'Алтуна'],[/bathurst/,'Батерст'],[/belle_isle|detroit/,'Детройт'],[/bremgarten/,'Бремгартен'],[/brescia/,'Брешия'],
+  [/burke_lakefront/,'Кливленд'],[/crystal_palace/,'Кристал-Пэлас'],[/culver/,'Калвер-Сити'],[/diepholz/,'Дипхольц'],[/fresno/,'Фресно'],[/long_beach/,'Лонг-Бич'],[/magione/,'Маджоне'],[/mantorp/,'Манторп'],[/norisring/,'Норисринг'],[/_pau/,'Город По'],[/surfers/,'Серферс-Парадайс'],
+  [/toronto/,'Торонто'],[/wunstorf/,'Вунсторф'],[/brunn|brno/,'Брно'],[/24_hours_of_spa|_spa/,'Спа-Франкоршам'],[/vallelunga/,'Валлелунга'],[/adelaide/,'Аделаида'],[/alabama/,'Талладега'],[/albacete/,'Альбасете'],[/albany/,'Олбани'],[/altamont/,'Алтамонт'],[/anderstorp/,'Андерсторп'],
+  [/arctic/,'Полярный круг'],[/road_atlanta/,'Роуд Атланта'],[/atlanta/,'Атланта'],[/linas|montlhery/,'Монлери'],[/levante/,'Леванте'],[/pergusa/,'Пергуза'],[/enzo_e_dino|imola/,'Имола'],[/monza/,'Монца'],[/paletti/,'Варано'],[/autopolis/,'Аутополис'],[/barbagallo/,'Уоннеру'],
+  [/barcelona|cataluna/,'Каталунья'],[/zolder/,'Золдер'],[/bloomsburg/,'Блумсберг'],[/bowman/,'Уинстон-Сейлем'],[/brainerd/,'Брейнерд'],[/bridgeville/,'Бриджвилл'],[/bristol/,'Бристоль'],[/bryar|new_hampshire/,'Лаудон, Нью-Гэмпшир'],[/calafat/,'Калафат'],[/calder/,'Колдер-Парк'],
+  [/charade/,'Шарад'],[/charlotte/,'Шарлотт'],[/albi/,'Альби'],[/croix/,'Круа-ан-Тернуа'],[/dijon/,'Дижон'],[/magny/,'Маньи-Кур'],[/nogaro/,'Ногаро'],[/vienne/,'Валь-де-Вьен'],[/tremblant/,'Мон-Трамблан'],[/ricard/,'Поль-Рикар'],[/rivieres/,'Труа-Ривьер'],[/jerez/,'Херес'],[/jarama/,'Харама'],
+  [/estoril/,'Эшторил'],[/croft/,'Крофт'],[/darlington/,'Дарлингтон'],[/davenport/,'Давенпорт'],[/daytona/,'Дайтона'],[/donington/,'Донингтон'],[/dover/,'Довер'],[/duquoin/,'Дюкойн'],[/eastern_creek/,'Истерн-Крик'],[/falkenberg/,'Фалькенберг'],[/firebird/,'Файрбёрд'],[/five_flags/,'Пенсакола'],
+  [/fonda/,'Фонда'],[/gateway/,'Гейтвей'],[/goodwood/,'Гудвуд'],[/greenville/,'Гринвилл'],[/hallett/,'Халлетт'],[/harris_/,'Харрис'],[/heartland/,'Топика'],[/hickory/,'Хикори'],[/hockenheim|hocken/,'Хоккенхайм'],[/homestead/,'Хомстед, Майами'],[/hungaroring/,'Хунгароринг'],[/huntsville/,'Хантсвилл'],
+  [/indiana_state|indianapolis|^indy/,'Индианаполис'],[/jefco/,'Джефферсон'],[/karlskoga/,'Карлскуга'],[/kinnekulle/,'Киннекулле'],[/knockhill/,'Нокхилл'],[/laguna/,'Лагуна-Сека'],[/lakeside/,'Лейксайд'],[/langley/,'Лэнгли'],[/las_vegas/,'Лас-Вегас'],[/lime_rock/,'Лайм-Рок'],[/mallala/,'Маллала'],[/mallory/,'Мэллори-Парк'],
+  [/martinsville/,'Мартинсвилл'],[/memphis/,'Мемфис'],[/mexico/,'Мехико'],[/meyer/,'Хьюстон'],[/michigan/,'Мичиган'],[/mid_ohio/,'Мид-Огайо'],[/middle_georgia/,'Мейкон'],[/_mine/,'Минэ'],[/misano/,'Мизано'],[/monroe/,'Рочестер'],[/montgomery/,'Монтгомери'],[/mosport/,'Моспорт'],[/mugello/,'Муджелло'],
+  [/nashville/,'Нашвилл'],[/nazareth/,'Назарет, Пенсильвания'],[/north_carolina/,'Рокингем'],[/wilkesboro/,'Норт-Уилксборо'],[/nurburgring|_nord|_beton|^nurb|_gesamt|_sud|c_nurb/,'Нюрбургринг'],[/oglethorpe/,'Саванна'],[/old_bridge/,'Олд-Бридж'],[/old_dominion/,'Манассас'],[/oulton/,'Оултон-Парк'],[/oxford_plains/,'Оксфорд, штат Мэн'],
+  [/pacific_race/,'Сиэтл'],[/pembrey/,'Пембри'],[/phillip/,'Филлип-Айленд'],[/phoenix/,'Финикс'],[/pikes_peak/,'Пайкс-Пик'],[/pocono/,'Поконо'],[/portland/,'Портленд'],[/queensland/,'Квинсленд'],[/rafaela/,'Рафаэла'],[/richmond|southside/,'Ричмонд'],[/knutstorp/,'Кнутсторп'],[/road_america/,'Роуд Америка'],
+  [/salzburgring/,'Зальцбургринг'],[/sanair/,'Санэр'],[/sandown/,'Сэндаун'],[/sears_point/,'Сирс-Пойнт'],[/sebring/,'Себринг'],[/sedalia/,'Седалия'],[/shangri/,'Шангри-Ла'],[/sharon/,'Шарон'],[/silver/,'Сильверстоун'],[/snetterton/,'Снеттертон'],[/south_boston/,'Саут-Бостон'],[/sugo/,'Суго'],[/summit_point/,'Саммит-Пойнт'],
+  [/suzuka/,'Судзука'],[/symmons/,'Симмонс-Плейнс'],[/tar_heel/,'Рандлман'],[/texas/,'Техас'],[/thompson/,'Томпсон'],[/thruxton/,'Тракстон'],[/_ti_/,'Аида'],[/tokachi/,'Токати'],[/motegi/,'Мотеги'],[/vernon/,'Вернон'],[/virginia_international_raceway/,'Данвилл'],[/west_virginia/,'Хантингтон'],[/watkins/,'Уоткинс-Глен'],
+  [/williams_grove/,'Уильямс-Гров'],[/willow/,'Уиллоу-Спрингс'],[/winton/,'Уинтон'],[/wisconsin/,'Милуоки'],[/zandvoort/,'Зандворт'],[/aintree/,'Эйнтри'],[/river/,'Риверсайд']];
+const NOTRU87=/[A-Za-z\u00c0-\u024f\u3040-\u9fff]/;
+function serVoice87(rc){const n=ser81Name(rc.ser81,rc.y),t=SERV87[n]||n;return NOTRU87.test(t)?'':t+'.';}
+// название этапа без приставок («Клубная мотогонка — …», «… — гонка поддержки», «дорога «…»»); не по-русски — место по карте трассы
+function placeVoice87(rc){let n=String(rc.name||'');const s=ser81Name(rc.ser81,rc.y)+': ';if(n.startsWith(s))n=n.slice(s.length);
+  n=n.replace(/^(Клубная мотогонка|Национальная гонка|Клубная гонка) — /,'').replace(/^трасса /,'').replace(/ — гонка поддержки$/,'').replace(/ \(мото\)/,'').trim();const q=/^(?:дорога|трек|подъём|кольцо|овал) «(.*)»$/.exec(n);if(q)n=q[1];
+  if(n&&!NOTRU87.test(n))return n.replace(/Сузук/g,'Судзук').replace('Автополис','Аутополис').replace('Ниси-Нихон, ','').replace(/\s*\(([^)]*)\)/g,', $1').replace(/^(\d+) км /,(z,a)=>`${a} километров `)+'.';
+  let id='';try{id=String(realIdOf(rc)||'');}catch(e){errQuiet(e);}const p=PLV87.find(o=>o[0].test(id));return p?p[1]+'.':'';}
+function introParts87(rc){if(!rc)return [];const y=rc.y+' год.';if(rc.ser81&&typeof SER81_DEF!=='undefined'&&SER81_DEF[rc.ser81])return [serVoice87(rc),y,placeVoice87(rc)].filter(Boolean);
+  const n=String(rc.name||'').trim();return n&&!NOTRU87.test(n)?[n+'.',y]:[];}
+// сколько длится вступление: запись целиком, иначе сумма частей (все части записаны), иначе 0
+function introDur87(rc){const d=voiceDur(raceIntroText(rc),'aidar');if(d)return d;const P=introParts87(rc);return P.length>1&&P.every(p=>voiceDur(p,'aidar'))?P.reduce((a,p)=>a+voiceDur(p,'aidar'),0):0;}
+function introSay87(rc,onEnd){const t=raceIntroText(rc);if(!voiceDur(t,'aidar')&&introDur87(rc))return voiceSayParts(introParts87(rc),'aidar',onEnd);return voiceSay(t,'aidar',onEnd);}
+// все части — для списка записи (tools/export_voice.js): перебор этапов всех серий за все годы, партия не меняется
+function introLines87(){const S=new Set();for(let y=1895;y<=1999;y++)S.add(y+' год.');try{jr84On();if(typeof mwOn85==='function')mwOn85();}catch(e){errQuiet(e);}
+  SER81_R.forEach((r,i)=>{if(!ser81Play(r,i))return;const rc=ser81Race(r,i);introParts87(rc).forEach(p=>S.add(p));});
+  if(typeof REC_CLS!=='undefined')for(const k in REC_CLS)if(!NOTRU87.test(REC_CLS[k].n))S.add(REC_CLS[k].n+'.');return [...S];}
 
 /* ================= 0.80: ОДНА СЛОМАННАЯ КАРТОЧКА НЕ ЗАКРЫВАЕТ РАЗДЕЛ (ТЗ 8.18, 8.37) =================
    Каждая функция, которая строит карточку или лист (имя кончается на HTML или Card), обёрнута: если внутри ошибка, на её месте —
