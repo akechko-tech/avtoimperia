@@ -1,9 +1,9 @@
 // 84.11: своё дело — авто, мото, авиа; покупка фирм дома и за границей; закрытые страны; слава → репутация; фирма под директором.
 require('./_sv83.js');global.__SV=require('./saves.js').read('ms-1903-08');require('./harness.js')(`{${PRE83}
 let SH='';openSheet=h=>{SH=h;};const T=h=>h.replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ');
-const mk=(y,c,cash,fame)=>{SEED(y);racerNew('custom',c||'fr',y,'Жан Тест','normal');G.pending=[];G.cash=cash||1e6*cpi(G);G.racer.fame=fame==null?60:fame;BIZUI87={kind:'car',c:'',all:0};return G;};
+const mk=(y,c,cash,fame)=>{SEED(y);racerNew('custom',c||'fr',y,'Жан Тест','normal');G.pending=[];G.cash=cash||1e6*cpi(G);G.racer.fame=fame==null?60:fame;BIZUI87={kind:'car',c:'',all:0,mode:'found'};return G;};
 const go=n=>{for(let i=0;i<n&&!G.over;i++){step();let g=0;while(G.pending.length&&g++<20){const e=G.pending[0];resolve(e.choices[0][1]);}}};
-for(const y of [1910,1925,1955,1985])for(const k of ['car','moto','air']){mk(y,'fr');if(y<bizFrom87(k,G))continue;BIZUI87.kind=k;const h=vRxFound(G);CK(!/undefined|NaN/.test(h)&&/Основать/.test(h)&&/Купить фирму/.test(h),y+' '+k+': экран');ACT.biz87({v:'found',k,o:'scratch'});CK(/В кассе фирмы останется/.test(SH)&&!/undefined|NaN/.test(SH),'  вопрос');
+for(const y of [1910,1925,1955,1985])for(const k of ['car','moto','air']){mk(y,'fr');if(y<bizFrom87(k,G))continue;BIZUI87.kind=k;const h=vRxFound(G);CK(!/undefined|NaN/.test(h)&&/Основать/.test(h)&&/Купить готовое/.test(h),y+' '+k+': экран');ACT.biz87({v:'found',k,o:'scratch'});CK(/В кассе фирмы останется/.test(SH)&&!/undefined|NaN/.test(SH),'  вопрос');
  const c0=G.cash,ok=bizFound87({kind:k,opt:'scratch',name:'Проба'});CK(ok&&G.mode==='company'&&G.company==='Проба'&&G.y===y&&G.country==='fr',y+' '+k+': основал, касса '+Math.round(G.cash)+', репутация '+G.rep);if(!ok)continue;
  CK(k==='car'?lineOn(G,'car'):k==='moto'?lineOn(G,'moto')&&!lineOn(G,'car'):airOnly(G),'  вид — свой');const cash=G.cash;go(14);CK(!G.over&&Number.isFinite(G.cash)&&Number.isFinite(G.rep),'  год работы: касса '+Math.round(cash)+' → '+Math.round(G.cash));const j=JSON.stringify(G);G=migrate(JSON.parse(j));go(1);CK(!G.over,'  после загрузки');}
 // партнёр
@@ -16,7 +16,7 @@ for(const [y,h,c] of [[1910,'fr','it'],[1925,'us','uk'],[1955,'us','it'],[1985,'
 const W=(y,h,c)=>{mk(y,h);return open87(G,c);};
 CK(/большинства/.test(W(1955,'us','jp').why),'Япония 1955');CK(/половины/.test(W(1972,'us','jp').why),'Япония 1972');CK(!W(1975,'us','jp').why,'Япония 1975 — открыта');CK(/индийц/.test(W(1955,'uk','in').why)&&/40/.test(W(1980,'uk','in').why),'Индия');CK(/государственн/.test(W(1930,'fr','ru').why),'СССР');CK(!W(1910,'fr','ru').why,'Россия 1910 — открыта');
 CK(/связанные/.test(W(1955,'us','se').why)&&!W(1995,'us','se').why,'Швеция');CK(W(1955,'uk','us').k===1.25&&W(1985,'uk','us').k===1,'Британия: доллар дороже');CK(/валютн/.test(W(1950,'fr','it').why),'Франция 1950 — деньги не вывезти');CK(/во[йю]/.test(W(1916,'fr','de').why),'война');
-{mk(1955,'us');BIZUI87.c='jp';CK(/Япония: закон требует большинства/.test(T(vRxFound(G))),'на экране — причина');CK(!bizList87(G,'car','jp').length,'список пуст');}
+{mk(1955,'us');BIZUI87.mode='buy';BIZUI87.c='jp';CK(/Япония: закон требует большинства/.test(T(vRxFound(G))),'на экране — причина');CK(!bizList87(G,'car','jp').length,'список пуст');}
 // слава
 {mk(1922,'fr',1e6,90);const a=repFrom87(G,'car','fr').rep,m=repFrom87(G,'moto','fr').rep,f=repFrom87(G,'car','it').rep;mk(1922,'fr',1e6,10);const b=repFrom87(G,'car','fr').rep;CK(a-b>=25&&m<a&&f<a,'слава 90 — '+a+', в чужом виде — '+m+', за границей — '+f+'; слава 10 — '+b);bizFound87({kind:'car',opt:'scratch',name:'Т'});CK(G.rep===b,'обещано '+b+', стало '+G.rep);}
 // фирма под директором
@@ -25,5 +25,5 @@ CK(/связанные/.test(W(1955,'us','se').why)&&!W(1995,'us','se').why,'Ш�
 {mk(1912,'us',5e6);const o=bizList87(G,'air','us')[0];if(o){firmBuy87(G,o);G.racer.firms87[0].c='ru';G.y=1918;G.m=3;G.racer.car=null;step();CK(!G.racer.firms87.length&&G.pending.some(e=>/государство/.test(e.title)),'национализация');}}
 // владелец за рулём
 {mk(1922,'fr',5e6,60);bizFound87({kind:'car',opt:'scratch',name:'Т'});G.pending=[];const rc=RACES.find(r=>r.y===1922&&r.major&&!r.match),row=(dnf,pos)=>({you:true,cls:'car',dnf,pos,name:G.company,label:'x',drv:'я',drvId:'me',md:G.models[0],fin:dnf?null:100}),ai={cls:'car',pos:2,name:'Fiat',drv:'A',fin:190};raceResults(rc,[row(null,1),ai],'sim',{quiet:true});CK(G.rlog87.some(x=>/владелец сам выиграл/.test(x.w)),'победа владельца — в имени фирмы');G.raceDone={};raceResults(rc,[{...ai,pos:1},row('авария',2)],'sim',{quiet:true});CK(G.rlog87.some(x=>/разбил машину/.test(x.w)),'авария владельца — тоже');}
-{G=migrate(JSON.parse(JSON.stringify(__SV)));G.pending=[];CK(/Купить фирму/.test(vRxLog84(G)),'партия автора');}
+{G=migrate(JSON.parse(JSON.stringify(__SV)));G.pending=[];CK(/Купить готовое/.test(vRxLog84(G)),'партия автора');G.cash=7620;BIZUI87={kind:'car',c:'',all:0,mode:'buy'};const M=bizMine87(G),h=vRxLog84(G);CK(M.length>0&&/По карману/.test(h)&&M.some(o=>h.includes(esc(o.n))),'84.13: по карману — '+M.map(o=>o.n+' '+o.price).join(', '));CK(/biz87go/.test(vRxMe(G)),'кнопка советника');BIZUI87.c='ru';BIZUI87.kind='car';CK(/не хватает/.test(vRxLog84(G)),'сказано, сколько не хватает');}
 END('rxbiz87');}`);

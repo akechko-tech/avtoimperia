@@ -33,8 +33,12 @@ with sync_playwright() as p:
     pg.click('[data-act=inv87][data-k=dep]');shot('4-dep');pg.click('[data-act=inv87b]');pg.wait_for_timeout(200);ck(js("G.inv.dep>1000"),'деньги на вкладе')
     js("()=>{invDo87(G,'st','buy',8000);render();document.getElementById('sec-inv87').scrollIntoView({block:'start'})}");shot('4-mine')
     # своё дело
+    js("()=>{G.cash=4500;G.pending=[];tab='plant';render();scrollTo(0,0)}");pg.wait_for_timeout(300)
+    if js("()=>!!document.querySelector('[data-act=biz87go][data-k=buy]')"):
+        pg.click('[data-act=biz87go][data-k=buy]');shot('5-go');ck(js("()=>{const e=document.getElementById('sec-biz87');return !!e&&tab==='log'&&Math.abs(e.getBoundingClientRect().top)<200&&/По карману/i.test(e.innerText)}"),'84.13: советник ведёт прямо к покупке, раздел раскрыт')
+    else:ck(False,'84.13: у советника нет кнопки «Купить»')
     js("()=>{G.cash=900000;tab='log';render();const e=[...document.querySelectorAll('h2,summary')].find(x=>/Своё дело/.test(x.textContent));e&&e.scrollIntoView({block:'start'})}");shot('5-biz');js("()=>scrollBy(0,560)");shot('5-biz-b')
-    js("()=>{const e=document.querySelector('[data-act=bizk87][data-v=moto]');e&&e.click();}");shot('5-moto');js("()=>{const e=document.querySelector('[data-act=bizc87][data-v=it]');e&&e.click();const h=[...document.querySelectorAll('h3')].find(x=>x.textContent==='Купить фирму');h&&h.scrollIntoView({block:'start'})}");shot('5-buy-it')
+    js("()=>{const e=document.querySelector('[data-act=bizk87][data-v=moto]');e&&e.click();}");shot('5-moto');js("()=>document.querySelector('[data-act=bizm87][data-v=buy]').click()");js("()=>{const e=document.querySelector('[data-act=bizc87][data-v=it]');e&&e.click();const h=[...document.querySelectorAll('h3')].find(x=>/куп/i.test(x.textContent));h&&h.scrollIntoView({block:'start'})}");shot('5-buy-it')
     js("()=>{const o=bizList87(G,'moto','it')[0]||bizList87(G,'car','it')[0];ACT.biz87({v:'lead',k:o.kind,c:o.c,i:String(o.i)});}");shot('5-ask');js("()=>{closeSheet();const o=bizList87(G,'car','it')[0];firmBuy87(G,o);G.pending=[];step();G.pending=[];tab='log';render();scrollTo(0,0)}");shot('6-firms');ck(js("/Мои фирмы/i.test(document.body.innerText)"),'свои фирмы на экране')
     # фирма и её репутация
     js("()=>{bizFound87({kind:'car',opt:'scratch',name:'Проба'});G.pending=[];for(let i=0;i<9;i++){step();G.pending=[];}repHit87(G,4,'сорван заказ');try{closePaper()}catch(_){}closeSheet();tab='plant';render();scrollTo(0,0)}");shot('7-plant');js("()=>ACT.rep87()");shot('7-rep');ck(js("/Репутация \\d+ из 100/i.test(document.body.innerText)&&/Сняли/i.test(document.body.innerText)"),'список причин')
