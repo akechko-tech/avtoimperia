@@ -33,6 +33,7 @@ with sync_playwright() as p:
     pg.click('[data-act=inv87][data-k=dep]');shot('4-dep');pg.click('[data-act=inv87b]');pg.wait_for_timeout(200);ck(js("G.inv.dep>1000"),'деньги на вкладе')
     js("()=>{invDo87(G,'st','buy',8000);render();document.getElementById('sec-inv87').scrollIntoView({block:'start'})}");shot('4-mine')
     # своё дело
+    js("()=>{G.cash=60000;G.pending=[];tab='fin';render();scrollTo(0,0)}");shot('5-fin');pg.click('#sec-finbiz87 [data-act=biz87][data-v=buy]');shot('5-sheet');ck(js("()=>/гоняться дальше/i.test(document.body.innerText)"),'84.16: лист покупки из «Финансов»');js("()=>closeSheet()")
     js("()=>{G.cash=4500;G.pending=[];tab='plant';render();scrollTo(0,0)}");pg.wait_for_timeout(300)
     if js("()=>!!document.querySelector('[data-act=biz87go][data-k=buy]')"):
         pg.click('[data-act=biz87go][data-k=buy]');shot('5-go');ck(js("()=>{const e=document.getElementById('sec-biz87');return !!e&&tab==='log'&&Math.abs(e.getBoundingClientRect().top)<200&&/По карману/i.test(e.innerText)}"),'84.13: советник ведёт прямо к покупке, раздел раскрыт')
