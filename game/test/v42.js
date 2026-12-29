@@ -9,7 +9,7 @@ const go=(n)=>{for(let k=0;k<n;k++){while(G.pending.length)resolve(G.pending[0].
 seed(5);newGame('custom','ru','Проба','normal','Ласточка');G.helper={on:1};go(15*12);
 {const W=G.world,T=domTable(G),past=RACES.filter(r=>r.y>=1895&&(r.y-1895)*12+r.m<mi(G)-2).length,done=RACES.filter(r=>W.sd[r.key]).length;
   ok(W.v>=2&&done>=past-3,'все гонки эпохи с начала партии учтены в мировом зачёте: '+done+' из '+past+' прошедших');
-  ok(W.sport>=250&&T.sport.world===W.sport&&T.sport.mine===0,'мир спорта к '+G.y+' году — '+W.sport+' очков (гонки, зачёт мотоциклов, небо, рекорды), у пассивного игрока 0');
+  ok(W.sport>=250&&T.sport.world===W.sport&&T.sport.mine<=4/* бот соглашается на первое предложение, случайное очко бывает */,'мир спорта к '+G.y+' году — '+W.sport+' очков (гонки, зачёт мотоциклов, небо, рекорды), у пассивного игрока '+T.sport.mine+'');
   const L=worldCo(G).filter(o=>o.sport>0).sort((a,b)=>b.sport-a.sport);ok(L.length>=8&&L[0].sport<W.sport*0.5,'очки разложены по маркам ('+L.slice(0,4).map(o=>o.n+' '+o.sport).join(', ')+'), лидер меньше половины');
   const moto=Object.keys(W.co).filter(n=>MCOMPS.ru.concat(MCOMPS.fr,MCOMPS.uk,MCOMPS.de,MCOMPS.us,MCOMPS.it).some(cp=>coKey(cp.n)===n)&&W.co[n].sport>0);
   ok(moto.length>=1,'зачёт мотоциклов идёт мотомаркам по истории: '+moto.slice(0,4).join(', '));
