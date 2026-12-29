@@ -63493,16 +63493,19 @@ function r3dFarH(F,x,z,amp,seed,hMin){const X1=F.x0+(F.nx-1)*F.S,Z1=F.z0+(F.nz-1
     const wm=T.real.wm;if(wm&&T.cfg.terr!=='beach'){const w=realWet(T,x,z);if(w>=0.5)h=Math.min(h,wm.y-1.6-2*w);else h=Math.max(h,wm.y+0.6);}return h;}}
   const h0=fSample(F,F.H,ex,ez),rid=1-Math.abs(fbm2(x/2600,z/2600,seed,4)*2-1),hills=fbm2(x/900,z/900,seed+3,3);
   return h0-1.6+(hMin-8-h0)*sstep(0,500,out)*0.4+(Math.pow(rid,2.2)*0.8+hills*0.3)*amp*sstep(0,2800,out);}
+const FAR87={off:0,keep:0,rows:null,ring:null}; // 84.17: для проверки farland87.js — прежнее кольцо и сами сетки
 function r3dFarRing(T,F){if(T.coast&&T.coast.length&&!T.real){let sx=0,sz=0;T.coast.forEach(c=>{for(let i=c.i0;i<=c.i1;i+=5){sx+=T.N[i][0]*c.side;sz+=T.N[i][1]*c.side;}});const l=Math.hypot(sx,sz)||1;F.seaDir=[sx/l,sz/l];F.sea=T.coast[0].sea;}
-  const cfg=T.cfg,set=SCEN_SETS[cfg.host],cx=F.x0+(F.nx-1)*F.S/2,cz=F.z0+(F.nz-1)*F.S/2,R0=Math.hypot((F.nx-1)*F.S,(F.nz-1)*F.S)/2+64,R1=9000,seed=F.seed+701;
+  const cfg=T.cfg,set=SCEN_SETS[cfg.host],cx=F.x0+(F.nx-1)*F.S/2,cz=F.z0+(F.nz-1)*F.S/2,R0=Math.hypot((F.nx-1)*F.S,(F.nz-1)*F.S)/2+64,R1=FAR87.off?9000:Math.max(9000,R0*1.6)/* 84.17: у карт больше 18 км в поперечнике кольцо выворачивалось внутрь и ложилось на дорогу */,seed=F.seed+701;
   const amp=cfg.terr==='snow'?260:F.mount?1300:(set.mount||cfg.uphill||cfg.terr==='mount')?520:set.flat?35:130;
   let hMin=1e9;T.pts.forEach(p=>{hMin=Math.min(hMin,p[1]);});const H=(x,z)=>r3dFarH(F,x,z,amp,seed,hMin);
   const g=new MB(),st=64,n=Math.ceil(R0/st),rows=[];
   for(let j=-n;j<=n;j++){const row=[];for(let i=-n;i<=n;i++){const x=cx+i*st,z=cz+j*st;row.push([x,H(x,z),z]);}rows.push(row);}
+  if(FAR87.keep)FAR87.rows=rows;
   mbGrid(g,rows,null,[0,0,0],MID.matte);
   const A=160,RN=28,ring=[];
   for(let j=0;j<=RN;j++){const rad=R0*Math.pow(R1/R0,j/RN),row=[];
     for(let i=0;i<=A;i++){const a=i/A*6.2832,x=cx+Math.cos(a)*rad,z=cz+Math.sin(a)*rad;row.push([x,H(x,z)-2.2*(1-sstep(R0,R0*1.45,rad)),z]);}ring.push(row);}
+  if(FAR87.keep)FAR87.ring={ring,cx,cz,R0,R1,A,RN};
   mbGrid(g,ring,null,[0,0,0],MID.matte);return g3Mesh(g);}
 /* ---------- особые участки куска: каменный мост с арками, скала серпантина ---------- */
 function r3dChunkExtras(S,lit){const T=R3.T,W=T.W,st=T.step,e3=lit.e[3];
