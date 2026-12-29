@@ -8,12 +8,12 @@ function attrCard84(s){const X=s.racer;atInit84(X);const D=X.atD||{},ar=k=>D[k]>
   return `<section class="card"><div class="row"><h2>Способности</h2><b style="font-size:22px">${Math.round(X.sk*100)}</b></div>
     <div class="at84">${ATTR81.map(([k,n])=>`<div><span>${n}</span><i><b style="width:${Math.round(X.at[k])}%;background:${attr81Col(X.at[k])}"></b></i><em>${Math.round(X.at[k])}${ar(k)}</em></div>`).join('')}</div>
     <p class="small muted" style="margin-top:8px">Меняются от того, как вы едете: чистое торможение, старты, обгоны и целые шины прибавляют, вылеты и удары отнимают. За рулём — быстрее, чем в расчёте. Без гонок навык слабеет.</p></section>`;}
-{const f0=ladder84;ladder84=function(s){if(s.y>=Y84)return f0.apply(this,arguments);const r=Math.round(s.racer.rate||0),L=[[0,'в клубные и открытые гонки — на своей машине'],[13,'испытателем на завод'],[30,'в заводские команды'],[60,'на лучшие заводы']];let i=0;L.forEach((x,j)=>{if(r>=x[0])i=j;});return {now:L[i][1],next:L[i+1]?`с ${L[i+1][0]} — ${L[i+1][1]}`:''};};}
+{const f0=ladder84;ladder84=function(s){if(e84(s))return f0.apply(this,arguments);const r=Math.round(s.racer.rate||0),L=[[0,'в клубные и открытые гонки — на своей машине'],[13,'испытателем на завод'],[30,'в заводские команды'],[60,'на лучшие заводы']];let i=0;L.forEach((x,j)=>{if(r>=x[0])i=j;});return {now:L[i][1],next:L[i+1]?`с ${L[i+1][0]} — ${L[i+1][1]}`:''};};}
 {const f0=vRxMe;vRxMe=function(s){let h=f0.apply(this,arguments);try{const X=s.racer;
   h=h.replace(/<section class="card"><h2>Деньги месяца<\/h2>[\s\S]*?<\/section>/,'').replace(/<section class="card"><h2>Титулы<\/h2>[\s\S]*?<\/section>/,'').replace(/<section class="card"><h2>Сезоны<\/h2>[\s\S]*?<\/section>/,'');
   try{const c=trophyCabinetCard(s);if(c)h=h.replace(c,'');}catch(e){errQuiet(e);}
   h=h.replace(/Мастерство <b>\d+<\/b> из \d+ · слава/,'Слава');
-  const mark=s.y>=Y84?'<section class="card"><div class="row"><h2>Оценка пилота</h2>':'<section class="card"><h2>Контракты</h2>',i=h.indexOf(mark);if(i>=0)h=h.slice(0,i)+attrCard84(s)+(s.y<Y84?rateCard84(s):'')+h.slice(i);}catch(e){errQuiet(e);}return h;};}
+  const mark=e84(s)?'<section class="card"><div class="row"><h2>Оценка пилота</h2>':'<section class="card"><h2>Контракты</h2>',i=h.indexOf(mark);if(i>=0)h=h.slice(0,i)+attrCard84(s)+(s.y<Y84?rateCard84(s):'')+h.slice(i);}catch(e){errQuiet(e);}return h;};}
 /* ---------- «Финансы» ---------- */
 // год по статьям копится с каждого месяца; старые партии начинают счёт с этой версии
 function led84(s,k,v){const X=s.racer;if(!X||!v)return;const Y=X.led=X.led||{},o=Y[s.y]=Y[s.y]||{};o[k]=(o[k]||0)+Math.round(v);}
@@ -38,7 +38,7 @@ function gkbCard84(s){const X=s.racer,C=X.car;if(!C)return '';const cap=GKBM84(s
     ${GKB84.map(k=>{const u=rkbUnit80(k),l=(C.u&&C.u[k])||0,c=gkbCost84(s,k),fx={e:'+3% мощности',g:'легче коробка, меньше потерь',c:'легче, цепче в поворотах',k:'+4% замедления',w:'+1,5% сцепления',b:'меньше сопротивление воздуха'}[k];return `<div class="row" style="padding:7px 0;border-top:1px solid var(--line)"><span class="small"><b>${u.n}</b> · ${l} из ${cap}<small class="muted" style="display:block">${fx}</small></span>${l>=cap?'<span class="pill muted">предел года</span>':`<button class="btn sm" data-act="gkbUp84" data-k="${k}" ${busy||s.cash<c||s.pending.length?'disabled':''}>${money(c)}</button>`}</div>`;}).join('')}
     ${busy?'<p class="small muted" style="margin-top:6px">Мастерская занята до следующего месяца.</p>':''}</section>`;}
 {const f0=vRxGarage;vRxGarage=function(s){let h=f0.apply(this,arguments);try{const c=ct84(s);const i=h.indexOf('<section class="card"><h2>Продаются');if(i>=0){const a=h.slice(0,i),b=h.slice(i);
-  if(s.y>=Y84){const priv=RACES.some(r=>r.y===s.y&&!r.ser81&&racerPrivOk(r));h=teamCarCard84(s)+(X84car(s)||priv?a+gkbCard84(s)+b:'');}else h=a+gkbCard84(s)+b;}void c;}catch(e){errQuiet(e);}return h;};}
+  if(e84(s)){const priv=RACES.some(r=>r.y===s.y&&!r.ser81&&racerPrivOk(r));h=teamCarCard84(s)+(X84car(s)||priv?a+gkbCard84(s)+b:'');}else h=a+gkbCard84(s)+b;}void c;}catch(e){errQuiet(e);}return h;};}
 function X84car(s){return !!s.racer.car;}
 // машина команды: что вам дали на сезон
 function teamCarCard84(s){const c=ct84(s);if(!c)return '<section class="card"><h2>Машина команды</h2><p class="small muted" style="margin-top:6px">Команды нет — нет и машины.</p></section>';const rc=rounds84(c.ser,s.y)[0];let st=null,nm=c.n+' '+s.y;try{if(rc){const e=tmpl84(rc,s,c);if(e)st=carStats(e.md,e.prep||2,s.y);}}catch(e){errQuiet(e);}

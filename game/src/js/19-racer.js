@@ -301,7 +301,7 @@ function racerFoundPrice(s,opt){if(opt==='buy'){const B=racerBrandOffer(s);retur
 function racerFoundNeed(s,opt){return racerFoundPrice(s,opt)+racerFoundWork(s);}
 // банк даёт под имя гонщика не больше его собственного капитала
 function racerLoanMax(s){const X=s.racer;return Math.max(0,Math.round(Math.min(Math.max(0,s.cash),X.fame*cpi(s)*300,15000*cpi(s))/500)*500);}
-function racerInvestor(s){const X=s.racer;return X.fame>=35?Math.round(Math.max(Math.max(0,s.cash)*1.5,10000*cpi(s))/500)*500:0;}
+function racerInvestor(s){const X=s.racer;return X.fame>=35?Math.round(Math.max(Math.min(Math.max(0,s.cash)*1.5,150000*cpi(s)),10000*cpi(s))/500)*500:0;}
 function racerBrandOffer(s){const c=s.racer.nat;try{const L=brandCands(s,c);if(!L.length)return null;const x=L[L.length-1],price=Math.round(brandPrice(s,c,x)*0.9/500)*500;return price>0?{x,price,n:compName(x.cp,s)}:null;}catch(e){return null;}}
 function racerFoundName(s){const X=s.racer,R0=RACERS[X.id];if(R0&&R0.brand)return R0.brand;const p=String(X.name).trim().split(/\s+/);return p[p.length-1]||'Марка';}
 // Класс первой машины: где прибыль за месяц больше (спрос по рынку × маржа), спорту — небольшая фора за имя гонщика

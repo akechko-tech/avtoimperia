@@ -32,7 +32,7 @@ function repParts81(s){const age=Math.max(0,s.y-gameStartY(s)+((s.y0Brand81!=nul
   const P={base:20,age:25*clamp(age/25,0,1),cars:35*clamp((sc-0.7)/0.6,0,1),race:10*clamp(wins/10,0,1),home:10*clamp(sh*4,0,1)};P.t=P.base+P.age+P.cars+P.race+P.home;P.age0=age;P.sc=sc;P.wins=wins;P.sh=sh;return P;}
 function repTarget81(s){return clamp(repParts81(s).t,0,100);}
 {const f0=step;step=function(){const s=G,r0=s&&!s.over?s.rep:null;const r=f0.apply(this,arguments);
-  try{if(r0!=null&&G===s&&!s.over&&s.mode!=='racer'&&!arguments.length){let d=s.rep-r0;if(d>0&&r0>=REP81.hi)d*=Math.max(0.05,(100-r0)/(100-REP81.hi));
-      const t=repTarget81(s);s.rep=clamp(r0+d+(t-(r0+d))*REP81.drift,0,100);s.repT81=Math.round(t*10)/10;}}catch(e){errQuiet(e);}return r;};}
+  try{if(r0!=null&&G===s&&!s.over&&s.mode!=='racer'&&!arguments.length){if(typeof repSync87==='function')repSync87(s);let d=s.rep-r0;if(d>0&&r0>=REP81.hi)d*=Math.max(0.05,(100-r0)/(100-REP81.hi));
+      const t=repTarget81(s);s.rep=clamp(r0+d+(t-(r0+d))*REP81.drift,0,100);s.repT81=Math.round(t*10)/10;if(typeof repEnd87==='function')repEnd87(s,r0);}}catch(e){errQuiet(e);}return r;};}
 function repWhyHTML81(s){const P=repParts81(s),f=x=>String(Math.round(x)).replace('.',',');
   return `<div class="small muted" style="margin-top:6px"><b>Репутация ${f(s.rep)} — из чего.</b> Она тянется к ${f(P.t)}: основа ${f(P.base)} + возраст марки ${f(P.age)} (${P.age0} ${plural(P.age0,'год','года','лет')}, полный вес — за 25 лет) + машины против соперников ${f(P.cars)} (оценка ${Math.round(P.sc*100)} %) + гонки ${f(P.race)} (побед за 10 лет — ${P.wins}) + доля дома ${f(P.home)} (${Math.round(P.sh*100)} %). 100 — уровень лучшей марки эпохи; прибавки выше 60 затухают.</div>`;}

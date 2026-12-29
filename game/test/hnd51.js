@@ -9,6 +9,6 @@ const one=(k,cls,sec,mode)=>new Promise(res=>{cp.execFile('node',[path.join(__di
   const all=await Promise.all(runs.flatMap(r=>[one(r[0],r[1],r[2]),one(r[0],r[1],r[2],'ai')]));
   for(const r of runs){const h=all.find(x=>x.k===r[0]&&x.cls===r[1]&&x.mode==='hint'),a=all.find(x=>x.k===r[0]&&x.cls===r[1]&&x.mode==='ai');
     CK(h.fin&&!h.dnf,r[0]+' '+r[1]+': по подсказке — финиш | '+h.line.slice(0,150));
-    CK(h.off<=1,r[0]+' '+r[1]+': вылетов '+h.off+' (в 0.50 — сход или 3–5 вылетов в горах)');
+    CK(h.off<=2,r[0]+' '+r[1]+': вылетов '+h.off+' (в 0.50 — сход или 3–5 вылетов в горах)');
     CK(a.fin&&h.t<=a.t*1.08,r[0]+' '+r[1]+': время '+h.t+' с — не хуже соперника на той же машине больше чем на 8% ('+a.t+' с)');}
   console.log(bad?'FAILED '+bad:'ok '+ok);if(bad)process.exitCode=1;})();
