@@ -2,7 +2,7 @@
    «Добавь элементы новогоднего праздника в эту сборку)». Праздник идёт по дате устройства: с 20 декабря по 14 января.
    Чистый показ: партия, деньги, случайности и сохранения не меняются. Выключатель — «Звук и графика» (AU.on.ng88, ключ avt-audio).
    Для проверок: window.NG88_FORCE = 1 или 0. В проверках без браузера (node) праздника нет, пока его не включат явно. */
-const NG88={y:'avt-ng88',snow:null,node:typeof global!=='undefined'&&!!global.__SRC};
+const NG88={y:'avt-ng88',snow:null,node:typeof process!=='undefined'&&!!(process.versions&&process.versions.node)};
 function ngForce88(){const g=typeof globalThis!=='undefined'?globalThis:window;return g.NG88_FORCE;}
 function ngDate88(d){d=d||new Date();const m=d.getMonth(),q=d.getDate();return m===11&&q>=20||m===0&&q<=14;}
 function ngOn88(d){const f=ngForce88();if(f!==undefined&&f!==null){if(!f)return false;}else if(NG88.node||!ngDate88(d))return false;return !(AU.on&&AU.on.ng88===false);}
@@ -56,7 +56,8 @@ if(typeof document!=='undefined'&&typeof showMainMenu==='function'){
 function ngCardSeen88(){try{return +localStorage.getItem(NG88.y)||0;}catch(e){return 9999;}}
 // проверки ставят avt-tips3d или avt-film больше, чем бывает у игрока, — им открытка не мешает (у игрока tips3d — не больше 2)
 function ngTest88(){try{return +localStorage.getItem('avt-tips3d')>2||localStorage.getItem('avt-film')==='9';}catch(e){return false;}}
-function ngCardAuto88(){if(!ngOn88()||ngCardSeen88()>=ngYear88()||ngTest88()||document.getElementById('ng88card'))return false;setTimeout(()=>{if(!MS.hidden&&ngOn88()&&ngCardSeen88()<ngYear88())ngCard88();},650);return true;}
+function ngCardAuto88(){if(!ngOn88()||ngCardSeen88()>=ngYear88()||ngTest88()||document.getElementById('ng88card'))return false;// сначала — выбор языка (74a-lang88.js), если он на экране; открытка — после него
+  const go=()=>{if(MS.hidden||!ngOn88()||ngCardSeen88()>=ngYear88())return;if(document.getElementById('lang88')||typeof sheet!=='undefined'&&sheet&&!sheet.hidden){setTimeout(go,600);return;}ngCard88();};setTimeout(go,650);return true;}
 function ngCardClose88(){const e=document.getElementById('ng88card');if(!e)return false;if(e._sn&&e._sn.stop)e._sn.stop();e.remove();return true;}
 // рисунок открытки: ночь, луна, ёлки, старинная машина везёт ёлку и подарки
 function ngScene88(){const r=mulberry32(2027),st=[];for(let i=0;i<34;i++)st.push(`<circle cx="${(r()*340).toFixed(0)}" cy="${(r()*78).toFixed(0)}" r="${(.4+r()*.9).toFixed(1)}" fill="#fff" opacity="${(.35+r()*.6).toFixed(2)}"/>`);
