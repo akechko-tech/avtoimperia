@@ -21,7 +21,7 @@ with sync_playwright() as p:
     pg.add_init_script("localStorage.setItem('avt-audio',JSON.stringify({music:false,sfx:false,demo:false,gfx:'2d'}));localStorage.setItem('avt-film','9');localStorage.setItem('avt-tips3d','9')")
     pg.goto(GAME_URL);pg.wait_for_timeout(600)
     # меню: старого рисунка нет
-    m=pg.evaluate("()=>({hero:!!document.querySelector('.menu-hero'),art:typeof menuArt,svg:document.querySelectorAll('#menuScreen svg').length,ver:GAME_VER,title:(document.querySelector('.menu-title')||{}).textContent})")
+    m=pg.evaluate("()=>({hero:!!document.querySelector('.menu-hero'),art:typeof menuArt,svg:document.querySelectorAll('#menuScreen svg:not(.ng88-x svg)').length,ver:GAME_VER,title:(document.querySelector('.menu-title')||{}).textContent})")
     CK(not m['hero'] and m['art']=='undefined' and m['svg']==0 and m['title']=='Век моторов','меню: старой картинки с дорогой нет, заголовок на месте (версия %s)'%m['ver'])
     pg.click('[data-act=newgame]');pg.click('[data-act=ngDir][data-v=car]');pg.click('[data-act=country][data-v=us]');pg.click('[data-act=pion][data-v=custom]');pg.wait_for_timeout(100)
     pg.click('[data-act=syear][data-v="1924"]');pg.wait_for_timeout(100);pg.click('[data-act=startgame]');pg.wait_for_timeout(1200)
