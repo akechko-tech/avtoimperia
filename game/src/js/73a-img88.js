@@ -11,7 +11,7 @@ function img88Tx(st,mode,fn){return img88Db().then(db=>new Promise(ok=>{if(!db){
 const img88Put=(st,k,v)=>img88Tx(st,'readwrite',o=>o.put(v,k)),img88Del=(st,k)=>img88Tx(st,'readwrite',o=>o.delete(k)),img88Get=(st,k)=>img88Tx(st,'readonly',o=>o.get(k)),img88Keys=st=>img88Tx(st,'readonly',o=>o.getAllKeys());
 function img88All(st){return img88Db().then(db=>new Promise(ok=>{if(!db){ok({});return;}try{const out={},q=db.transaction(st,'readonly').objectStore(st).openCursor();q.onsuccess=()=>{const c=q.result;if(c){out[c.key]=c.value;c.continue();}else ok(out);};q.onerror=()=>ok(out);}catch(e){ok({});}}));}
 /* ---------- картинки в памяти ---------- */
-function img88Load(u){return new Promise(ok=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src=u;});}
+function img88Load(u){return typeof Image==="undefined"?Promise.resolve(null):new Promise(ok=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src=u;});}
 // ключ → картинка: сразу, если уже прочитана; иначе — читаем и перерисовываем. t — маленькая копия из партии
 function img88Now(k,t){const m=IMG88.mem.get(k);if(m&&m.im)return m.im;if(!k||IMG88.busy.has(k)||m&&m.no)return null;const u=(m&&m.u)||t||(art88Of(G,k)||{}).t;if(!u||!IMG88_OK.test(u)){if(IMG88.ready)IMG88.mem.set(k,{no:1});return null;}
   IMG88.busy.add(k);img88Load(u).then(im=>{IMG88.busy.delete(k);IMG88.mem.set(k,im?{u,im,sm:!(m&&m.u)}:{no:1});if(im)img88Redraw();});return null;}
@@ -70,7 +70,7 @@ function crop88Open(tag,cv){const face=crop88Kind(tag)==='face',W=face?400:256,H
   openSheet(`<div class="row"><h2>${face?'Кадр портрета':'Кадр картинки'}</h2>${X}</div><p class="small muted" style="margin-top:4px">${face?'Сдвиньте снимок пальцем и растяните двумя. Лицо — в пунктирный овал: оно попадёт на гонщика за рулём.':'Сдвиньте картинку пальцем и растяните двумя. Прозрачный фон сохранится.'}</p>
    <canvas id="crop88" width="${W}" height="${H}" style="display:block;margin:10px auto 0;width:${face?'min(68vw,272px)':'min(72vw,280px)'};touch-action:none;border-radius:8px;background:repeating-conic-gradient(#3a4a5c 0 25%,#2c3a4a 0 50%) 0 0/20px 20px"></canvas>
    <div class="row" style="gap:8px;margin-top:10px"><button class="btn sq88" data-act="crop88z" data-v="-" aria-label="Мельче">−</button><input id="crop88r" type="range" min="0" max="100" value="0" aria-label="Масштаб" style="flex:1"><button class="btn sq88" data-act="crop88z" data-v="+" aria-label="Крупнее">+</button><button class="btn sq88" data-act="crop88rot" aria-label="Повернуть">⟳</button></div>
-   <div class="btns" style="margin-top:12px"><button class="btn primary" data-act="crop88ok">Готово</button><button class="btn" data-act="pic88pick" data-k="${esc(tag)}">Другой снимок</button></div>`);
+   <div class="btns t44b" style="margin-top:12px"><button class="btn primary" data-act="crop88ok">Готово</button><button class="btn" data-act="pic88pick" data-k="${esc(tag)}">Другой снимок</button></div>`);
   crop88Bind();crop88Draw();}
 const crop88K=()=>{const C=IMG88.crop;return C.k*C.z;};
 function crop88Clamp(){const C=IMG88.crop,k=crop88K(),q=C.rot%2,w=(q?C.cv.height:C.cv.width),h=(q?C.cv.width:C.cv.height);C.z=clamp(C.z,C.min/C.k*(C.face?1:.8),8);const hw=C.W/2/k,hh=C.H/2/k;C.x=w>hw*2?clamp(C.x,hw,w-hw):w/2;C.y=h>hh*2?clamp(C.y,hh,h-hh):h/2;}
@@ -147,6 +147,8 @@ if(typeof document!=='undefined'&&document.head&&document.head.appendChild){cons
 .me88{display:flex;gap:12px;align-items:center;min-width:0}.me88>div{min-width:0}.av88b{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;flex:none;width:68px;text-align:center}.av88b small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
 .av88{width:30px;height:36px;border-radius:50%;object-fit:cover;border:1px solid var(--brass);vertical-align:middle;margin-right:7px}.av88.fl{float:left}.me88row{display:flex;align-items:center;margin-top:6px;letter-spacing:0;text-transform:none;font-family:inherit;color:var(--text,inherit);font-size:13px}
 .sq88{min-width:44px;min-height:44px;font-size:18px;padding:0;flex:none}.p-fig.me88p{max-width:230px;margin-left:auto!important;margin-right:auto!important}.p-fig.me88p img{width:100%;filter:grayscale(1) sepia(.25) contrast(1.08)}
-input[type=range]{accent-color:var(--brass);min-height:44px}`;document.head.appendChild(st);}
-{const f0=drvAttr81;drvAttr81=function(d){if(d&&d.id==='me')return G&&G.racer&&typeof atInit84==='function'?Object.assign({},atInit84(G.racer),Object.fromEntries(ATTR81_K.map(k=>[k,Math.round(atInit84(G.racer)[k])]))):null;return f0.apply(this,arguments);};}
+#sheet .t44b .btn{min-height:44px}input[type=range]{accent-color:var(--brass);min-height:44px}`;document.head.appendChild(st);}
+// оценка — среднее способностей, как у остальных карточек
+function me88Attr(X0){const A=atInit84(X0),o=Object.assign({},A);let n=0;ATTR81_K.forEach(k=>{o[k]=Math.round(A[k]);n+=o[k];});if(!isFinite(o.ovr))o.ovr=Math.round(n/ATTR81_K.length);return o;}
+{const f0=drvAttr81;drvAttr81=function(d){if(d&&d.id==='me')return G&&G.racer&&typeof atInit84==='function'?me88Attr(G.racer):null;return f0.apply(this,arguments);};}
 {const f0=attr81Box;attr81Box=function(d){const h=f0.apply(this,arguments);return d&&d.id==='me'?h.replace(/оценка игры по протоколам гонок|оценка ChatGPT по фактам карьеры/,'ваши способности сейчас'):h;};}
