@@ -6,7 +6,7 @@
 <script src="img/extra.js"></script>
 <script src="music/music.js"></script>
 </head><body>
-<title>Рёв века</title>
+<title>Рёв мотора</title>
 <meta name="author" content="Алексей Кечко">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1373,8 +1373,8 @@ details.more81[open]>summary{display:none}
   <main id="view" class="stack"></main>
 </div>
 <div class="toast" id="toast" hidden></div>
-<div id="menuScreen" class="live"><div class="menu-in"><div class="menu-titlebox"><div class="menu-logo88"></div><div class="menu-kick">1895 — 2000</div><h1 class="menu-title">Рёв века</h1><p class="menu-sub">заводы, гонки и небо · сто лет скорости</p></div></div></div>
-<script>(function(){var d=document.documentElement,ok=function(){d.classList.add('fonts-ok');};try{document.fonts.load('900 40px "Playfair Display"','РЁВ ВЕКА').then(ok,ok);}catch(e){ok();}setTimeout(ok,2500);})();</script>
+<div id="menuScreen" class="live"><div class="menu-in"><div class="menu-titlebox"><div class="menu-logo88"></div><div class="menu-kick">1895 — 2000</div><h1 class="menu-title">Рёв мотора</h1><p class="menu-sub">заводы, гонки и небо · сто лет скорости</p></div></div></div>
+<script>(function(){var d=document.documentElement,ok=function(){d.classList.add('fonts-ok');};try{document.fonts.load('900 40px "Playfair Display"','РЁВ МОТОРА').then(ok,ok);}catch(e){ok();}setTimeout(ok,2500);})();</script>
 <nav class="bar-nav" hidden>
   <div class="in">
     <div class="player"><button class="plb" data-act="plMode"><span class="plMode">Эпоха</span></button><button class="plb" data-act="plPrev" aria-label="Предыдущая">⏮</button><button class="plb plPlay" data-act="plPlay" aria-label="Пауза">▶</button><button class="plb" data-act="plNext" aria-label="Следующая">⏭</button><span class="plTitle">Фонотека загружается…</span></div>
@@ -1443,7 +1443,7 @@ function errStep(what,fn){try{return fn();}catch(e){errNote(e,what);}}
 function errGuard(fn,name){const w=function(){try{return fn.apply(this,arguments);}catch(e){return errStubHTML(errNote(e,'карточка '+name));}};w.__g=fn;return w;}
 function errLine(r){return `№ ${r.id} · ${r.d||'—'} · ${r.co||''}${r.scen?' · сценарий '+r.scen:''} · версия ${r.ver}\nГде: ${r.where}${r.tab?' (вкладка '+r.tab+')':''}${r.n>1?' · раз: '+r.n:''}\nЧто: ${r.msg}\nСтек: ${r.st||'—'}`;}
 function errText(id){const L=id?ERRLOG.list.filter(r=>r.id===+id):ERRLOG.list;
-  let t='Рёв века — журнал ошибок\n\n'+(L.length?L.map(errLine).join('\n\n'):'Ошибок нет.');
+  let t='Рёв мотора — журнал ошибок\n\n'+(L.length?L.map(errLine).join('\n\n'):'Ошибок нет.');
   if(!id&&ERRLOG.quiet.length)t+='\n\nПроглоченные ошибки (для разработки):\n'+ERRLOG.quiet.slice().sort((a,b)=>b.n-a.n).map(q=>`×${q.n} · ${q.d||'—'} · ${q.msg}\n  ${q.st}`).join('\n');
   return t;}
 function errCopy(id){const t=errText(id),ok=()=>{try{toast(id?'Ошибка скопирована — вставьте её в письмо или чат':'Журнал ошибок скопирован');}catch(_){}};
@@ -22266,7 +22266,7 @@ function lic81CardHTML(d){const e=lic81Era(d),cc=lic81Nat(d),[a,b]=lic81Yr(d),ti
     ${wins.length?`<div class="lic81-k" style="margin-top:8px">победы в гонках игры — ${wins.length}</div><div class="lic81-w">${top}</div>`:''}
     ${icons?`<div class="lic81-ic">${icons}</div>`:''}
     ${e==='c30'&&a?`<div class="lic81-stamp">ДОПУЩЕН<br>К ГОНКАМ<br>${Math.min(b,Math.max(a,a+2))}</div>`:''}${e==='c90'?'<div class="lic81-holo"></div>':''}
-    <div class="lic81-f">Карточка игры «Рёв века» · не документ</div></div>`;}
+    <div class="lic81-f">Карточка игры «Рёв мотора» · не документ</div></div>`;}
 // фото, которое положит автор (docs/img/drivers/<id>.jpg); список файлов — LIC81_PH (пока пуст)
 const LIC81_PH=typeof LIC81_PHOTOS!=='undefined'?LIC81_PHOTOS:{};
 function lic81Photo(d){return LIC81_PH[d.id]?'img/drivers/'+d.id+'.jpg':'';}
@@ -33571,9 +33571,9 @@ function satNote80(md,s){let C=null;try{C=classCompare(md,s,s.country);}catch(e)
   return `<p class="small" style="margin-top:6px">${sat.length?`<b>Выше порога покупатель лишнее не ценит:</b> ${sat.join(', ')} — эти черты лучше, чем у соперника, но итог почти не поднимают. `:''}${low.length?`Тянут вниз: ${low.join(', ')}.`:''}${sat.length&&C.S<1.08?' Поэтому итог около 100 %: поднять его могут только черты ниже нормы или те, что ещё не «с запасом».':''}</p>`;}
 {const f0=xpopScore;xpopScore=function(md,s){let h=f0.apply(this,arguments);try{h=h.replace('</table>','</table>'+satNote80(md,s));}catch(e){errQuiet(e);}return h;};}
 
-/* ================= 0.88 (слово автора 31 декабря): новое название «Рёв века» и логотип =================
+/* ================= 0.88 (слово автора 31 декабря): новое название «Рёв мотора» и логотип =================
    Название — в одном месте; рисунок свой (tools/make_logo88.py), тот же, что на значке приложения. Марш «Автоимперия» и ступень «Автоимперия» в росте фирмы остались. */
-const GAME_NAME88='Рёв века',LOGO88='data:image/svg+xml,'+encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"644\" height=\"600\" viewBox=\"190 200 644 600\"><defs><linearGradient id=\"br\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff4c6\"/><stop offset=\".22\" stop-color=\"#f6cd68\"/><stop offset=\".5\" stop-color=\"#c98a27\"/><stop offset=\".62\" stop-color=\"#f3c65e\"/><stop offset=\"1\" stop-color=\"#7c4a10\"/></linearGradient><linearGradient id=\"br2\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff6d2\"/><stop offset=\".4\" stop-color=\"#e9b346\"/><stop offset=\".75\" stop-color=\"#96601a\"/><stop offset=\"1\" stop-color=\"#e0ab45\"/></linearGradient><linearGradient id=\"body\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ee4a35\"/><stop offset=\".5\" stop-color=\"#b51a1c\"/><stop offset=\"1\" stop-color=\"#5f0a12\"/></linearGradient><radialGradient id=\"core\" cx=\".5\" cy=\".62\" r=\".72\"><stop offset=\"0\" stop-color=\"#4a2a18\"/><stop offset=\".6\" stop-color=\"#1b1322\"/><stop offset=\"1\" stop-color=\"#0a0d1c\"/></radialGradient><radialGradient id=\"lens\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\".45\" stop-color=\"#fff6cf\"/><stop offset=\".85\" stop-color=\"#ffd56a\"/><stop offset=\"1\" stop-color=\"#d98f22\"/></radialGradient><radialGradient id=\"halo\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#fff3bf\" stop-opacity=\".95\"/><stop offset=\".45\" stop-color=\"#ffd76a\" stop-opacity=\".4\"/><stop offset=\"1\" stop-color=\"#ffb040\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"tyre\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#080b16\"/><stop offset=\".5\" stop-color=\"#323a50\"/><stop offset=\"1\" stop-color=\"#080b16\"/></linearGradient><pattern id=\"hc\" width=\"26\" height=\"45.03\" patternUnits=\"userSpaceOnUse\" x=\"512\" y=\"430\"><path d=\"M13 0 L26 7.5 V22.5 L13 30 L0 22.5 V7.5Z M0 22.5 L0 22.5 M13 30 V45.03 M0 7.5 L0 0 M26 7.5 V0\" fill=\"none\" stroke=\"#e0a63f\" stroke-width=\"3.4\"/></pattern><clipPath id=\"rad\"><path d=\"M392 470 Q392 408 452 402 Q486 398 512 380 Q538 398 572 402 Q632 408 632 470 V690 Q632 716 606 716 H418 Q392 716 392 690Z\"/></clipPath><filter id=\"sh\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"150%\"><feDropShadow dx=\"0\" dy=\"14\" stdDeviation=\"14\" flood-color=\"#12040a\" flood-opacity=\".65\"/></filter></defs><g transform=\"translate(512 498) scale(.93) translate(-512 -482)\"><g filter=\"url(#sh)\"><rect x=\"700\" y=\"520\" width=\"96\" height=\"262\" rx=\"42\" fill=\"url(#tyre)\" stroke=\"#04060d\" stroke-width=\"6\"/><path d=\"M716 556 L748 569 L780 556\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M716 594 L748 607 L780 594\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M716 632 L748 645 L780 632\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M716 670 L748 683 L780 670\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M716 708 L748 721 L780 708\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M716 746 L748 759 L780 746\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"228\" y=\"520\" width=\"96\" height=\"262\" rx=\"42\" fill=\"url(#tyre)\" stroke=\"#04060d\" stroke-width=\"6\"/><path d=\"M244 556 L276 569 L308 556\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M244 594 L276 607 L308 594\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M244 632 L276 645 L308 632\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M244 670 L276 683 L308 670\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M244 708 L276 721 L308 708\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M244 746 L276 759 L308 746\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M250 676 Q512 742 774 676 L774 700 Q512 768 250 700Z\" fill=\"url(#br2)\" stroke=\"#2b1206\" stroke-width=\"6\"/><path d=\"M352 470 Q352 352 512 340 Q672 352 672 470 V560 H352Z\" fill=\"url(#body)\" stroke=\"#2b1206\" stroke-width=\"7\"/><path d=\"M392 470 Q392 408 452 402 Q486 398 512 380 Q538 398 572 402 Q632 408 632 470 V690 Q632 716 606 716 H418 Q392 716 392 690Z\" fill=\"url(#br)\" stroke=\"#2b1206\" stroke-width=\"58\" stroke-linejoin=\"round\"/><path d=\"M392 470 Q392 408 452 402 Q486 398 512 380 Q538 398 572 402 Q632 408 632 470 V690 Q632 716 606 716 H418 Q392 716 392 690Z\" fill=\"none\" stroke=\"url(#br)\" stroke-width=\"44\" stroke-linejoin=\"round\"/><path d=\"M392 470 Q392 408 452 402 Q486 398 512 380 Q538 398 572 402 Q632 408 632 470 V690 Q632 716 606 716 H418 Q392 716 392 690Z\" fill=\"url(#core)\" stroke=\"#2b1206\" stroke-width=\"6\"/><g clip-path=\"url(#rad)\"><rect x=\"380\" y=\"370\" width=\"264\" height=\"356\" fill=\"url(#hc)\"/><path d=\"M380 370 H644 V440 Q512 470 380 560Z\" fill=\"#fff\" opacity=\".10\"/></g><path d=\"M378 640 V474 Q378 398 448 389 Q486 384 508 367\" fill=\"none\" stroke=\"#fffbe2\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".85\"/><g stroke=\"#2b1206\" stroke-width=\"7\" stroke-linejoin=\"round\"><path d=\"M434 330 L418 232 L467 280 L512 198 L557 280 L606 232 L590 330Z\" fill=\"url(#br)\"/><rect x=\"428\" y=\"322\" width=\"168\" height=\"30\" rx=\"10\" fill=\"url(#br2)\"/><circle cx=\"418\" cy=\"226\" r=\"14\" fill=\"url(#br2)\"/><circle cx=\"512\" cy=\"190\" r=\"17\" fill=\"#e8372a\"/><circle cx=\"606\" cy=\"226\" r=\"14\" fill=\"url(#br2)\"/></g><path d=\"M446 314 L438 262 L468 292\" fill=\"none\" stroke=\"#fffbe2\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".85\"/><circle cx=\"704\" cy=\"486\" r=\"94\" fill=\"url(#br2)\" stroke=\"#2b1206\" stroke-width=\"7\"/><circle cx=\"704\" cy=\"486\" r=\"75\" fill=\"#2b1206\"/><circle cx=\"704\" cy=\"486\" r=\"70\" fill=\"url(#lens)\"/><g stroke=\"#d99a35\" stroke-width=\"3.5\" opacity=\".6\"><path d=\"M662 432.5 V539.5\"/><path d=\"M683 421.3 V550.7\"/><path d=\"M725 421.3 V550.7\"/><path d=\"M746 432.5 V539.5\"/></g><circle cx=\"704\" cy=\"486\" r=\"26\" fill=\"#fff\"/><path d=\"M642 428 A85 85 0 0 1 696 402\" fill=\"none\" stroke=\"#fffdf0\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\".9\"/><circle cx=\"320\" cy=\"486\" r=\"94\" fill=\"url(#br2)\" stroke=\"#2b1206\" stroke-width=\"7\"/><circle cx=\"320\" cy=\"486\" r=\"75\" fill=\"#2b1206\"/><circle cx=\"320\" cy=\"486\" r=\"70\" fill=\"url(#lens)\"/><g stroke=\"#d99a35\" stroke-width=\"3.5\" opacity=\".6\"><path d=\"M278 432.5 V539.5\"/><path d=\"M299 421.3 V550.7\"/><path d=\"M341 421.3 V550.7\"/><path d=\"M362 432.5 V539.5\"/></g><circle cx=\"320\" cy=\"486\" r=\"26\" fill=\"#fff\"/><path d=\"M258 428 A85 85 0 0 1 312 402\" fill=\"none\" stroke=\"#fffdf0\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\".9\"/></g><circle cx=\"320\" cy=\"486\" r=\"170\" fill=\"url(#halo)\" opacity=\".55\"/><circle cx=\"704\" cy=\"486\" r=\"170\" fill=\"url(#halo)\" opacity=\".5\"/></g></svg>");
+const GAME_NAME88='Рёв мотора',LOGO88='data:image/svg+xml,'+encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"644\" height=\"600\" viewBox=\"190 200 644 600\"><defs><linearGradient id=\"br\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff4c6\"/><stop offset=\".22\" stop-color=\"#f6cd68\"/><stop offset=\".5\" stop-color=\"#c98a27\"/><stop offset=\".62\" stop-color=\"#f3c65e\"/><stop offset=\"1\" stop-color=\"#7c4a10\"/></linearGradient><linearGradient id=\"br2\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff6d2\"/><stop offset=\".4\" stop-color=\"#e9b346\"/><stop offset=\".75\" stop-color=\"#96601a\"/><stop offset=\"1\" stop-color=\"#e0ab45\"/></linearGradient><linearGradient id=\"body\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ee4a35\"/><stop offset=\".5\" stop-color=\"#b51a1c\"/><stop offset=\"1\" stop-color=\"#5f0a12\"/></linearGradient><radialGradient id=\"core\" cx=\".5\" cy=\".62\" r=\".72\"><stop offset=\"0\" stop-color=\"#4a2a18\"/><stop offset=\".6\" stop-color=\"#1b1322\"/><stop offset=\"1\" stop-color=\"#0a0d1c\"/></radialGradient><radialGradient id=\"lens\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\".45\" stop-color=\"#fff6cf\"/><stop offset=\".85\" stop-color=\"#ffd56a\"/><stop offset=\"1\" stop-color=\"#d98f22\"/></radialGradient><radialGradient id=\"halo\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#fff3bf\" stop-opacity=\".95\"/><stop offset=\".45\" stop-color=\"#ffd76a\" stop-opacity=\".4\"/><stop offset=\"1\" stop-color=\"#ffb040\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"tyre\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#080b16\"/><stop offset=\".5\" stop-color=\"#323a50\"/><stop offset=\"1\" stop-color=\"#080b16\"/></linearGradient><pattern id=\"hc\" width=\"26\" height=\"45.03\" patternUnits=\"userSpaceOnUse\" x=\"512\" y=\"430\"><path d=\"M13 0 L26 7.5 V22.5 L13 30 L0 22.5 V7.5Z M0 22.5 L0 22.5 M13 30 V45.03 M0 7.5 L0 0 M26 7.5 V0\" fill=\"none\" stroke=\"#e0a63f\" stroke-width=\"3.4\"/></pattern><clipPath id=\"rad\"><path d=\"M392 470 Q392 408 452 402 Q486 398 512 380 Q538 398 572 402 Q632 408 632 470 V690 Q632 716 606 716 H418 Q392 716 392 690Z\"/></clipPath><filter id=\"sh\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"150%\"><feDropShadow dx=\"0\" dy=\"14\" stdDeviation=\"14\" flood-color=\"#12040a\" flood-opacity=\".65\"/></filter></defs><g transform=\"translate(512 498) scale(.93) translate(-512 -482)\"><g filter=\"url(#sh)\"><rect x=\"700\" y=\"520\" width=\"96\" height=\"262\" rx=\"42\" fill=\"url(#tyre)\" stroke=\"#04060d\" stroke-width=\"6\"/><path d=\"M716 556 L748 569 L780 556\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M716 594 L748 607 L780 594\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M716 632 L748 645 L780 632\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M716 670 L748 683 L780 670\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M716 708 L748 721 L780 708\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M716 746 L748 759 L780 746\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"228\" y=\"520\" width=\"96\" height=\"262\" rx=\"42\" fill=\"url(#tyre)\" stroke=\"#04060d\" stroke-width=\"6\"/><path d=\"M244 556 L276 569 L308 556\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M244 594 L276 607 L308 594\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M244 632 L276 645 L308 632\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M244 670 L276 683 L308 670\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M244 708 L276 721 L308 708\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M244 746 L276 759 L308 746\" fill=\"none\" stroke=\"#56617c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M250 676 Q512 742 774 676 L774 700 Q512 768 250 700Z\" fill=\"url(#br2)\" stroke=\"#2b1206\" stroke-width=\"6\"/><path d=\"M352 470 Q352 352 512 340 Q672 352 672 470 V560 H352Z\" fill=\"url(#body)\" stroke=\"#2b1206\" stroke-width=\"7\"/><path d=\"M392 470 Q392 408 452 402 Q486 398 512 380 Q538 398 572 402 Q632 408 632 470 V690 Q632 716 606 716 H418 Q392 716 392 690Z\" fill=\"url(#br)\" stroke=\"#2b1206\" stroke-width=\"58\" stroke-linejoin=\"round\"/><path d=\"M392 470 Q392 408 452 402 Q486 398 512 380 Q538 398 572 402 Q632 408 632 470 V690 Q632 716 606 716 H418 Q392 716 392 690Z\" fill=\"none\" stroke=\"url(#br)\" stroke-width=\"44\" stroke-linejoin=\"round\"/><path d=\"M392 470 Q392 408 452 402 Q486 398 512 380 Q538 398 572 402 Q632 408 632 470 V690 Q632 716 606 716 H418 Q392 716 392 690Z\" fill=\"url(#core)\" stroke=\"#2b1206\" stroke-width=\"6\"/><g clip-path=\"url(#rad)\"><rect x=\"380\" y=\"370\" width=\"264\" height=\"356\" fill=\"url(#hc)\"/><path d=\"M380 370 H644 V440 Q512 470 380 560Z\" fill=\"#fff\" opacity=\".10\"/></g><path d=\"M378 640 V474 Q378 398 448 389 Q486 384 508 367\" fill=\"none\" stroke=\"#fffbe2\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".85\"/><g stroke=\"#2b1206\" stroke-width=\"7\" stroke-linejoin=\"round\"><path d=\"M434 330 L418 232 L467 280 L512 198 L557 280 L606 232 L590 330Z\" fill=\"url(#br)\"/><rect x=\"428\" y=\"322\" width=\"168\" height=\"30\" rx=\"10\" fill=\"url(#br2)\"/><circle cx=\"418\" cy=\"226\" r=\"14\" fill=\"url(#br2)\"/><circle cx=\"512\" cy=\"190\" r=\"17\" fill=\"#e8372a\"/><circle cx=\"606\" cy=\"226\" r=\"14\" fill=\"url(#br2)\"/></g><path d=\"M446 314 L438 262 L468 292\" fill=\"none\" stroke=\"#fffbe2\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".85\"/><circle cx=\"704\" cy=\"486\" r=\"94\" fill=\"url(#br2)\" stroke=\"#2b1206\" stroke-width=\"7\"/><circle cx=\"704\" cy=\"486\" r=\"75\" fill=\"#2b1206\"/><circle cx=\"704\" cy=\"486\" r=\"70\" fill=\"url(#lens)\"/><g stroke=\"#d99a35\" stroke-width=\"3.5\" opacity=\".6\"><path d=\"M662 432.5 V539.5\"/><path d=\"M683 421.3 V550.7\"/><path d=\"M725 421.3 V550.7\"/><path d=\"M746 432.5 V539.5\"/></g><circle cx=\"704\" cy=\"486\" r=\"26\" fill=\"#fff\"/><path d=\"M642 428 A85 85 0 0 1 696 402\" fill=\"none\" stroke=\"#fffdf0\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\".9\"/><circle cx=\"320\" cy=\"486\" r=\"94\" fill=\"url(#br2)\" stroke=\"#2b1206\" stroke-width=\"7\"/><circle cx=\"320\" cy=\"486\" r=\"75\" fill=\"#2b1206\"/><circle cx=\"320\" cy=\"486\" r=\"70\" fill=\"url(#lens)\"/><g stroke=\"#d99a35\" stroke-width=\"3.5\" opacity=\".6\"><path d=\"M278 432.5 V539.5\"/><path d=\"M299 421.3 V550.7\"/><path d=\"M341 421.3 V550.7\"/><path d=\"M362 432.5 V539.5\"/></g><circle cx=\"320\" cy=\"486\" r=\"26\" fill=\"#fff\"/><path d=\"M258 428 A85 85 0 0 1 312 402\" fill=\"none\" stroke=\"#fffdf0\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\".9\"/></g><circle cx=\"320\" cy=\"486\" r=\"170\" fill=\"url(#halo)\" opacity=\".55\"/><circle cx=\"704\" cy=\"486\" r=\"170\" fill=\"url(#halo)\" opacity=\".5\"/></g></svg>");
 
 /* ===== 0.81 · экономика (ТЗ 81.9; вместе с П-2 8.19/М12): ПРЕИМУЩЕСТВА ГЕРОЯ — ВИДНЫ, С ЧИСЛАМИ И МЕСТОМ, ГДЕ ДЕЙСТВУЮТ =====
    Слово автора («Вольво», 1927): «Не улавливаю, в чём уникальные преимущества у меня на старте… нигде не написано, что это что-то от
@@ -33904,7 +33904,7 @@ function showMainMenu(){
 }
 function hideMainMenu(){demoStop();MS.hidden=true;MS.innerHTML='';MS.classList.remove('live','ready');document.querySelector('.wrap').hidden=false;document.querySelector('.bar-nav').hidden=false;}
 function openAbout(){openSheet(`<div class="row"><h2>Об игре</h2><button class="iconbtn" data-act="close" aria-label="Закрыть">×</button></div>
-  <div class="stack small" style="margin-top:10px"><p>«Рёв века» — современная версия классических экономических стратегий об автомобильной индустрии начала XX века в духе Motor City / Oldtimer (1994). Название, графика и код — оригинальные.</p>
+  <div class="stack small" style="margin-top:10px"><p>«Рёв мотора» — современная версия классических экономических стратегий об автомобильной индустрии начала XX века в духе Motor City / Oldtimer (1994). Название, графика и код — оригинальные.</p>
   <p>Рынки опираются на реальную статистику выпуска машин в США, Франции, Великобритании, Германии и Италии 1895–1929 годов; конкуренты — реальные марки с их объёмами выпуска. Ранние европейские годы и деление по классам — оценки для игры.</p>
   <p>Гонки, пилоты, машины, изобретения — по истории автоспорта и техники. Фотографии — Wikimedia Commons: общественное достояние и свободные лицензии CC BY и CC BY-SA (авторы — в настройках, раздел «Фотографии»).</p>
   <p>Фото-текстуры гоночных трасс, неба и листвы — Poly Haven (CC0).</p>
@@ -34113,7 +34113,7 @@ function creditsHTML80(){const L=photoList80();
     <input type="search" id="credQ80" placeholder="Поиск: марка, гонщик, место" style="margin-top:6px;width:100%"><div class="small" id="credL80" style="margin-top:6px;columns:2;column-gap:12px">${L.map(([t,im])=>`<a class="credit" style="padding:2px 0;display:block" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(im.file)}" target="_blank" rel="noopener">${esc(t.startsWith('x:')?String(im.file).replace(/_/g,' ').replace(/\.[a-z0-9]+$/i,''):t)}</a>`).join('')||'<span class="muted">пока не загружены</span>'}</div>
     <p class="small muted" style="margin-top:6px">Снимки — Wikimedia Commons: общественное достояние и свободные лицензии CC BY и CC BY-SA. Автор и лицензия каждого — на странице файла.${typeof LIC81_PHOTOS!=='undefined'?' Фото гонщиков на лицензиях — из подборок автора игры; права — у их владельцев.':''}</p></details>`;}
 {const f0=openAbout;openAbout=function(){const os=openSheet;openSheet=function(h){try{if(typeof h==='string'){h=h.replace('(авторы — в настройках, раздел «Фотографии»)','(авторы — ниже, «Авторы и лицензии»)');
-        h=h.replace(/(<div class="stack small" style="margin-top:10px">)<p>[^<]*<\/p>\s*<p>[^<]*<\/p>/,`$1<p><b>«Рёв века»</b> · автор — Алексей Кечко · © 2026. Все права защищены.</p><p>Экономическая стратегия об автомобилях, мотоциклах и авиации: ${Object.keys(COUNTRIES).length} ${word82(Object.keys(COUNTRIES).length,'стран')}, 1895–${END_Y} годы, настоящие марки с их выпуском, гонки, выставки и рекорды своего времени. Продолжение классических стратегий в духе Motor City / Oldtimer (1994); название, графика и код — оригинальные. Рынки опираются на статистику выпуска и продаж стран; где чисел нет — оценки игры.</p>`);
+        h=h.replace(/(<div class="stack small" style="margin-top:10px">)<p>[^<]*<\/p>\s*<p>[^<]*<\/p>/,`$1<p><b>«Рёв мотора»</b> · автор — Алексей Кечко · © 2026. Все права защищены.</p><p>Экономическая стратегия об автомобилях, мотоциклах и авиации: ${Object.keys(COUNTRIES).length} ${word82(Object.keys(COUNTRIES).length,'стран')}, 1895–${END_Y} годы, настоящие марки с их выпуском, гонки, выставки и рекорды своего времени. Продолжение классических стратегий в духе Motor City / Oldtimer (1994); название, графика и код — оригинальные. Рынки опираются на статистику выпуска и продаж стран; где чисел нет — оценки игры.</p>`);
         h=h.replace(/(<p class="muted">Версия [^<]*<\/p>)/,`${creditsHTML80()}$1`);}}catch(e){errQuiet(e);}return os.call(this,h);};
   try{f0.apply(this,arguments);}finally{openSheet=os;}
   try{const q=document.getElementById('credQ80');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll('#credL80 a').forEach(a=>{a.style.display=!v||a.textContent.toLowerCase().includes(v)?'block':'none';});});}catch(e){errQuiet(e);}};}
@@ -34250,7 +34250,7 @@ function raceKindOk(m){return isMoto(m)||(!RACE_NO[bodyKind(byId(BODIES,m.b))]&&
 function raceCarsFor(s,rc){const mo=raceMoto(rc),noF=typeof formulaNeed==='function'&&formulaNeed(s,rc);/* 0.74: в Гран-при по формуле автомобиль допускают только формульный */return s.models.filter(m=>m.status==='prod'&&(!isMoto(m)||mo)&&raceKindOk(m)&&(isMoto(m)||!noF));}
 // 0.33: менеджер команды выставляет машины; мотоциклы — когда машин нет (у мотомастерской), и тогда шансы и призы — по классу мотоциклов
 function mgrCarsFor(s,rc){const L=raceCarsFor(s,rc),c=L.filter(m=>!isMoto(m));return c.length?c:L;}
-function raceRank(md,rc){const st=carStats(md,2,rc.y);return st.vmax*(0.55+0.45*st.rel)/(1+st.acc/60);}
+function raceRank(md,rc){return rankOf(md,2,rc.y,rc.t);}   // 88.6: та же сила, что в расчёте, — с массой и типом трассы
 function prepAllowed(p,s,rc,md){if(typeof formulaMust==='function'&&formulaMust(rc,md))return p===3&&formulaOk(s,rc,md);if(p===3)return typeof formulaOk==='function'&&formulaOk(s,rc,md);return p<2||((s.rdept||0)>=1&&!(md&&isTruck(md)));}
 function defaultEntry(s,rc,taken,kind){
   // 0.34: первый экипаж — автомобиль, если он есть (главный зачёт и призы — у машин); мотоцикл — кнопкой «Ещё мотоцикл»
@@ -34456,7 +34456,7 @@ function managerLineup(s,rc,pol){const P=TM_POL[pol||tmPol(s)],cars=mgrCarsFor(s
 // не тратит лишнего, если вторая машина почти не прибавляет шансов, и не экономит, если без неё победы не видать.
 // Шансы — быстрая прикидка по силе заводских команд эпохи, частников, ваших машин и пилотов (как «итог без вас»).
 function mgrDrv(s,id){return id==='me'?{sk:pioSk(s)}:(drvObj(id)||{sk:0.6});}
-function mgrPerf(s,rc,e,md){const ref=rankOf(aiCarMd(rc.y),aiPrep(rc),rc.y),sk=mgrDrv(s,e.drv).sk+kitAdd(s,'sk');return Math.pow(rankOf(md,e.prep,rc.y)*kitK(s,'pw')/ref,1.6)*(0.8+0.4*(sk-0.5))*(globalThis.MGRK??0.94);}
+function mgrPerf(s,rc,e,md){const ref=rankOf(aiCarMd(rc.y),aiPrep(rc),rc.y,rc.t),sk=mgrDrv(s,e.drv).sk+kitAdd(s,'sk');return Math.pow(rankOf(md,e.prep,rc.y,rc.t)*kitK(s,'pw')/ref,1.6)*(0.8+0.4*(sk-0.5))*(globalThis.MGRK??0.94);}
 /* ---------- 0.51: расчёт гонки без заезда ----------
    ТЗ 0.51, тема 5: «гонки сезона одной кнопкой» и быстрый расчёт для замеров. Раньше участие «в один клик» молча прокручивало
    настоящую физику заезда — 2–12 секунд счёта на гонку, партия бота с гонками шла около часа. Теперь итог считается тем же
@@ -34464,13 +34464,13 @@ function mgrPerf(s,rc,e,md){const ref=rankOf(aiCarMd(rc.y),aiPrep(rc),rc.y),sk=m
    мотоциклов эпохи, случайный разброс формы, сходы по надёжности — только разыгрывается одна гонка и выдаётся весь протокол.
    Режим «смотреть» и «за рулём» по-прежнему идут настоящим заездом. */
 function raceCalc(setup){const s=G,rc=setup.rc,pio=PIONEERS[s.pioneer],rnd=Math.random,len=rc.km*1000;
-  const ref=rankOf(aiCarMd(rc.y),aiPrep(rc),rc.y),MK=globalThis.MGRK??0.94,nz=globalThis.MGRN??0.3,dnf=dnfTarget(rc.y,rc.t)*(['road','rally','endurance'].includes(rc.t)?2:0.9);
+  const ref=rankOf(aiCarMd(rc.y),aiPrep(rc),rc.y,rc.t),MK=globalThis.MGRK??0.94,nz=globalThis.MGRN??0.3,dnf=dnfTarget(rc.y,rc.t)*(['road','rally','endurance'].includes(rc.t)?2:0.9);
   const why=()=>pick(['мотор','зажигание','подшипник','рессора','радиатор','шины']);
   const L=setup.entries.map((e,i)=>{const me=e.drv==='me',d=me?null:DRIVERS.find(x=>x.id===e.drv),st=carStats(e.md,e.prep,rc.y),ok=rnd()<=finishChance(st,rc,s);
     return {you:true,cls:isMoto(e.md)?'moto':'car',name:s.company,label:entryLabel(s,rc,e),drv:me?meHead82(s):(d?d.n:''),drvId:e.drv,md:e.md,prep:e.prep,num:i+1,v:mgrPerf(s,rc,e,e.md)*(1-nz/2+rnd()*nz),dnf:ok?null:why(),vt:st.vmax||st.top||0};});
   const teams=fieldTeams(rc,s,setup.entries.length),hw=histWinnerTeam(rc,teams);
   raceField(rc,s,setup.entries.length,setup.entries.map(e=>e.drv)).forEach(e=>{const moto=e.cls==='moto',str=Math.pow(e.relK||1,1/0.6);let p,out;
-    if(moto){p=Math.pow(rankOf(e.md,e.prep,rc.y)/ref,1.6)*(0.8+0.4*((e.sk||0.65)-0.5))*MK;out=rnd()>finishChance(carStats(e.md,e.prep,rc.y),rc,s);}
+    if(moto){p=Math.pow(rankOf(e.md,e.prep,rc.y,rc.t)/ref,1.6)*(0.8+0.4*((e.sk||0.65)-0.5))*MK;out=rnd()>finishChance(carStats(e.md,e.prep,rc.y),rc,s);}
     else if(e.priv){p=privPerf(e,rc);out=rnd()<dnf*1.1;}
     else{const isHw=hw&&(hw.t82?!!hw.d82&&e.drvName===hw.d82.n:e.name===hw.n);p=(e.pw||1)*(isHw?hwK82(hw):1);out=!isHw&&rnd()<dnf*clamp(1.4-0.4*str,0.6,1.3);}
     L.push({you:false,cls:moto?'moto':'car',name:e.name,label:e.label,drv:e.drvName,drvId:e.drvId||null,md:null,prep:e.prep,tc:e.tc,priv:e.priv?1:0,pmy:e.pmy||0,works:e.works||'',v:p*(0.92+rnd()*0.16),dnf:out?why():null});});
@@ -34483,7 +34483,7 @@ function mgrOdds(s,rc,entries,N){const cars=mgrCarsFor(s,rc),rnd=mulberry32(hash
   const teams=fieldTeams(rc,s,entries.length),hw=histWinnerTeam(rc,teams),pr=privField(rc,s,new Set());
   const mine=entries.map(e=>{const md=cars.find(m=>m.id===e.car)||cars[0],st=carStats(md,e.prep,rc.y);return {p:mgrPerf(s,rc,e,md),fin:finishChance(st,rc,s),mo:isMoto(md)};});
   // 0.33: одни мотоциклы — соперники только мотоциклы своего класса
-  const moto=mine.length&&mine.every(m=>m.mo),ref=rankOf(aiCarMd(rc.y),aiPrep(rc),rc.y),mf=moto?motoField(rc,s).map(e=>({p:Math.pow(rankOf(e.md,e.prep,rc.y)/ref,1.6)*(0.8+0.4*(e.sk-0.5))*(globalThis.MGRK??0.94),fin:finishChance(carStats(e.md,e.prep,rc.y),rc,s)})):[];
+  const moto=mine.length&&mine.every(m=>m.mo),ref=rankOf(aiCarMd(rc.y),aiPrep(rc),rc.y,rc.t),mf=moto?motoField(rc,s).map(e=>({p:Math.pow(rankOf(e.md,e.prep,rc.y,rc.t)/ref,1.6)*(0.8+0.4*(e.sk-0.5))*(globalThis.MGRK??0.94),fin:finishChance(carStats(e.md,e.prep,rc.y),rc,s)})):[];
   const P=[0,0,0,0];for(let n=0;n<N;n++){const R=[];
     if(moto)mf.forEach(o=>{if(rnd()>o.fin)return;R.push(o.p*(0.92+rnd()*0.16));});
     else{teams.forEach(t=>{if(rnd()<dnf*clamp(1.4-0.4*t.str,0.6,1.3)&&t!==hw)return;R.push(Math.pow(t.str,1.6)*teamBoost(t,rc)*(1+raceHeat(s))*(t===hw?hwK82(hw):1)*(0.92+rnd()*0.16));});
@@ -35692,7 +35692,8 @@ function carStep(c,trk,dt){
   // 0.29: протектор съедают нагрузка на шину (поворот на пределе, резкое торможение, разгон), пробуксовка, юз с заблокированными колёсами и покрытие
   // 0.30: по колёсам — задние от тяги и пробуксовки, передние от руля и юза, внешние в повороте сильнее (41f-tyres.js)
   {const use=c.gu||0,lock=brk>0.6&&use>0.95&&sp>5?1:0,surfW=(TYRE_SURF[su.k]||1)/(c.tyreSurf0||1);
-    twWear(c,dist*c.tyreRate*(0.75+0.25*Math.min(2,sp/25))*1.45*surfW*c.wearK*ord*clamp(1-PIL.wear*pq,0.75,1.3),use,spin,lock,v*c.r);}
+    const inc0=dist*c.tyreRate*(0.75+0.25*Math.min(2,sp/25))*1.45*surfW*c.wearK;c.wInc88=inc0;   // 88.3: «положенный» износ чистой езды — тот же счёт без приказа и почерка пилота (72b-tyres88.js)
+    twWear(c,inc0*ord*clamp(1-PIL.wear*pq,0.75,1.3),use,spin,lock,v*c.r);}
   // прокол: свежая шина держит, стёртая лопается чаще; на первых километрах у города дорога хорошая
   twPunctCheck(c,trk,dist);if(c.punct)twFlatStep(c,dist,dt);
   if(!c.punct)c.flat=false;
@@ -36159,8 +36160,9 @@ function privField(rc,s,used,n){
   return out;
 }
 // Сила частника для быстрого итога гонки (без вас): его машина против заводской гоночной машины эпохи
-function rankOf(md,prep,y){const st=carStats(md,prep,y);return st.vmax*(0.55+0.45*st.rel)/(1+st.acc/60);}
-function privPerf(e,rc){const pr=aiPrep(rc),ref=rankOf(aiCarMd(rc.y),pr,rc.y);return Math.pow(rankOf(e.md,e.prep,rc.y)/ref,1.6)*Math.pow(e.pw||1,0.8)*(0.8+0.4*((e.sk||0.65)-0.5));}
+// 88.6: четвёртый довод — тип трассы: поправка на массу (massK88, 72c-mass88.js) равна единице у машины со средней массой поля своего года
+function rankOf(md,prep,y,t){const st=carStats(md,prep,y);return st.vmax*(0.55+0.45*st.rel)/(1+st.acc/60)*(typeof massK88==='function'?massK88(st,md,prep,y,t):1);}
+function privPerf(e,rc){const pr=aiPrep(rc),ref=rankOf(aiCarMd(rc.y),pr,rc.y,rc.t);return Math.pow(rankOf(e.md,e.prep,rc.y,rc.t)/ref,1.6)*Math.pow(e.pw||1,0.8)*(0.8+0.4*((e.sk||0.65)-0.5));}
 function raceTick(dt){
   const T=R.trk,cfg=T.cfg;
   if(R.t<0){R.cars.forEach(c=>{c.thr=0;c.brk=1;});return;}
@@ -40270,7 +40272,8 @@ function aeroF82(c,v){return c.aK82?1+c.aK82*v*v:1;}
     const A=aeroK82(rc,ya)*(oval&&k==='open'?0.5:1);/* крылья для овала — плоские */c.aK82=A/(AEROV82*AEROV82);c.bC82=tab82(k==='tour'||k==='stock'?BRKC82.tour:BRKC82.form,y)/BRK_CAP;
     if(A>0){const kdA=k==='open'&&oval?tab82([[1972,0.08],[1978,0.09],[1984,0.03],[1995,0]],y):AEROKD82*A,kd=c.kd+kdA,/* на суперовале крылья — плоские: сопротивление меньше */m=c.m,v0=c.vtop;let v=v0;for(let i=0;i<30;i++){const f=kd*v*v*v+c.crr*m*GRAV*v-c.P,df=3*kd*v*v+c.crr*m*GRAV;v=Math.max(3,v-f/df);}c.kd=kd;c.vtop=v;c.gr=c.gr.map(g=>g*v/v0);}
     if(k==='form'||k==='open'||k==='single'||k==='gt')c.shT82=y>=(k==='gt'?1994:k==='form'?1989:1995)?0.25:y>=1965?0.7:0.85;/* переключение: рычаг — подрулевой лепесток (1989) */}catch(err){errQuiet(err);}return c;};}
-brakeDec=function(c,mu){return (c.brakeK||0.5)*Math.min(mu*GRAV,BRK_CAP*(c.bC82?c.bC82*(c.aF82||1):1));};
+// 88.6: предел самих тормозов — это сила, а не замедление: у машины тяжелее средней по полю он ниже (c.brkM88, 72c-mass88.js); предел по сцеплению — прежний
+brakeDec=function(c,mu){return (c.brakeK||0.5)*Math.min(mu*GRAV,BRK_CAP*(c.bC82?c.bC82*(c.aF82||1):1)*(c.brkM88||1));};
 // замедление на скорости, где прижимная сила — в aF раз (подсказка торможения)
 {const f0=brakeReal;brakeReal=function(c,mu,use,aF){if(aF===undefined)return f0(c,mu,use);const s=c.aF82;c.aF82=aF;try{return f0(c,mu,use);}finally{c.aF82=s;}};}
 
@@ -66257,29 +66260,29 @@ function musDuck(sec){const el=AU.el;if(!el||el.paused)return;const v0=()=>R?0.2
   try{el.volume=Math.min(el.volume,v0()*0.12);}catch(_){errQuiet(_);}AU.ducked=1;
   AU.duckT=setTimeout(()=>{AU.duckI=setInterval(()=>{const t=v0();let v=Math.min(t,(el.volume||0)+t*0.06);try{el.volume=v;}catch(_){v=t;}if(v>=t-1e-3){clearInterval(AU.duckI);AU.ducked=0;}},90);},Math.max(800,sec*1000+300));}
 // 0.22: свои мелодии игры в оркестровке — файлы рядом с игрой (в APK вшиты): играют и без сети
-const OWN_MUSIC={own_avto:{cap:'«Автоимперия», марш (духовой оркестр)',st:'march',y:1895,mood:'triumph',by:'Мелодия «Рёва века», духовой оркестр'},
-  own_aero:{cap:'«Авиационный марш» (духовой оркестр)',st:'march',y:1909,mood:'lively',by:'Мелодия «Рёва века», духовой оркестр'},/* 0.39 */
-  own_pole:{cap:'«Вальс над полем» (салонный оркестр)',st:'waltz',y:1910,mood:'calm',by:'Мелодия «Рёва века», салонный оркестр'},
-  own_reel:{cap:'«Кинохроника», регтайм (фортепиано)',st:'rag',y:1899,mood:'lively',by:'Мелодия «Рёва века», фортепиано'},
-  own_valse:{cap:'«Вальс гонщиков» (оркестр)',st:'waltz',y:1895,mood:'calm',by:'Мелодия «Рёва века», салонный оркестр'},
-  own_tango:{cap:'«Танго мотора» (оркестр)',st:'tango',y:1913,mood:'drama',by:'Мелодия «Рёва века», оркестр танго'},
+const OWN_MUSIC={own_avto:{cap:'«Автоимперия», марш (духовой оркестр)',st:'march',y:1895,mood:'triumph',by:'Мелодия «Рёва мотора», духовой оркестр'},
+  own_aero:{cap:'«Авиационный марш» (духовой оркестр)',st:'march',y:1909,mood:'lively',by:'Мелодия «Рёва мотора», духовой оркестр'},/* 0.39 */
+  own_pole:{cap:'«Вальс над полем» (салонный оркестр)',st:'waltz',y:1910,mood:'calm',by:'Мелодия «Рёва мотора», салонный оркестр'},
+  own_reel:{cap:'«Кинохроника», регтайм (фортепиано)',st:'rag',y:1899,mood:'lively',by:'Мелодия «Рёва мотора», фортепиано'},
+  own_valse:{cap:'«Вальс гонщиков» (оркестр)',st:'waltz',y:1895,mood:'calm',by:'Мелодия «Рёва мотора», салонный оркестр'},
+  own_tango:{cap:'«Танго мотора» (оркестр)',st:'tango',y:1913,mood:'drama',by:'Мелодия «Рёва мотора», оркестр танго'},
   // 0.24: вместо «оркестриона» — живые оркестры: диксиленд, кекуок, фокстрот в зале, чарльстон
-  own_cake:{cap:'«Кекуок клаксонов» (фортепиано и банджо)',st:'cake',y:1898,mood:'lively',by:'Мелодия «Рёва века», фортепиано и банджо'},
-  own_fox:{cap:'«Фокстрот на набережной» (оркестр)',st:'fox',y:1914,mood:'calm',by:'Мелодия «Рёва века», танцевальный оркестр'},
-  own_jazz:{cap:'«Гаражный джаз» (джаз-бэнд)',st:'jazz',y:1917,mood:'lively',by:'Мелодия «Рёва века», джаз-бэнд'},
-  own_charl:{cap:'Чарльстон «Полный газ» (оркестр)',st:'charl',y:1923,mood:'lively',by:'Мелодия «Рёва века», горячий джаз-оркестр'},
+  own_cake:{cap:'«Кекуок клаксонов» (фортепиано и банджо)',st:'cake',y:1898,mood:'lively',by:'Мелодия «Рёва мотора», фортепиано и банджо'},
+  own_fox:{cap:'«Фокстрот на набережной» (оркестр)',st:'fox',y:1914,mood:'calm',by:'Мелодия «Рёва мотора», танцевальный оркестр'},
+  own_jazz:{cap:'«Гаражный джаз» (джаз-бэнд)',st:'jazz',y:1917,mood:'lively',by:'Мелодия «Рёва мотора», джаз-бэнд'},
+  own_charl:{cap:'Чарльстон «Полный газ» (оркестр)',st:'charl',y:1923,mood:'lively',by:'Мелодия «Рёва мотора», горячий джаз-оркестр'},
   // 0.60: пьесы новых стран — дома звучат чаще (вес своей страны)
-  own_polka:{cap:'«Полька из Болеслава» (духовой оркестр)',st:'march',y:1900,mood:'lively',by:'Мелодия «Рёва века», духовой оркестр',c:'cz'},
-  own_vals_se:{cap:'«Вальс у Гёта-Эльв» (оркестр)',st:'waltz',y:1905,mood:'calm',by:'Мелодия «Рёва века», салонный оркестр',c:'se'},
-  own_march_jp:{cap:'«Марш Иокогамы» (духовой оркестр)',st:'march',y:1900,mood:'lively',by:'Мелодия «Рёва века», духовой оркестр',c:'jp'},
+  own_polka:{cap:'«Полька из Болеслава» (духовой оркестр)',st:'march',y:1900,mood:'lively',by:'Мелодия «Рёва мотора», духовой оркестр',c:'cz'},
+  own_vals_se:{cap:'«Вальс у Гёта-Эльв» (оркестр)',st:'waltz',y:1905,mood:'calm',by:'Мелодия «Рёва мотора», салонный оркестр',c:'se'},
+  own_march_jp:{cap:'«Марш Иокогамы» (духовой оркестр)',st:'march',y:1900,mood:'lively',by:'Мелодия «Рёва мотора», духовой оркестр',c:'jp'},
   // 0.60, этап 12: пьесы 1930–1950-х (своя страна — у мюзета и марша автозавода)
-  own_swing:{cap:'«Свинг сборочной линии» (биг-бэнд)',st:'swing',y:1936,mood:'lively',by:'Мелодия «Рёва века», биг-бэнд'},
-  own_boogie:{cap:'«Буги-вуги ремонтной ямы» (фортепиано)',st:'boogie',y:1938,mood:'lively',by:'Мелодия «Рёва века», фортепиано буги-вуги'},
-  own_musette:{cap:'«Мюзет у заставы» (аккордеон)',st:'musette',y:1934,mood:'calm',by:'Мелодия «Рёва века», оркестр мюзет',c:'fr'},
-  own_ballad:{cap:'«Огни шоссе», баллада (тенор-саксофон и струнные)',st:'ballad',y:1947,mood:'calm',by:'Мелодия «Рёва века», танцевальный оркестр'},
-  own_rock:{cap:'«Рок-н-ролл на автостраде» (ансамбль)',st:'rock',y:1955,mood:'lively',by:'Мелодия «Рёва века», рок-н-ролльный ансамбль'},
-  own_march_su:{cap:'«Марш автозавода» (духовой оркестр)',st:'march',y:1932,mood:'triumph',by:'Мелодия «Рёва века», духовой оркестр',c:'ru'},
-  own_vals_war:{cap:'«Вальс в затемнённом городе» (оркестр)',st:'waltz',y:1942,mood:'sad',by:'Мелодия «Рёва века», салонный оркестр'}};
+  own_swing:{cap:'«Свинг сборочной линии» (биг-бэнд)',st:'swing',y:1936,mood:'lively',by:'Мелодия «Рёва мотора», биг-бэнд'},
+  own_boogie:{cap:'«Буги-вуги ремонтной ямы» (фортепиано)',st:'boogie',y:1938,mood:'lively',by:'Мелодия «Рёва мотора», фортепиано буги-вуги'},
+  own_musette:{cap:'«Мюзет у заставы» (аккордеон)',st:'musette',y:1934,mood:'calm',by:'Мелодия «Рёва мотора», оркестр мюзет',c:'fr'},
+  own_ballad:{cap:'«Огни шоссе», баллада (тенор-саксофон и струнные)',st:'ballad',y:1947,mood:'calm',by:'Мелодия «Рёва мотора», танцевальный оркестр'},
+  own_rock:{cap:'«Рок-н-ролл на автостраде» (ансамбль)',st:'rock',y:1955,mood:'lively',by:'Мелодия «Рёва мотора», рок-н-ролльный ансамбль'},
+  own_march_su:{cap:'«Марш автозавода» (духовой оркестр)',st:'march',y:1932,mood:'triumph',by:'Мелодия «Рёва мотора», духовой оркестр',c:'ru'},
+  own_vals_war:{cap:'«Вальс в затемнённом городе» (оркестр)',st:'waltz',y:1942,mood:'sad',by:'Мелодия «Рёва мотора», салонный оркестр'}};
 // 0.24: сеть подводит (три чужие записи подряд не загрузились) — 10 минут играем только свои записи оркестра, вшитые в игру
 function remoteOk(){return !AU.remoteOff||Date.now()-AU.remoteOff>600000;}
 // 0.30: страна записи (для плейлиста «Эпоха»: свои песни — чаще)
@@ -67416,7 +67419,7 @@ function auNowList(){const L=[],p=(k,v)=>L.push(k+': '+v);let src=0;
   if(src>1)L.unshift('⚠ одновременно звучит источников: '+src);
   return L;}
 function auNowText(){const now=Date.now(),ev=AU_LOG.slice(-25).map(e=>'  −'+Math.round((now-e.t)/1000)+' с  '+e.w+(e.n>1?' ×'+e.n:''));
-  return ['Рёв века '+(typeof GAME_VER!=='undefined'?GAME_VER:'')+' · '+new Date().toLocaleString('ru-RU'),(typeof G!=='undefined'&&G?MONTHS[G.m]+' '+G.y+' · вкладка '+(typeof tab!=='undefined'?tab:'')+(typeof R!=='undefined'&&R?' · гонка':''):'меню'),'Сейчас звучит:'].concat(auNowList().map(x=>'  '+x),['Последние звуковые события:'],ev.length?ev:['  (пусто)']).join('\n');}
+  return ['Рёв мотора '+(typeof GAME_VER!=='undefined'?GAME_VER:'')+' · '+new Date().toLocaleString('ru-RU'),(typeof G!=='undefined'&&G?MONTHS[G.m]+' '+G.y+' · вкладка '+(typeof tab!=='undefined'?tab:'')+(typeof R!=='undefined'&&R?' · гонка':''):'меню'),'Сейчас звучит:'].concat(auNowList().map(x=>'  '+x),['Последние звуковые события:'],ev.length?ev:['  (пусто)']).join('\n');}
 function auNowHTML(){return `<div class="label" style="margin-top:14px">Что сейчас звучит</div><p class="small muted" style="margin-top:4px">Услышали писк или две мелодии сразу — откройте настройки, нажмите «Скопировать» и пришлите список.</p><pre class="au-now" id="auNow">${esc(auNowText())}</pre><div class="btns" style="margin-top:6px"><button class="btn" data-act="auNow">Обновить</button><button class="btn" data-act="auNowCopy">Скопировать</button></div>`;}
 // события: кто что запустил (обёртки не меняют звук, только записывают)
 (function(){const W=(name,fmt)=>{try{const f=eval(name);if(typeof f!=='function')return;const g=function(){try{auLog(fmt.apply(null,arguments));}catch(_){errQuiet(_);}return f.apply(this,arguments);};eval(name+'=g');}catch(_){errQuiet(_);}};
@@ -71105,7 +71108,7 @@ function pf83Sum(S){if(!S||S.n<120)return null;let c=0,p95=0;for(let i=0;i<120;i
 {const f0=finishRace;finishRace=function(){try{const q=pf83Sum(PF83.st);if(q){PF83.last=q;localStorage.setItem('avt-perf83',JSON.stringify(q));}PF83.st=null;}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
 function pf83Get(){if(PF83.last)return PF83.last;try{return JSON.parse(localStorage.getItem('avt-perf83')||'null');}catch(e){return null;}}
 function pf83HTML(){const q=pf83Get();return `<div class="label" style="margin-top:14px">Скорость картинки</div>${q?`<p class="small">Последняя гонка: <b>${q.fps} ${plural(q.fps,'кадр','кадра','кадров')} в секунду</b>${q.p30?' (ровный режим 30)':''}, долгих кадров — ${String(q.long).replace('.',',')} %, размер картинки — до ${q.sc} %${q.th>=2?', телефон грелся':''}.</p><button class="btn sm" data-act="perf83">Скопировать для автора</button>`:'<p class="small muted">Проедьте любую гонку — здесь появится замер.</p>'}`;}
-ACT.perf83=()=>{const q=pf83Get();if(!q)return;const t=`Рёв века, скорость: ${JSON.stringify(q)} · ${navigator.userAgent}`;try{navigator.clipboard.writeText(t).then(()=>toast('Скопировано'),()=>toast(t));}catch(e){toast(t);}};
+ACT.perf83=()=>{const q=pf83Get();if(!q)return;const t=`Рёв мотора, скорость: ${JSON.stringify(q)} · ${navigator.userAgent}`;try{navigator.clipboard.writeText(t).then(()=>toast('Скопировано'),()=>toast(t));}catch(e){toast(t);}};
 {const f0=gasSetHTML83;gasSetHTML83=function(){return f0.apply(this,arguments)+pf83HTML();};}
 // «Экономно» — в каждой гонке, где 10 секунд подряд ниже 24 кадров; включается сразу
 {const f0=startRace;startRace=function(){if(typeof FPS81!=='undefined'){FPS81.shown=false;if(G)G.fps81=0;}return f0.apply(this,arguments);};}
@@ -72392,8 +72395,16 @@ const GKB84=['e','g','c','k','w','b'],GKBM84=y=>y<1914?2:y<1934?3:4;
 function gkbCost84(s,k){const C=s.racer.car,u=rkbUnit80(k),l=(C.u&&C.u[k])||0;return Math.max(20,Math.round((C.val0||C.val)*u.c*1.15*Math.pow(1.2,l)/10)*10);}
 function gkbUp84(k){const s=G,X=s.racer,C=X&&X.car;if(!C||!GKB84.includes(k)||s.pending.length)return;C.u=C.u||{};C.val0=C.val0||C.val;const l=C.u[k]||0,c=gkbCost84(s,k);if(l>=GKBM84(s.y)||s.cash<c||mi(s)<=(X.gkbT==null?-1:X.gkbT)){toast(mi(s)<=(X.gkbT==null?-1:X.gkbT)?'Мастерская занята до следующего месяца':'Сейчас нельзя');return;}
   s.cash-=c;C.u[k]=l+1;C.val=Math.round(C.val+c*.4);X.gkbT=X.mech?mi(s)-1:mi(s);C.md=Object.assign({},C.md,{u84:Object.assign({},C.u)});addLog(`Доводка «${C.name}»: ${rkbUnit80(k).n.toLowerCase()} — уровень ${l+1}, ${money(c)}.`,'good');save();render();}
-{const f0=carStats;carStats=function(md){const r=f0.apply(this,arguments),u=md&&md.u84;if(!u||!r)return r;const o=Object.assign({},r),P=(1+.03*(u.e||0))*(1+.008*(u.g||0)),kg=1-.007*(u.c||0)-.004*(u.b||0)-.003*(u.g||0),kd=1-.015*(u.b||0);
-  o.P=r.P*P;o.kg=Math.round(r.kg*kg);o.kd=r.kd*kd;if(r.hp)o.hp=r.hp*(1+.03*(u.e||0));if(r.grip)o.grip=r.grip*(1+.01*(u.c||0)+.015*(u.w||0));if(r.brk)o.brk=r.brk*(1+.04*(u.k||0));if(r.vmax)o.vmax=r.vmax*Math.cbrt(P/kd);if(r.acc)o.acc=r.acc*kg/P;return o;};}
+// 88.10: доводка — отдельной функцией: её же применяет поправка машин до 1927 года (70d-early87.js), иначе та пересчитывала мощность и вес заново и доводка пропадала
+// 88.6: облегчение — доля сухой массы (без экипажа и топлива), с каждым уровнем меньше: первые дыры в раме сверлить легко, дальше — по граммам.
+// Рама 1,5 / 1,0 / 0,6 / 0,4 %, кузов 1,0 / 0,7 / 0,4 / 0,3 %, коробка 0,4 / 0,3 / 0,2 / 0,1 %: два уровня — 4,9 %, четыре — 6,9 % сухой массы
+// (было 1,4 % полной за все шесть узлов). Цена: облегчённые рама и кузов ломаются чуть чаще — +1,5 % и +1 % отказов за уровень.
+const LITE88={c:[.015,.01,.006,.004],b:[.01,.007,.004,.003],g:[.004,.003,.002,.001]};
+function lite88(u){let f=0;for(const k in LITE88){const l=Math.min(4,u[k]||0);for(let i=0;i<l;i++)f+=LITE88[k][i];}return f;}
+function tune84(r,u,crew){const o=Object.assign({},r),P=(1+.03*(u.e||0))*(1+.008*(u.g||0)),dry=Math.max(0,r.kg-(crew===undefined?185:crew)),kgN=Math.round(r.kg-dry*lite88(u)),kg=kgN/r.kg,kd=1-.015*(u.b||0);
+  o.P=r.P*P;o.kg=kgN;o.kd=r.kd*kd;if(r.hp)o.hp=r.hp*(1+.03*(u.e||0));if(r.grip)o.grip=r.grip*(1+.01*(u.c||0)+.015*(u.w||0));if(r.brk)o.brk=r.brk*(1+.04*(u.k||0));if(r.vmax)o.vmax=r.vmax*Math.cbrt(P/kd);if(r.acc)o.acc=r.acc*kg/P;if(r.hpKg)o.hpKg=o.hp/o.kg*1000;
+  if(r.rel>0&&r.rel<1&&((u.c||0)||(u.b||0)))o.rel=clamp(1-(1-r.rel)*(1+.015*(u.c||0)+.01*(u.b||0)),.3,.995);return o;}
+{const f0=carStats;carStats=function(md){const r=f0.apply(this,arguments),u=md&&md.u84;if(!u||!r)return r;return tune84(r,u,isMoto(md)?85:185);};}
 // расчёт гонки на своей машине — по самой машине, как у всех частников
 function ownPerf84(s,rc,me,sk){return privPerf({md:me.md,prep:me.prep,pw:me.pw,sk,drvName:''},rc);}
 Object.assign(ACT,{gkbUp84:d=>gkbUp84(d.k)});
@@ -73439,10 +73450,14 @@ let ER87_OFF=0;
 function k87(y){return y>=ER87_Y1||y<1895?1:Math.max(1,lin87(G87,y)/cat87(y).hp);}
 function solve87(o,w){const m=o.kg,g=9.81;let v=20;for(let i=0;i<30;i++){const f=o.kd*v*v*v+o.crr*m*g*v-o.P,df=3*o.kd*v*v+o.crr*m*g;v=Math.max(3,v-f/df);}let t=0,x=.5,t30=999;const mu=.75*(w||1);while(x<16.7&&t<120){const a=Math.min(mu*g*.56,(o.P/Math.max(x,3.5)-o.kd*x*x-o.crr*m*g)/m);if(a<=.02){t=999;break;}x+=a*.05;t+=.05;if(x>=8.33&&t30===999)t30=t;}o.vmax=v;o.acc=t;o.acc30=t30;return o;}
 {const f0=aiCarMd;aiCarMd=function(y,name){const m=f0.apply(this,arguments);if(m&&y<ER87_Y1&&!isMoto(m))m.er87={y,n:name||''};return m;};}
-{const f0=carStats;carStats=function(md,prep,y){const r=f0.apply(this,arguments);if(ER87_OFF||!r||!md||md.legRace||md.g84)return r;y=y||(G?G.y:1895);const E=md.er87,yb=E?E.y:y;prep=prep||0;if(!(yb<ER87_Y1)||prep>2||(!E&&prep<1))return r;let p;try{p=parts(md);}catch(e){return r;}if(p.b.moto||p.b.truck)return r;
+// 88.10: поправка эпохи считается от машины без доводки, доводка «Мастерской» (u84) — поверх неё: раньше мощность и вес здесь назначались заново и ступени мотора, коробки, шасси и кузова не действовали
+let ER87_HIT=0;
+{const f0=carStats;carStats=function(md,prep,y){const u=md&&md.u84;if(!u||ER87_OFF)return era87(f0,this,md,prep,y,arguments);const m0=Object.assign({},md);delete m0.u84;ER87_HIT=0;const r0=era87(f0,this,m0,prep,y,[m0,prep,y]);if(!ER87_HIT||!r0)return f0.apply(this,arguments);
+  const o=tune84(r0,u);let w=1;try{w=parts(m0).w.grip;}catch(e){errQuiet(e);}return solve87(o,w*(r0.grip?o.grip/r0.grip:1));};}
+function era87(f0,self,md,prep,y,args){const r=f0.apply(self,args);if(ER87_OFF||!r||!md||md.legRace||md.g84)return r;y=y||(G?G.y:1895);const E=md.er87,yb=E?E.y:y;prep=prep||0;if(!(yb<ER87_Y1)||prep>2||(!E&&prep<1))return r;let p;try{p=parts(md);}catch(e){return r;}if(p.b.moto||p.b.truck)return r;
   let hp,dry=0;if(E&&E.hp){hp=E.hp*(prep>=2?1.12:prep===1?1.05:1);dry=E.kg||0;}else{const K=k87(yb);if(K<=1.001)return r;const C=cat87(yb);if(E){const T=team87(E.n,yb);hp=T.hp*(prep>=2?1:.8);dry=T.kg||Math.round(Math.max(C.dry,lin87(KG87,yb))*(.96+.05*((hashStr(E.n||'x')%100)/100)));if(prep<2)dry*=.95;}
     else{const k=prep>=2?K:1+(K-1)*.8;hp=r.hp*k;dry=r.kg-185+(Math.max(0,lin87(KG87,yb)-C.dry))*(prep>=2?1:.7)*clamp((K-1)/1.2,0,1);}}
-  const q=hp/Math.max(1,r.hp),o=Object.assign({},r,{hp,P:r.P*q,kd:r.kd*(1+(lin87(KD87,yb)-1)*(E&&E.hp||prep>=1?1:0)*clamp((q-1)/.8,0,1))});if(dry>0)o.kg=Math.round(Math.max(r.kg*.9,dry+185));o.hpKg=o.hp/o.kg*1000;return solve87(o,p.w.grip);};}
+  const q=hp/Math.max(1,r.hp),o=Object.assign({},r,{hp,P:r.P*q,kd:r.kd*(1+(lin87(KD87,yb)-1)*(E&&E.hp||prep>=1?1:0)*clamp((q-1)/.8,0,1))});if(dry>0)o.kg=Math.round(Math.max(r.kg*.9,dry+185));o.hpKg=o.hp/o.kg*1000;ER87_HIT=1;return solve87(o,p.w.grip);}
 // в заезде сила команды уже в её множителе — разницу моторов сглаживаем, чтобы не считать дважды
 {const f0=mkRaceCar;mkRaceCar=function(e,y,trk){const c=f0.apply(this,arguments);try{const E=e.md&&e.md.er87;if(!E||E.hp||!(E.y<1916)||c.cls==='moto')return c;const T=team87(E.n,E.y),k=Math.pow(lin87(G87,E.y)/T.hp,e.you?.5:.85);if(Math.abs(k-1)<.02)return c;c.P*=k;const v0=c.vtop;let v=v0;for(let i=0;i<30;i++){const f=c.kd*v*v*v+c.crr*c.m*GRAV*v-c.P,df=3*c.kd*v*v+c.crr*c.m*GRAV;v=Math.max(3,v-f/df);}c.gr=c.gr.map(g=>g*v/v0);c.vtop=v;}catch(x){errQuiet(x);}return c;};}
 /* ---------- серийная спортивная с мощностью в названии — столько и есть ---------- */
@@ -74096,6 +74111,127 @@ function priceIn88(){const i=document.getElementById('pr88in');return i?+String(
 Object.assign(ACT,{price88:d=>{const md=G&&G.models.find(m=>m.id===+d.id);if(!md)return;if(typeof planOn==='function'&&planOn(G)){toast('Цену назначает государство — вместе с планом года');return;}priceSheet88(md);},
   price88ok:d=>{const s=G,md=s&&s.models.find(m=>m.id===+d.id),p=priceIn88();if(!md)return;const lo=priceFloor(md,s);if(!(p>0)){toast('Введите цену');return;}if(p<lo){toast(`Ниже ${money(lo)} продавать нельзя: это половина себестоимости`);return;}
     if(md.pPrevM!==mi(s)){md.pPrev=md.price;md.pPrevM=mi(s);}md.price=Math.min(p,Math.max(1e4,Math.round(refPrice(md,s)*50)));closeSheet();save();rerender();}});
+
+/* ================= 0.88: ДОВОДКА СВОЕЙ МАШИНЫ ДО 1927 ГОДА (ТЗ 88.10) =================
+   Сама правка — на месте: tune84 в 66a-skills84.js и порядок обёрток carStats в 70d-early87.js. Здесь — то, что вокруг неё.
+   1) Частники поля на пути гонщика до 1927 года тоже доводят свои машины: по одной ступени из двух у каждого узла. Без этого полная доводка
+      давала игроку до +9 пунктов доли побед в расчёте (замер test/zamer88-tunewin.js). Заводские команды не меняются.
+   2) Строка в хронике идущей партии — один раз. */
+const PRIV88={e:1,g:1,c:1,k:1,w:1,b:1};
+{const f0=raceField;raceField=function(rc,s){const L=f0.apply(this,arguments);try{if(rc&&s&&s.mode==='racer'&&rc.y<ER87_Y1&&Array.isArray(L))L.forEach(e=>{if(e&&e.priv&&!e.you&&e.md&&!e.md.u84&&!isMoto(e.md))e.md=Object.assign({},e.md,{u84:PRIV88});});}catch(e){errQuiet(e);}return L;};}
+{const f0=migrate;migrate=function(){const s=f0.apply(this,arguments);try{const X=s&&s.racer,C=X&&X.car;if(C&&s.mode==='racer'&&!X.tune88){X.tune88=1;const u=C.u||{};
+  if(C.md&&C.md.er87&&(C.y||s.y)<ER87_Y1&&(u.e||u.g||u.c||u.b)&&Array.isArray(s.log))s.log.push({d:dstr(s),text:'Мастерская: доводка мотора и веса теперь действует в полную силу.',kind:'good'});}}catch(e){errQuiet(e);}return s;};}
+
+/* ================= 0.88: «ШИНЫ И МАШИНА» — РАСХОД РЕЗИНЫ ЗА ГОНКУ, ТЕМП И ЧИСЛО КОЛЁС (ТЗ 88.3) =================
+   Слово автора: «Нужно учитывать … не состояние последнего комплекта, а суммарный износ шин на трассе, их тип и скорость. Бывает, что я смог
+   проехать всю трассу на одном комплекте, пусть и убил его, а другие на двух, но мне ставят худшую оценку».
+   Было (69d-grade86.js): счёт по самому стёртому колесу против «путь × стойкость шин» — без темпа и без числа смен.
+   Теперь один учёт для игрока и каждого соперника (acc88):
+     sum  — сумма приростов износа по каждому из четырёх колёс, в процентах колеса; смена колеса счёт не обнуляет; 400 = один комплект;
+     norm — «положенное» для чистой езды той же формулой, что износ (41-race.js, twWear): путь × стойкость × покрытие × поправка скорости ×
+            загрузка шины в повороте до предела — без пробуксовки, юза, перегруза (use > 0,95), приказа «атаковать» и почерка пилота;
+     fit  — сколько колёс поставлено за гонку, stops — сколько остановок ради колёс.
+   Оценка: прежняя формула на отношении sum/norm против медианы соперников; сбережённый комплект — надбавка; удары — не больше −15. */
+const TW_BASE88=.92;   // среднее по четырём колёсам в twWear при чистой езде: перед 0,8, зад 1,04; наружное и внутреннее в сумме дают единицу
+const TW_CAL88=1;   // отношение sum/norm у автопилота (медиана по полю в замере test/zamer88-tyres.js) — опора, когда соперников меньше трёх
+function acc88(c){return c.a88||(c.a88={p:c.tw?c.tw.slice():[0,0,0,0],sum:0,norm:0,fit:0,stops:0,t:0});}
+function accFlush88(c){const a=acc88(c),w=c.tw;for(let i=0;i<4;i++){const d=w[i]-a.p[i];if(d>0)a.sum+=d;a.p[i]=w[i];}return a;}
+{const f0=twWear;twWear=function(c,inc,use){const r=f0.apply(this,arguments);if(inc>0){const a=accFlush88(c),u=Math.min(use||0,.95);a.norm+=4*(c.wInc88>0?c.wInc88:inc)*(.6+u*u)*TW_BASE88;}return r;};}
+{const f0=twFix;twFix=function(c,L){const a=accFlush88(c);const r=f0.apply(this,arguments);if(L&&L.length){a.fit+=L.length;a.stops++;}a.p=c.tw.slice();return r;};}
+{const f0=twInit;twInit=function(c){const r=f0.apply(this,arguments);c.a88=null;return r;};}
+const med88=A=>{const B=A.filter(Number.isFinite).sort((a,b)=>a-b),n=B.length;return n?(n%2?B[(n-1)/2]:(B[n/2-1]+B[n/2])/2):NaN;};
+// итог учёта для строки и оценки: свои числа и медиана соперников, которые едут или финишировали (не сошли, прошли не меньше пятой части гонки и половины пути игрока)
+function tyreSum88(c){const T=R.trk,a=accFlush88(c),Q=R.cars.filter(o=>o!==c&&!o.dnf&&!o.wait&&o.a88&&o.a88.norm>40&&o.prog>Math.max(T.raceLen*.2,c.prog*.5)).map(o=>({a:accFlush88(o),o}));
+  const v=(o,x)=>o.prog/Math.max(1,x.t);
+  return {r:a.norm>40?a.sum/a.norm:NaN,sets:a.sum/400,fit:a.fit,stops:a.stops,rim:twRimN(c),n:Q.length,ra:med88(Q.map(q=>q.a.sum/q.a.norm)),setsA:med88(Q.map(q=>q.a.sum/400*Math.max(1,c.prog)/Math.max(1,q.o.prog))),fitA:med88(Q.map(q=>q.a.fit)),stopsA:med88(Q.map(q=>q.a.stops)),
+    vK:a.t>20&&Q.length?v(c,a)/med88(Q.map(q=>v(q.o,q.a))):NaN,fin:c.fin!==null&&!c.dnf};}
+{const f0=tel84;tel84=function(c,dt){f0.apply(this,arguments);const L=R&&R.tl84;if(!L||R.t<=0||!c||!c.player)return;for(const o of R.cars)if(!o.dnf&&!o.wait&&o.fin===null&&o.prog>0)acc88(o).t+=dt;
+  if((L.x8=(L.x8||0)+dt)>1||c.fin!==null){L.x8=0;if(c.prog>R.trk.raceLen*.2)L.w88=tyreSum88(c);}};}
+// оценка: отношение к медиане соперников (их меньше трёх — к калибровке автопилота); сбережённые колёса; удары — не больше −15
+function tyrGrade88(L){const W=L.w88;if(!W||!(W.r>0))return NaN;const ref=W.n>=3&&W.ra>0?W.ra:TW_CAL88;let g=72+clamp(1-W.r/ref,-.6,.5)*70;
+  if(W.fin&&!W.rim&&W.n>=3&&W.fitA>W.fit)g+=Math.min(20,(W.fitA-W.fit)/4*10);return g-Math.min(15,(L.hit||0)*5);}
+{const f0=grade84;grade84=function(L){const M=f0.apply(this,arguments);if(L&&L.w88&&L.t>25){const g=tyrGrade88(L);if(Number.isFinite(g))M.tyr=g;}return M;};}
+// строка «Как вы ехали» — числами; прежнюю фразу про «шины стёрты сильнее» заменяет
+const n88=(x,d)=>x.toFixed(d).replace('.',',');
+function tyreLines88(L){const W=L&&L.w88,T=[];if(!W||!(W.r>0))return T;let t=`Шины: вы — ${n88(W.sets,1)} комплекта, остановок ради колёс — ${W.stops}.`;
+  if(W.n>=3){t+=` Соперники — в среднем ${n88(W.setsA,1)} комплекта, остановок — ${n88(W.stopsA,W.stopsA%1?1:0)}.`;if(Number.isFinite(W.vK)&&Math.abs(W.vK-1)>=.03)t+=W.vK>1?` Ваш темп выше на ${Math.round((W.vK-1)*100)} %.`:` Ваш темп ниже на ${Math.round((1-W.vK)*100)} %.`;}
+  T.push(t);if(W.rim)T.push('Вы доехали на ободе — надбавки за сбережённые колёса нет.');if(L.hit)T.push(`Удары — ${L.hit}: −${Math.min(15,L.hit*5)} к оценке «Шины и машина».`);return T;}
+{const f0=atLines84;atLines84=function(L,D){const T=f0.apply(this,arguments);if(!L||!L.w88)return T;const i=T.findIndex(t=>/^Как вы ехали: /.test(t));
+  if(i>=0){T[i]=T[i].replace(/, шины стёрты (?:сильнее|меньше), чем у соперников, на \d+%/,'').replace(/^Как вы ехали: шины стёрты[^,.]*[,.]\s*/,'Как вы ехали: ');if(/^Как вы ехали:\s*\.?$/.test(T[i]))T.splice(i,1);}
+  return T.concat(tyreLines88(L));};}
+
+/* ================= 0.88: ВЕС МАШИНЫ ЗНАЧИТ БОЛЬШЕ (ТЗ 88.6) =================
+   Слово автора: «Разница в весе авто не учитывается в достаточной степени», «я взял мерседес, потому что он намного легче».
+   Было: «0–60» упирается в сцепление, и масса из него выпадает; сила в расчёте (rankOf) — скорость × надёжность / (1 + «0–60»/60): машина
+   на 212 кг тяжелее выходила сильнее лёгкой; в заезде от массы зависел только разгон там, где хватает сцепления.
+   Все поправки — относительные: единица у машины со средней массой своего поля (в заезде — среднее по соперникам на старте, в расчёте —
+   эталон года aiCarMd в той же подготовке). Средний темп поля по годам поэтому не меняется (замер test/zamer88-pace.js).
+   Физика (K = масса машины / средняя масса поля):
+   • Сцепление шины падает с нагрузкой: наибольшая боковая сила растёт как нагрузка в степени 0,7–0,9; по примеру Милликенов (вдвое больше
+     нагрузка — коэффициент 1,10 → 0,97) степень 0,82, то есть сцепление ∝ K^−0,18. Источник: Wikipedia, «Tire load sensitivity»
+     (Milliken & Milliken, Race Car Vehicle Dynamics, рис. 2.9).
+   • Тормоза эпохи — сила, а не замедление: колодка и барабан дают одну и ту же силу, тяжёлую машину она замедляет слабее (∝ 1/K). Так — у
+     ленточных и барабанных тормозов без усилителя (ступень тормозов до 0,6); у гидравлики с усилителем (от 0,86) колёса и так на грани
+     блокировки, предел — сцепление, и остаётся только K^−0,18. Между ними — плавно. Предел по сцеплению оси (brakeCapR, brakeCapF) прежний.
+   • Износ шины пропорционален нагрузке (закон Арчарда: стёртый объём ∝ нагрузка × путь скольжения): tyreRate ∝ K. Формула 1902–1906 годов
+     (не больше 1000 кг) появилась ровно поэтому: тяжёлые машины рвали узкие шины (Motor Sport, март 1942, «Racing car evolution 1895–1908»).
+   • Расход топлива: от массы зависит сопротивление качению, от воздуха — нет. Доля качения в полном сопротивлении на 0,7 наибольшей
+     скорости — из чисел самой машины; расход растёт на эту долю от прибавки массы.
+   • Подъёмы и разгон по мощности уже считались по массе (сила тяжести и F = ma в carStep) — их не трогаем.
+   Расчёт без заезда: к прежней силе — множитель 1/((1−w) + w·q), где q — отношение времени разгона по мощности (60–100 км/ч или 0,48–0,8
+   наибольшей скорости) у этой машины и у неё же со средней массой поля; w — доля времени круга, где решает разгон и торможение, по типу
+   трассы. Веса w не назначены, а сняты с физики заезда после поправок: машина на 17 % тяжелее поля проходит круг на 1,6–2,7 % дольше
+   (профиль автопилота, test/zamer88-eta.js: подъёмы 1,9–2,2 %, кольца 0,6–2,7 %, овалы 0,9–2,0 %; живой заезд «Мон-Ванту» 1908 — 2,1 %,
+   test/zamer88-mass.js). В расчёте время ∝ сила^−0,56, отсюда w: подъём и выносливость 0,25, дорога, ралли и кольцо 0,2, овал 0,15. */
+const MASS88={n:.18,w:{hill:.25,road:.2,rally:.2,circuit:.2,endurance:.25,oval:.15,sprint:.15,record:.15},w0:.2};
+// разгон там, где решает мощность: 60–100 км/ч; у машин медленнее 125 км/ч — от 0,48 до 0,8 наибольшей скорости, у машин быстрее 210 км/ч — 100–160 км/ч
+function accPow88(st,m,v1,v2,free){const g=9.81,muT=free?9:.75*(st.grip||1);/* free — без предела по сцеплению: чистый разгон по мощности, для поправки на массу */let v=v1,t=0;while(v<v2&&t<300){const a=Math.min(muT*g*.56,(st.P/Math.max(v,3.5)-st.kd*v*v-st.crr*m*g)/m);if(a<=.01)return 999;if(v+a*.05>=v2){t+=(v2-v)/a;break;}v+=a*.05;t+=.05;}return t;}
+function accRange88(st){const vm=(st.vmax||0)*3.6;return vm>=210?[100/3.6,160/3.6]:vm>=125?[60/3.6,100/3.6]:[vm*.48/3.6,vm*.8/3.6];}   // у быстрых машин 60–100 упирается в сцепление — им 100–160
+const ACC88=new WeakMap();
+function acc2Of88(st){if(!st||!(st.vmax>3)||!(st.P>0))return null;let o=ACC88.get(st);if(!o){const [v1,v2]=accRange88(st);o={t:accPow88(st,st.kg,v1,v2),a:Math.round(v1*3.6),b:Math.round(v2*3.6)};ACC88.set(st,o);}return o;}
+function acc2Text88(st){const o=acc2Of88(st);return o&&o.t<999?`${o.a}–${o.b} за ${o.t.toFixed(1).replace('.',',')} с`:'';}
+function hpTon88(st){return st&&st.kg>0?Math.round(st.hp/st.kg*1000):0;}
+// средняя масса поля года в этой подготовке — эталон соперников
+const MREF88={};
+function massRef88(y,prep){const p=prep>=3?3:prep>=2?2:prep>=1?1:0,k=y+'|'+p;if(MREF88[k]!==undefined)return MREF88[k];let v=0;try{v=carStats(aiCarMd(y),p,y).kg||0;}catch(e){errQuiet(e);}return MREF88[k]=v;}
+// С кем сравнивать массу в расчёте. Гонщик и соперники — с эталоном поля года. Модель фирмы игрока — со средней массой своих же гоночных
+// моделей: спортивные модели фирмы легче эталона соперников на 10–30 % (замер), и баланс гонок фирмы настроен с этим; поправка к полю
+// подняла бы силу всех машин фирмы на 5–12 % разом. Поэтому у фирмы масса решает выбор между своими машинами, а не добавляет силы всем.
+function massRefFor88(md,prep,y){const s=G;if(s&&s.mode!=='racer'&&md.id&&!md.ai&&Array.isArray(s.models)&&s.models.some(m=>m===md||m.id===md.id&&m.name===md.name)){const L=s.models.filter(m=>m.status==='prod'&&!isMoto(m)&&!isTruck(m)&&(typeof raceKindOk!=='function'||raceKindOk(m)));if(L.length<2||!L.some(m=>m.id===md.id))return 0;
+    const k=L.map(m=>m.id+':'+(m.e||'')+(m.c||'')+(m.b||'')+(m.g||'')).join('|')+'|'+prep+'|'+y;if(FLEET88.k!==k){let a=0;for(const m of L)a+=carStats(m,prep,y).kg;FLEET88.k=k;FLEET88.v=a/L.length;}return FLEET88.v;}
+  return massRef88(y,prep);}
+const FLEET88={k:'',v:0},MK88=new WeakMap();
+// шины и тормоза подбирают под массу машины: лёгкая едет на шинах поуже и с тормозами поменьше — поправка не дальше 15 % массы в обе стороны
+const mClamp88=K=>clamp(K,.87,1.15);
+function massK88(st,md,prep,y,t){try{if(!st||!md||!(st.kg>0)||md.g84||md.mr87||isMoto(md))return 1;y=y||(G?G.y:1895);const w=MASS88.w[t]!==undefined?MASS88.w[t]:MASS88.w0;let C=MK88.get(st);if(!C)MK88.set(st,C={});const ck=(prep||0)+'|'+y;let q=C[ck];
+  if(q===undefined){const mr=massRefFor88(md,prep||0,y);if(!(mr>0)||Math.abs(st.kg/mr-1)<.003)q=1;else{const m1=mr*mClamp88(st.kg/mr),[v1,v2]=accRange88(st),a=accPow88(st,m1,v1,v2,1),b=accPow88(st,mr,v1,v2,1);q=a<999&&b<999&&b>0?a/b:m1/mr;}C[ck]=q;}
+  return 1/((1-w)+w*q);}catch(e){errQuiet(e);return 1;}}
+/* ---------- живой заезд ---------- */
+function carMass88(c,K){if(c.mK88)return;K=mClamp88(K);c.mK88=K;if(Math.abs(K-1)<.003)return;
+  c.grip*=Math.pow(K,-MASS88.n);
+  const bk=c.brakeK||.5,e=MASS88.n+(1-MASS88.n)*clamp((.86-bk)/.26,0,1);c.brkM88=Math.pow(K,-e);
+  if(c.tyreRate)c.tyreRate*=K;
+  if(c.fuelRate){const v=.7*(c.vtop||30),roll=c.crr*c.m*GRAV,s=roll/(roll+c.kd*v*v);c.fuelRate*=1+s*(K-1);}}
+function fieldMass88(R0){for(const cls of ['car','moto']){const A=R0.cars.filter(c=>(c.cls||'car')===cls&&c.m>0),B=A.filter(c=>!c.you);if(B.length<2)continue;const ref=B.reduce((a,c)=>a+c.m,0)/B.length;R0['mRef88'+cls]=ref;A.forEach(c=>carMass88(c,c.m/ref));}}
+{const f0=startRace;startRace=function(setup){const r=f0.apply(this,arguments);try{const rc=setup&&setup.rc;if(R&&R.cars&&rc&&!rc.dx&&!rc.rec)fieldMass88(R);}catch(e){errQuiet(e);}return r;};}
+/* ---------- экран: «л. с. на тонну» и второй разгон ---------- */
+{const f0=statsLine;statsLine=function(st){let h=f0.apply(this,arguments);try{const a=acc2Text88(st),p=hpTon88(st);if(p)h+=` · ${p} л.с. на тонну`;if(a)h+=` · ${a}`;}catch(e){errQuiet(e);}return h;};}
+// сравнение машин в заявке гонщика: строка второго разгона и сила на этой трассе
+{const f0=carCmp87;carCmp87=function(s,rc){let h=f0.apply(this,arguments);if(!h)return h;try{const X=s.racer,w=racerWorksIn(rc,s),S=RRS,L=[];RRS=Object.assign({},S,{works:w.n});const m0=racerRaceMd(s,rc),p0=aiPrep(rc);RRS=Object.assign({},S,{works:''});const m1=racerRaceMd(s,rc),p1=X.car.prod?(S.works?1:S.prep):2;RRS=S;
+  const a=acc2Of88(carStats(m0,p0,rc.y)),b=acc2Of88(carStats(m1,p1,rc.y)),r0=rankOf(m0,p0,rc.y,rc.t),r1=rankOf(m1,p1,rc.y,rc.t),n1=v=>v.toFixed(1).replace('.',','),g=(x,y)=>x>y*1.004?'good':'';
+  if(a&&b&&a.t<999&&b.t<999){const row=`<tr><td>Разгон ${a.a}–${a.b}</td><td class="n ${g(b.t,a.t)}">${n1(a.t)} с</td><td class="n ${g(a.t,b.t)}">${n1(b.t)} с</td></tr><tr><td>Сила на этой трассе</td><td class="n ${g(r0,r1)}">${n1(r0)}</td><td class="n ${g(r1,r0)}">${n1(r1)}</td></tr>`;h=h.replace(/<\/table>$/,row+'</table>');}}catch(e){errQuiet(e);}return h;};}
+/* ---------- совет главы команды: лёгкая машина, если она быстрее на этой трассе ---------- */
+{const f0=raceAdvice;raceAdvice=function(rc,e,md,st,s){const a=f0.apply(this,arguments);try{if(!a||!md||isMoto(md)||a.tips.some(t=>/для этой гонки лучше/.test(t)))return a;const r0=raceRank(md,rc),k0=carStats(md,2,rc.y).kg;
+  const best=raceCarsFor(s,rc).filter(m=>m.id!==md.id&&!isMoto(m)).map(m=>({m,r:raceRank(m,rc),kg:carStats(m,2,rc.y).kg})).filter(x=>x.kg<k0-20&&x.r>r0*1.004).sort((p,q)=>q.r-p.r)[0];
+  if(best)a.tips.push(`Машина: «${best.m.name}» легче на ${fmtN(Math.round(k0-best.kg))} кг и на этой трассе быстрее — возьмите её.`);}catch(x){errQuiet(x);}return a;};}
+/* ---------- «Мастерская»: сколько снято и сколько ещё можно; когда откроется следующий уровень ---------- */
+const GKBY88=[[2,1914],[3,1934]];
+function gkbKg88(C,k,l,y){const u=Object.assign({},C.u||{}),md0=Object.assign({},C.md),P=C.prod?1:2;const kg=x=>{u[k]=x;return carStats(Object.assign({},md0,{u84:Object.assign({},u)}),P,y).kg;};return kg(0)-kg(l);}
+{const f0=gkbCard84;gkbCard84=function(s){const X=s.racer,C=X.car;if(!C)return f0.apply(this,arguments);const cap=GKBM84(s.y),busy=X.gkbT!=null&&mi(s)<=X.gkbT,nxt=GKBY88.find(x=>x[0]===cap),FX={e:'Мощность: +3 % за уровень.',g:'Легче коробка, меньше потерь.',c:'Легче рама, цепче в поворотах. Облегчённая рама ломается чуть чаще.',k:'Замедление: +4 % за уровень.',w:'Сцепление: +1,5 % за уровень.',b:'Легче кузов, меньше сопротивление воздуха. Облегчённый кузов ломается чуть чаще.'};
+  return `<section class="card"><h2>Мастерская</h2><p class="small muted" style="margin-top:4px">Доводка «${esc(C.name)}» по узлам. ${X.mech?'С механиком работу можно заказывать каждый месяц.':'Без механика — один узел в месяц.'} С новой машиной доводка начинается сначала.${nxt?` Следующий уровень доводки откроется в ${nxt[1]} году.`:''}</p>
+    ${GKB84.map(k=>{const u=rkbUnit80(k),l=(C.u&&C.u[k])||0,c=gkbCost84(s,k);let kg='';if('cgb'.includes(k)){try{const d=Math.round(gkbKg88(C,k,l,s.y)),m=Math.round(gkbKg88(C,k,cap,s.y))-d;kg=`<small class="muted" style="display:block">Снято ${d?'−'+d:'0'} кг.${m>0?` Ещё можно −${m} кг.`:''}</small>`;}catch(e){errQuiet(e);}}
+      return `<div class="row" style="padding:7px 0;border-top:1px solid var(--line)"><span class="small"><b>${u.n}</b> · ${l} из ${cap}<small class="muted" style="display:block">${FX[k]}</small>${kg}</span>${l>=cap?`<span class="pill muted">предел года</span>`:`<button class="btn sm" data-act="gkbUp84" data-k="${k}" ${busy||s.cash<c||s.pending.length?'disabled':''}>${money(c)}</button>`}</div>`;}).join('')}
+    ${busy?'<p class="small muted" style="margin-top:6px">Мастерская занята до следующего месяца.</p>':''}</section>`;};}
 
 /* ================= 0.88 (88.4): СВОИ ИЗОБРАЖЕНИЯ — портрет, знаки, рисунки на борт, фото людей =================
    Полный снимок лежит только на устройстве: IndexedDB, база avtoimperia-media. В партии — ключ и маленькая копия до 6 КБ

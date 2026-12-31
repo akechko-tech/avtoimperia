@@ -40,7 +40,7 @@ function raceKindOk(m){return isMoto(m)||(!RACE_NO[bodyKind(byId(BODIES,m.b))]&&
 function raceCarsFor(s,rc){const mo=raceMoto(rc),noF=typeof formulaNeed==='function'&&formulaNeed(s,rc);/* 0.74: в Гран-при по формуле автомобиль допускают только формульный */return s.models.filter(m=>m.status==='prod'&&(!isMoto(m)||mo)&&raceKindOk(m)&&(isMoto(m)||!noF));}
 // 0.33: менеджер команды выставляет машины; мотоциклы — когда машин нет (у мотомастерской), и тогда шансы и призы — по классу мотоциклов
 function mgrCarsFor(s,rc){const L=raceCarsFor(s,rc),c=L.filter(m=>!isMoto(m));return c.length?c:L;}
-function raceRank(md,rc){const st=carStats(md,2,rc.y);return st.vmax*(0.55+0.45*st.rel)/(1+st.acc/60);}
+function raceRank(md,rc){return rankOf(md,2,rc.y,rc.t);}   // 88.6: та же сила, что в расчёте, — с массой и типом трассы
 function prepAllowed(p,s,rc,md){if(typeof formulaMust==='function'&&formulaMust(rc,md))return p===3&&formulaOk(s,rc,md);if(p===3)return typeof formulaOk==='function'&&formulaOk(s,rc,md);return p<2||((s.rdept||0)>=1&&!(md&&isTruck(md)));}
 function defaultEntry(s,rc,taken,kind){
   // 0.34: первый экипаж — автомобиль, если он есть (главный зачёт и призы — у машин); мотоцикл — кнопкой «Ещё мотоцикл»
@@ -246,7 +246,7 @@ function managerLineup(s,rc,pol){const P=TM_POL[pol||tmPol(s)],cars=mgrCarsFor(s
 // не тратит лишнего, если вторая машина почти не прибавляет шансов, и не экономит, если без неё победы не видать.
 // Шансы — быстрая прикидка по силе заводских команд эпохи, частников, ваших машин и пилотов (как «итог без вас»).
 function mgrDrv(s,id){return id==='me'?{sk:pioSk(s)}:(drvObj(id)||{sk:0.6});}
-function mgrPerf(s,rc,e,md){const ref=rankOf(aiCarMd(rc.y),aiPrep(rc),rc.y),sk=mgrDrv(s,e.drv).sk+kitAdd(s,'sk');return Math.pow(rankOf(md,e.prep,rc.y)*kitK(s,'pw')/ref,1.6)*(0.8+0.4*(sk-0.5))*(globalThis.MGRK??0.94);}
+function mgrPerf(s,rc,e,md){const ref=rankOf(aiCarMd(rc.y),aiPrep(rc),rc.y,rc.t),sk=mgrDrv(s,e.drv).sk+kitAdd(s,'sk');return Math.pow(rankOf(md,e.prep,rc.y,rc.t)*kitK(s,'pw')/ref,1.6)*(0.8+0.4*(sk-0.5))*(globalThis.MGRK??0.94);}
 /* ---------- 0.51: расчёт гонки без заезда ----------
    ТЗ 0.51, тема 5: «гонки сезона одной кнопкой» и быстрый расчёт для замеров. Раньше участие «в один клик» молча прокручивало
    настоящую физику заезда — 2–12 секунд счёта на гонку, партия бота с гонками шла около часа. Теперь итог считается тем же
@@ -254,13 +254,13 @@ function mgrPerf(s,rc,e,md){const ref=rankOf(aiCarMd(rc.y),aiPrep(rc),rc.y),sk=m
    мотоциклов эпохи, случайный разброс формы, сходы по надёжности — только разыгрывается одна гонка и выдаётся весь протокол.
    Режим «смотреть» и «за рулём» по-прежнему идут настоящим заездом. */
 function raceCalc(setup){const s=G,rc=setup.rc,pio=PIONEERS[s.pioneer],rnd=Math.random,len=rc.km*1000;
-  const ref=rankOf(aiCarMd(rc.y),aiPrep(rc),rc.y),MK=globalThis.MGRK??0.94,nz=globalThis.MGRN??0.3,dnf=dnfTarget(rc.y,rc.t)*(['road','rally','endurance'].includes(rc.t)?2:0.9);
+  const ref=rankOf(aiCarMd(rc.y),aiPrep(rc),rc.y,rc.t),MK=globalThis.MGRK??0.94,nz=globalThis.MGRN??0.3,dnf=dnfTarget(rc.y,rc.t)*(['road','rally','endurance'].includes(rc.t)?2:0.9);
   const why=()=>pick(['мотор','зажигание','подшипник','рессора','радиатор','шины']);
   const L=setup.entries.map((e,i)=>{const me=e.drv==='me',d=me?null:DRIVERS.find(x=>x.id===e.drv),st=carStats(e.md,e.prep,rc.y),ok=rnd()<=finishChance(st,rc,s);
     return {you:true,cls:isMoto(e.md)?'moto':'car',name:s.company,label:entryLabel(s,rc,e),drv:me?meHead82(s):(d?d.n:''),drvId:e.drv,md:e.md,prep:e.prep,num:i+1,v:mgrPerf(s,rc,e,e.md)*(1-nz/2+rnd()*nz),dnf:ok?null:why(),vt:st.vmax||st.top||0};});
   const teams=fieldTeams(rc,s,setup.entries.length),hw=histWinnerTeam(rc,teams);
   raceField(rc,s,setup.entries.length,setup.entries.map(e=>e.drv)).forEach(e=>{const moto=e.cls==='moto',str=Math.pow(e.relK||1,1/0.6);let p,out;
-    if(moto){p=Math.pow(rankOf(e.md,e.prep,rc.y)/ref,1.6)*(0.8+0.4*((e.sk||0.65)-0.5))*MK;out=rnd()>finishChance(carStats(e.md,e.prep,rc.y),rc,s);}
+    if(moto){p=Math.pow(rankOf(e.md,e.prep,rc.y,rc.t)/ref,1.6)*(0.8+0.4*((e.sk||0.65)-0.5))*MK;out=rnd()>finishChance(carStats(e.md,e.prep,rc.y),rc,s);}
     else if(e.priv){p=privPerf(e,rc);out=rnd()<dnf*1.1;}
     else{const isHw=hw&&(hw.t82?!!hw.d82&&e.drvName===hw.d82.n:e.name===hw.n);p=(e.pw||1)*(isHw?hwK82(hw):1);out=!isHw&&rnd()<dnf*clamp(1.4-0.4*str,0.6,1.3);}
     L.push({you:false,cls:moto?'moto':'car',name:e.name,label:e.label,drv:e.drvName,drvId:e.drvId||null,md:null,prep:e.prep,tc:e.tc,priv:e.priv?1:0,pmy:e.pmy||0,works:e.works||'',v:p*(0.92+rnd()*0.16),dnf:out?why():null});});
@@ -273,7 +273,7 @@ function mgrOdds(s,rc,entries,N){const cars=mgrCarsFor(s,rc),rnd=mulberry32(hash
   const teams=fieldTeams(rc,s,entries.length),hw=histWinnerTeam(rc,teams),pr=privField(rc,s,new Set());
   const mine=entries.map(e=>{const md=cars.find(m=>m.id===e.car)||cars[0],st=carStats(md,e.prep,rc.y);return {p:mgrPerf(s,rc,e,md),fin:finishChance(st,rc,s),mo:isMoto(md)};});
   // 0.33: одни мотоциклы — соперники только мотоциклы своего класса
-  const moto=mine.length&&mine.every(m=>m.mo),ref=rankOf(aiCarMd(rc.y),aiPrep(rc),rc.y),mf=moto?motoField(rc,s).map(e=>({p:Math.pow(rankOf(e.md,e.prep,rc.y)/ref,1.6)*(0.8+0.4*(e.sk-0.5))*(globalThis.MGRK??0.94),fin:finishChance(carStats(e.md,e.prep,rc.y),rc,s)})):[];
+  const moto=mine.length&&mine.every(m=>m.mo),ref=rankOf(aiCarMd(rc.y),aiPrep(rc),rc.y,rc.t),mf=moto?motoField(rc,s).map(e=>({p:Math.pow(rankOf(e.md,e.prep,rc.y,rc.t)/ref,1.6)*(0.8+0.4*(e.sk-0.5))*(globalThis.MGRK??0.94),fin:finishChance(carStats(e.md,e.prep,rc.y),rc,s)})):[];
   const P=[0,0,0,0];for(let n=0;n<N;n++){const R=[];
     if(moto)mf.forEach(o=>{if(rnd()>o.fin)return;R.push(o.p*(0.92+rnd()*0.16));});
     else{teams.forEach(t=>{if(rnd()<dnf*clamp(1.4-0.4*t.str,0.6,1.3)&&t!==hw)return;R.push(Math.pow(t.str,1.6)*teamBoost(t,rc)*(1+raceHeat(s))*(t===hw?hwK82(hw):1)*(0.92+rnd()*0.16));});
