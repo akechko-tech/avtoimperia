@@ -25,11 +25,11 @@ function ownRace88(s,rc,res,me,mode){const X=ownX88(s),moto=me.cls==='moto'||me.
     if(Math.round(sk0*100)!==Math.round(X.sk*100))lines.push(`Мастерство: ${Math.round(sk0*100)} → ${Math.round(X.sk*100)}.`);});
   X.raced=mi(s);X.starts=(X.starts||0)+1;S.st++;if(pos===1){X.wins=(X.wins||0)+1;S.w++;if(rc.major)S.mj++;}if(pos&&pos<=3){X.pods=(X.pods||0)+1;S.pd++;}
   lines.push(`Счёт гонщика: ${X.starts} ${plural(X.starts,'старт','старта','стартов')}, ${X.wins} ${plural(X.wins,'победа','победы','побед')}, ${X.pods} ${plural(X.pods,'подиум','подиума','подиумов')}.`);return lines;}
-{const f0=raceResults;raceResults=function(rc,res,mode){const s=G,X=ownX88(s),ok=X&&rc&&!rc.match&&!rc.dx&&!rc.rec&&Array.isArray(res),me=ok&&res.find(r=>r&&r.you&&r.drvId==='me'),had=me&&s.raceDone[rc.key]!==undefined,fame=X&&X.fame||0,inj0=X&&injOf(s,'me');
+{const f0=raceResults;raceResults=function(rc,res,mode,info){const s=G,X=ownX88(s),ok=X&&rc&&!rc.match&&!rc.dx&&!rc.rec&&Array.isArray(res),me=ok&&res.find(r=>r&&r.you&&r.drvId==='me'),had=me&&s.raceDone[rc.key]!==undefined,fame=X&&X.fame||0,inj0=X&&injOf(s,'me');
   const r=f0.apply(this,arguments);if(!me||had||G!==s||s.raceDone[rc.key]===undefined)return r;/* промежуточный участок ралли — ещё не итог */
   try{const mo=me.cls==='moto',L=ownRace88(s,rc,res.filter(o=>(o.cls==='moto')===mo),me,mode),I=injOf(s,'me');if(Math.round(fame)!==Math.round(X.fame))L.unshift(`Слава: ${Math.round(fame)} → ${Math.round(X.fame)}.`);
     if(I&&!inj0){X.injN=(X.injN||0)+1;L.push(`Травма: ${I.txt}. Лечение ${miDateTill(I.until)}: за руль нельзя, фирма работает.`);}
-    try{award87(s);}catch(e){errQuiet(e);}if(lastRace&&lastRace.rc===rc){lastRace.own88=L;ownPut88();}save();}catch(e){console.warn('owner88',e);}return r;};}
+    try{award87(s);}catch(e){errQuiet(e);}if(lastRace&&lastRace.rc===rc){lastRace.own88=L;ownPut88();}if(!(info&&info.quiet))save();}catch(e){console.warn('owner88',e);}return r;};}
 function ownHTML88(){const L=lastRace&&lastRace.own88;return L&&L.length?`<div id="own88"><div class="label" style="margin-top:12px">Для гонщика</div>${L.map(t=>`<p class="small" style="margin-top:4px">${esc(t)}</p>`).join('')}<p class="small muted" style="margin-top:4px">Призовые идут в кассу фирмы.</p></div>`:'';}
 function ownPut88(){try{if(typeof sb==='undefined'||!sb||!sb.querySelectorAll||document.getElementById('own88'))return;const h=ownHTML88(),T=h&&sb.querySelectorAll('table.pl.res'),t=T&&T.length&&T[T.length-1];if(!t)return;const n=t.nextElementSibling;(n&&n.tagName==='P'?n:t).insertAdjacentHTML('afterend',h);}catch(e){errQuiet(e);}}
 {const f0=openRaceResult;openRaceResult=function(){const r=f0.apply(this,arguments);if(lastRace&&lastRace.own88)ownPut88();return r;};}
