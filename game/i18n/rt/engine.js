@@ -18,7 +18,7 @@ function dict(){if(D)return D;D=new Map();LOW=new Map();UNK=new Set();const TL=[
     // хвосты «; продвинулись проекты: {1}», «, сходов: {1}» — и без знака впереди: в готовой строке знак уже разобран
     const h=/^[;,·] /.exec(k);if(h&&typeof e[1]==='string'&&e[1].startsWith(h[0]))TL.push([k.slice(2),e[1].slice(2)]);}for(const [a,b] of TL)if(!D.has(a)&&CYR.test(a.replace(/\{\d+\}/g,'')))D.set(a,b);I18N.D=D;return D;}
 /* дописать в словарь то, что знает только код (over.js): список [русское, английское] */
-I18N.add=L=>{dict();let n=0;for(const [ru,en] of L){const k=norm(ru);if(!en||D.has(k)||!CYR.test(k))continue;D.set(k,en);n++;const l=k.toLowerCase();if(l!==k&&k.length<60&&!LOW.has(l))LOW.set(l,k);}if(n){PAT=HEAD=SENT=PSENT=null;BP.clear();CACHE.clear();}return n;};
+I18N.add=L=>{dict();let n=0;for(const [ru,en] of L){const k=norm(ru);if(!en||D.has(k)||!CYR.test(k))continue;D.set(k,en);n++;const l=k.toLowerCase();if(l!==k&&k.length<60&&!LOW.has(l))LOW.set(l,k);}if(n){PAT=HEAD=SENT=PSENT=null;BP.clear();MP.clear();MP.clear();CACHE.clear();}return n;};
 const INI={А:'A',Б:'B',В:'V',Г:'G',Д:'D',Е:'E',Ё:'E',Ж:'J',З:'Z',И:'I',Й:'J',К:'K',Л:'L',М:'M',Н:'N',О:'O',П:'P',Р:'R',С:'S',Т:'T',У:'U',Ф:'F',Х:'H',Ц:'C',Ч:'C',Ш:'S',Щ:'S',Э:'E',Ю:'Y',Я:'Y',Ы:'Y',Ь:'',Ъ:''};
 const uc1=s=>s.replace(/^([^A-Za-z]*)([a-z])/,(m,a,b)=>a+b.toUpperCase()),lc1=s=>/^[^A-Za-z]*[A-Z](?![A-Z.])/.test(s)&&!/^[^A-Za-z]*I\b/.test(s)?s.replace(/[A-Z]/,m=>m.toLowerCase()):s;
 /* ключ с учётом регистра первой буквы и всего слова (cap(), toLowerCase() в коде) */
@@ -125,12 +125,24 @@ function pats(){if(PAT)return PAT;const F=new Map(),L=[];for(const k of dict().k
   if(!SENT)sentInit();for(const [k,e] of PSENT){const st=k.replace(/\{\w+\}/g,'\u0001'),w=(st.match(WORD)||[]).map(z=>z.toLowerCase());if(!w.some(z=>CYR.test(z)))continue;w.forEach(z=>F.set(z,(F.get(z)||0)+1));L.push([k,w,st.replace(/\u0001/g,'').length,e]);}
   PAT=new Map();for(const [k,w,n,e] of L){let b=w[0];for(const x of w)if(x!=='*'&&(b==='*'||F.get(x)<F.get(b)))b=x;const p={k,n,re:null,e};if(PAT.has(b))PAT.get(b).push(p);else PAT.set(b,[p]);}return PAT;}
 const esR=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-function patRe(p){if(p.re)return p.re;p.names=[];const L=p.k.split(/(\{\w+\})/);p.re=new RegExp('^'+L.map((x,i)=>{const m=/^\{(\w+)\}$/.exec(x);if(!m){ // короткое слово рядом с подстановкой — целиком, а не начало чужого («{1} м{2}» — не «одна машина»)
-      const a=/^[А-Яа-яЁёA-Za-z]+/.exec(x),z=/[А-Яа-яЁёA-Za-z]+$/.exec(x);return (i&&a&&a[0].length<4?'(?<![А-Яа-яЁёA-Za-z])':'')+esR(x)+(i<L.length-1&&z&&z[0].length<4?'(?![А-Яа-яЁёA-Za-z])':'');}const j=p.names.indexOf(m[1]);if(j>=0)return '\\'+(j+1);p.names.push(m[1]);return '('+(i>=L.length-2?'[\\s\\S]*':'[\\s\\S]*?')+')';}).join('').replace(/^[А-Яа-яЁё]/,c=>'['+c.toUpperCase()+c.toLowerCase()+']')+'$');return p.re;}
+const LET=/[А-Яа-яЁёA-Za-z]/;
+/* образец как «кусок * кусок * кусок»: самое левое место каждого куска — без возвратов (регулярное выражение с десятком подстановок
+   на длинном тексте перебирало варианты минутами). Повтор одной подстановки — обязан совпасть с первой */
+function patRe(p){if(p.g)return p.g;const L=p.k.split(/(\{\w+\})/),T=[],nm=[];p.names=[];L.forEach((x,i)=>{if(i%2){const n=x.slice(1,-1);nm.push(n);if(p.names.indexOf(n)<0)p.names.push(n);return;}
+    // короткое слово рядом с подстановкой — целиком, а не начало чужого («{1} м{2}» — не «одна машина»)
+    const a=/^[А-Яа-яЁёA-Za-z]+/.exec(x),z=/[А-Яа-яЁёA-Za-z]+$/.exec(x);T.push({s:x,a:i>0&&!!a&&a[0].length<4,z:i<L.length-1&&!!z&&z[0].length<4});});
+  const ok=(k,t,i)=>!(t.a&&i>0&&LET.test(k[i-1]))&&!(t.z&&i+t.s.length<k.length&&LET.test(k[i+t.s.length])),n=T.length-1,f0=T[0].s,fc=f0&&CYR.test(f0[0]);
+  p.g={exec(k){if(f0){if(!(k.startsWith(f0)||fc&&k[0].toLowerCase()===f0[0].toLowerCase()&&k.startsWith(f0.slice(1),1))||!ok(k,T[0],0))return null;}
+    let pos=f0.length;const v=[];for(let i=1;i<n;i++){const t=T[i];let q=k.indexOf(t.s,pos);while(q>=0&&!ok(k,t,q))q=k.indexOf(t.s,q+1);if(q<0)return null;v.push(k.slice(pos,q));pos=q+t.s.length;}
+    if(n>0){const t=T[n],q=k.length-t.s.length;if(q<pos||!k.endsWith(t.s)||!ok(k,t,q))return null;v.push(k.slice(pos,q));}else if(pos!==k.length)return null;
+    const o=[k];nm.forEach((x,i)=>{const j=p.names.indexOf(x)+1;if(o[j]===undefined)o[j]=v[i];else if(o[j]!==v[i])o.bad=1;});return o.bad?null:o;}};return p.g;}
 /* что перевод образца потерял бы из подстановок: слово при числе («дилера» у {1|dealer|dealers}) терять можно, а кусок фразы — нет */
 function lost(en,vals){const P=parseEn(typeof en==='string'?en:en.t),dr=typeof en==='string'?null:en.drop;let n=0;vals.forEach((v,i)=>{if(!CYR.test(v)||(dr&&dr.indexOf(i+1)>=0))return;if(P.some(x=>x.n===i+1&&!x.w))return;if(/^\s*(?:[\d.,\u00a0 ]+)?(?:тыс\.?|млн|млрд)?\s*(?:[а-яё]{2,14}\s*){0,3}$/.test(v)&&P.some(x=>x.w))return;n+=cyrN(v);});return n;}
 const BP=new Map();
-function byPattern(k,html,depth){if(depth>7||k.length>1200)return null;if(html)return byPat0(k,html,depth);const q=BP.get(k);if(q!==undefined)return q;const r=byPat0(k,html,depth);if(depth<3||r&&!r.left){if(BP.size>20000)BP.clear();BP.set(k,r);}return r;}
+function byPattern(k,html,depth){if(depth>7||k.length>1200)return null;if(html)return byPat0(k,html,depth);let q=BP.get(k);if(q!==undefined)return q;const kd=depth+'\u0001'+k;q=BP.get(kd);if(q!==undefined)return q;if(depth>2&&++WORK>1500)return null;const r=byPat0(k,html,depth);if(BP.size>20000)BP.clear();BP.set(depth<3||r&&!r.left&&r.pen<0.4?k:kd,r);return r;}
+/* предел на одну показанную фразу: разбор вложенных кусков не должен расти как снежный ком */
+let WORK=0;const MP=new Map();
+function byParts(k,html,depth){const kd=depth+'\u0001'+k;const q=MP.get(kd);if(q!==undefined)return q;const r=byPart0(k,html,depth);if(MP.size>8000)MP.clear();MP.set(kd,r);return r;}
 /* «3,6 с · 1100 кг»: «с» после числа — секунды, а не предлог из «{1} с {2}» */
 const SECP=/\} с (?=\{)/;function secBad(p,x){const L=p.k.split(/(\{\w+\})/);return L.some((q,i)=>/^ с $/.test(q)&&i>0&&/\d$/.test(x[p.names.indexOf(L[i-1].slice(1,-1))+1]||''));}
 function byPat0(k,html,depth){const sec=/\d с(?![а-яё])/.test(k);const P=pats(),W=new Set(['*']);let m;WORD.lastIndex=0;while((m=WORD.exec(k)))W.add(m[0].toLowerCase());
@@ -146,11 +158,11 @@ const END=/^[.!?…;:]["”»]?\s*$/;
 function byWords(q){const W=q.trim().split(' ');if(!W[0]||W.length>8)return null;const out=[];let any=false;for(let i=0;i<W.length;){let n=Math.min(6,W.length-i),v;for(;n>0;n--){const t=W.slice(i,i+n).join(' ');if(!CYR.test(t)){v=t;if(n===1)break;v=undefined;continue;}if(t==='с'&&!(i&&/\d$/.test(W[i-1])))return null;v=look(t);if(v===undefined){const e=I18N.P.get(t);if(e&&e.en!==undefined)v=e.en;}if(v!==undefined){v=typeof v==='string'?v:v.t;if(/\{/.test(v)){v=undefined;continue;}any=true;break;}}
     if(n===0)return null;out.push(v);i+=n;}
   return any?{r:(/^\s*/.exec(q)[0])+out.join(' ')+(/\s*$/.exec(q)[0]),left:0.5}:null;}
-function byParts(k,html,depth){const L=k.split(SEP).filter(x=>x);if(L.length>200||L.length<1)return null;const n=L.length,best=new Array(n+1).fill(1e9),how=new Array(n+1);best[0]=0;how[0]=null;
+function byPart0(k,html,depth){const L=k.split(SEP).filter(x=>x);if(L.length>200||L.length<1)return null;const n=L.length,best=new Array(n+1).fill(1e9),how=new Array(n+1);best[0]=0;how[0]=null;
   const isSep=L.map(x=>!/[А-Яа-яЁёA-Za-z\d]/.test(x)),end=L.map(x=>END.test(x)||/\d[.!?:;]\s+$/.test(x));
   const exact=q=>{if(!CYR.test(q))return num(q);const t=q.trim();if(!t)return q;const a=q.slice(0,q.length-q.trimStart().length),z=q.slice(q.trimEnd().length);const v=look(t);if(v!==undefined)return a+(typeof v==='string'?v:v.t)+z;if(UNK.has(t)){miss(t);return null;}const e=depth<12&&I18N.P.get(t);if(e)return a+fromProv(e,false,depth+1)+z;const h=head(t);if(h!==undefined)return a+h+z;const q1=sent(t);return q1===undefined?null:a+q1+z;};
-  for(let i=1;i<=n;i++)for(let j=i-1;j>=0;j--){const sent=(end[i-1]||i===n)&&(j===0||end[j-1]);if(i-j>24&&!sent)continue;if(best[j]>=1e9)continue;const q=i-j===1?L[j]:L.slice(j,i).join('');let r=q.length>900||(q.trim()==='с'&&!(j&&/\d\s*$/.test(L[j-1])))?null:exact(q),c=0;
-      if(r===null&&(i-j===1||(depth<6&&(!isSep[j]||/^(?:["(•\d]|, )/.test(L[j].trimStart()+' '))&&(sent||(i-j<=14&&(!isSep[i-1]||end[i-1]||/[")\d%]$/.test(L[i-1].trim()))))))){const p=byPattern(q.trim(),false,depth+2);if(p&&p.left<cyrN(q)){r=(/^\s*/.exec(q)[0])+p.r+(/\s*$/.exec(q)[0]);c=p.pen*0.02+p.left;}}
+  for(let i=1;i<=n;i++)for(let j=i-1;j>=0;j--){const sent=(end[i-1]||i===n)&&(j===0||end[j-1]);if(i-j>24&&!sent)continue;if(best[j]>=1e9)continue;const q=i-j===1?L[j]:L.slice(j,i).join('');let r=q.length>900||(q.trim()==='с'&&!(j&&/\d\s*$/.test(L[j-1])))?null:exact(q),c=0;if(r!==null&&CYR.test(q)&&!/\S \S/.test(q.trim()))c=0.002;   // словосочетание из словаря надёжнее, чем одно слово или образец
+      if(r===null&&(i-j===1||(depth<6&&(!isSep[j]||/^(?:["(•\d]|, )/.test(L[j].trimStart()+' '))&&(sent||(i-j<=14&&(!isSep[i-1]||end[i-1]||/[")\d%]$/.test(L[i-1].trim()))))))){const p=byPattern(q.trim(),false,depth+2);if(p&&p.left<cyrN(q)){r=(/^\s*/.exec(q)[0])+p.r+(/\s*$/.exec(q)[0]);c=p.pen*0.02+p.left+0.002;}}
       if(r===null){if(i-j>1)continue;const w=byWords(q);r=w?w.r:q;c=w?w.left:cyrN(q);}
       if(best[j]+c+0.001<best[i]){best[i]=best[j]+c+0.001;how[i]=[j,r];}}
   const out=[];for(let i=n;i>0;i=how[i][0])out.unshift(how[i][1]);return {r:out.join(''),left:Math.floor(best[n]+0.4),pen:best[n]};}
@@ -191,12 +203,12 @@ function trRun(T,html,depth){let has=false;for(const t of T)if(t.t==='x'&&CYR.te
 I18N.back=new Map();
 I18N.field=v=>{if(!CYR.test(v))return v;const e=trText(v);if(e!==v&&!CYR.test(e))I18N.back.set(e,v);return e;};
 function attrTr(t){if(!CYR.test(t))return t;if(/^<input\b/i.test(t)&&!/type="(?:range|checkbox|radio|hidden)"/i.test(t))t=t.replace(/(\svalue=")([^"]*)"/i,(m,a,v)=>a+I18N.field(v.replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'"');C.ATTR.lastIndex=0;return t.replace(C.ATTR,(m,a,q)=>CYR.test(q)?a+q[0]+trText(q.slice(1,-1)).replace(q[0]==='"'?/"/g:/'/g,q[0]==='"'?'&quot;':'&#39;')+q[0]:m);}
-function trText(s){return trRun([{t:'x',s:String(s)}],false,0);}
-function trHTML(h){h=String(h);if(!CYR.test(h)&&!/\d[\u00a0\u202f,]\d|[«№]/.test(h))return h;let r='',cur=[];const fl=()=>{if(cur.length){r+=trRun(cur,true,0);cur=[];}};
+function trText(s){WORK=0;return trRun([{t:'x',s:String(s)}],false,0);}
+function trHTML(h){h=String(h);if(!CYR.test(h)&&!/\d[\u00a0\u202f,]\d|[«№]/.test(h))return h;let r='',cur=[];const fl=()=>{if(cur.length){WORK=0;r+=trRun(cur,true,0);cur=[];}};
   for(const t of C.scan(h)){if(t.t==='b'){fl();r+=t.raw?t.s:attrTr(t.s);}else cur.push(t);}fl();return r;}
 /* подстановка: строка с тегами или без */
 function trAny(s,html,depth){s=String(s);if(!CYR.test(s))return s.indexOf('<')<0?num(s):trHTML(s);if(s.indexOf('<')<0)return trRun([{t:'x',s}],html,depth);
   let r='',cur=[];const fl=()=>{if(cur.length){r+=trRun(cur,html,depth);cur=[];}};for(const t of C.scan(s)){if(t.t==='b'){fl();r+=t.raw?t.s:attrTr(t.s);}else cur.push(t);}fl();return r;}
 I18N.text=trText;I18N.html=trHTML;I18N.key=keyH;I18N.look=k=>look(norm(k));
-I18N.reset=()=>{D=LOW=PAT=HEAD=UNK=SENT=PSENT=null;BP.clear();CACHE.clear();PARSED.clear();I18N.P.clear();I18N.miss.clear();};
+I18N.reset=()=>{D=LOW=PAT=HEAD=UNK=SENT=PSENT=null;BP.clear();MP.clear();MP.clear();CACHE.clear();PARSED.clear();I18N.P.clear();I18N.miss.clear();};
 globalThis.T$=T$;globalThis.J$=J$;globalThis.S$=S$;}
