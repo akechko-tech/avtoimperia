@@ -79,7 +79,7 @@ function ngScene88(){const r=mulberry32(2027),st=[];for(let i=0;i<34;i++)st.push
 function ngCard88(){if(typeof document==='undefined')return;ngCardClose88();try{localStorage.setItem(NG88.y,String(ngYear88()));}catch(e){errQuiet(e);}
   const el=document.createElement('div');el.id='ng88card';el.setAttribute('role','dialog');el.setAttribute('aria-label',ngHi88());
   el.innerHTML=`<div class="ng88-card"><div class="ng88-pic">${ngScene88()}${ngGarland88(340,3,{per:4})}<img src="${LOGO88}" alt="" width="77" height="72"></div>
-    <div class="ng88-t"><small>«${esc(GAME_NAME88)}»</small><h2>${ngHi88()}</h2><p>Эта игра — подарок от Алексея Кечко.</p><p>Пусть год будет быстрым, дорога — ровной, а мотор — громким.</p>
+    <div class="ng88-t"><small>${esc(GAME_NAME88)}</small><h2>${ngHi88()}</h2><p>Эта игра — подарок от Алексея Кечко.</p><p>Пусть год будет быстрым, дорога — ровной, а мотор — громким.</p>
     <div class="ng88-b"><button class="btn primary block" data-act="ngClose88">Поехали!</button>${typeof ngRace88==='function'&&ngRaceOk88()?'<button class="btn block" data-act="ngRace88">Новогодний заезд</button>':''}</div></div></div>`;
   document.body.appendChild(el);el._sn=ngSnow88(el,{n:44,last:1});el.addEventListener('click',e=>{if(e.target===el||e.target===(el._sn&&el._sn.cv))ngCardClose88();});}
 ACT.ngCard88=()=>ngCard88();ACT.ngClose88=()=>ngCardClose88();
