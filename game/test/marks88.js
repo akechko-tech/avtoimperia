@@ -21,6 +21,8 @@ try{
  LOAD('ford-1957-06');liv88St(G).badge={f:'shield',g:'mono',t:'Ф',c1:'#24479c',c2:'#f4f3ee'};const m0=G.models.find(m=>!isTruck(m)),S1=modelSpec(m0,0,G.y,{country:'us'});CK(!!S1.badge88,'у серийной модели есть шильдик');CK(!modelSpec(aiCarMd(1957,'X'),0,1957,{}).badge88,'у чужой машины нашего шильдика нет');
  // самолёт: знак и номер на фюзеляже, цвет лётчика
  {const md=frFoeFor(G,{k:'patrol'},'fight',1917),k0=air3dKey(md,1917,'fr');CK(air3dKey(Object.assign({},md,{mk88:{m:Q.mk||mark88Co(G),num:7}}),1917,'fr')!==k0,'самолёт со знаком — своя модель в запасе');}
+ // ас в бою: у Удета в 1918 году — белые буквы LO
+ {LOAD('duryea-1908-10');G.y=1918;G.m=7;const md=frFoeFor(G,{k:'patrol'},'fight',1918.6),k0={on:FL.on,mi:FL.mi,me:FL.me};FL.on=true;FL.me=null;FL.mi={rivals:[],foes:[{ace:true,c:'de',md}]};const q=air88Mk(md),o=air88Mk(Object.assign({},md));Object.assign(FL,k0);CK(q&&q.m&&q.m.t==='LO'&&q.m.c2==='#f4f3ee','самолёт Удета — с буквами LO: '+JSON.stringify(q));CK(!o,'рядовой самолёт — без личного знака');}
  DISC85='air';racerNew('custom','fr',1912,'Тест','normal');G.pending=[];liv88Get(G,'me').ac='#1f3f7a';const ev=evs85(G,1912)[0];CK(md85(G,ev).paint==='#1f3f7a','самолёт лётчика — в его цвете');CK(/sec-air88/.test(vRxMe(G))&&/av88b/.test(vRxMe(G)),'у лётчика — карточка самолёта и кнопка портрета');
  CK(migrate(JSON.parse(JSON.stringify(G))).liv88.me.ac==='#1f3f7a','цвет самолёта переживает загрузку');DISC85='car';
 }catch(e){CK(false,'ошибка: '+(e&&e.stack||e));}
