@@ -62,9 +62,23 @@ function liv88Tex(Q){const gl=G3.gl;if(!gl)return null;const C=G3.cache.liv88=G3
   gl.activeTexture(gl.TEXTURE0);C.set(Q.k,t);if(C.size>LIVTX88.max){const k0=C.keys().next().value;gl.deleteTexture(C.get(k0));C.delete(k0);}LIVTX88.made++;LIVTX88.ms+=performance.now()-t0;return t;}
 function liv88Bind(P,Q){const u=P.u;if(!u.u_livX)return;const gl=G3.gl;const t=Q&&liv88Tex(Q);if(!t){gl.uniform4f(u.u_livX,0,0,0,0);return;}const B=Q.B;
   gl.activeTexture(gl.TEXTURE9);gl.bindTexture(gl.TEXTURE_2D,t);gl.activeTexture(gl.TEXTURE0);gl.uniform4f(u.u_livX,1,.5/B.x,0,0);gl.uniform4f(u.u_livB,B.z0,1/(B.z1-B.z0),B.y1,1/(B.y1-B.y0));}
+// где на борту (или сверху) краска видна, а не закрыта колесом, трубой, номером: сетка клеток, 1 — видно
+function liv88Seen(M,B,top){const C=top?72:96,R=24,z=new Float32Array(C*R).fill(-1e9),v=new Uint8Array(C*R),lz=B.z1-B.z0,q=p=>top?[(p[2]-B.z0)/lz*C,(B.x-p[0])/(2*B.x)*R,p[1]]:[(p[2]-B.z0)/lz*C,(B.y1-p[1])/(B.y1-B.y0)*R,p[0]];
+  for(const f of M.F){if(f.point||!f.n)continue;if(top?f.n[1]<-.2&&!f.two:f.n[0]<-.2&&!f.two)continue;const P=f.p.map(q),ok=f.lv&&(top?f.n[1]>.62:f.n[0]>.3&&f.n[1]<=.62)?1:0;for(let i=1;i<P.length-1;i++){const a=P[0],b=P[i],c=P[i+1],D=(b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1]);if(Math.abs(D)<1e-7)continue;const x0=Math.max(0,Math.ceil(Math.min(a[0],b[0],c[0])-.5)),x1=Math.min(C-1,Math.floor(Math.max(a[0],b[0],c[0])-.5)),y0=Math.max(0,Math.ceil(Math.min(a[1],b[1],c[1])-.5)),y1=Math.min(R-1,Math.floor(Math.max(a[1],b[1],c[1])-.5));
+      for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const u=((x+.5-a[0])*(c[1]-a[1])-(c[0]-a[0])*(y+.5-a[1]))/D,w=((b[0]-a[0])*(y+.5-a[1])-(x+.5-a[0])*(b[1]-a[1]))/D;if(u<-.001||w<-.001||u+w>1.001)continue;const h=a[2]+(b[2]-a[2])*u+(c[2]-a[2])*w,k=y*C+x;if(h>z[k]+.004||h>z[k]-.004&&ok){z[k]=Math.max(h,z[k]);v[k]=ok;}}}}
+  return {v,C,R,z};}
+// слои с au — «найди место сам»: крупнее и там, где видно целиком; уже занятое место второй раз не берём
+function liv88Place(M,B,L){if(!L.some(l=>l.au))return L;const G2={},W=l=>{if(l.t!=='txt')return 1.05;let w=2.4;try{const g=(LIV88_MC||(LIV88_MC=mkCanvas(8,8))).getContext('2d');g.font=`800 100px ${LIV88_FONT}`;w=g.measureText(String(l.v||'')).width/100*1.32;}catch(e){errQuiet(e);}return Math.max(.6,w);};
+  const one=l=>{if(!l.au)return l;const top=l.s==='T',S=G2[top?1:0]||(G2[top?1:0]=liv88Seen(M,B,top)),len=B.z1-B.z0,hg=top?B.x*2:B.y1-B.y0,asp=W(l);let best=null;
+    for(const [need,dz] of [[.97,.13],[.9,.2],[.8,9]]){for(const h of [.56,.48,.42,.36,.3,.25,.21,.17,.14]){const ch=h*S.R,cw=h*hg*asp/len*S.C;if(cw>S.C*.9)continue;for(let y=ch/2+.3;y<=S.R-ch/2-.3;y+=1)for(let x=cw/2+1;x<=S.C-cw/2-1;x+=1.5){let n=0,k=0,mn=9,mx=-9;for(let i=0;i<=6;i++)for(let j=0;j<=3;j++){const xx=Math.floor(x-cw/2+cw*i/6*.999),yy=Math.floor(y-ch/2+ch*j/3*.999);k++;const q=yy*S.C+xx;if(S.v[q]){n++;if(S.z[q]<mn)mn=S.z[q];if(S.z[q]>mx)mx=S.z[q];}}if(n/k<need||mx-mn>(top?dz*1.6:dz))continue;const c=(n/k)+(l.x!==undefined?-Math.abs(x/S.C-l.x)*.6:0)+(top?-Math.abs(y/S.R-.5)*.8:0);if(!best||c>best.c)best={c,h,x:x/S.C,y:y/S.R,cw,ch,px:x,py:y};}if(best)break;}if(best)break;}
+    if(!best)return l.t==='txt'?Object.assign({},l,{h:.16}):Object.assign({},l,{h:Math.min(l.h||.3,.22)});for(let y=Math.floor(best.py-best.ch/2);y<best.py+best.ch/2;y++)for(let x=Math.floor(best.px-best.cw/2-1);x<best.px+best.cw/2+1;x++)if(y>=0&&y<S.R&&x>=0&&x<S.C)S.v[y*S.C+x]=0;
+    return Object.assign({},l,{x:best.x,y:top?best.y:1-best.y,h:best.h*(l.t==='txt'?1:.98)});},out=new Array(L.length);
+  // имя длиннее — ему место первым, знаку — из того, что осталось
+  L.forEach((l,i)=>{if(l.t==='txt')out[i]=one(l);});L.forEach((l,i)=>{if(l.t!=='txt')out[i]=one(l);});return out;}
+let LIV88_MC=null;
 // модель машины: отметить грани и приложить раскраску
 function liv88Attach(M,S,layers,big){if(!M||!M.F||!layers||!layers.length)return M;const B=liv88Faces(M,S);if(!B)return M;const r=v=>Math.round(v*50)/50;['x','y0','y1','z0','z1'].forEach(k=>B[k]=r(B[k]));
-  M.liv88={L:layers,B,big:big?1:0,k:liv88Hash(layers)+'|'+[B.x,B.y0,B.y1,B.z0,B.z1,big?1:0].join(',')};return M;}
+  try{layers=liv88Place(M,B,layers);}catch(e){errQuiet(e);}M.liv88={L:layers,B,big:big?1:0,k:liv88Hash(layers)+'|'+[B.x,B.y0,B.y1,B.z0,B.z1,big?1:0].join(',')};return M;}
 {const f0=r3dCarUniforms;r3dCarUniforms=function(P,c,st,m){f0.apply(this,arguments);liv88Bind(P,m&&m.liv88);};}
 {const f0=stuCarU;stuCarU=function(gl,P,wc,pivot,o){f0.apply(this,arguments);liv88Bind(P,o&&o.liv88);};}
 {const f0=plgCarU;plgCarU=function(P,c,m){const r=f0.apply(this,arguments);liv88Bind(P,m&&m.liv88);return r;};}
