@@ -45,5 +45,16 @@ with sync_playwright() as p:
     ck(ok,'живая сцена завода с ёлкой рисуется');pg.evaluate("()=>document.getElementById('plantBox').scrollIntoView({block:'center'})");t.shot(pg,'plant',1200);ck(pg.evaluate("()=>PLG.fail")==0,'сбоев сцены нет')
     # салют
     ck(pg.evaluate("()=>{celebrate('Победа!','Проверка','🏁');return !!document.querySelector('.ng88-sal')}"),'победа — салют');t.shot(pg,'salute',1500);pg.wait_for_timeout(4200);ck(not pg.query_selector('.ng88-sal'),'салют убирает себя');cx.close()
+    # новогодний заезд: из меню, с партией в памяти и записанной; ничего не меняет и возвращает в меню
+    cx,pg=page(b,'1',360,640,extra="localStorage.setItem('avt-film','9');");pg.evaluate("t=>{SCN_OFF=true;G=migrate(JSON.parse(t));G.pending=[];save();hideMainMenu();render();showMainMenu();window.J0=JSON.stringify(G);window.K0=JSON.stringify(Object.keys(localStorage).filter(k=>!/sess82|perf83|tips|film|avt-audio/.test(k)).sort().map(k=>[k,localStorage.getItem(k)]))}",raw('duryea-1908-10'))
+    ck(pg.evaluate("()=>{const e=MS.querySelector('.ng88-go');return !!e&&e.getBoundingClientRect().height>=40}"),'кнопка заезда в меню');pg.click('.ng88-go')
+    try:pg.wait_for_function("()=>R&&!R.demo&&R.gl&&!R.loading&&(R.film?(filmEnd(),true):true)",timeout=100000);ok=1
+    except Exception:ok=0
+    ck(ok,'заезд начался');r=pg.evaluate("()=>({n:R.cars.length,len:R.trk.raceLen,terr:R.trk.cfg.terr,me:!!R.me,v:R.me.vtop/Math.max(...R.cars.map(c=>c.vtop)),snow:!!document.querySelector('.ng88-rs')})");ck(r['n']>=5 and 3000<r['len']<4500 and r['terr']=='snow' and r['me'] and r['snow'],f'снежная дорога, соперники: {r}');ck(r['v']>.95,'машина игрока не медленнее соперников')
+    pg.wait_for_timeout(1500);t.shot(pg,'race',100);pg.evaluate("()=>{save();resPut83({v:1,key:'x'});R.t=Math.max(R.t,1);R.me.fin=1}")
+    try:pg.wait_for_function("()=>!NGR88.on&&!MS.hidden&&!sheet.hidden",timeout=90000);ok=1
+    except Exception:ok=0
+    ck(ok and 'Победа' in pg.inner_text('#sheet h2').capitalize(),'финиш первым — итог поверх меню');t.shot(pg,'race-end',300)
+    ck(pg.evaluate("()=>JSON.stringify(G)===J0"),'партия в памяти — та же');r=pg.evaluate("()=>{const a=Object.fromEntries(JSON.parse(K0)),o=[];Object.keys(localStorage).filter(k=>!/sess82|perf83|tips|film|avt-audio/.test(k)).forEach(k=>{if(a[k]!==localStorage.getItem(k))o.push(k+': '+String(a[k]).slice(0,60)+' → '+localStorage.getItem(k).slice(0,60));delete a[k];});return o.concat(Object.keys(a));}");ck(not r,f'записи на устройстве — те же {r}');ck(pg.evaluate("()=>ERRLOG.list.length")==0,'журнал ошибок пуст');cx.close()
     b.close()
 t.end()
