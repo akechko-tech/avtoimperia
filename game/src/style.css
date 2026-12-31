@@ -1373,3 +1373,4 @@ details.more81[open]>summary{display:none}
 .ng88-t p{font-family:'Old Standard TT',Georgia,serif;font-size:17px;line-height:1.35;margin:0 0 6px;text-wrap:balance}
 .ng88-b{display:grid;gap:8px;margin-top:14px}.ng88-b .btn{min-height:48px;font-size:16px}.ng88-b .btn.primary{background:#a51d26;border-color:#a51d26;color:#fff}.ng88-b .btn:not(.primary){background:#fff;border-color:#c9a24a;color:#5a3a12}
 @media (prefers-reduced-motion:reduce){.ng88-gar .b,#ng88card{animation:none}}
+.ng88-sal{position:fixed;inset:0;width:100%;height:100%;z-index:97;pointer-events:none}
