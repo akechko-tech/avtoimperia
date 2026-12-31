@@ -1,4 +1,4 @@
-{"file":"21b-lic81","units":19,"words":27,"list":[
+{"file":"21b-lic81","units":19,"words":28,"list":[
 {"id":"7g4ix94il2","ru":"Норвегия","at":"поле no","n":2,"en":"Norway"},
 {"id":"w3ftrre7sj","ru":"Польша","at":"поле pl","n":2,"en":"Poland"},
 {"id":"fxexyfv4nw","ru":"Таиланд","at":"поле th"},
@@ -6,10 +6,10 @@
 {"id":"co33gx1ay7","ru":"Чили","at":"поле cl","n":2,"en":"Chile"},
 {"id":"1a2rl2liw4","ru":"Венесуэла","at":"поле ve","n":2,"en":"Venezuela"},
 {"id":"9dddg8e0mq","ru":"Родезия","at":"поле rh","n":2,"en":"Rhodesia"},
-{"id":"te7vsp9r5c","ru":"Лицензия гонщика","at":"head"},
-{"id":"09qixeksfl","ru":"Лицензия пилота","at":"head"},
-{"id":"vas017uthf","ru":"Карточка игры «Автоимперия» · не документ","at":"блок"},
-{"id":"izill6wipm","ru":"в гонках","at":"блок"},
+{"id":"te7vsp9r5c","ru":"Лицензия гонщика","at":"head","n":2},
+{"id":"09qixeksfl","ru":"Лицензия пилота","at":"head","n":2},
+{"id":"f41eybr9cg","ru":"Карточка игры «Век моторов» · не документ","at":"блок"},
+{"id":"izill6wipm","ru":"в гонках","at":"блок","n":2},
 {"id":"ihmu85bc4m","ru":"команды","at":"lic81CardHTML()","n":2},
 {"id":"jimqo9q6ww","ru":"победы в гонках игры — {1}","at":"блок","h":["wins.length"]},
 {"id":"shbwoesjxr","ru":"ДОПУЩЕН","at":"блок"},

@@ -1,4 +1,4 @@
-{"file":"65a-career84","units":88,"words":338,"list":[
+{"file":"65a-career84","units":87,"words":330,"list":[
 {"id":"b9c7ozz4tn","ru":"Формула-3","at":"поле n","en":"Formula Three"},
 {"id":"jw84i7810w","ru":"Формула-юниор","at":"поле names"},
 {"id":"eeuh2cgw2x","ru":"условный календарь: трассы Гран-при этого года","at":"поле src"},
@@ -9,9 +9,8 @@
 {"id":"gs509ok7m0","ru":"Гран-при {1} — гонка поддержки","at":"текст","h":["nm"]},
 {"id":"7oy98syv8h","ru":"трасса Гран-при {1}","at":"текст","h":["nm"]},
 {"id":"btbf2xjayl","ru":"Формула-1","at":"n","en":"Formula One"},
-{"id":"kqg404nypp","ru":"Для этой машины ждали {1}-е место. Оценка пилота: {2} → {3}.","at":"текст","h":["ex","Math.round(R0.r0)","Math.round(X.rate)"],"n":2},
 {"id":"asgjwyqb4n","ru":"Напарник {1} — {2}; счёт сезона {3} : {4}.","at":"текст","h":["mt.drv","mt.dnf?'сход':mt.pos+'-е место'","v.a","v.b"]},
-{"id":"09agmuzpa0","ru":"Травма: {1}. Лечение {2}.","at":"текст","h":["I.txt","miDateTill(until)"]},
+{"id":"09agmuzpa0","ru":"Травма: {1}. Лечение {2}.","at":"текст","h":["I.txt","miDateTill(until)"],"n":2},
 {"id":"y0215e3p68","ru":"Больница","at":"поле kicker"},
 {"id":"ds497pw6km","ru":"{1} ранен: {2}","at":"поле title","h":["X.name","I.txt"]},
 {"id":"bsrr5d2hpz","ru":"Авария в гонке «{1}» · лечение {2}","at":"поле deck","h":["rc.name","miDateTill(until)"]},

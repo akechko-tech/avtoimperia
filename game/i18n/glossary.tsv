@@ -1,6 +1,6 @@
 # русское	английское	вид	пояснение   (собирается: node tools/i18n/names.js; править glossary_manual.tsv)
 # раздел: игра и экраны
-Рёв моторов	Motor Century	игра	название игры с 0.88; в тексте без кавычек
+Век моторов	Motor Century	игра	название игры с 0.88; в тексте без кавычек
 Мелодия «Рёва моторов»	Motor Century original tune	игра	подпись своих мелодий игры: «…, духовой оркестр» → Motor Century original tune, brass band
 Автоимперия	Auto Empire	игра	прежнее название; осталось у марша («Auto Empire March») и у ступени фирмы — не заменять на Motor Century
 Завод	Factory	вкладка	здание завода в тексте — plant или factory; марка как «завод» — works (заводская команда — works team)
@@ -802,6 +802,81 @@ V-твин	V-twin	узел
 Жук	Beetle	модель	Volkswagen
 Моторваген	Motorwagen	модель	Benz Patent-Motorwagen
 Тип	Type	модель	«Тип 35» — Type 35; у немецких — Typ
+ВСНХ	Supreme Economic Council	ведомство	
+Наркомтяжпром	People’s Commissariat of Heavy Industry	ведомство	
+Совнархоз	Regional Economic Council	ведомство	
+Сергей Дьяконов	Sergei Dyakonov	человек	директор ГАЗ
+Уолтер Ройтер	Walter Reuther	человек	профсоюз UAW
+Стаффорд Криппс	Stafford Cripps	человек	
+Рестайлинг	Facelift	КБ	обновление облика модели
+главк	central board	СССР	главк ВСНХ — central board of the Supreme Economic Council
+хозрасчёт	self-accounting	СССР	завод живёт на свою выручку
+фабзавком	factory committee	СССР	
+наркомат	People’s Commissariat	СССР	до марта 1946 года; потом — ministry
+рассредоточить	disperse	война	цеха по округе от бомбёжек — disperse the workshops
+субсидийный грузовик	subsidy truck	война	доплата казны покупателю за право призвать машину
+полигон	proving ground	война	
+протокол испытаний	test report	война	станция испытаний тракторов (Небраска) — tractor test station
+Мариус Барбару	Marius Barbarou	человек	
+Рауль Дотри	Raoul Dautry	человек	
+Джеймс Казенс	James Couzens	человек	
+Марио Тадини	Mario Tadini	человек	
+Адольф Кегресс	Adolphe Kégresse	человек	
+Джордж Селден	George Selden	человек	
+Пьер Буланже	Pierre Boulanger	человек	
+Реджинальд Маккенна	Reginald McKenna	человек	
+легенда трассы	pace notes	гонка	механик читает легенду — reads the pace notes
+формульная машина	formula car	гонка	
+гоночная подготовка	race preparation	гонка	облегчённая — lightened; Подготовка — Preparation
+машина-лидер	pace car	гонка	
+старт с ходу	rolling start	гонка	у самолёта — flying start
+нейтрализация	neutralised section	гонка	НЕЙТРАЛИЗАЦИЯ — NEUTRALISED
+мастер дождя	rain master	гонка	прозвище Караччиолы — “Rainmaster”
+срыв	stall	авиация	
+глиссада	glide path	авиация	ось полосы — centreline
+щит (стрельба)	target board	авиация	
+Дела	To do	экран	список дел раздела; «Дела и советы» — To do and tips
+отступные	compensation	гонка	за пилота чужой команды
+сбор	concentration run	гонка	ралли Монте-Карло: сбор в Монако из города старта
+черта	trait	глава	личная черта основателя или главы фирмы
+Серии сезона	Season series	экран	
+Гоночная мастерская	Racing workshop	гонка	ступень гоночного отдела
+Запись в чемпионаты	Championship entries	экран	
+Путь героя	Founder’s path	экран	
+Иоганн Винкльхофер	Johann Winklhofer	человек	Wanderer
+Йенике	Jaenicke	человек	Wanderer
+Пётр Фрезе	Pyotr Frese	человек	
+Павел Рябушинский	Pavel Ryabushinsky	человек	АМО
+Юлий Меллер	Julius Meller	человек	«Дукс»; написание не проверено
+Джордж Хенди	George Hendee	человек	Indian
+Оскар Хедстром	Oscar Hedstrom	человек	Indian
+Густаф Эриксон	Gustaf Erikson	человек	Vabis
+Густаф Ларсон	Gustaf Larson	человек	Volvo
+Леопольд Свитак	Leopold Sviták	человек	Tatra
+Фридрих Лутцман	Friedrich Lutzmann	человек	Opel
+Уго Стелла	Ugo Stella	человек	A.L.F.A.
+опека	custody	деньги	имущество противника; опекун — custodian
+Перенос	Transfer	КБ	детали из автомобиля в мотоцикл и обратно
+Внешторг	Vneshtorg	СССР	государственная внешняя торговля
+Мотоков	Motokov	марка	внешнеторговая фирма Чехословакии
+Машимпэкс	Machimpex	марка	внешнеторговая фирма Китая
+первенство	first	КБ	первый в мире: your firsts
+приём	technique	КБ	готовое решение из опыта
+пайщик	partner	сделка	совладелец фирмы; «Совладельцы» — Partners
+не по ТЗ	below spec	КБ	
+большой скачок	Great Leap Forward	история	
+переходящее Красное знамя	Challenge Red Banner	история	
+Го Ли	Guo Li	человек	директор FAW
+Лю Шоухуа	Liu Shouhua	человек	директор FAW
+Ли Ган	Li Gang	человек	директор FAW
+Хуан Чжаолуань	Huang Zhaoluan	человек	директор FAW
+Гэн Чжаоцзе	Geng Zhaojie	человек	директор FAW
+Киситиро Окура	Kishichiro Okura	человек	гонщик Бруклендса 1907 года
+Андре Коуту	André Couto	человек	
+живой соперник	live rival	игра	марка, за которую играет компьютер
+облётан	test-flown	авиация	
+эталон	benchmark	КБ	с чем сравнивают модель или аэроплан
+Переналадка	Changeover	КБ	остановка линии при замене узла
 # раздел: люди — исходное написание из данных игры
 Ёдзиро Тэрада	Yojiro Terada	человек	
 Ёсими Катаяма	Yoshimi Katayama	человек	
@@ -1490,7 +1565,6 @@ V-твин	V-twin	узел
 Гуннар Фадум	Gunnar Fadum	человек	
 Гуннар Хэггбум	Gunnar Haggbom	человек	
 Густав Хамель	Gustav Hamel	человек	
-Густаф Ларсон	Gustaf Larson	человек	
 Гэнъити Каваками	Genichi Kawakami	человек	
 Гэри Баушер	Gary Bowsher	человек	
 Гэри Беттенхаузен	Gary Bettenhausen	человек	

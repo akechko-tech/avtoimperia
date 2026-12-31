@@ -1,4 +1,4 @@
-{"file":"30c-air-ui","units":254,"words":1139,"list":[
+{"file":"30c-air-ui","units":253,"words":1138,"list":[
 {"id":"wgke40ipl3","ru":"Заказчики","at":"поле market"},
 {"id":"v2t0fpzusi","ru":"Ошибка экрана авиации: {1}","at":"абзац","h":["esc(e.message)"],"n":2},
 {"id":"cyf5o7jo07","ru":"{1} км/ч · {2} · потолок {3} м","at":"airSt","h":["airKm(st.v)","st.t1k<60?st.t1k.toFixed(1).replace('.',',')+' мин на 1000 м':'еле набирает высоту'","fmtN(Math.round(st.ceil/50)*50)"]},
@@ -188,7 +188,6 @@
 {"id":"9f7442d5qv","ru":"{1} в месяц · доля дома {2}","at":"fold()","h":["fmtD(tot/12)","pct(homeShare,0)"]},
 {"id":"gk2slijt4r","ru":"Схема","at":"AIR_CATS"},
 {"id":"vpcgerxd90","ru":"Конструкция","at":"AIR_CATS"},
-{"id":"z3zwd56mta","ru":"Крыло","at":"AIR_CATS"},
 {"id":"1jzfs9t7zj","ru":"Управление","at":"AIR_CATS"},
 {"id":"27y8sd7ql0","ru":"Шасси","at":"AIR_CATS"},
 {"id":"nfyoxgr7kt","ru":"Винт","at":"AIR_CATS"},

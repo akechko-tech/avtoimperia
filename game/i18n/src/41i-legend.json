@@ -35,6 +35,6 @@
 {"id":"p483li3zl2","ru":"трамплин","at":"поле jump"},
 {"id":"wdrx2ev543","ru":"переезд","at":"поле rail"},
 {"id":"wtjzupba80","ru":"деревня","at":"поле vill","n":2},
-{"id":"u97wgswm3s","ru":"Правый","at":"legSub()"},
-{"id":"no0hi9etnz","ru":"Левый","at":"legSub()"}
+{"id":"u97wgswm3s","ru":"Правый","at":"legSub()","n":2},
+{"id":"no0hi9etnz","ru":"Левый","at":"legSub()","n":2}
 ]}

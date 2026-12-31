@@ -1,4 +1,4 @@
-{"file":"50z-audio51","units":44,"words":85,"list":[
+{"file":"50z-audio51","units":44,"words":86,"list":[
 {"id":"et020x3slu","ru":"музыка, запись","at":"p()"},
 {"id":"06putwetmx","ru":"{1} · {2} с · громкость {3}","at":"p()","h":["tr&&tr.title||'?'","Math.round(AU.el.currentTime)","(+AU.el.volume).toFixed(2)"]},
 {"id":"wi8s42e10b","ru":"музыка, синтезатор","at":"p()"},
@@ -23,7 +23,7 @@
 {"id":"o5bqxnm1hm","ru":"ошибка списка","at":"p()"},
 {"id":"l43889kdrx","ru":"⚠ одновременно звучит источников: {1}","at":"unshift()","h":["src"]},
 {"id":"qf3c5smq8p","ru":"−{1} с  {2}{3}","at":"map()","h":["Math.round((now-e.t)/1000)","e.w","e.n>1?' ×'+e.n:''"]},
-{"id":"wlo3cquvgm","ru":"Автоимперия {1} · {2}","at":"auNowText()","h":["typeof GAME_VER!=='undefined'?GAME_VER:''","new Date().toLocaleString('ru-RU')"]},
+{"id":"oqz7uertia","ru":"Век моторов {1} · {2}","at":"auNowText()","h":["typeof GAME_VER!=='undefined'?GAME_VER:''","new Date().toLocaleString('ru-RU')"]},
 {"id":"e77r5fqj7l","ru":"{1} {2} · вкладка {3}{4}","at":"auNowText()","h":["MONTHS[G.m]","G.y","typeof tab!=='undefined'?tab:''","typeof R!=='undefined'&&R?' · гонка':''"]},
 {"id":"dqurt0jmrp","ru":"· гонка","at":"auNowText()"},
 {"id":"old3sxndfe","ru":"меню","at":"auNowText()"},

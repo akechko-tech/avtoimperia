@@ -37,7 +37,7 @@
 {"id":"324l2t0bn6","ru":"«{1}» · {2} · {3} шины","at":"мелкая строка","h":["esc(e.prep===3&&typeof entryLabel==='function'?entryLabel(s,rc,e,md):md.name)","prepOf(md,e.prep).name.toLowerCase()","e.tyre==='soft'?'мягкие':'жёсткие'"]},
 {"id":"2qx5x2b5wr","ru":"мягкие","at":"entryHTML"},
 {"id":"gl0qjgqe1i","ru":"жёсткие","at":"entryHTML"},
-{"id":"rhykgvmqfg","ru":"Убрать","at":"кнопка"},
+{"id":"rhykgvmqfg","ru":"Убрать","at":"кнопка","n":2},
 {"id":"pyd7b2kspt","ru":"Экипаж №{1}","at":"жирное","h":["i+1"]},
 {"id":"jssnlu0vpe","ru":"Разгон","at":"блок"},
 {"id":"gts48mbbfh","ru":"{1} л.с. · {2} кг","at":"жирное","h":["Math.round(st.hp)","st.kg"],"n":2},

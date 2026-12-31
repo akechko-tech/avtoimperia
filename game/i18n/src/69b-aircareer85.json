@@ -1,4 +1,4 @@
-{"file":"69b-aircareer85","units":88,"words":307,"list":[
+{"file":"69b-aircareer85","units":87,"words":306,"list":[
 {"id":"8kwjflo1ct","ru":"Ла-Манш и Реймс","at":"поле 1909"},
 {"id":"cddk3ct4dl","ru":"большие перелёты","at":"поле 1911"},
 {"id":"b1x0377l1a","ru":"рекорды скорости","at":"поле 1931"},
@@ -33,7 +33,7 @@
 {"id":"7htcr08wp3","ru":"— {1} км/ч","at":"map()","h":["Math.round(x.v)"]},
 {"id":"hl7jumfje0","ru":"— {1} км","at":"map()","h":["fmtN(Math.round(x.d))"]},
 {"id":"kjwf6kzjgz","ru":"— {1} м","at":"map()","h":["fmtN(Math.round(x.a))"]},
-{"id":"c78jxge4r1","ru":", {1}-е место","at":"addLog()","h":["res.place"]},
+{"id":"c78jxge4r1","ru":", {1}-е место","at":"addLog()","h":["res.place"],"n":2},
 {"id":"dlqrbyy3eb","ru":", вам {1}","at":"addLog()","h":["money(pr)"]},
 {"id":"gx30cod70r","ru":"{1}: победа!","at":"поле title","h":["ev.name"]},
 {"id":"2fkazm4xmq","ru":"{1}: {2}-е место","at":"поле title","h":["ev.name","res.place"],"n":2},
@@ -74,7 +74,6 @@
 {"id":"3b5xoftj3y","ru":"{1} в месяц · {2} % призов","at":"абзац","h":["money(c.sal)","Math.round(c.sh*100)"]},
 {"id":"l0r36brenz","ru":"Фирмы сейчас нет.","at":"абзац"},
 {"id":"3i59omeut5","ru":"С {1} года — {2}.","at":"абзац","h":["X.next.y0","esc(X.next.n)"]},
-{"id":"10bp0nqstn","ru":"Фирма","at":"таблица","n":2},
 {"id":"efqwuzmftl","ru":"Лётчики эпохи","at":"заголовок"},
 {"id":"ohs9pcycrg","ru":"Победы в больших состязаниях с {1} года.","at":"абзац","h":["s.racer.start.y"]},
 {"id":"688i8qniw2","ru":"{1} · лётчик{2}","at":"текст","h":["s.racer.name","s.racer.team?' '+s.racer.team.n:''"]},

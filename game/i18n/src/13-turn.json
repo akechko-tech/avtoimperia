@@ -1,4 +1,4 @@
-{"file":"13-turn","units":44,"words":290,"list":[
+{"file":"13-turn","units":45,"words":290,"list":[
 {"id":"i0veff6bc8","ru":"Модель «{1}» пошла в серию. Оснастка обошлась в {2}{3}.","at":"addLog()","h":["md.name","money(tc)","tc>toolingBase(md,s)*1.5?' — завод переоснащён под новые узлы':''"]},
 {"id":"nw0meapz2s","ru":"— завод переоснащён под новые узлы","at":"addLog()"},
 {"id":"05733oeda4","ru":"Новый цех введён в строй: мощность — {1} {2} в месяц.","at":"addLog()","h":["fmtN(Math.round(capEff(s)))","carsWord(Math.round(capEff(s)))"]},
@@ -42,5 +42,6 @@
 {"id":"mx1d6osiwq","ru":"Профсоюз требует прибавки. Без неё в следующем месяце выпуск упадёт вдвое.","at":"поле text"},
 {"id":"fwxoboiq8t","ru":"Поднять зарплату","at":"поле choices","n":2},
 {"id":"68w9smocbl","ru":"Переждать","at":"поле choices","n":2},
-{"id":"7u1016gciw","ru":"Фабрика","at":"rank()","n":2}
+{"id":"7u1016gciw","ru":"Фабрика","at":"rank()","n":2},
+{"id":"1ccyh4fzan","ru":"Автоимперия","at":"rank()","n":2,"en":"Auto Empire"}
 ]}

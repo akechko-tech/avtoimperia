@@ -5,7 +5,7 @@
 {"id":"33cyyrdvjz","ru":"Гонка на выносливость","at":"поле endurance","en":"Endurance race"},
 {"id":"7zgxf521cj","ru":"Гонка в гору","at":"поле hill","en":"Hill climb"},
 {"id":"faz1tuhbee","ru":"Марафон","at":"поле rally","en":"Marathon"},
-{"id":"mnpnuo2enu","ru":"Овал","at":"поле oval","en":"Oval"},
+{"id":"mnpnuo2enu","ru":"Овал","at":"поле oval","n":2,"en":"Oval"},
 {"id":"vdw9j8t0wo","ru":"Эмиль Левассор (Panhard et Levassor)","at":"поле win"},
 {"id":"qkwwq3gxi8","ru":"Первая настоящая автогонка. Левассор финишировал первым за 48 часов 47 минут, почти не отдыхая, но приз по регламенту достался четырёхместному «Пежо» — у Левассора было лишь два места.","at":"поле hist"},
 {"id":"o4wttkwbre","ru":"Гонка Chicago Times-Herald","at":"поле name","en":"Chicago Times-Herald race"},

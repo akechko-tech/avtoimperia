@@ -1,4 +1,4 @@
-{"file":"03f-moto60","units":56,"words":302,"list":[
+{"file":"03f-moto60","units":55,"words":301,"list":[
 {"id":"uirjgwlc5t","ru":"Верхнеклапанный V-твин 1000 см³, 40 л.с. (Harley-Davidson «Knucklehead»)","at":"поле name"},
 {"id":"22vf4gljem","ru":"Harley-Davidson EL (1936): первый серийный верхнеклапанный «твин» марки, 61 кубический дюйм, сухой картер.","at":"поле note"},
 {"id":"1yz4yp6cbd","ru":"Рядный «твин» 500 см³, 27 л.с. (Triumph Speed Twin)","at":"поле name"},
@@ -33,7 +33,6 @@
 {"id":"mzyepirfsc","ru":"BMW R 75 с коляской","at":"текст"},
 {"id":"34jvb31xih","ru":"BMW R 51/2 с коляской","at":"текст"},
 {"id":"u6xd2y4fdw","ru":"Vespa (по лицензии)","at":"поле uk"},
-{"id":"po3b0bhyv4","ru":"Matchless и AJS","at":"поле uk","n":2},
 {"id":"j0jirlawdj","ru":"Ввоз мотороллеров из Италии","at":"поле uk","n":2},
 {"id":"6qo8y85vzt","ru":"ACMA (Vespa по лицензии)","at":"поле fr","n":2},
 {"id":"3tetdzt4mp","ru":"ИЖ-7","at":"поле ru"},
