@@ -100,8 +100,10 @@ const GKB84=['e','g','c','k','w','b'],GKBM84=y=>y<1914?2:y<1934?3:4;
 function gkbCost84(s,k){const C=s.racer.car,u=rkbUnit80(k),l=(C.u&&C.u[k])||0;return Math.max(20,Math.round((C.val0||C.val)*u.c*1.15*Math.pow(1.2,l)/10)*10);}
 function gkbUp84(k){const s=G,X=s.racer,C=X&&X.car;if(!C||!GKB84.includes(k)||s.pending.length)return;C.u=C.u||{};C.val0=C.val0||C.val;const l=C.u[k]||0,c=gkbCost84(s,k);if(l>=GKBM84(s.y)||s.cash<c||mi(s)<=(X.gkbT==null?-1:X.gkbT)){toast(mi(s)<=(X.gkbT==null?-1:X.gkbT)?'Мастерская занята до следующего месяца':'Сейчас нельзя');return;}
   s.cash-=c;C.u[k]=l+1;C.val=Math.round(C.val+c*.4);X.gkbT=X.mech?mi(s)-1:mi(s);C.md=Object.assign({},C.md,{u84:Object.assign({},C.u)});addLog(`Доводка «${C.name}»: ${rkbUnit80(k).n.toLowerCase()} — уровень ${l+1}, ${money(c)}.`,'good');save();render();}
-{const f0=carStats;carStats=function(md){const r=f0.apply(this,arguments),u=md&&md.u84;if(!u||!r)return r;const o=Object.assign({},r),P=(1+.03*(u.e||0))*(1+.008*(u.g||0)),kg=1-.007*(u.c||0)-.004*(u.b||0)-.003*(u.g||0),kd=1-.015*(u.b||0);
-  o.P=r.P*P;o.kg=Math.round(r.kg*kg);o.kd=r.kd*kd;if(r.hp)o.hp=r.hp*(1+.03*(u.e||0));if(r.grip)o.grip=r.grip*(1+.01*(u.c||0)+.015*(u.w||0));if(r.brk)o.brk=r.brk*(1+.04*(u.k||0));if(r.vmax)o.vmax=r.vmax*Math.cbrt(P/kd);if(r.acc)o.acc=r.acc*kg/P;return o;};}
+// 88.10: доводка — отдельной функцией: её же применяет поправка машин до 1927 года (70d-early87.js), иначе та пересчитывала мощность и вес заново и доводка пропадала
+function tune84(r,u){const o=Object.assign({},r),P=(1+.03*(u.e||0))*(1+.008*(u.g||0)),kg=1-.007*(u.c||0)-.004*(u.b||0)-.003*(u.g||0),kd=1-.015*(u.b||0);
+  o.P=r.P*P;o.kg=Math.round(r.kg*kg);o.kd=r.kd*kd;if(r.hp)o.hp=r.hp*(1+.03*(u.e||0));if(r.grip)o.grip=r.grip*(1+.01*(u.c||0)+.015*(u.w||0));if(r.brk)o.brk=r.brk*(1+.04*(u.k||0));if(r.vmax)o.vmax=r.vmax*Math.cbrt(P/kd);if(r.acc)o.acc=r.acc*kg/P;if(r.hpKg)o.hpKg=o.hp/o.kg*1000;return o;}
+{const f0=carStats;carStats=function(md){const r=f0.apply(this,arguments),u=md&&md.u84;if(!u||!r)return r;return tune84(r,u);};}
 // расчёт гонки на своей машине — по самой машине, как у всех частников
 function ownPerf84(s,rc,me,sk){return privPerf({md:me.md,prep:me.prep,pw:me.pw,sk,drvName:''},rc);}
 Object.assign(ACT,{gkbUp84:d=>gkbUp84(d.k)});
