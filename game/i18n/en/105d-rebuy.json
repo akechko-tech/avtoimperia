@@ -25,5 +25,10 @@
 "p0b22uhrpy":"A tenth of the business was bought back from {1} for {2}: they have {3}% left.",
 "sf2icp571o":"The stake of {1} ({2}%) was bought out for {3}: no more dividends go to them.",
 "lxjle2l7e3":"The investment partner’s stake ({1}%) was bought out for {2}.",
-"67b9xkm38h":"Tap again to buy the marque and run it"
+"67b9xkm38h":"Tap again to buy the marque and run it",
+"airzvlkmml":"The founder of {1} has bought the {2} marque{3} ({4}) for {5}: factories for {6} {6|car|cars} a month, {8} {8|dealer|dealers}, {10} {10|model|models}.",
+"d82gtidr6m":", now called {1},",
+"ule8ox97sn":"{1}{2} · {3} · {4} {4|car|cars} a year",
+"11x8ao9r87":"Now {1} ·",
+"kje6ac8zjq":"Leave it blank and the marque keeps its historical name. Models, dealers and buyers stay whatever the name."
 }
