@@ -1,0 +1,5 @@
+{"file":"46l-legend-looks","units":3,"words":9,"list":[
+{"id":"7azkyk4q6r","ru":"3D по паспорту облика{1}","at":"legendLook3d()","h":["legendLook(L.id)&&legendLook(L.id).len?'':' (размеры — общие для кузова)'"]},
+{"id":"ndigalxc75","ru":"{1} — трёхмерная модель","at":"всплывающая подпись","h":["esc(L.name)"]},
+{"id":"d00x504ny4","ru":"(размеры — общие для кузова)","at":"legendLook3d()"}
+]}

@@ -1,0 +1,5 @@
+{"file":"50zn-title82","units":3,"words":8,"list":[
+{"id":"2aa2kc4pzq","ru":"♪ Музыка выключена — <1>включить</1>","at":"title82UI()"},
+{"id":"8lsz9hc8ry","ru":"♪ {1} · <1>выключить</1>","at":"title82UI()","h":["esc((tr&&tr.title82?tr.title:typeof mus80Line===\"function\"?mus80Line(tr):tr&&tr.title)||'').replace(/\\s*\\([…"]},
+{"id":"y9p12hhmcg","ru":"♪ Коснитесь экрана — заиграет музыка","at":"title82UI()"}
+]}

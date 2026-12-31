@@ -1,0 +1,12 @@
+{"file":"13x-pay80","units":10,"words":68,"list":[
+{"id":"g0nn8q1dka","ru":"В кредит — {1} под {2} годовых: проценты +{3} в месяц. Долг станет {4}, свободного лимита останется {5}.","at":"crNoteText()","h":["money(n)","pct(r,1)","money(n*r/12)","money((s.loan||0)+n)","money(Math.max(0,room-n))"]},
+{"id":"oxhgakd84r","ru":"Не хватает {1}: завод живёт по плану, банковского кредита у него нет.","at":"crNoText()","h":["money(short)"]},
+{"id":"aslbruxk7c","ru":"Не хватает {1}, а банк закрыл кредит: {2}.","at":"crNoText()","h":["money(short)","(creditState(s).t||'кредита нет').replace(/^./,x=>x.toLowerCase())"]},
+{"id":"254utgf4gi","ru":"кредита нет","at":"crNoText()"},
+{"id":"745un6juda","ru":"Не хватает {1}: лимит кредита {2}, свободно {3}.","at":"crNoText()","h":["money(short)","money(maxLoan(s))","money(room)"]},
+{"id":"a5o3my95l0","ru":"из них {1} в кредит","at":"мелкая строка","h":["moneyC(n)"]},
+{"id":"brp8yzhipp","ru":"Покупка — в кредит: банк дал {1} под {2} годовых (проценты +{3} в месяц). Долг — {4}.","at":"addLog()","h":["money(n)","pct(r,1)","money(n*r/12)","money(s.loan)"]},
+{"id":"spirebr228","ru":"В кредит: {1} под {2} годовых","at":"toast()","h":["moneyC(n)","pct(r,1)"]},
+{"id":"coeuczuhsk","ru":"Это в кредит: {1} под {2} годовых. Нажмите ещё раз — «Да, в кредит».","at":"confirmOnce()","h":["moneyC(n)","pct(loanRate(s),1)"]},
+{"id":"7ak74t69ym","ru":"Продолжить черновик «{1}»","at":"кнопка","h":["esc(K.d.name||'')"]}
+]}

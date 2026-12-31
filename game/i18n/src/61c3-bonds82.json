@@ -1,0 +1,4 @@
+{"file":"61c3-bonds82","units":2,"words":9,"list":[
+{"id":"audkjst3kc","ru":"Не хватает денег в кассе","at":"toast()","n":2},
+{"id":"onygsnbmv4","ru":"{1} {2} за {3}? Нажмите ещё раз.","at":"confirmOnce()","h":["how==='buy'?'Выкупить':'Погасить'","money(n)","money(Math.ceil(n*k))"]}
+]}

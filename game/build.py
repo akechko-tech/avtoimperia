@@ -2,7 +2,7 @@
 """Сборка «Автоимперии»: src/* -> единый HTML для артефакта, Android и iPhone (PWA).
 Фото-текстуры гонок (game/tex, Poly Haven, CC0) упаковываются в tex/tex.js: цвет (с затенением щелей)
 и «данные» (нормаль XY + шероховатость) для каждого материала, небо и атлас листвы."""
-import os, glob, sys, json, base64
+import os, glob, sys, json, base64, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 TEX = os.path.join(HERE, 'tex')
@@ -72,9 +72,33 @@ def tex_js():
             open(p, 'w', encoding='utf-8').write(js)
     print('tex.js', round(len(js) / 1e6, 2), 'MB,', len(lay), 'materials,', len(sky), 'skies')
 
+def lang_conf():
+    """0.88 (88.9): game/i18n/config.json — {"enabled": true}: выбор языка виден игроку и рядом с русской страницей лежит английская (en.html)."""
+    p = os.path.join(HERE, 'i18n', 'config.json')
+    return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+
+# в шапке русской страницы, пока выбран английский, — сразу переход на en.html, до разбора 20 МБ скрипта
+LANG_HEAD = "<script>window.LANG88='ru';try{if(localStorage.getItem('avt-lang88')==='en'&&!/[?&]ru\\b/.test(location.search))location.replace('en.html'+location.hash);}catch(e){}</script>\n"
+
+def build_en(pseudo=False, strict=False):
+    """Английская страница: tools/i18n/build.js (node) собирает скрипт — та же игра с метками происхождения строк и словарём.
+    Кладётся рядом с русской (docs/en.html, assets/en.html): все относительные пути, сохранения и кэш — общие."""
+    os.makedirs(os.path.join(HERE, 'dist'), exist_ok=True)
+    js = os.path.join(HERE, 'dist', 'game-en.js')
+    parts = {'head': rd('src/head.html'), 'body': rd('src/body.html'), 'ah': rd('wrap/android_head.html'), 'at': rd('wrap/android_tail.html'), 'dh': rd('wrap/docs_head.html'), 'dt': rd('wrap/docs_tail.html')}
+    json.dump(parts, open(js + '.page.json', 'w', encoding='utf-8'), ensure_ascii=False)
+    subprocess.run(['node', '--max-old-space-size=2500', os.path.join(ROOT, 'tools/i18n/build.js'), js, '--page'] + (['--pseudo'] if pseudo else []) + (['--strict'] if strict else []), check=True)
+    P = json.load(open(js + '.page.json', encoding='utf-8')); os.remove(js + '.page.json')
+    page = "<script>window.LANG88='en';</script>\n" + P['head'] + '<style>\n' + rd('src/style.css') + '</style>\n' + P['body'] + '<script>\n' + open(js, encoding='utf-8').read() + '</script>\n'
+    open(os.path.join(HERE, 'dist/avtoimperia-en.html'), 'w', encoding='utf-8').write(page)
+    open(os.path.join(ROOT, 'app/src/main/assets/en.html'), 'w', encoding='utf-8').write(P['ah'] + page + P['at'])
+    open(os.path.join(ROOT, 'docs/en.html'), 'w', encoding='utf-8').write(P['dh'] + page + P['dt'])
+    print('built en', len(page), 'chars')
+
 def build():
     js = '\n'.join(open(f, encoding='utf-8').read() for f in sorted(glob.glob(os.path.join(HERE, 'src/js/*.js'))))
     page = rd('src/head.html') + '<style>\n' + rd('src/style.css') + '</style>\n' + rd('src/body.html') + '<script>\n' + js + '</script>\n'
+    if lang_conf().get('enabled') or '--lang-ui' in sys.argv: page = LANG_HEAD + page   # 0.88 (88.9)
     os.makedirs(os.path.join(HERE, 'dist'), exist_ok=True)
     open(os.path.join(HERE, 'dist/avtoimperia.html'), 'w', encoding='utf-8').write(page)
     open(os.path.join(HERE, 'dist/game.js'), 'w', encoding='utf-8').write(js)
@@ -104,4 +128,11 @@ def media_links():
         try: os.symlink(src, dst)
         except Exception as e: print('link', d, e)
 if __name__ == '__main__':
-    build()
+    # python3 game/build.py                — русская (и английская, если game/i18n/config.json её включает)
+    # python3 game/build.py --lang en      — только английская: docs/en.html и assets/en.html; --pseudo — метки вместо перевода; --strict — без перевода не собирать
+    # python3 game/build.py --lang-ui      — русская с выбором языка (проверка до включения)
+    a = sys.argv[1:]
+    if '--lang' in a and a[a.index('--lang') + 1:][:1] == ['en']: build_en('--pseudo' in a, '--strict' in a)
+    else:
+        build()
+        if lang_conf().get('enabled'): build_en(strict=True)

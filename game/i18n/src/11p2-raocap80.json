@@ -1,0 +1,3 @@
+{"file":"11p2-raocap80","units":1,"words":9,"list":[
+{"id":"1fj1gumhmj","ru":"Государство достраивает Первый автозавод: мощность — около {1} {2} в месяц (проект — {3}).","at":"addLog()","h":["fmtN(Math.round(s.cap*per/complexity(md)/10)*10)","word82(Math.round(s.cap*per/complexity(md)/10)*10,'грузовиков','g')","fmtN(RAO_CAP80.perMonth)"]}
+]}

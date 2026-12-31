@@ -1,0 +1,10 @@
+{"file":"63g-touch83","units":8,"words":18,"list":[
+{"id":"eem6jcscxf","ru":"{1} {2}: пальцев {3}, кадр {4} мс{5}","at":"текст","h":["sess82When(Date.now())","why","n","Math.round(TOUCH83.fr)","R&&R.t!==undefined?', '+R.t.toFixed(1)+' с заезда':''"]},
+{"id":"hzienanqiy","ru":", {1} с заезда","at":"текст","h":["R.t.toFixed(1)"]},
+{"id":"vqr4uvv4h5","ru":"отмена системой","at":"touchCancel83()"},
+{"id":"o7wg8ss8lz","ru":"отмена в WebView (не влияет)","at":"touchCancel83()"},
+{"id":"eeihbkfq8j","ru":"отмена касания","at":"touchCancel83()"},
+{"id":"gs4p94r61e","ru":"{1}\n\nКасания: {2}, отмен {3}\n{4}","at":"текст","h":["t","TOUCH83.nat?'от Android':'от браузера'","TOUCH83.log.length","TOUCH83.log.join('\\n')"]},
+{"id":"un4rqav6hn","ru":"от Android","at":"текст"},
+{"id":"fhodxj4kx0","ru":"от браузера","at":"текст"}
+]}

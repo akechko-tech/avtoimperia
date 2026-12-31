@@ -1,0 +1,16 @@
+{"file":"41e-events","units":14,"words":19,"list":[
+{"id":"itu1jp5oge","ru":"КАК ЭТО БЫЛО","at":"поле lbl"},
+{"id":"alxcpwg94y","ru":"ТВЕРЬ","at":"поле nm"},
+{"id":"8y1fbr3r2d","ru":"Волг","at":"поле re"},
+{"id":"7qzn8h3k0b","ru":"С.-ПЕТЕРБУРГЪ","at":"поле nm"},
+{"id":"ro98pvd43w","ru":"ВАЛДАЙ","at":"поле nm"},
+{"id":"7sl1k67an4","ru":"Паломническая","at":"поле re"},
+{"id":"weofvasjg8","ru":"{1}: зрители у домов","at":"поле cap","h":["e.nm||'Городок'"]},
+{"id":"esmxgmpwt5","ru":"Городок","at":"поле cap"},
+{"id":"h7kayaqp47","ru":"СЛЕВА","at":"replace()"},
+{"id":"7bplkre628","ru":"СПРАВА","at":"replace()"},
+{"id":"ftlu8etw6i","ru":"ВПЕРЕДИ","at":"текст"},
+{"id":"pyjyc6pysz","ru":"ГОРОД","at":"текст"},
+{"id":"cu8yzeo881","ru":"СЕЛО","at":"текст"},
+{"id":"e9oj3s0op8","ru":"СТАВКИ · BETTING","at":"board()"}
+]}

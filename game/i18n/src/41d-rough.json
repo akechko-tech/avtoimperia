@@ -1,0 +1,3 @@
+{"file":"41d-rough","units":1,"words":4,"list":[
+{"id":"23vgo4zjjv","ru":"{1}КОЛЕСО ПРОБИТО В ЯМЕ: {2}!","at":"rMsgT()","h":["c.player?'':(c.drvName||c.label)+': '","TW_NM[wk].toUpperCase()"]}
+]}

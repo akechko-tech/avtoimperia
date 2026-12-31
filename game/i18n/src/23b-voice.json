@@ -1,0 +1,5 @@
+{"file":"23b-voice","units":3,"words":9,"list":[
+{"id":"b61c60ks50","ru":"Повторить","at":"кнопка","n":2},
+{"id":"vsgc51hdog","ru":"Браузер не дал включить голос","at":"voiceFail80()"},
+{"id":"ntcdzxhuv7","ru":"Голос не загрузился","at":"voiceFail80()"}
+]}
