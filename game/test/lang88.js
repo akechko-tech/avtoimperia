@@ -40,6 +40,8 @@ if(A[0]==='run'){const [,lang,way,mon]=A;global.__HASH=s=>crypto.createHash('sha
   T('числа: 12,345.5',__E.text(r.g)==='$12,345.5',__E.text(r.g));
   T('без памяти о сборке — по образцу',__E.text('Продано 5 машин за месяц')==='5 cars sold this month'&&__E.text('ЛУЧШАЯ')==='BEST',__E.text('Продано 5 машин за месяц'));
   let n=0,e=0;for(const f of L.files()){n++;try{L.parse(I.code(L.read(f),f).code);}catch(x){e++;console.log('     ',f,x.message.slice(0,200));}}T('все '+n+' файлов размечаются и разбираются',!e);}
+{const r=spawnSync(process.execPath,['--max-old-space-size=2000',path.join(__dirname,'../../tools/i18n/voice_lines_en.js'),'--pseudo'],{encoding:'utf8'}).stdout,m=/строк диктора (\d+) · готовы (\d+)/.exec(r);T('фразы диктора: словарь узнаёт все'+(m?' — '+m[2]+' из '+m[1]:''),m&&+m[2]>=+m[1]*0.995,r.slice(-200));}
+{const r=spawnSync(process.execPath,[path.join(__dirname,'../../tools/i18n/check.js')],{encoding:'utf8'});T('перевод без ошибок: '+(r.stdout.trim().split('\n').pop()||''),r.status===0,r.stdout.slice(0,600));}
 /* ---------- 2. партии ---------- */
 const LANG=process.env.LANG88||(process.env.LANG==='pseudo'?'pseudo':'en'),ways=(process.env.WAYS||'car:36,racer:24,air:24').split(',').map(x=>x.split(':'));
 for(const [w,m0] of ways){const m=+(process.env.MONTHS||m0),run=l=>{const t=Date.now(),r=spawnSync(process.execPath,['--max-old-space-size=2000',__filename,'run',l,w,String(m)],{encoding:'utf8',maxBuffer:1<<28,env:{...process.env,HIST_START:'1'}});const L=r.stdout.split('\n');return {t:Date.now()-t,R:L.filter(x=>x[0]==='@').map(x=>JSON.parse(x.slice(1))),E:JSON.parse((L.find(x=>x[0]==='#')||'#null').slice(1)),err:r.stderr.slice(-400)};};

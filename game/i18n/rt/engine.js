@@ -139,13 +139,18 @@ function trRun(T,html,depth){let has=false;for(const t of T)if(t.t==='x'&&CYR.te
   const [a,b]=C.peel(T),pre=T.slice(0,a),post=T.slice(b),M=T.slice(a,b);const out=x=>pre.map(t=>t.t==='x'?t.s:attrTr(t.s)).join('')+x+post.map(t=>t.t==='x'?t.s:attrTr(t.s)).join('');
   if(!M.length)return out('');const f=M[0],l=M[M.length-1],ws=f.t==='x'?/^\s*/.exec(f.s)[0]:'',we=l.t==='x'?/\s*$/.exec(l.s)[0]:'';
   const K=C.keyOf(M),k=norm(K.k);const S=I18N.stat;
-  const e=depth<30&&I18N.P.get(k);if(e){S.prov++;return out(ws+fromProv(e,html,depth)+we);}
-  const v=look(k);if(v!==undefined){S.hit++;return out(ws+fill(v,[],K.tags,html,depth)+we);}
+  // целая фраза словаря — раньше памяти о сборке: ту же строку могло собрать по словам что-то постороннее (перенос строк на рисунке)
+  let v=dict().get(k);const e=v===undefined&&depth<30&&I18N.P.get(k);if(e){S.prov++;return out(ws+fromProv(e,html,depth)+we);}
+  if(v===undefined)v=look(k);if(v!==undefined){S.hit++;return out(ws+fill(v,[],K.tags,html,depth)+we);}
   if(UNK.size&&UNK.has(k)){miss(k);S.left++;return out(M.map(t=>t.t==='x'?t.s:html?attrTr(t.s):t.s).join(''));}
   const seam=C.seams(M);if(seam.length){let r='',p=0;seam.concat(M.length).forEach(q=>{if(q>p)r+=trRun(M.slice(p,q),html,depth);p=q;});return out(r);}
   const ck=(html?'h':'t')+k,cc=CACHE.get(ck);if(cc!==undefined)return out(ws+cc.replace(/<(\/?)(\d+)>/g,(m,c,n)=>{const q=K.tags[n];return q?attrTr(q[c?1:0]||''):m;})+we);
   // инициалы на медальоне без снимка: «Д.С», «ФМ»
   if(k.length<8&&/^[А-ЯЁA-Z](?:\.?[А-ЯЁA-Z]){0,3}\.?$/.test(k)){return out(ws+k.replace(/[А-ЯЁ]/g,c=>INI[c]||c)+we);}
+  // теги поставил сам показ (числа жирным в титрах): переводим фразу без них, а числа выделяем заново
+  if(depth<6&&M.some(t=>t.t==='i')){const pl=M.map(t=>t.t==='x'?t.s:'').join(''),kp=norm(pl);let q=null;if(UNK.has(kp)){miss(kp);S.left++;return out(M.map(t=>t.t==='x'?t.s:attrTr(t.s)).join(''));}
+    if(look(kp)!==undefined||I18N.P.has(kp)||sent(kp)!==undefined||M.length>1){q=trRun([{t:'x',s:pl}],html,depth+1);if(CYR.test(q))q=null;}
+    if(q!==null){const op=M.filter(t=>t.t==='i'&&!t.c),o0=op[0]&&op[0].s;if(o0&&op.every(t=>t.s===o0)&&M.every((t,i)=>t.t!=='i'||t.c||/^\s*\d/.test((M[i+1]||{}).s||''))&&q.indexOf('<')<0)q=q.replace(/\d+(?:[.,]\d+)*/g,n=>o0+n+'</'+(/^<([a-z]+)/i.exec(o0)||[])[1]+'>');return out(ws+q.trim()+we);}}
   // теги внутри: сначала каждая часть сама по себе
   if(depth<6&&M.some(t=>t.t==='i')){const mt=C.mates(M);let r='',lf=0;for(let i=0;i<M.length;i++){const t=M[i];if(t.t==='x'){const q=trRun([t],html,depth+1);lf+=cyrN(q);r+=q;}else if(!t.c&&mt[i]>i){const q=trRun(M.slice(i+1,mt[i]),html,depth+1);lf+=cyrN(q.replace(/<[^>]*>/g,''));r+=attrTr(t.s)+q+attrTr(M[mt[i]].s);i=mt[i];}else r+=attrTr(t.s);}
     if(!lf)return out(r);}
