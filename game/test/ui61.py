@@ -22,7 +22,7 @@ with sync_playwright() as p:
     pg.goto(GAME_URL);pg.wait_for_timeout(600)
     # меню: старого рисунка нет
     m=pg.evaluate("()=>({hero:!!document.querySelector('.menu-hero'),art:typeof menuArt,svg:document.querySelectorAll('#menuScreen svg').length,ver:GAME_VER,title:(document.querySelector('.menu-title')||{}).textContent})")
-    CK(not m['hero'] and m['art']=='undefined' and m['svg']==0 and m['title']=='Рёв моторов','меню: старой картинки с дорогой нет, заголовок на месте (версия %s)'%m['ver'])
+    CK(not m['hero'] and m['art']=='undefined' and m['svg']==0 and m['title']=='Век моторов','меню: старой картинки с дорогой нет, заголовок на месте (версия %s)'%m['ver'])
     pg.click('[data-act=newgame]');pg.click('[data-act=ngDir][data-v=car]');pg.click('[data-act=country][data-v=us]');pg.click('[data-act=pion][data-v=custom]');pg.wait_for_timeout(100)
     pg.click('[data-act=syear][data-v="1924"]');pg.wait_for_timeout(100);pg.click('[data-act=startgame]');pg.wait_for_timeout(1200)
     e=pg.evaluate(RUN,12);CK(not e,'партия 1924 года, год игры'+((' — '+e) if e else ''))

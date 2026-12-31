@@ -41,7 +41,7 @@ require('./harness.js')(`{
     CK(!thrown&&d===1,'сломанный раздел не мешает ходу: месяц прошёл');vMarket=v0;errClear();}
   {const id1=errNote(new Error('раз'),'проверка'),id2=errNote(new Error('раз'),'проверка'),id3=errNote(new Error('два'),'проверка');
    CK(id1===id2&&id3!==id1&&ERRLOG.list.length===2&&ERRLOG.list[0].n===2,'одинаковые ошибки подряд — одна запись со счётчиком');
-   const t=errText();CK(/Рёв моторов — журнал ошибок/.test(t)&&/Где: проверка/.test(t)&&/Что: раз/.test(t)&&/версия/.test(t),'текст для «Скопировать»: где, что, версия');
+   const t=errText();CK(/Век моторов — журнал ошибок/.test(t)&&/Где: проверка/.test(t)&&/Что: раз/.test(t)&&/версия/.test(t),'текст для «Скопировать»: где, что, версия');
    errQuiet(new TypeError('тихая'));errQuiet(new TypeError('тихая'));errQuiet(new Error('не программная'));
    CK(ERRLOG.quiet.length===1&&ERRLOG.quiet[0].n===2&&/Проглоченные/.test(errText()),'проглоченные ошибки программы копятся отдельно и идут в отчёт');
    CK(/Журнал ошибок/.test(errSheetHTML())&&/errclear/.test(errSheetHTML()),'журнал открывается листом');errClear();CK(!ERRLOG.list.length&&/Ошибок нет/.test(errSheetHTML()),'очистка журнала');}

@@ -54,7 +54,7 @@ jobs:
           sed -i "s/versionName \"[^\"]*\"/versionName \"${TRIAL_VER}-proba${GITHUB_RUN_NUMBER}\"/" app/build.gradle
           grep -q "сборка №" app/src/main/assets/index.html
           grep -q 'ru.avtoimperia.game.proba' app/build.gradle
-          grep -q 'android:label="Рёв моторов"' app/src/main/AndroidManifest.xml
+          grep -q 'Век моторов' app/src/main/res/values-ru/name88.xml
       - name: Собрать APK
         run: gradle assembleRelease --no-daemon
       - name: Переименовать
@@ -69,7 +69,7 @@ jobs:
         with:
           tag_name: proba
           target_commitish: ${{ github.sha }}
-          name: Рёв моторов — новогодняя сборка ${{ env.TRIAL_VER }}
+          name: Motor Century · Век моторов — новогодняя сборка ${{ env.TRIAL_VER }}
           body: |
             Прежнее название — «Автоимперия». Скачайте avtoimperia-proba.apk и установите на Android; интернет нужен только для голоса диктора и части музыки.
             Ставится рядом с основной игрой — отдельное приложение и свои сохранения.
@@ -82,7 +82,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Рёв моторов — последняя версия
+          name: Motor Century · Век моторов — последняя версия
           body: |
             Скачайте avtoimperia.apk и установите на Android.
             Сборка №${{ github.run_number }} от коммита ${{ github.sha }}.

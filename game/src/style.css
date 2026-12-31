@@ -1345,3 +1345,5 @@ details.more81[open]>summary{display:none}
 /* 0.88: логотип над названием в меню */
 .menu-logo88{display:block;width:104px;height:97px;margin:0 auto 6px;filter:drop-shadow(0 4px 14px rgba(255,170,60,.35))}
 @media (max-height:640px){.menu-logo88{width:72px;height:67px}}
+.menu-title{white-space:normal;line-height:.98;text-wrap:balance}
+.menu-kick{letter-spacing:.2em;text-transform:uppercase}html[lang=en] .en88{display:none}
