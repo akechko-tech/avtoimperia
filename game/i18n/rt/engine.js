@@ -5,11 +5,18 @@
    и собранная строка помнит, из какого шаблона и каких кусков она вышла. Чего помощник не помнит (строка из сохранения,
    обрезанная, склеенная) — ищется по словарю: целиком, по образцу, по частям. */
 const I18N={lang:'en',D:null,P:new Map(),pMax:60000,R:new Map(),miss:new Map(),blk:null,stat:{hit:0,prov:0,pat:0,part:0,left:0},log:null};
-{const C=I18N_CORE,CYR=C.CYR,norm=C.norm;
+{const C=I18N_CORE,CYR=C.CYR;
+/* сборка и правки текста в коде дают «!.» и «л.с.» там, где в исходнике «!» и «л. с.» — для поиска это одно и то же */
+const norm=s=>{s=C.norm(s);if(/[!?]\.|л\. с/.test(s))s=s.replace(/([!?])\.(?=[\s"<]|$)/g,'$1').replace(/л\. с\./g,'л.с.');
+  return /\d \d{3}/.test(s)?s.replace(/(?<![\d.,])\d{1,3}(?: \d{3})+(?!\d)/g,m=>m.replace(/ /g,'\u00a0')):s;};   // «12 345» — одно число
 /* словарь: I18N_DICT={d:[[рус, англ | {t,h}],…], b:{шаблон:[номера подстановок с блочным HTML]}} */
 let D=null,LOW=null,PAT=null,UNK=null;   // UNK — фразы, которые переводчик ещё не перевёл (пока перевод не полный): остаются по-русски целиком, без каши
 function dict(){if(D)return D;D=new Map();LOW=new Map();UNK=new Set();const X=typeof I18N_DICT!=='undefined'?I18N_DICT:{d:[],b:{}};I18N.blk=X.b||{};
-  for(const k of X.u||[])UNK.add(norm(k));for(const e of X.d){const k=norm(e[0]);if(!D.has(k))D.set(k,e[1]);const l=k.toLowerCase();if(l!==k&&k.length<60&&!LOW.has(l))LOW.set(l,k);}I18N.D=D;return D;}
+  for(const k of X.u||[])UNK.add(norm(k));for(const e of X.d){const k=norm(e[0]);if(!D.has(k))D.set(k,e[1]);const l=k.toLowerCase();if(l!==k&&k.length<60&&!LOW.has(l))LOW.set(l,k);
+    // пометки данных, которых игрок не видит: «*Рабочий кооператив», «председатель BMC ~»
+    if(/^\*[А-ЯЁA-Z]| ~$/.test(k)){const k1=k.replace(/^\*| ~$/g,''),f=x=>x.replace(/^\*| ~$/g,'');if(!D.has(k1))D.set(k1,typeof e[1]==='string'?f(e[1]):{...e[1],t:f(e[1].t)});}}I18N.D=D;return D;}
+/* дописать в словарь то, что знает только код (over.js): список [русское, английское] */
+I18N.add=L=>{dict();let n=0;for(const [ru,en] of L){const k=norm(ru);if(!en||D.has(k)||!CYR.test(k))continue;D.set(k,en);n++;const l=k.toLowerCase();if(l!==k&&k.length<60&&!LOW.has(l))LOW.set(l,k);}if(n){PAT=HEAD=SENT=PSENT=null;BP.clear();CACHE.clear();}return n;};
 const INI={А:'A',Б:'B',В:'V',Г:'G',Д:'D',Е:'E',Ё:'E',Ж:'J',З:'Z',И:'I',Й:'J',К:'K',Л:'L',М:'M',Н:'N',О:'O',П:'P',Р:'R',С:'S',Т:'T',У:'U',Ф:'F',Х:'H',Ц:'C',Ч:'C',Ш:'S',Щ:'S',Э:'E',Ю:'Y',Я:'Y',Ы:'Y',Ь:'',Ъ:''};
 const uc1=s=>s.replace(/^([^A-Za-z]*)([a-z])/,(m,a,b)=>a+b.toUpperCase()),lc1=s=>/^[^A-Za-z]*[A-Z](?![A-Z.])/.test(s)&&!/^[^A-Za-z]*I\b/.test(s)?s.replace(/[A-Z]/,m=>m.toLowerCase()):s;
 /* ключ с учётом регистра первой буквы и всего слова (cap(), toLowerCase() в коде) */
@@ -23,8 +30,16 @@ function look(k){const d=dict();let v=d.get(k);if(v!==undefined)return v;const m
 let HEAD=null;const HSEP=/ \(|: |, | — |; |\. /;
 function head(k){if(k.length<3||k.length>120||k.length>0&&/["{<]$/.test(k))return undefined;if(!HEAD){HEAD=new Map();for(const [q,v] of dict()){if(q.length>260||/[{<]/.test(q))continue;const m=HSEP.exec(q);if(!m||m.index<3)continue;const h=q.slice(0,m.index);if(D.has(h)||HEAD.has(h))continue;const t=typeof v==='string'?v:v.t;const i=m[0]==='; '?t.search(/; /):t.indexOf(m[0]);HEAD.set(h,i>1?t.slice(0,i):undefined);}}return HEAD.get(k);}
 /* одно предложение длинного текста (титры кинохроники режут абзац на фразы): берём его из перевода, если предложений поровну */
-let SENT=null;
-function sent(k){if(k.length<6||!/[.!?…]["”)]?$/.test(k))return undefined;if(!SENT){SENT=new Map();for(const [q,v] of dict()){if(q.length<20||/[{<]/.test(q)||!/[.!?…]["”)]? ./.test(q))continue;const a=C.sents(q);if(a.length<2)continue;const b=C.sents(typeof v==='string'?v:v.t);if(b.length===a.length)a.forEach((x,i)=>{if(!SENT.has(x))SENT.set(x,b[i]);});}}return SENT.get(k);}
+let SENT=null,PSENT=null;
+/* пары «предложение — перевод» из многострочных единиц: строк поровну — сверяем построчно, предложений в строке поровну — по предложениям */
+function pairs(ru,en){const A=String(ru).split('\n').filter(x=>x.trim()),B=String(en).split('\n').filter(x=>x.trim());const L=A.length===B.length?A.map((x,i)=>[x,B[i]]):[[ru,en]],o=[];
+  for(const [x,y] of L){if(L.length>1)o.push([x,y]);const a=C.sents(x),b=C.sents(y);if(a.length===b.length&&a.length>1)a.forEach((z,i)=>o.push([z,b[i]]));}return o;}
+function sentInit(){SENT=new Map();PSENT=[];const X=typeof I18N_DICT!=='undefined'?I18N_DICT:{d:[]},seen=new Set();
+  for(const [ru,v] of X.d){const en=typeof v==='string'?v:v.t;if(ru.length<20||!/[.!?…]["”»)]? ./.test(ru)&&ru.indexOf('\n')<0)continue;if(typeof v!=='string'&&/\{/.test(ru))continue;if(/</.test(ru)&&/\{|<\d/.test(ru)&&!/\n/.test(ru))continue;
+    for(const [x,y] of pairs(ru,en)){if(/</.test(x)||/</.test(y))continue;const k=norm(x);if(k.length<6||D.has(k)||seen.has(k))continue;
+      if(!/\{\w/.test(k)){if(!/\{/.test(y)){seen.add(k);SENT.set(k,y);}continue;}
+      if(!/\{\d/.test(k)||/\{[a-z_]/i.test(k))continue;const R=C.renum(k);if(D.has(R.k)||seen.has(R.k))continue;const e=y.replace(/\{(\d+)/g,(m,n)=>{const q=R.ord.indexOf(+n);return q<0?'{0':'{'+(q+1);});if(/\{0/.test(e))continue;seen.add(R.k);PSENT.push([R.k,e]);}}}
+function sent(k){if(k.length<6)return undefined;if(!SENT)sentInit();return SENT.get(k);}
 const keepCap=(k,i,v)=>/^[A-Z][^ ]*[A-Z]/.test(v);
 /* числа: «12 345,6» → «12,345.6»; «1,5 млн» и «тыс.» приходят шаблонами из словаря */
 function num(s){if(!/\d/.test(s))return s;return s.replace(/\d{1,3}(?:[\u00a0\u202f]\d{3})+(?!\d)(?:,\d+)?|(\d+),(\d+)(?![\d,])/g,(m,a,b)=>a===undefined?m.replace(',','.').replace(/[\u00a0\u202f]/g,','):b.length===3&&a!=='0'?m:a+'.'+b);}   // «12,345» — уже по-английски
@@ -104,29 +119,33 @@ const WORD=/[А-Яа-яЁёA-Za-z]{2,}/g;
 function pats(){if(PAT)return PAT;const F=new Map(),L=[];for(const k of dict().keys()){if(!/\{\w+\}/.test(k))continue;const st=k.replace(/\{\w+\}|<\/?\d+>/g,'\u0001');const w=[];let m;WORD.lastIndex=0;while((m=WORD.exec(st)))if(st[m.index-1]!=='\u0001'&&st[m.index+m[0].length]!=='\u0001')w.push(m[0].toLowerCase());
     if(!w.some(x=>CYR.test(x))){if(/[А-Яа-яЁё]/.test(st))w.push('*');else continue;}w.forEach(x=>F.set(x,(F.get(x)||0)+1));L.push([k,w,st.replace(/\u0001/g,'').trim().length]);}
   // и по предложениям — когда в переводе их столько же и подстановки не перешли из одного в другое
-  for(const [k,v] of dict()){if(!/\{\d/.test(k)||/</.test(k)||typeof v!=='string')continue;const a=C.sents(k);if(a.length<2)continue;const b=C.sents(v);if(b.length!==a.length)continue;a.forEach((x,i)=>{if(!/\{\d/.test(x)||D.has(x))return;const R=C.renum(x);if(D.has(R.k))return;const e=b[i].replace(/\{(\d+)/g,(m,n)=>{const j=R.ord.indexOf(+n);return j<0?'{0':'{'+(j+1);});if(/\{0/.test(e))return;const st=x.replace(/\{\w+\}/g,'\u0001'),w=(st.match(WORD)||[]).map(z=>z.toLowerCase());if(!w.some(z=>CYR.test(z)))return;w.forEach(z=>F.set(z,(F.get(z)||0)+1));L.push([R.k,w,st.replace(/\u0001/g,'').trim().length,e]);});}
+  if(!SENT)sentInit();for(const [k,e] of PSENT){const st=k.replace(/\{\w+\}/g,'\u0001'),w=(st.match(WORD)||[]).map(z=>z.toLowerCase());if(!w.some(z=>CYR.test(z)))continue;w.forEach(z=>F.set(z,(F.get(z)||0)+1));L.push([k,w,st.replace(/\u0001/g,'').trim().length,e]);}
   PAT=new Map();for(const [k,w,n,e] of L){let b=w[0];for(const x of w)if(x!=='*'&&(b==='*'||F.get(x)<F.get(b)))b=x;const p={k,n,re:null,e};if(PAT.has(b))PAT.get(b).push(p);else PAT.set(b,[p]);}return PAT;}
 const esR=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 function patRe(p){if(p.re)return p.re;p.names=[];const L=p.k.split(/(\{\w+\})/);p.re=new RegExp('^'+L.map((x,i)=>{const m=/^\{(\w+)\}$/.exec(x);if(!m){ // короткое слово рядом с подстановкой — целиком, а не начало чужого («{1} м{2}» — не «одна машина»)
-      const a=/^[А-Яа-яЁёA-Za-z]+/.exec(x),z=/[А-Яа-яЁёA-Za-z]+$/.exec(x);return (i&&a&&a[0].length<4?'(?<![А-Яа-яЁёA-Za-z])':'')+esR(x)+(i<L.length-1&&z&&z[0].length<4?'(?![А-Яа-яЁёA-Za-z])':'');}const j=p.names.indexOf(m[1]);if(j>=0)return '\\'+(j+1);p.names.push(m[1]);return '('+(i>=L.length-2?'[\\s\\S]*':'[\\s\\S]*?')+')';}).join('')+'$');return p.re;}
-function byPattern(k,html,depth){if(depth>5||k.length>1200)return null;const P=pats(),W=new Set(['*']);let m;WORD.lastIndex=0;while((m=WORD.exec(k)))W.add(m[0].toLowerCase());
+      const a=/^[А-Яа-яЁёA-Za-z]+/.exec(x),z=/[А-Яа-яЁёA-Za-z]+$/.exec(x);return (i&&a&&a[0].length<4?'(?<![А-Яа-яЁёA-Za-z])':'')+esR(x)+(i<L.length-1&&z&&z[0].length<4?'(?![А-Яа-яЁёA-Za-z])':'');}const j=p.names.indexOf(m[1]);if(j>=0)return '\\'+(j+1);p.names.push(m[1]);return '('+(i>=L.length-2?'[\\s\\S]*':'[\\s\\S]*?')+')';}).join('').replace(/^[А-Яа-яЁё]/,c=>'['+c.toUpperCase()+c.toLowerCase()+']')+'$');return p.re;}
+/* что перевод образца потерял бы из подстановок: слово при числе («дилера» у {1|dealer|dealers}) терять можно, а кусок фразы — нет */
+function lost(en,vals){const P=parseEn(typeof en==='string'?en:en.t),dr=typeof en==='string'?null:en.drop;let n=0;vals.forEach((v,i)=>{if(!CYR.test(v)||(dr&&dr.indexOf(i+1)>=0))return;if(P.some(x=>x.n===i+1&&!x.w))return;if(/^\s*(?:[\d.,\u00a0 ]+)?(?:тыс\.?|млн|млрд)?\s*(?:[а-яё]{1,14}\s*){0,3}$/.test(v)&&P.some(x=>x.w))return;n+=cyrN(v);});return n;}
+const BP=new Map();
+function byPattern(k,html,depth){if(depth>5||k.length>1200)return null;if(html)return byPat0(k,html,depth);const q=BP.get(k);if(q!==undefined)return q;const r=byPat0(k,html,depth);if(depth<3||r&&!r.left){if(BP.size>20000)BP.clear();BP.set(k,r);}return r;}
+function byPat0(k,html,depth){const P=pats(),W=new Set(['*']);let m;WORD.lastIndex=0;while((m=WORD.exec(k)))W.add(m[0].toLowerCase());
   const c=[];W.forEach(w=>{const L=P.get(w);if(L)for(const p of L)if(p.n<=k.length)c.push(p);});if(!c.length)return null;c.sort((a,b)=>b.n-a.n);let best=null,bl=1e9,t=0;
-  for(const p of c){if(++t>60)break;const x=patRe(p).exec(k);if(!x)continue;let en=p.e||dict().get(p.k);const vals=x.slice(1);if(/\{[a-z_]\w*\}/i.test(typeof en==='string'?en:en.t)){const f=z=>z.replace(/\{([A-Za-z_]\w*)/g,(q,n)=>{const j=p.names.indexOf(n);return j<0?q:'{'+(j+1);});en=typeof en==='string'?f(en):{...en,t:f(en.t)};}
+  for(const p of c){if(p.lit===undefined)p.lit=p.k.replace(/^[А-Яа-яЁё]/,'{0}').split(/\{\w+\}/).reduce((a,b)=>b.length>a.length?b:a,'');if(p.lit&&!k.includes(p.lit))continue;if(++t>80)break;const x=patRe(p).exec(k);if(!x)continue;let en=p.e||dict().get(p.k);const c0=k[0],p0=p.k[0],cs=c0===p0||p0==='{'?0:c0===c0.toUpperCase()?1:-1;const vals=x.slice(1);if(/\{[a-z_]\w*\}/i.test(typeof en==='string'?en:en.t)){const f=z=>z.replace(/\{([A-Za-z_]\w*)/g,(q,n)=>{const j=p.names.indexOf(n);return j<0?q:'{'+(j+1);});en=typeof en==='string'?f(en):{...en,t:f(en.t)};}
       else if(p.names.some((n,i)=>+n!==i+1)){const v2=[];p.names.forEach((n,i)=>{v2[+n-1]=vals[i];});vals.splice(0,vals.length,...v2);}
-    const r=fill(en,vals,null,html,depth+1),left=cyrN(r);if(left<bl){bl=left;best=r;}if(!left)break;}
+    let r=fill(en,vals,null,html,depth+1);if(cs)r=cs>0?uc1(r):lc1(r);const left=cyrN(r)+lost(en,vals);if(left&&p.n<k.length*0.35)continue;if(left<bl){bl=left;best=r;}if(!left)break;}
   return best===null?null:{r:best,left:bl};}
 /* ---------- по частям: предложения, перечисления ---------- */
 const SEP=/([.!?…;:]["”»]?(?:\s+|$)|\p{Extended_Pictographic}\uFE0F?\s*|\s*[▾▴▲▼►▶◀✓✗✕•●○★☆⇄≈]+\s*|,\s+|(?:^|\s+)[·—–/|+→←]\s+|[()"\n]+|(?:<\/?\d+>)+|\s*\d[\d\u00a0\u202f .,:×%–\-]*(?![\d]))/u;
 const END=/^[.!?…;:]["”»]?\s*$/;
 /* совсем по словам — только для имён и ярлыков: «Модель L16», «Форд B24 II» */
-function byWords(q){const W=q.trim().split(' ');if(!W[0]||W.length>8)return null;const out=[];let any=false;for(let i=0;i<W.length;){let n=Math.min(6,W.length-i),v;for(;n>0;n--){const t=W.slice(i,i+n).join(' ');if(!CYR.test(t)){v=t;if(n===1)break;v=undefined;continue;}v=look(t);if(v!==undefined){v=typeof v==='string'?v:v.t;if(/\{/.test(v)){v=undefined;continue;}any=true;break;}}
+function byWords(q){const W=q.trim().split(' ');if(!W[0]||W.length>8)return null;const out=[];let any=false;for(let i=0;i<W.length;){let n=Math.min(6,W.length-i),v;for(;n>0;n--){const t=W.slice(i,i+n).join(' ');if(!CYR.test(t)){v=t;if(n===1)break;v=undefined;continue;}v=look(t);if(v===undefined){const e=I18N.P.get(t);if(e&&e.en!==undefined)v=e.en;}if(v!==undefined){v=typeof v==='string'?v:v.t;if(/\{/.test(v)){v=undefined;continue;}any=true;break;}}
     if(n===0)return null;out.push(v);i+=n;}
   return any?{r:(/^\s*/.exec(q)[0])+out.join(' ')+(/\s*$/.exec(q)[0]),left:0.5}:null;}
 function byParts(k,html,depth){const L=k.split(SEP).filter(x=>x);if(L.length>200||L.length<1)return null;const n=L.length,best=new Array(n+1).fill(1e9),how=new Array(n+1);best[0]=0;how[0]=null;
   const isSep=L.map(x=>!/[А-Яа-яЁёA-Za-z\d]/.test(x)),end=L.map(x=>END.test(x));
   const exact=q=>{if(!CYR.test(q))return num(q);const t=q.trim();if(!t)return q;const a=q.slice(0,q.length-q.trimStart().length),z=q.slice(q.trimEnd().length);const v=look(t);if(v!==undefined)return a+(typeof v==='string'?v:v.t)+z;if(UNK.has(t)){miss(t);return null;}const e=depth<12&&I18N.P.get(t);if(e)return a+fromProv(e,false,depth+1)+z;const h=head(t);if(h!==undefined)return a+h+z;const q1=sent(t);return q1===undefined?null:a+q1+z;};
   for(let i=1;i<=n;i++)for(let j=i-1;j>=0;j--){const sent=(end[i-1]||i===n)&&(j===0||end[j-1]);if(i-j>24&&!sent)continue;if(best[j]>=1e9)continue;const q=i-j===1?L[j]:L.slice(j,i).join('');let r=q.length>900?null:exact(q),c=0;
-      if(r===null&&(i-j===1||(depth<6&&!isSep[j]&&(sent||(i-j<=7&&(!isSep[i-1]||end[i-1])))))){const p=byPattern(q.trim(),false,depth+2);if(p&&p.left<cyrN(q)){r=(/^\s*/.exec(q)[0])+p.r+(/\s*$/.exec(q)[0]);c=p.left;}}
+      if(r===null&&(i-j===1||(depth<6&&(!isSep[j]||/^(?:["(•]|, )/.test(L[j].trimStart()+' '))&&(sent||(i-j<=14&&(!isSep[i-1]||end[i-1]||/[")]$/.test(L[i-1].trim()))))))){const p=byPattern(q.trim(),false,depth+2);if(p&&p.left<cyrN(q)){r=(/^\s*/.exec(q)[0])+p.r+(/\s*$/.exec(q)[0]);c=p.left;}}
       if(r===null){if(i-j>1)continue;const w=byWords(q);r=w?w.r:q;c=w?w.left:cyrN(q);}
       if(best[j]+c+0.001<best[i]){best[i]=best[j]+c+0.001;how[i]=[j,r];}}
   const out=[];for(let i=n;i>0;i=how[i][0])out.unshift(how[i][1]);return {r:out.join(''),left:Math.floor(best[n]+0.4)};}
@@ -147,7 +166,7 @@ function trRun(T,html,depth){let has=false;for(const t of T)if(t.t==='x'&&CYR.te
   const seam=C.seams(M);if(seam.length){let r='',p=0;seam.concat(M.length).forEach(q=>{if(q>p)r+=trRun(M.slice(p,q),html,depth);p=q;});return out(r);}
   const ck=(html?'h':'t')+k,cc=CACHE.get(ck);if(cc!==undefined)return out(ws+cc.replace(/<(\/?)(\d+)>/g,(m,c,n)=>{const q=K.tags[n];return q?attrTr(q[c?1:0]||''):m;})+we);
   // инициалы на медальоне без снимка: «Д.С», «ФМ»
-  if(k.length<8&&/^[А-ЯЁA-Z](?:\.?[А-ЯЁA-Z]){0,3}\.?$/.test(k)){return out(ws+k.replace(/[А-ЯЁ]/g,c=>INI[c]||c)+we);}
+  if(k.length<8&&/^[А-ЯЁA-Z](?:\.?[А-ЯЁA-Z]|и(?=[А-ЯЁ])){0,3}\.?$/.test(k)){return out(ws+k.replace(/[А-ЯЁ]/g,c=>INI[c]||c).replace('и','&')+we);}
   // теги поставил сам показ (числа жирным в титрах): переводим фразу без них, а числа выделяем заново
   if(depth<6&&M.some(t=>t.t==='i')){const pl=M.map(t=>t.t==='x'?t.s:'').join(''),kp=norm(pl);let q=null;if(UNK.has(kp)){miss(kp);S.left++;return out(M.map(t=>t.t==='x'?t.s:attrTr(t.s)).join(''));}
     if(look(kp)!==undefined||I18N.P.has(kp)||sent(kp)!==undefined||M.length>1){q=trRun([{t:'x',s:pl}],html,depth+1);if(CYR.test(q))q=null;}
@@ -174,5 +193,5 @@ function trHTML(h){h=String(h);if(!CYR.test(h)&&!/\d[\u00a0\u202f,]\d|[«№]/.t
 function trAny(s,html,depth){s=String(s);if(!CYR.test(s))return s.indexOf('<')<0?num(s):trHTML(s);if(s.indexOf('<')<0)return trRun([{t:'x',s}],html,depth);
   let r='',cur=[];const fl=()=>{if(cur.length){r+=trRun(cur,html,depth);cur=[];}};for(const t of C.scan(s)){if(t.t==='b'){fl();r+=t.raw?t.s:attrTr(t.s);}else cur.push(t);}fl();return r;}
 I18N.text=trText;I18N.html=trHTML;I18N.key=keyH;I18N.look=k=>look(norm(k));
-I18N.reset=()=>{D=LOW=PAT=HEAD=UNK=SENT=null;CACHE.clear();PARSED.clear();I18N.P.clear();I18N.miss.clear();};
+I18N.reset=()=>{D=LOW=PAT=HEAD=UNK=SENT=PSENT=null;BP.clear();CACHE.clear();PARSED.clear();I18N.P.clear();I18N.miss.clear();};
 globalThis.T$=T$;globalThis.J$=J$;globalThis.S$=S$;}
