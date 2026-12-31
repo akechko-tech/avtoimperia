@@ -612,7 +612,8 @@ function carStep(c,trk,dt){
   // 0.29: протектор съедают нагрузка на шину (поворот на пределе, резкое торможение, разгон), пробуксовка, юз с заблокированными колёсами и покрытие
   // 0.30: по колёсам — задние от тяги и пробуксовки, передние от руля и юза, внешние в повороте сильнее (41f-tyres.js)
   {const use=c.gu||0,lock=brk>0.6&&use>0.95&&sp>5?1:0,surfW=(TYRE_SURF[su.k]||1)/(c.tyreSurf0||1);
-    twWear(c,dist*c.tyreRate*(0.75+0.25*Math.min(2,sp/25))*1.45*surfW*c.wearK*ord*clamp(1-PIL.wear*pq,0.75,1.3),use,spin,lock,v*c.r);}
+    const inc0=dist*c.tyreRate*(0.75+0.25*Math.min(2,sp/25))*1.45*surfW*c.wearK;c.wInc88=inc0;   // 88.3: «положенный» износ чистой езды — тот же счёт без приказа и почерка пилота (72b-tyres88.js)
+    twWear(c,inc0*ord*clamp(1-PIL.wear*pq,0.75,1.3),use,spin,lock,v*c.r);}
   // прокол: свежая шина держит, стёртая лопается чаще; на первых километрах у города дорога хорошая
   twPunctCheck(c,trk,dist);if(c.punct)twFlatStep(c,dist,dt);
   if(!c.punct)c.flat=false;
@@ -894,13 +895,14 @@ function startRace(setup){
   const cars=[...ai,...teamCars].map((e,i)=>{const c=mkRaceCar(Object.assign(e,{num:e.num||i+10}),rc.y,trk);if(c.you&&mechOut&&c.st.mech)c.subMech=true;c.mech=c.st.mech;
     // ваша машина — такая же, как в конструкторе: её цвет и кузов; соперники — гоночные машины в цветах своих стран
     const fdrv=c.drvId==='me'?(s.racer&&s.racer.id&&s.racer.id!=='custom'?s.racer.id:(pio.drv||'')):c.drvId;
-    if(c.you||c.spec){const sp=modelSpec(c.md,c.prep,rc.y,{country:c.you&&!c.works?s.country:c.tc,num:c.num,mech:c.mech,drv:fdrv});c.style=sp.style;c.wheel=sp.wheel;c.spriteKey=sp.key;c.spec3=sp;}
+    if(c.you||c.spec){const sp=modelSpec(c.md,c.prep,rc.y,{country:c.you&&!c.works?s.country:c.tc,num:c.num,mech:c.mech,drv:fdrv,me88:c.drvId==='me'});c.style=sp.style;c.wheel=sp.wheel;c.spriteKey=sp.key;c.spec3=sp;}
     else{c.style=carStyle(c.md,c.prep,rc.y);let strip=0;
       // облик по марке: «рейсэбауты» Мерсера и Стаца — как с завода; в 24-часовых гонках 1920-х — спортивные машины с крыльями и фарами (Бентли — туринг)
       if(/^gp/.test(c.style)){if(['Mercer','Stutz'].includes(c.name)&&rc.y>=1911&&rc.y<1920){c.style='sport';strip=1;}else if(rc.t==='endurance'&&rc.y>=1920)c.style=c.name==='Bentley'?'tourer':'sport';}
       c.wheel=rc.y>=1924&&c.style==='gp1925'&&(c.name==='Bugatti'||i%3===0)?'alloy':wheelKind(c.md,rc.y);const bid=parts(c.md).b.id;c.spriteKey=c.style+c.color+c.num+c.wheel+(c.mech?1:0)+bid+'|'+c.name+strip+(c.tc||'');
       const fd=fdrv&&typeof faceOf==='function'&&faceOf(fdrv)?fdrv:'';
       c.spec3={key:c.spriteKey+(fd?'|'+fd:''),style:c.style,color:c.color,y:rc.y,wheel:c.wheel,mech:c.mech,num:c.num,b:bid,mq:c.name,strip,hp:3,drv:fd,cc:c.tc||''};}
+    if(typeof mark88Car==='function')mark88Car(c,rc);/* 0.88: отличия соперников и шлем (73d-marks88.js) */
     wearSetup(c,trk,rc);if(c.you)try{kitRaceCar(s,c);}catch(e){console.warn('kit',e);}return c;});
   if(rc.rec)try{cars.forEach(c=>recFit(c,rc));}catch(e){console.warn('recFit',e);}   // 0.61: рекордный заезд — машина по расчёту образца
   // стартовая решётка: быстрые и опытные впереди, немного случайности
@@ -1078,8 +1080,9 @@ function privField(rc,s,used,n){
   return out;
 }
 // Сила частника для быстрого итога гонки (без вас): его машина против заводской гоночной машины эпохи
-function rankOf(md,prep,y){const st=carStats(md,prep,y);return st.vmax*(0.55+0.45*st.rel)/(1+st.acc/60);}
-function privPerf(e,rc){const pr=aiPrep(rc),ref=rankOf(aiCarMd(rc.y),pr,rc.y);return Math.pow(rankOf(e.md,e.prep,rc.y)/ref,1.6)*Math.pow(e.pw||1,0.8)*(0.8+0.4*((e.sk||0.65)-0.5));}
+// 88.6: четвёртый довод — тип трассы: поправка на массу (massK88, 72c-mass88.js) равна единице у машины со средней массой поля своего года
+function rankOf(md,prep,y,t){const st=carStats(md,prep,y);return st.vmax*(0.55+0.45*st.rel)/(1+st.acc/60)*(typeof massK88==='function'?massK88(st,md,prep,y,t):1);}
+function privPerf(e,rc){const pr=aiPrep(rc),ref=rankOf(aiCarMd(rc.y),pr,rc.y,rc.t);return Math.pow(rankOf(e.md,e.prep,rc.y,rc.t)/ref,1.6)*Math.pow(e.pw||1,0.8)*(0.8+0.4*((e.sk||0.65)-0.5));}
 function raceTick(dt){
   const T=R.trk,cfg=T.cfg;
   if(R.t<0){R.cars.forEach(c=>{c.thr=0;c.brk=1;});return;}

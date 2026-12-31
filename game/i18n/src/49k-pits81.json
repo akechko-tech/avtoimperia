@@ -1,0 +1,13 @@
+{"file":"49k-pits81","units":11,"words":18,"list":[
+{"id":"fcuh1xswa6","ru":"деревянное депо","at":"PITS81_ERAS"},
+{"id":"8088leid7a","ru":"гаражи с балконом","at":"PITS81_ERAS"},
+{"id":"yvqnjud2lz","ru":"бетонные боксы","at":"PITS81_ERAS"},
+{"id":"ndu5hrxkly","ru":"двухэтажный комплекс","at":"PITS81_ERAS"},
+{"id":"plzhyvkmkq","ru":"современные гаражи","at":"PITS81_ERAS"},
+{"id":"2mdfizs1cq","ru":"ДЕПО","at":"поле text"},
+{"id":"2cmm2f05rf","ru":"ГАРАЖ {1}","at":"поле text","h":["k+1"]},
+{"id":"fke65kyn82","ru":"ГАРАЖИ","at":"pits81e1()"},
+{"id":"71y46x7k1p","ru":"КРУГ  ВРЕМЯ","at":"поле text"},
+{"id":"07hdkx1oa1","ru":"ТУРБО","at":"pits81e3()"},
+{"id":"85njv3nas5","ru":"ОКТАН 98","at":"pits81e3()"}
+]}

@@ -96,7 +96,7 @@ if(typeof chalCheck==='function'){const f0=chalCheck;chalCheck=function(s){try{h
 /* ---------- М8: Киитиро Тоёда и «Тойота» ----------
    28 августа 1937 года автомобильный отдел стал отдельной фирмой Toyota Motor Co.: имя «Тойота» — восемь черт, на счастье, и легче
    звучит. Фирма героя, названная по умолчанию «Тоёда», с этого месяца — «Тойота» (своё имя игрока не трогаем). */
-function toyotaName80(s){if(!s||s.pioneer!=='toyoda'||s.brandRef||s.company!=='Тоёда'||s.y*12+s.m<1937*12+7)return;s.company='Тойота';
+function toyotaName80(s){if(!s||s.pioneer!=='toyoda'||s.brandRef||s.company!=='Тоёда'||s.y*12+s.m<1937*12+7)return;coKeys88(s,s.company,'Тойота');s.company='Тойота';
   addLog('28 августа 1937 года автомобильный отдел стал фирмой «Тойота»: имя пишется восемью чертами — на счастье — и звучит легче, чем «Тоёда».','hist');}
 if(typeof chalCheck==='function'){const f0=chalCheck;chalCheck=function(s){try{toyotaName80(s);}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
 /* ---------- 8.29, п. 7: кризис Хонды 1954 года — событие по истории ----------

@@ -31,7 +31,7 @@ function errStep(what,fn){try{return fn();}catch(e){errNote(e,what);}}
 function errGuard(fn,name){const w=function(){try{return fn.apply(this,arguments);}catch(e){return errStubHTML(errNote(e,'карточка '+name));}};w.__g=fn;return w;}
 function errLine(r){return `№ ${r.id} · ${r.d||'—'} · ${r.co||''}${r.scen?' · сценарий '+r.scen:''} · версия ${r.ver}\nГде: ${r.where}${r.tab?' (вкладка '+r.tab+')':''}${r.n>1?' · раз: '+r.n:''}\nЧто: ${r.msg}\nСтек: ${r.st||'—'}`;}
 function errText(id){const L=id?ERRLOG.list.filter(r=>r.id===+id):ERRLOG.list;
-  let t='Автоимперия — журнал ошибок\n\n'+(L.length?L.map(errLine).join('\n\n'):'Ошибок нет.');
+  let t='Век моторов — журнал ошибок\n\n'+(L.length?L.map(errLine).join('\n\n'):'Ошибок нет.');
   if(!id&&ERRLOG.quiet.length)t+='\n\nПроглоченные ошибки (для разработки):\n'+ERRLOG.quiet.slice().sort((a,b)=>b.n-a.n).map(q=>`×${q.n} · ${q.d||'—'} · ${q.msg}\n  ${q.st}`).join('\n');
   return t;}
 function errCopy(id){const t=errText(id),ok=()=>{try{toast(id?'Ошибка скопирована — вставьте её в письмо или чат':'Журнал ошибок скопирован');}catch(_){}};

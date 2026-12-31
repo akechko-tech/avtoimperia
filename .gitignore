@@ -16,3 +16,6 @@ __pycache__/
 game/test/out/
 docs/_run-*.html
 docs/_run81.html
+# 0.88 (88.9): английская страница собирается командой build.py --lang en; убрать отсюда, когда выбор языка включат (game/i18n/README.md)
+docs/en.html
+app/src/main/assets/en.html

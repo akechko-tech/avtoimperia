@@ -1,0 +1,4 @@
+{"file":"60b2-sky80-act","units":2,"words":13,"list":[
+{"id":"mmvgrq2rxd","ru":"{1} разбегается ≈ {2} м, а полоса — {3} м: тяжёлой машине нужно {4} м. Удлинить полосу — {5}, {6} мес.","at":"поле text","h":["N.md.name","fmtN(N.to)","fmtN(L)","fmtN(N.m)","money(rwCost80(s,N.m))","rwMonths80(s,N.m)"]},
+{"id":"xalk9e7ske","ru":"Удлинить","at":"поле btns"}
+]}

@@ -1,0 +1,5 @@
+{"file":"16d-concern61","units":3,"words":12,"list":[
+{"id":"4g5o2z6i5y","ru":"{1} — с {2}","at":"map()","h":["k","Math.floor(K.m[k])"]},
+{"id":"xymtyc0vy5","ru":"концерн: {1}; сделанное марками до вступления в зачёт концерна не идёт","at":"concernNote()","h":["L.join(', ')"]},
+{"id":"7a7iqdb9pt","ru":"Curtiss-Wright (Curtiss и Wright)","at":"R"}
+]}

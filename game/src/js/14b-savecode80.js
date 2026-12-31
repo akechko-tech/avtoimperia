@@ -16,7 +16,7 @@ function slotCode(k){if(k==='cur')return G?codeOfText(JSON.stringify(G)):Promise
   if(/^ring-/.test(String(k)))return Promise.resolve(SLOT_MEM[k]||'');return codeOfText(slotText(k));}
 function codeFileName(i){const co=String((i&&i.company)||'партия').replace(/[^\p{L}\p{N} _-]/gu,'').trim().replace(/\s+/g,'-')||'партия';
   return `avtoimperia-${co}-${i&&i.y?i.y:''}-${String(((i&&i.m)||0)+1).padStart(2,'0')}.txt`;}
-function codeSizeText(code){const n=code.length,k=Math.round(n/1000);return `Код — ${k>=1?fmtN(k)+' тыс. знаков':n+' знаков'}.${n>4096?' В мессенджер текстом он не влезет — отправляйте файлом или почтой.':''}`;}
+function codeSizeText(code){const n=code.length,k=Math.round(n/1000);return `Код — ${k>=1?fmtN(k)+' тыс. знаков':n+' знаков'}.${n>4096?' Длинный текст по дороге обрезают — отправляйте файлом.':''}`;}
 function codeCopy(code){const ok=()=>toast('Код в буфере обмена');
   const fb=()=>{try{const ta=document.createElement('textarea');ta.value=code;ta.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.appendChild(ta);ta.focus();ta.select();const r=document.execCommand('copy');ta.remove();if(r)ok();else toast('Не удалось скопировать — отправьте код файлом');}catch(e){toast('Не удалось скопировать — отправьте код файлом');}};
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(ok,fb);return;}}catch(e){errQuiet(e);}fb();}
@@ -38,7 +38,7 @@ function slotMeta(k){if(k==='cur')return G?{company:G.company,y:G.y,m:G.m}:null;
 function openCode(k){slotCode(k).then(code=>{if(!code){toast('Кода нет: слот пуст');return;}CODE_CUR={code,name:codeFileName(slotMeta(k)),title:slotTitle(k)};openSheet(codeSheetHTML(CODE_CUR));}).catch(e=>{errNote(e,'код сохранения');toast('Не удалось собрать код');});}
 // загрузка из текста кода (вставка или файл)
 function codeLoadText(txt){const code=String(txt||'').trim();if(!code){toast('Файл пуст');return Promise.resolve(false);}
-  return loadCode(code).then(ok=>{if(!ok){toast('Код не читается — проверьте, что это файл или текст кода целиком');return false;}
+  return loadCode(code).then(ok=>{if(!ok){toast(codeErrText88());return false;}
     closeSheet();hideMainMenu();tab='plant';shownCash=null;lastDate='';save();render();try{AU.lastY=null;if(AU.pl&&AU.pl.length)musBuild(true);}catch(e){errQuiet(e);}toast('Загружено из кода: '+G.company);return true;});}
 function codePickFile(){try{if(window.AndroidFiles&&AndroidFiles.pick())return;}catch(e){errQuiet(e);}
   const inp=document.createElement('input');inp.type='file';inp.accept='.txt,text/plain';inp.style.display='none';

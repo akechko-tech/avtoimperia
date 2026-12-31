@@ -1,0 +1,23 @@
+{
+"1rjqpo5evh":"Government loan bought for {1}: coupon {2}, until {3}.",
+"4jxecq3omf":"Government loan sold for {1}.",
+"zzeyh2yrxe":"Shares bought on your home exchange for {1}.",
+"e2py555o9g":"Shares sold on your home exchange for {1}.",
+"osdq71kgqe":"The {1} loan has been redeemed: {2}.",
+"dah3gofml7":"{1}: {2} → {3} to the dollar",
+"q3l64csz22":"Devaluation",
+"buqqq0quwj":"Revaluation",
+"eqib8d02gc":"{1}\nFor you: bonds and shares in the local currency are now {3}% {2} in dollars; {4}.",
+"o9ps3lhsp8":"your cars abroad have become cheaper for buyers",
+"hjmz40vt0z":"exporting will be harder",
+"bimknsu5jp":"Currency controls: {1}",
+"c40eq73g8b":"capital may not leave the country",
+"vxggxk8kio":"Loan: {1}{2}",
+"70em8di0i0":"this year’s new loan: coupon {1}, 10 years · {2} to the dollar{3}",
+"as4l6s3f5m":"A loan’s coupon is fixed until it is redeemed. When rates rise, the price of an old loan falls; when the currency falls, so does its price in dollars.",
+"66n1nckzvz":"· your {1} loan: coupon {2}, price {3}% of face value",
+"1i21lbnvfg":"index{1}: {2}",
+"1h6l35w4nr":"there is no index series for these years, so trading is not possible",
+"pocblf8ym1":"· exchange closed",
+"3ufqj1hsls":"Currency controls ({1}–{2}): {3}. You cannot buy bonds and shares of other countries; those you already have can be sold."
+}

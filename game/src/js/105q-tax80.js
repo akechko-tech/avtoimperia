@@ -54,7 +54,7 @@ hpTax=function(md,c,s){const T=ownTax80(md,c,s);return T&&T.d<0?-T.d:0;};
     try{const cc=c||s.country,x=H&&H.L&&H.L.find(z=>z.id==='tax');if(x){const T=ownTax80(md,cc,s);if(T)x.txt=T.txt;}}catch(e){errQuiet(e);}
     return H;};}
 // подсказка конструктору: как в стране устроен налог (и кэй-класс)
-function taxNote80(md,s,c){c=c||s.country;let L=[];try{const T=ownTax80(md,c,s);if(T&&T.note)L.push(T.note);else if(TAX80_C[c]===undefined&&c!=='us'&&!isTruck(md))L.push(`${COUNTRIES[c]?COUNTRIES[c].name:c}: правил налога на владение в источниках не нашли — мотор налогом не штрафуется.`);
+function taxNote80(md,s,c){c=c||s.country;let L=[];try{const T=ownTax80(md,c,s);if(T&&T.note)L.push(T.note);else if(TAX80_C[c]===undefined&&c!=='us'&&!isTruck(md))L.push(`${COUNTRIES[c]?COUNTRIES[c].name:c}: правила налога на владение неизвестны — мотор налогом не штрафуется.`);
   if(c==='jp'&&!isMoto(md)&&!isTruck(md)&&segOf(md)==='mini'&&typeof keiNote80==='function'){const k=keiNote80(s);if(k)L.push(k);}}catch(e){errQuiet(e);}return L;}
 
 /* ---------- 8.32, п. 4: мода на цвет — по стране и десятилетию (оценка «на проверку автору») ----------

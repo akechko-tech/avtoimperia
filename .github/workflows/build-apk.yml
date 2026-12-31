@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TRIAL: ${{ github.ref_name != 'main' }}
-      TRIAL_VER: '0.87'
+      TRIAL_VER: '0.88'
       APK: ${{ github.ref_name == 'main' && 'avtoimperia.apk' || 'avtoimperia-proba.apk' }}
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +26,15 @@ jobs:
           gradle-version: '8.7'
       - name: Pillow для сжатия фото
         run: python3 -m pip install --quiet --user --break-system-packages pillow || python3 -m pip install --quiet pillow || echo 'без Pillow'
+      - name: Английская страница и выбор языка (0.88, 88.9)
+        # en.html в репозитории не лежит (29 МБ на каждую сборку): собирается здесь из тех же исходников и словаря game/i18n
+        if: env.TRIAL == 'true'
+        run: |
+          python3 game/build.py --lang-ui
+          python3 game/build.py --lang en
+          grep -q "window.LANG88='ru'" app/src/main/assets/index.html
+          grep -q "window.LANG88='en'" app/src/main/assets/en.html
+          grep -q 'Next month' app/src/main/assets/en.html
       - name: Скачать исторические фото
         run: python3 tools/fetch_images.py || echo 'без фото'
       - name: Фото-текстуры гонок (из веб-версии)
@@ -49,13 +58,14 @@ jobs:
       - name: Пометить пробную сборку (отдельное приложение, версия в меню)
         if: env.TRIAL == 'true'
         run: |
-          sed -i "s/const GAME_VER='[^']*'/const GAME_VER='${TRIAL_VER} · проба №${GITHUB_RUN_NUMBER}'/" app/src/main/assets/index.html
+          sed -i "s/const GAME_VER='[^']*'/const GAME_VER='${TRIAL_VER} · новогодняя, сборка №${GITHUB_RUN_NUMBER}'/" app/src/main/assets/index.html
+          # 0.88 (88.9): английская страница, если выбор языка включён
+          if [ -f app/src/main/assets/en.html ]; then sed -i "s/const GAME_VER='[^']*'/const GAME_VER='${TRIAL_VER} · New Year build ${GITHUB_RUN_NUMBER}'/" app/src/main/assets/en.html; fi
           sed -i 's/applicationId "ru.avtoimperia.game"/applicationId "ru.avtoimperia.game.proba"/' app/build.gradle
           sed -i "s/versionName \"[^\"]*\"/versionName \"${TRIAL_VER}-proba${GITHUB_RUN_NUMBER}\"/" app/build.gradle
-          sed -i 's/android:label="Автоимперия"/android:label="Автоимперия · проба"/' app/src/main/AndroidManifest.xml
-          grep -q "проба №" app/src/main/assets/index.html
+          grep -q "сборка №" app/src/main/assets/index.html
           grep -q 'ru.avtoimperia.game.proba' app/build.gradle
-          grep -q 'Автоимперия · проба' app/src/main/AndroidManifest.xml
+          grep -q 'Век моторов' app/src/main/res/values-ru/name88.xml
       - name: Собрать APK
         run: gradle assembleRelease --no-daemon
       - name: Переименовать
@@ -70,10 +80,10 @@ jobs:
         with:
           tag_name: proba
           target_commitish: ${{ github.sha }}
-          name: Автоимперия — пробная сборка ${{ env.TRIAL_VER }}
+          name: Motor Century · Век моторов — новогодняя сборка ${{ env.TRIAL_VER }}
           body: |
-            Пробная сборка из рабочей ветки: не выпуск, баланс не окончательный.
-            Ставится рядом с основной игрой — отдельный значок «Автоимперия · проба» и свои сохранения.
+            Прежнее название — «Автоимперия». Скачайте avtoimperia-proba.apk и установите на Android; интернет нужен только для голоса диктора и части музыки.
+            Ставится рядом с основной игрой — отдельное приложение и свои сохранения.
             Сборка №${{ github.run_number }} от коммита ${{ github.sha }}.
           files: avtoimperia-proba.apk
           prerelease: true
@@ -83,7 +93,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Автоимперия — последняя версия
+          name: Motor Century · Век моторов — последняя версия
           body: |
             Скачайте avtoimperia.apk и установите на Android.
             Сборка №${{ github.run_number }} от коммита ${{ github.sha }}.

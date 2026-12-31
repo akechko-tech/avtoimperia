@@ -1,0 +1,18 @@
+{"file":"31c10-army81","units":16,"words":64,"list":[
+{"id":"gifx6714mk","ru":"скорость с грузом","at":"поле vT"},
+{"id":"blck784zob","ru":"удобство экипажа","at":"поле comf"},
+{"id":"tsa641k42p","ru":"заказа не будет: армия выберет соперника","at":"chance"},
+{"id":"lbf8a66945","ru":"высокий — около {1} % закупки","at":"chance","h":["Math.round(sh*100)"]},
+{"id":"2ic3nbyo58","ru":"средний — около {1} % закупки","at":"chance","h":["Math.round(sh*100)"]},
+{"id":"fq5g2eo1qy","ru":"низкий — около {1} % закупки","at":"chance","h":["Math.round(sh*100)"]},
+{"id":"pa4vjllmem","ru":"армия этого вида сейчас не закупает","at":"chance"},
+{"id":"g1kysk0pn7","ru":"🪖 Что хочет армия · {1}, {2}","at":"жирное","h":["esc(COUNTRIES[c].name)","s.y"]},
+{"id":"noq9m9tmzq","ru":"Покупатель один — армия своей страны, по заказу, а не на рынке. Закупает {1}; ценит: {2}; мерка — {3}.","at":"абзац","h":["pool>0?`около ${fmtN(Math.round(pool))} в год${war?' (война — больше)':''}`:'сейчас — ничего'","esc(want)","esc(U.un||'день службы')"]},
+{"id":"4o38wynivu","ru":"С чем сравнивает: {1} · цена класса ≈ {2}.","at":"абзац","h":["R?`«${esc(R.name||'')}»${R.y?`, ${R.y}`:''}`:'эталон класса'","ref?money(Math.round(ref/10)*10):'—'"]},
+{"id":"tefcx9t1ak","ru":"Шанс получить заказ: <1>{1}</1>{2}.","at":"абзац","h":["esc(chance)","yr>0&&E?` · объём ≈ ${fmtN(yr)} в год по ${money(Math.round(E.price/10)*10)}`:''"]},
+{"id":"zacswq6578","ru":"около {1} в год{2}","at":"armyWantHTML81()","h":["fmtN(Math.round(pool))","war?' (война — больше)':''"]},
+{"id":"s4epohlvnk","ru":"(война — больше)","at":"armyWantHTML81()"},
+{"id":"rmaelw7mdg","ru":"сейчас — ничего","at":"armyWantHTML81()"},
+{"id":"uafyen6gma","ru":"эталон класса","at":"armyWantHTML81()"},
+{"id":"yalukxk92c","ru":"· объём ≈ {1} в год по {2}","at":"armyWantHTML81()","h":["fmtN(yr)","money(Math.round(E.price/10)*10)"]}
+]}

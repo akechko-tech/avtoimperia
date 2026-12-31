@@ -32,7 +32,7 @@ function pf83Sum(S){if(!S||S.n<120)return null;let c=0,p95=0;for(let i=0;i<120;i
 {const f0=finishRace;finishRace=function(){try{const q=pf83Sum(PF83.st);if(q){PF83.last=q;localStorage.setItem('avt-perf83',JSON.stringify(q));}PF83.st=null;}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
 function pf83Get(){if(PF83.last)return PF83.last;try{return JSON.parse(localStorage.getItem('avt-perf83')||'null');}catch(e){return null;}}
 function pf83HTML(){const q=pf83Get();return `<div class="label" style="margin-top:14px">Скорость картинки</div>${q?`<p class="small">Последняя гонка: <b>${q.fps} ${plural(q.fps,'кадр','кадра','кадров')} в секунду</b>${q.p30?' (ровный режим 30)':''}, долгих кадров — ${String(q.long).replace('.',',')} %, размер картинки — до ${q.sc} %${q.th>=2?', телефон грелся':''}.</p><button class="btn sm" data-act="perf83">Скопировать для автора</button>`:'<p class="small muted">Проедьте любую гонку — здесь появится замер.</p>'}`;}
-ACT.perf83=()=>{const q=pf83Get();if(!q)return;const t=`Автоимперия, скорость: ${JSON.stringify(q)} · ${navigator.userAgent}`;try{navigator.clipboard.writeText(t).then(()=>toast('Скопировано'),()=>toast(t));}catch(e){toast(t);}};
+ACT.perf83=()=>{const q=pf83Get();if(!q)return;const t=`Век моторов, скорость: ${JSON.stringify(q)} · ${navigator.userAgent}`;try{navigator.clipboard.writeText(t).then(()=>toast('Скопировано'),()=>toast(t));}catch(e){toast(t);}};
 {const f0=gasSetHTML83;gasSetHTML83=function(){return f0.apply(this,arguments)+pf83HTML();};}
 // «Экономно» — в каждой гонке, где 10 секунд подряд ниже 24 кадров; включается сразу
 {const f0=startRace;startRace=function(){if(typeof FPS81!=='undefined'){FPS81.shown=false;if(G)G.fps81=0;}return f0.apply(this,arguments);};}

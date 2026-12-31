@@ -662,7 +662,7 @@ table.dch .linkbtn{font:inherit;color:inherit;text-decoration:underline dotted;t
 .ec-pts{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
 .ec-pts b{color:var(--text);font-size:14px;font-weight:500}
 .ec-pts em{font-style:normal;margin-left:4px}
-.ec-row{display:flex;align-items:center;gap:7px;width:100%;margin-top:4px;padding:3px 7px;border:0;border-radius:8px;background:rgba(8,20,34,.38);color:var(--text);font:inherit;font-size:13px;line-height:1.3;text-align:left;cursor:pointer;min-height:28px}
+.ec-row{display:flex;align-items:center;gap:7px;width:100%;box-sizing:border-box;margin-top:4px;padding:3px 7px;border:0;border-radius:8px;background:rgba(8,20,34,.38);color:var(--text);font:inherit;font-size:13px;line-height:1.3;text-align:left;cursor:pointer;min-height:28px}
 .ec-row>i{font-style:normal;width:20px;text-align:center;flex:none}
 .ec-row .ec-ph{width:46px;height:30px;object-fit:contain;flex:none;margin:-4px -2px -4px -4px}
 .ec-row>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1338,3 +1338,47 @@ details.more81[open]>summary{display:none}
 /* 83.50: прибыль модели — строкой под числами */
 .pf83{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:8px;padding-top:7px;border-top:1px solid var(--line-soft);font-size:12px;font-weight:400;color:var(--muted);text-align:left}.pf83 b{font-size:16px;font-weight:600;white-space:nowrap}.pf83 b.good{color:var(--good)}.pf83 b.bad{color:var(--bad)}
 .drv-ph.car85{border-radius:8px;width:72px}
+
+/* 0.88 (88.5): цена в шапке карточки модели */
+.mc83n{cursor:pointer}.pr88{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:12px;color:var(--muted)}.pr88 small{display:block;font-size:11px}.st88{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex:none}
+.st88 button{background:var(--panel2);border:0;color:var(--text);min-width:48px;height:44px;font-size:20px;cursor:pointer;touch-action:manipulation}.st88 .v88{min-width:92px;padding:0 8px;background:transparent;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+/* 0.88: логотип над названием в меню */
+.menu-logo88{display:block;width:104px;height:97px;margin:0 auto 6px;filter:drop-shadow(0 4px 14px rgba(255,170,60,.35))}
+@media (max-height:640px){.menu-logo88{width:72px;height:67px}}
+
+/* 0.88: новогоднее оформление (75a-ng88.js) */
+.ng88-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#menuScreen.ng88 .menu-in{position:relative;z-index:1}
+#menuScreen.ng88 .menu-titlebox{position:relative;padding-top:26px}
+.ng88-top{position:absolute;left:0;right:0;top:-3px;pointer-events:none;line-height:0}
+.ng88-gar{display:block;overflow:visible}
+.ng88-gar .b{animation:ngTw88 2.4s ease-in-out infinite}.ng88-gar .b1{animation-delay:-.6s}.ng88-gar .b2{animation-delay:-1.2s}.ng88-gar .b3{animation-delay:-1.8s}
+@keyframes ngTw88{0%,45%,100%{opacity:1}70%{opacity:.32}}
+.ng88-br{position:absolute;top:21px;width:104px;pointer-events:none;line-height:0}.ng88-br svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+.ng88-br.l{left:2px}.ng88-br.r{right:2px;transform:scaleX(-1)}
+@media (max-height:640px){.ng88-br{width:88px}}
+@media (min-width:480px){.ng88-br{width:128px}}
+.ng88-hi{display:inline-flex;align-items:center;gap:8px;margin:7px auto 0;padding:5px 14px;min-height:32px;border-radius:99px;border:1px solid rgba(255,214,120,.55);background:linear-gradient(180deg,#a51d26,#6f1018);color:#fff3d6;font-family:'Playfair Display',Georgia,serif;font-size:17px;line-height:1.2;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.45);position:relative}
+.ng88-hi::after{content:'';position:absolute;inset:-7px 0}.ng88-hi b{font-weight:700;white-space:nowrap}.ng88-hi i{font-style:normal;font-size:13px;color:#ffd98a}
+#menuScreen.ng88 .menu-btns{position:relative}.ng88-dr{position:absolute;left:0;right:0;top:-10px;margin:0!important;pointer-events:none;line-height:0;z-index:1}
+#menuScreen .menu-sec .btn.ng88-go{background:linear-gradient(180deg,rgba(150,28,36,.9),rgba(96,14,22,.9))!important;border-color:rgba(255,214,120,.6);color:#fff3d6}.menu-sec .ng88-go.wide{grid-column:1/-1}
+#ng88card{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;background:rgba(3,8,18,.78);overflow:auto;animation:ngIn88 .35s ease}
+#ng88card .ng88-snow{z-index:2}
+@keyframes ngIn88{from{opacity:0}}
+.ng88-card{width:100%;max-width:400px;margin:auto;border-radius:16px;overflow:hidden;border:2px solid #d9b65a;background:#fbf5e6;color:#2a1c14;box-shadow:0 18px 60px rgba(0,0,0,.65);text-align:center}
+.ng88-pic{position:relative;line-height:0;border-bottom:2px solid #d9b65a}.ng88-sc{width:100%;height:auto;display:block}.ng88-pic .ng88-gar{position:absolute;left:0;top:-2px;width:100%;height:auto}
+.ng88-pic img{position:absolute;left:12px;top:26px;width:62px;height:auto;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+.ng88-t{padding:14px 18px 18px}.ng88-t small{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:14px;letter-spacing:.06em;color:#8a5f1e}
+.ng88-t h2{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(23px,7.4vw,31px);line-height:1.12;letter-spacing:0;text-transform:none;margin:4px 0 10px;color:#a51d26;white-space:nowrap}
+.ng88-t p{font-family:'Old Standard TT',Georgia,serif;font-size:17px;line-height:1.35;margin:0 0 6px;text-wrap:balance}
+.ng88-b{display:grid;gap:8px;margin-top:14px}.ng88-b .btn{min-height:48px;font-size:16px}.ng88-b .btn.primary{background:#a51d26;border-color:#a51d26;color:#fff}.ng88-b .btn:not(.primary){background:#fff;border-color:#c9a24a;color:#5a3a12}
+@media (prefers-reduced-motion:reduce){.ng88-gar .b,#ng88card{animation:none}}
+.ng88-sal{position:fixed;inset:0;width:100%;height:100%;z-index:97;pointer-events:none}
+.menu-title{white-space:normal;line-height:.98;text-wrap:balance}
+.menu-kick{letter-spacing:.2em;text-transform:uppercase}html[lang=en] .en88{display:none}
+/* 0.88 (88.9): первый запуск — выбор языка */
+#lang88{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,12,20,.86)}
+#lang88 .in{width:100%;max-width:340px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+#lang88 .stack{margin:14px 0 12px}
+#lang88 .btn small{display:block;font-size:12px;font-weight:400;opacity:.8;margin-top:2px}
+.ng88-snow.ng88-rs{position:absolute;z-index:2}

@@ -1,0 +1,9 @@
+{"file":"74a-lang88","units":7,"words":30,"list":[
+{"id":"7tg9xwtry5","ru":"Сначала закончите гонку — язык меняется между ходами","at":"toast()"},
+{"id":"ppprjh4d6g","ru":"Партия не записалась — язык не сменён. Освободите место в памяти браузера.","at":"toast()"},
+{"id":"t3w94jjeff","ru":"Русский","at":"b()"},
+{"id":"vzkyvqv1ot","ru":"Язык игры — русский","at":"b()"},
+{"id":"u559lnezg9","ru":"Язык · Language","at":"setAttribute()"},
+{"id":"a01x94aue9","ru":"Сменить язык можно в меню. · You can change it in the menu.","at":"абзац"},
+{"id":"3sehzm9de3","ru":"Русский язык","at":"lang88Btn()"}
+]}

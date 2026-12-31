@@ -99,7 +99,7 @@ function planXDone(s,o){const P=s.plan80,C=P&&P.cur;if(!C||!/^planx-/.test(Strin
 function planCash80(s,r){const P=s.plan80;if(!P||!(s.cash<0))return 0;const d=Math.ceil(-s.cash/100)*100;s.cash+=d;P.sub=(P.sub||0)+d;P.subY=(P.subY||0)+d;if(r)r.planSub=d;
   if(mi(s)-(P.subSaid??-99)>=3){P.subSaid=mi(s);addLog(`Перерасход: ${planWho80(s).toLowerCase()} покрыло его дотацией ${money(d)}. Дотации года вычтут из премии за план.`,'bad');}return d;}
 /* ---------- соревнование заводов страны ---------- */
-function planRivals80(s,y){return (COMPS[s.country]||[]).filter(cp=>!cp.imp&&cp.since<=y&&(!cp.until||cp.until>=y)&&!(typeof pkIs==='function'&&pkIs(cp,s))&&cp.n!==s.company).slice(0,6);}
+function planRivals80(s,y){return (COMPS[s.country]||[]).filter(cp=>!cp.imp&&cp.since<=y&&(!cp.until||cp.until>=y)&&!(typeof pkIs==='function'&&pkIs(cp,s))&&!coMine88(s,cp.n)).slice(0,6);}
 function planCompete80(s,y,R){const L=planRivals80(s,y);if(!L.length)return '';const mine=Math.min(1.2,R.f+(R.over>0&&R.val>0?R.over/R.val:0))-defectRate(s)*0.5;
   const T=L.map(cp=>({n:typeof compName==='function'?compName(cp,s):cp.n,v:0.9+(hashStr('plan|'+cp.n+'|'+y)%1000)/1000*0.18-0.03})).concat([{n:s.company,v:mine,me:1}]).sort((a,b)=>b.v-a.v),pl=T.findIndex(x=>x.me)+1;
   (s.plan80.comp=s.plan80.comp||{})[y]=pl;

@@ -1,15 +1,21 @@
 package ru.avtoimperia.game;
 
 import android.app.Activity;
+import android.content.ClipData;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.res.Configuration;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import android.graphics.Matrix;
+import android.media.ExifInterface;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.PowerManager;
 import android.speech.tts.TextToSpeech;
+import android.util.Base64;
 import android.view.MotionEvent;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
@@ -28,8 +34,17 @@ public class MainActivity extends Activity {
     private WebView web;
     private TextToSpeech tts;
     private volatile boolean ttsOk = false;
+    private volatile boolean ttsInit = false;
+    private volatile Locale ttsLang = new Locale("ru", "RU");
 
-    private static final int PICK_SAVE = 4801;
+    private void setTtsLang() {
+        if (!ttsInit || tts == null) return;
+        int r = tts.setLanguage(ttsLang);
+        ttsOk = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED;
+    }
+
+    private static final int PICK_SAVE = 4801, PICK_IMAGE = 4802;
+    private String imageTag = "";
 
     /** 0.80 (ТЗ 8.45, 8.53): код сохранения — файлом. share: файл в кэш и окно «Поделиться»; pick: выбрать файл с кодом,
      *  его текст вернётся в игру вызовом window.onAndroidSaveFile(текст). */
@@ -63,11 +78,98 @@ public class MainActivity extends Activity {
                 return true;
             } catch (Exception e) { return false; }
         }
+        /** 0.88 (ТЗ 88.4): своё фото из галереи. Снимок уменьшается здесь и возвращается вызовом window.onAndroidImage(метка, dataURL);
+         *  с устройства он не уходит. */
+        @JavascriptInterface public boolean pickImage(String tag) {
+            try {
+                imageTag = String.valueOf(tag);
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                i.setType("image/*");
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                startActivityForResult(Intent.createChooser(i, "Выберите фото"), PICK_IMAGE);
+                return true;
+            } catch (Exception e) { return false; }
+        }
+        /** 0.88: снимок фоторежима или плакат — через «Поделиться» (в галерею, мессенджер, почту). */
+        @JavascriptInterface public boolean shareImage(String name, String dataUrl) {
+            try {
+                int k = dataUrl.indexOf(";base64,");
+                if (!dataUrl.startsWith("data:image/") || k < 0) return false;
+                boolean png = dataUrl.startsWith("data:image/png");
+                String n = String.valueOf(name).replaceAll("[^\\p{L}\\p{N}_ -]", "_");
+                if (n.isEmpty()) n = "avtoimperia";
+                n += png ? ".png" : ".jpg";
+                FileOutputStream o = new FileOutputStream(new File(ShareProvider.dir(MainActivity.this), n));
+                o.write(Base64.decode(dataUrl.substring(k + 8), Base64.DEFAULT));
+                o.close();
+                Uri u = new Uri.Builder().scheme("content").authority(getPackageName() + ".share").appendPath(n).build();
+                Intent i = new Intent(Intent.ACTION_SEND);
+                i.setType(png ? "image/png" : "image/jpeg");
+                i.putExtra(Intent.EXTRA_STREAM, u);
+                i.setClipData(ClipData.newRawUri(n, u));
+                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                Intent ch = Intent.createChooser(i, "Снимок");
+                ch.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                startActivity(ch);
+                return true;
+            } catch (Exception e) { return false; }
+        }
+    }
+
+    private InputStream openImage(Uri u) throws java.io.IOException {
+        InputStream in = getContentResolver().openInputStream(u);
+        if (in == null) throw new java.io.IOException("empty");
+        return in;
+    }
+
+    /** Фото любого размера → не больше 1600 точек по длинной стороне, повёрнутое как снято; прозрачность (PNG) сохраняется. */
+    private String readImage(Uri u) {
+        try {
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inJustDecodeBounds = true;
+            try (InputStream in = openImage(u)) { BitmapFactory.decodeStream(in, null, o); }
+            int side = Math.max(o.outWidth, o.outHeight);
+            if (side <= 0) return "";
+            int s = 1;
+            while (side / (s * 2) >= 1600) s *= 2;
+            BitmapFactory.Options d = new BitmapFactory.Options();
+            d.inSampleSize = s;
+            Bitmap b;
+            try (InputStream in = openImage(u)) { b = BitmapFactory.decodeStream(in, null, d); }
+            if (b == null) return "";
+            Matrix m = new Matrix();
+            float k = Math.min(1f, 1600f / Math.max(b.getWidth(), b.getHeight()));
+            m.postScale(k, k);
+            try (InputStream in = openImage(u)) {
+                switch (new ExifInterface(in).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)) {
+                    case ExifInterface.ORIENTATION_ROTATE_90: m.postRotate(90); break;
+                    case ExifInterface.ORIENTATION_ROTATE_180: m.postRotate(180); break;
+                    case ExifInterface.ORIENTATION_ROTATE_270: m.postRotate(270); break;
+                    case ExifInterface.ORIENTATION_FLIP_HORIZONTAL: m.postScale(-1, 1); break;
+                    default: break;
+                }
+            } catch (Exception e) { /* у снимка нет отметки о повороте */ }
+            Bitmap r = Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true);
+            ByteArrayOutputStream bo = new ByteArrayOutputStream();
+            boolean png = r.hasAlpha();
+            r.compress(png ? Bitmap.CompressFormat.PNG : Bitmap.CompressFormat.JPEG, 88, bo);
+            return "data:image/" + (png ? "png" : "jpeg") + ";base64," + Base64.encodeToString(bo.toByteArray(), Base64.NO_WRAP);
+        } catch (Exception | OutOfMemoryError e) { return ""; }
     }
 
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
+        if (req == PICK_IMAGE) {
+            if (res != RESULT_OK || data == null || data.getData() == null) return;
+            final Uri u = data.getData();
+            final String tag = imageTag;
+            new Thread(() -> {
+                final String js = "window.onAndroidImage&&window.onAndroidImage(" + JSONObject.quote(tag) + "," + JSONObject.quote(readImage(u)) + ")";
+                runOnUiThread(() -> { if (web != null) web.evaluateJavascript(js, null); });
+            }).start();
+            return;
+        }
         if (req != PICK_SAVE || res != RESULT_OK || data == null || data.getData() == null) return;
         String text = "";
         try {
@@ -127,6 +229,8 @@ public class MainActivity extends Activity {
 
     public class Voice {
         @JavascriptInterface public boolean ttsReady() { return ttsOk; }
+        // 0.88 (88.9): английская сборка просит английский голос
+        @JavascriptInterface public void lang(String l) { ttsLang = "en".equals(l) ? Locale.UK : new Locale("ru", "RU"); setTtsLang(); }
         @JavascriptInterface public void speak(String text) {
             if (ttsOk && tts != null) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "reel");
         }
@@ -172,8 +276,8 @@ public class MainActivity extends Activity {
         try {
             tts = new TextToSpeech(this, status -> {
                 if (status == TextToSpeech.SUCCESS && tts != null) {
-                    int r = tts.setLanguage(new Locale("ru", "RU"));
-                    ttsOk = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED;
+                    ttsInit = true;
+                    setTtsLang();
                     tts.setSpeechRate(0.95f);
                     tts.setPitch(0.9f);
                 }
@@ -182,7 +286,7 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Voice(), "AndroidTTS");
         web.addJavascriptInterface(new Files(), "AndroidFiles");
         web.addJavascriptInterface(new Touch(), "AndroidTouch");
-        if (state != null) web.restoreState(state);
+        if (state != null) { web.restoreState(state); imageTag = state.getString("imageTag", ""); }
         else web.loadUrl("file:///android_asset/index.html");
         setContentView(web);
     }
@@ -203,6 +307,7 @@ public class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         web.saveState(out);
+        out.putString("imageTag", imageTag);
     }
 
     @Override

@@ -23,7 +23,7 @@ Object.keys(SER81_DEF).forEach(id=>{const D=SER81_DEF[id];
     CHAMPS.wrc.rules='Чемпионат мира по ралли — с 1973 года, зачёт марок: все этапы года по источникам (Rallypedia, Википедия), Монте-Карло и «Сафари» — гонки игры. Участие — по записи марки на сезон и взносу.';return;}
   CHAMPS[id]={short:(D.n.length>14?D.n.split(/[ (]/)[0]:D.n),off:true,w:D.nat?0.4:0.6,hd:'чемпион серии',big:D.reg==='world'?1:0,
     name:y=>ser81Name(id,y),title:y=>`${ser81Name(id,y)}: чемпион ${y}`,years:y=>y>=D.y0&&y<=D.y1&&ser81Rounds(id,y).length>0,has:rc=>rc.ser81===id,
-    rules:`${ser81Name(id,D.y0)}: этапы года по источникам (${D.src.split(' — ')[0]}); участие — по записи на сезон и взносу.`};});
+    rules:`${ser81Name(id,D.y0)}: этапы года — как в истории; участие — по записи на сезон и взносу.`};});
 // очки серий 0.81 — 9-6-4-3-2-1, как у прочих чемпионатов игры
 {const v0=champValue;champValue=function(id,rc,place,dnf){if(SER81_DEF[id]&&id!=='wrc'){if(dnf)return 0;return [9,6,4,3,2,1][place-1]||0;}return v0.apply(this,arguments);};}
 // этап серии — гонка игры
@@ -71,7 +71,7 @@ function ser81Fee(s,id,y){const R0=(SER81_REG[id]||[]).find(x=>y>=x[0]&&y<=x[1])
     const once=id==='wc';if(once&&s.reg81&&Object.keys(s.reg81).some(k=>+k<y&&s.reg81[k]&&s.reg81[k].wc))return {fee:0,txt:'команда уже записана в прошлые сезоны — взнос новой команды не нужен',est:0};
     return {fee:Math.round(v/10)*10,txt:R0[3],est:R0[4]};}
   let c=0;const L=id==='wc'?RACES.filter(r=>r.y===y&&serOf80(r)==='wc'):ser81Rounds(id,y).map((r,i)=>ser81Race(r,(SER81_BY[id+'|'+y]||[])[i]));
-  L.forEach(r=>{try{c+=entryFee80(s,r);}catch(e){errQuiet(e);}});return {fee:Math.round(c/100)*100,txt:(R0&&R0[3]?R0[3]+'; ':'')+'взнос серии в источниках не найден — оценка по взносам этапов',est:1};}
+  L.forEach(r=>{try{c+=entryFee80(s,r);}catch(e){errQuiet(e);}});return {fee:Math.round(c/100)*100,txt:(R0&&R0[3]?R0[3]+'; ':'')+'взнос серии — оценка по взносам этапов',est:1};}
 function ser81Need(id,y){return !!SER81_DEF[id]||(id==='wc'&&y>=1981);}
 function ser81Open(s,id,y){const L=id==='wc'?RACES.filter(r=>r.y===y&&serOf80(r)==='wc'):ser81Rounds(id,y);if(!L.length)return false;
   const first=Math.min(...L.map(r=>Array.isArray(r)?r[2]:r.m)),t=s.y*12+s.m,t0=(y-1)*12+8,t1=y*12+first-1;return t>=t0&&t<=t1;}
@@ -106,6 +106,6 @@ function ser81Idx(rc){const m=/^s81_[a-z0-9_]+?_(\d+)-\d+$/.exec(rc.key||'');ret
 {const f0=champRecord;champRecord=function(s,rc,order){if(!rc||!rc.ser81)return f0.apply(this,arguments);try{const i=ser81Idx(rc),r=SER81_R[i];if(!r)return f0.apply(this,arguments);
     const pool=[...new Set(ser81Rounds(rc.ser81,rc.y).map(x=>x[11]).filter(Boolean))],win=r[11];
     const rnd=mulberry32((i*2654435761)>>>0),oth=pool.filter(x=>x!==win).sort(()=>rnd()-0.5).slice(0,5);
-    const you=order.findIndex(o=>o.name===s.company),L=(win?[win]:[]).concat(oth).map(n=>({name:n}));
+    const you=order.findIndex(o=>o.name===s.company),L=(win?[win]:[]).concat(oth).map(n=>({name:coMine88(s,n)?s.company:n}));
     if(you>=0)L.splice(Math.min(you,L.length),0,order[you]);
     return f0.call(this,s,rc,L.length?L:order);}catch(e){errQuiet(e);return f0.apply(this,arguments);}};}

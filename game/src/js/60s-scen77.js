@@ -17,11 +17,10 @@ function scenTaskHTML(S,cur){return `<div class="card" style="margin-top:10px;${
   <div class="label">${esc(S.when)}</div><h3 style="margin-top:2px">${esc(S.title)}</h3>
   <p class="small" style="margin-top:6px">${esc(S.why)}</p>
   <div class="label" style="margin-top:10px">Задание</div><p class="small" style="margin-top:4px">${esc(S.task)}</p>
-  <div class="label" style="margin-top:10px">На что смотреть</div><ul class="small" style="margin:4px 0 0 18px">${S.look.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-  <div class="label" style="margin-top:10px">Вопросы</div><ol class="small" style="margin:4px 0 0 18px">${S.q.map(x=>`<li style="margin-top:4px">${esc(x)}</li>`).join('')}</ol></div>`;}
+  <div class="label" style="margin-top:10px">На что смотреть</div><ul class="small" style="margin:4px 0 0 18px">${S.look.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;}
 function openScen(){const L=typeof SCEN_LIST!=='undefined'?SCEN_LIST:[],cur=G&&G.scen?scenById(G.scen.id):null;
-  openSheet(`<div class="row"><h2>Тестовые сценарии</h2>${X}</div>
-    <p class="small muted" style="margin-top:6px">Готовые партии для проверки. У каждой — задание и вопросы; ответы пойдут в следующее ТЗ. Ваша текущая партия перед загрузкой сохранится в свободный слот — вернуться к ней можно через «Загрузить».</p>
+  openSheet(`<div class="row"><h2>Готовые партии</h2>${X}</div>
+    <p class="small muted" style="margin-top:6px">Настоящие марки в поворотный год — с их моделями, деньгами и бедами. У каждой есть задание. Ваша текущая партия перед загрузкой сохранится в свободный слот — вернуться к ней можно через «Загрузить».</p>
     ${cur?`<div class="label" style="margin-top:12px">Сейчас идёт</div>${scenTaskHTML(cur,true)}`:''}
     <div class="label" style="margin-top:12px">Все сценарии</div>
     ${L.map((S,i)=>`<div class="race-item" style="margin-top:8px"><div class="row"><div><span class="mo">${i+1} · ${esc(S.when)}</span><h3 style="margin-top:2px">${esc(S.title)}</h3></div>
@@ -36,8 +35,8 @@ function scenStart(id){const S=scenById(id);if(!S){toast('Сценарий не 
     closeSheet();hideMainMenu();tab='plant';shownCash=null;lastDate='';save();render();AU.lastY=null;try{if(AU.pl&&AU.pl.length)musBuild(true);}catch(_){errQuiet(_);}
     toast(B.k?`Ваша партия — в слоте ${B.k}`:'Сценарий открыт');});}
 // задание — первой газетой партии (поверх газет первого дня); дальше его можно открыть из меню: «Тестовые сценарии»
-function scenPaper(S){const text=`${S.why}\nЗадание. ${S.task}\nНа что смотреть: ${S.look.join('; ')}.\nВопросы — в меню «Тестовые сценарии»; ответы пойдут в ТЗ 0.81.`;
-  return {title:S.title,deck:S.when,text,img:'',imgCap:'',kicker:'Тестовый сценарий',carId:null,airId:null,noArt:1,mark:0,own:1,carOpt:null,caption:'',hist:'',histCap:'',paper:true,choices:[['К партии','ok']],cel:null};}
+function scenPaper(S){const text=`${S.why}\nЗадание. ${S.task}\nНа что смотреть: ${S.look.join('; ')}.\nЗадание всегда под рукой — в меню «Готовые партии».`;
+  return {title:S.title,deck:S.when,text,img:'',imgCap:'',kicker:'Готовая партия',carId:null,airId:null,noArt:1,mark:0,own:1,carOpt:null,caption:'',hist:'',histCap:'',paper:true,choices:[['К партии','ok']],cel:null};}
 Object.assign(ACT,{scenOpen:()=>openScen(),scenTask:()=>openScenTask(),scenLoad:d=>scenStart(d.id)});
 // Сценарии: файл партии, задание, на что смотреть, вопросы (ответ — вариантом или парой слов)
 const SCEN_LIST=[

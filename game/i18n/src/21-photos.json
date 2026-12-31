@@ -1,0 +1,9 @@
+{"file":"21-photos","units":7,"words":14,"list":[
+{"id":"orqsg42etr","ru":"История: {1}","at":"всплывающая подпись","h":["esc(d.n)"],"n":2},
+{"id":"wpegc0yzi1","ru":"<1>История гонщика</1>{1}","at":"блок","h":["X"]},
+{"id":"u7gt5mnuv6","ru":"{1} · гонки {2}–{3} · мастерство {4}{5}","at":"абзац","h":["esc(d.nat)","d.from","d.to","Math.round(d.sk*100)","mine?' · <span class=\"good\">в вашей команде</span>':''"]},
+{"id":"9e7bgf42hl","ru":"· <1>в вашей команде</1>","at":"drvBioHTML()"},
+{"id":"b6gjsqkv3z","ru":"Марки: {1}","at":"абзац","h":["d.mq.map(esc).join(', ')"]},
+{"id":"kegeh40dmq","ru":"Победы в хронике игры","at":"подпись","n":2},
+{"id":"c7vh3d2fp1","ru":"Фото: Wikimedia Commons","at":"credit"}
+]}

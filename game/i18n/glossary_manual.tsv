@@ -1,0 +1,895 @@
+# раздел: игра и экраны
+Век моторов	Motor Century	игра	название игры с 0.88; в тексте без кавычек
+Мелодия «Рёва моторов»	Motor Century original tune	игра	подпись своих мелодий игры: «…, духовой оркестр» → Motor Century original tune, brass band
+Автоимперия	Auto Empire	игра	прежнее название; осталось у марша («Auto Empire March») и у ступени фирмы — не заменять на Motor Century
+Завод	Factory	вкладка	здание завода в тексте — plant или factory; марка как «завод» — works (заводская команда — works team)
+Модели	Models	вкладка	
+Финансы	Finance	вкладка	
+Рынок	Market	вкладка	
+Гонки	Racing	вкладка	в тексте гонка — race, гонки — races, автоспорт — motor sport
+Империя	Empire	вкладка	
+Касса	Cash	экран	деньги фирмы сейчас
+Следующий месяц	Next month	кнопка	
+Новая игра	New game	кнопка	
+Продолжить	Continue	кнопка	
+Загрузить	Load	кнопка	
+Сохранить	Save	кнопка	
+Закрыть	Close	кнопка	
+Отмена	Cancel	кнопка	
+Готово	Done	кнопка	
+Быстрый переход	Jump to	экран	
+Хроника	Chronicle	экран	
+Журнал	Log	экран	список событий партии
+Газета	Newspaper	экран	
+Кинохроника	Newsreel	экран	
+Кинотеатр	Cinema	экран	
+Фильм о герое	Founder’s film	экран	сага об основателе
+Зал славы	Hall of Fame	экран	
+Легендарные сценарии	Legendary scenarios	экран	
+Тестовые сценарии	Test scenarios	экран	
+Об игре	About	экран	
+Как посчитано	How it’s worked out	экран	окно с разбором формулы
+Достижение	Achievement	экран	
+Помощник	Adviser	экран	подсказки помощника
+Автоигра	Auto-play	кнопка	
+Юный магнат	Young Tycoon	сложность	детский уровень
+Лёгкая	Easy	сложность	
+Норма	Standard	сложность	
+Магнат	Tycoon	сложность	
+Историк	Historian	сложность	
+# раздел: деньги и фирма
+выручка	revenue	деньги	
+расходы	costs	деньги	
+прибыль	profit	деньги	
+убыток	loss	деньги	
+нетто	net	деньги	
+себестоимость	unit cost	деньги	стоимость одной машины
+наценка	markup	деньги	
+цена	price	деньги	
+кредит	loan	деньги	у фирмы; «кредит покупателям» — customer credit
+ссуда	loan	деньги	
+долг	debt	деньги	
+проценты	interest	деньги	по кредиту
+вклад	deposit	деньги	
+облигации	bonds	деньги	
+акции	shares	деньги	биржа — stock exchange; stocks — про рынок в целом
+дивиденды	dividends	деньги	
+купон	coupon	деньги	
+номинал	face value	деньги	
+капитал	capital	деньги	
+вложения	investments	деньги	
+взнос	entry fee	деньги	в гонке; иначе — payment
+призовые	prize money	деньги	
+налог	tax	деньги	
+налог на сверхприбыль	excess-profits tax	деньги	
+пошлина	tariff	деньги	ввозная; duty — в составе «duty-free»
+штраф	fine	деньги	
+банкротство	bankruptcy	деньги	
+контора	head office	деньги	статья расходов «Контора»: управление и сбыт
+склад	warehouse	деньги	
+выпуск	output	деньги	
+мощности	capacity	деньги	сколько машин в месяц может завод
+цех	workshop	деньги	сборочный цех — assembly shop
+литейка	foundry	деньги	
+сборочная линия	assembly line	деньги	
+конвейер	moving assembly line	деньги	
+рабочий	worker	деньги	рабочие — workers; рабочая сила — workforce
+зарплата	wages	деньги	у конструктора и пилота — salary
+забастовка	strike	деньги	
+поставщик	supplier	деньги	
+детали	parts	деньги	
+сырьё	raw materials	деньги	
+дилер	dealer	деньги	
+дилерская сеть	dealer network	деньги	
+импортёр	importer	деньги	
+отделение	branch	деньги	своё отделение за границей — own branch
+реклама	advertising	деньги	статья расходов; одно объявление — ad
+спрос	demand	деньги	
+доля рынка	market share	деньги	
+репутация	reputation	деньги	
+узнаваемость	brand awareness	деньги	
+известность	recognition	деньги	
+слава	fame	деньги	
+наследие	legacy	деньги	счёт партии в конце
+господство	dominance	деньги	
+титул	title	деньги	
+поглощение	takeover	сделка	
+дочерняя компания	subsidiary	сделка	
+доля	stake	сделка	в чужой фирме; на рынке — share
+торги	auction	сделка	«с молотка» — under the hammer
+сделка	deal	сделка	
+заказ	order	сделка	
+тендер	tender	сделка	
+госзаказ	government contract	сделка	
+концерн	group	сделка	
+патент	patent	сделка	
+лицензия	licence	сделка	сущ. — licence, глагол — to license
+отчисления	royalties	сделка	за патент
+иск	lawsuit	сделка	
+пари	wager	сделка	
+антимонопольный	antitrust	сделка	
+министерство	ministry	СССР	
+план	plan	СССР	пятилетка — five-year plan; госплан — Gosplan
+нэп	NEP	СССР	New Economic Policy при первом упоминании
+национализация	nationalisation	СССР	
+сверхплановый	above-plan	СССР	
+# раздел: конструкторское бюро и узлы
+КБ	design office	КБ	конструкторское бюро; на кнопке — R&D
+Конструкторское бюро	Design office	КБ	
+разработка	development	КБ	
+проект	project	КБ	
+модернизация	upgrade	КБ	
+доработка	refinement	КБ	
+доводка	tuning	КБ	гоночной машины и своей машины гонщика
+испытания	testing	КБ	
+главный конструктор	chief engineer	должность	
+конструктор	designer	должность	инженер — engineer; экран «конструктор» модели — designer
+узел	component	КБ	мотор, коробка, рама, тормоза, шины, кузов
+свой узел	in-house component	КБ	
+покупной узел	bought-in component	КБ	
+мотор	engine	узел	у электромобиля — motor
+двигатель	engine	узел	
+коробка передач	gearbox	узел	
+рама	frame	узел	рама и подвеска вместе — chassis
+шасси	chassis	узел	
+подвеска	suspension	узел	
+тормоза	brakes	узел	
+шины	tyres	узел	британское написание во всей игре
+кузов	body	узел	bodywork — про внешний вид
+сцепление	clutch	узел	на дороге «сцепление с дорогой» — grip
+рулевое управление	steering	узел	
+задний мост	rear axle	узел	
+карданный вал	propeller shaft	узел	
+цепь	chain	узел	
+рессора	leaf spring	узел	
+пружина	coil spring	узел	
+амортизатор	damper	узел	shock absorber — в текстах об Америке
+карбюратор	carburettor	узел	
+впрыск	fuel injection	узел	
+зажигание	ignition	узел	
+магнето	magneto	узел	
+стартер	starter motor	узел	
+радиатор	radiator	узел	
+наддув	supercharging	узел	мотор с наддувом — supercharged; турбонаддув — turbocharging
+компрессор	supercharger	узел	
+турбина	turbocharger	узел	в моторе; в самолёте — turbine
+распредвал	camshaft	узел	два распредвала — twin-cam (DOHC)
+клапан	valve	узел	
+верхнеклапанный	overhead-valve	узел	OHV в подписях
+нижнеклапанный	side-valve	узел	
+бесклапанный	sleeve-valve	узел	мотор Найта; буквально «бесклапанный» — sleeve-valve
+цилиндр	cylinder	узел	«4 цил.» — 4-cyl
+рядная «шестёрка»	straight six	узел	
+рядная «восьмёрка»	straight eight	узел	
+оппозитный	flat	узел	flat-twin, flat-four, flat-six
+V-твин	V-twin	узел	
+роторный мотор	rotary engine	узел	
+дизель	diesel	узел	
+рабочий объём	displacement	узел	
+лонжерон	side member	узел	
+монокок	monocoque	узел	
+несущий кузов	unibody	узел	
+антикрыло	wing	узел	
+обтекатель	fairing	узел	у мотоцикла и самолёта
+эффект земли	ground effect	узел	
+передний привод	front-wheel drive	узел	
+задний привод	rear-wheel drive	узел	
+полный привод	four-wheel drive	узел	
+двухтактный	two-stroke	узел	
+четырёхтактный	four-stroke	узел	
+колесо	wheel	узел	
+протектор	tread	узел	
+запаска	spare wheel	узел	
+ступень	level	КБ	уровень узла
+станочный парк	Machine tools	технология	
+Электрификация цехов	Electrified shops	технология	
+Взаимозаменяемые детали	Interchangeable parts	технология	
+Сборочная линия	Assembly line	технология	
+Школа мастеров	Foremen’s school	технология	
+Контроль качества	Quality control	технология	
+Литейка и моторный цех	Foundry and engine shop	технология	
+Кузовной пресс	Body press	технология	
+Быстросохнущая эмаль	Quick-drying enamel	технология	
+Твердосплавный инструмент	Carbide tooling	технология	
+Большие прессы	Heavy presses	технология	
+Автоматизация	Automation	технология	
+Продажа в кредит	Hire purchase	технология	
+Бережливое производство	Lean production	технология	
+Вычислительная техника	Computing	технология	
+# раздел: оценки машины
+Мощность	Power	оценка	
+Надёжность	Reliability	оценка	
+Комфорт	Comfort	оценка	
+Простота вождения	Ease of driving	оценка	
+Тормоза и безопасность	Brakes and safety	оценка	
+Экономичность	Economy	оценка	
+Вместимость	Capacity	оценка	места и груз
+качество	quality	оценка	
+износ	wear	оценка	
+брак	defect rate	оценка	
+# раздел: классы и кузова
+легковая машина	car	класс	
+автомобиль	car	класс	motor car — в текстах до 1920 года
+Народный	Economy	класс	народный класс — economy class; «народная машина» — people’s car
+Средний	Mid-range	класс	
+Люкс	Luxury	класс	
+Спортивный	Sports	класс	
+Грузовой	Truck	класс	
+Мотоцикл	Motorcycle	класс	
+С коляской	Sidecar	класс	
+Мотороллер	Scooter	класс	
+Мопед	Moped	класс	
+Малолитражка	Small car	класс	кэй-кар в Японии — kei car
+Внедорожник	Off-roader	класс	до 1980-х; современный кроссовер — SUV
+Внедорожник народный	Economy SUV	класс	
+Внедорожник роскошный	Luxury SUV	класс	
+Суперкар	Supercar	класс	
+Минивэн	Minivan	класс	
+Минивэн народный	Economy minivan	класс	
+Минивэн роскошный	Luxury minivan	класс	
+вуатюретка	voiturette	класс	
+вездеход	off-road vehicle	класс	
+грузовик	truck	класс	lorry — только в британских реалиях; в игре везде truck
+фургон	van	класс	
+автобус	bus	класс	
+трактор	tractor	класс	
+тягач	tractor unit	класс	
+полуприцеп	semi-trailer	класс	
+самосвал	tipper truck	класс	
+автоцистерна	tanker truck	класс	
+пожарная машина	fire engine	класс	
+скорая помощь	ambulance	класс	
+такси	taxi	класс	
+танк	tank	класс	
+бронеавтомобиль	armoured car	класс	
+седан	sedan	кузов	saloon — только в британских названиях
+фаэтон	phaeton	кузов	
+тонно	tonneau	кузов	
+родстер	roadster	кузов	
+купе	coupé	кузов	
+лимузин	limousine	кузов	
+универсал	estate car	кузов	в США — station wagon
+хэтчбек	hatchback	кузов	
+хардтоп	hardtop	кузов	
+пикап	pickup	кузов	
+кабриолет	convertible	кузов	
+понтонный	pontoon-bodied	кузов	
+обтекаемый	streamlined	кузов	
+пони-кар	pony car	кузов	
+трёхколёсный	three-wheeled	кузов	
+# раздел: люди и должности
+владелец	owner	должность	
+основатель	founder	должность	
+глава	head	должность	глава фирмы — head of the company; председатель — chairman; президент — president
+генеральный директор	chief executive	должность	
+управляющий	general manager	должность	
+казначей	treasurer	должность	
+преемник	successor	должность	
+гонщик	racing driver	должность	пилот команды — driver; у мотоцикла — rider
+пилот	driver	должность	в самолёте — pilot; у мотоцикла — rider
+механик	mechanic	должность	
+штурман	co-driver	должность	в ралли; в самолёте — navigator
+лётчик	pilot	должность	
+лётчик-испытатель	test pilot	должность	
+ас	ace	должность	
+начальник команды	team manager	должность	
+диктор	announcer	должность	
+репортёр	reporter	должность	
+соперник	rival	должность	конкурент на рынке — competitor
+Свой персонаж	Custom character	должность	
+Вы	You	должность	игрок за рулём
+# раздел: гонка
+заявка	entry	гонка	подать заявку — to enter
+заезд	race	гонка	короткий — heat; контрольный — run
+старт	start	гонка	
+финиш	finish	гонка	
+круг	lap	гонка	круг трассы; «кольцо» — circuit
+дистанция	distance	гонка	
+этап	round	гонка	чемпионата; ралли — stage
+место	place	гонка	1-е место — 1st place
+подиум	podium	гонка	
+победа	win	гонка	victory — в газетах
+сход	retirement	гонка	сошёл — retired; в таблице — DNF
+авария	crash	гонка	
+поломка	breakdown	гонка	
+прокол	puncture	гонка	
+занос	skid	гонка	
+обгон	overtaking	гонка	
+пит-стоп	pit stop	гонка	
+боксы	pits	гонка	пит-лейн — pit lane
+заправка	refuelling	гонка	
+темп	pace	гонка	
+квалификация	qualifying	гонка	поул — pole position
+рекорд круга	lap record	гонка	
+зачёт	standings	гонка	зачёт марок — manufacturers’ championship; класс в зачёте — class
+очки	points	гонка	
+чемпионат	championship	гонка	
+чемпион	champion	гонка	
+сезон	season	гонка	
+Марка сезона	Marque of the Season	гонка	
+Гонщик года	Driver of the Year	гонка	
+кубок	cup	гонка	трофей — trophy
+вызов	challenge	гонка	
+дуэль	duel	гонка	
+рекорд скорости	speed record	гонка	
+мерная миля	measured mile	гонка	
+мастерство	skill	гонка	
+настроение	mood	гонка	
+контракт	contract	гонка	
+травма	injury	гонка	
+заводская команда	works team	гонка	
+частник	privateer	гонка	Частная машина — Private entry
+гандикап	handicap	гонка	
+Спринт на скорость	Speed sprint	тип гонки	
+Гонка по дорогам	Road race	тип гонки	
+Кольцевая трасса	Circuit race	тип гонки	
+Гонка на выносливость	Endurance race	тип гонки	
+Гонка в гору	Hill climb	тип гонки	
+Марафон	Marathon	тип гонки	
+Овал	Oval	тип гонки	
+дощатый трек	board track	тип гонки	
+автодром	autodrome	тип гонки	
+ралли	rally	тип гонки	
+Газ	THROTTLE	пульт гонки	ГАЗ на педали — GAS (кнопка короткая)
+Тормоз	BRAKE	пульт гонки	
+ручник	handbrake	пульт гонки	
+передача	gear	пульт гонки	
+шпилька	hairpin	трасса	
+поворот	corner	трасса	
+прямая	straight	трасса	
+виадук	viaduct	трасса	
+брусчатка	cobbles	трасса	
+гравий	gravel	трасса	
+щебёнка	macadam	трасса	
+грунт	dirt	трасса	
+обочина	verge	трасса	
+трибуна	grandstand	трасса	
+отбойник	barrier	трасса	
+тоннель	tunnel	трасса	
+# раздел: авиация
+аэроплан	aeroplane	авиация	до 1935 года; потом — aircraft
+самолёт	aircraft	авиация	
+авиацех	aviation shop	авиация	
+моноплан	monoplane	авиация	
+биплан	biplane	авиация	
+триплан	triplane	авиация	
+истребитель	fighter	авиация	до 1918 — scout
+бомбардировщик	bomber	авиация	
+разведчик	reconnaissance aircraft	авиация	
+летающая лодка	flying boat	авиация	
+гидроплан	seaplane	авиация	
+вертолёт	helicopter	авиация	
+реактивный	jet	авиация	
+винт	propeller	авиация	
+ручка	stick	авиация	вы за ручкой — you have the controls
+вылет	sortie	авиация	
+воздушный бой	dogfight	авиация	
+посадка	landing	авиация	
+вынужденная посадка	forced landing	авиация	
+сваливание	stall	авиация	
+высота	altitude	авиация	
+крейсерская скорость	cruising speed	авиация	
+перелёт	flight	авиация	
+авиакомпания	airline	авиация	
+аэродром	airfield	авиация	
+авиасалон	air show	авиация	
+линия фронта	front line	авиация	
+окопы	trenches	авиация	
+# раздел: выставки и пресса
+выставка	motor show	выставка	мировая выставка — world’s fair
+автосалон	motor show	выставка	
+стенд	stand	выставка	
+медаль	medal	выставка	золото — gold, серебро — silver, бронза — bronze
+Лучшая машина	Best Car	выставка	приз выставки
+оркестр	band	праздник	духовой — brass band
+# раздел: единицы и сокращения
+л.с.	hp	единица	
+кВт	kW	единица	
+км/ч	km/h	единица	в тексте со скоростью писать {1:speed} — в США и Британии рядом появится mph
+км	km	единица	
+м	m	единица	
+мм	mm	единица	
+кг	kg	единица	
+т	t	единица	
+кгс	kgf	единица	тяга
+см³	cc	единица	
+л	L	единица	литр топлива — L; мотор — 2.0-litre
+ч	h	единица	
+мин	min	единица	
+с	s	единица	
+мес.	mo	единица	в тексте — months
+шт.	pcs	единица	
+тыс.	k	единица	{1} тыс. → {1}k
+млн	M	единица	{1} млн → {1}M
+млрд	B	единица	{1} млрд → {1}B
+цил.	-cyl	единица	4 цил. → 4-cyl
+г.	—	единица	«1906 г.» → 1906
+№	No.	единица	
+куб. дюймов	cu in	единица	
+# раздел: страны и города
+Германия	Germany	страна	
+Франция	France	страна	
+Великобритания	Britain	страна	United Kingdom — в документах
+Англия	England	страна	
+США	USA	страна	the United States — в предложении
+Америка	America	страна	
+Италия	Italy	страна	
+Россия	Russia	страна	
+СССР	USSR	страна	the Soviet Union — в предложении
+Япония	Japan	страна	
+Швеция	Sweden	страна	
+Чехословакия	Czechoslovakia	страна	
+Южная Корея	South Korea	страна	
+Корея	Korea	страна	
+Китай	China	страна	
+Индия	India	страна	
+Бельгия	Belgium	страна	
+Нидерланды	Netherlands	страна	
+Голландия	Holland	страна	
+Испания	Spain	страна	
+Португалия	Portugal	страна	
+Швейцария	Switzerland	страна	
+Австрия	Austria	страна	
+Австро-Венгрия	Austria-Hungary	страна	
+Венгрия	Hungary	страна	
+Польша	Poland	страна	
+Дания	Denmark	страна	
+Финляндия	Finland	страна	
+Норвегия	Norway	страна	
+Ирландия	Ireland	страна	
+Монако	Monaco	страна	
+Лихтенштейн	Liechtenstein	страна	
+Канада	Canada	страна	
+Мексика	Mexico	страна	
+Аргентина	Argentina	страна	
+Бразилия	Brazil	страна	
+Чили	Chile	страна	
+Уругвай	Uruguay	страна	
+Перу	Peru	страна	
+Венесуэла	Venezuela	страна	
+Колумбия	Colombia	страна	
+Австралия	Australia	страна	
+Новая Зеландия	New Zealand	страна	
+ЮАР	South Africa	страна	
+Родезия	Rhodesia	страна	
+Кения	Kenya	страна	
+Марокко	Morocco	страна	
+Алжир	Algeria	страна	город — Algiers
+Ливия	Libya	страна	
+Сиам	Siam	страна	
+Гонконг	Hong Kong	страна	
+Макао	Macau	страна	
+Европа	Europe	страна	
+Штутгарт	Stuttgart	город	
+Мангейм	Mannheim	город	
+Кёльн	Cologne	город	
+Мюнхен	Munich	город	
+Берлин	Berlin	город	
+Нюрнберг	Nuremberg	город	
+Франкфурт	Frankfurt	город	
+Париж	Paris	город	
+Лион	Lyon	город	
+Бордо	Bordeaux	город	
+Марсель	Marseille	город	
+Ницца	Nice	город	
+Гавр	Le Havre	город	
+Реймс	Reims	город	
+Ле-Ман	Le Mans	город	
+Лондон	London	город	
+Ковентри	Coventry	город	
+Бирмингем	Birmingham	город	
+Манчестер	Manchester	город	
+Брайтон	Brighton	город	
+Детройт	Detroit	город	
+Нью-Йорк	New York	город	
+Чикаго	Chicago	город	
+Кливленд	Cleveland	город	
+Милуоки	Milwaukee	город	
+Кеноша	Kenosha	город	
+Индианаполис	Indianapolis	город	
+Саванна	Savannah	город	
+Лонг-Айленд	Long Island	город	
+Дейтона	Daytona	город	
+Турин	Turin	город	
+Милан	Milan	город	
+Рим	Rome	город	
+Неаполь	Naples	город	
+Венеция	Venice	город	
+Флоренция	Florence	город	
+Брешиа	Brescia	город	
+Модена	Modena	город	
+Маранелло	Maranello	город	
+Болонья	Bologna	город	
+Палермо	Palermo	город	
+Сицилия	Sicily	место	
+Москва	Moscow	город	
+Санкт-Петербург	Saint Petersburg	город	
+Петербург	Saint Petersburg	город	
+Петроград	Petrograd	город	
+Ленинград	Leningrad	город	
+Горький	Gorky	город	Нижний Новгород — Nizhny Novgorod
+Тольятти	Tolyatti	город	
+Набережные Челны	Naberezhnye Chelny	город	
+Токио	Tokyo	город	
+Хамамацу	Hamamatsu	город	
+Гётеборг	Gothenburg	город	
+Сёдертелье	Södertälje	город	
+Стокгольм	Stockholm	город	
+Млада-Болеслав	Mladá Boleslav	город	
+Прага	Prague	город	
+Вена	Vienna	город	
+Женева	Geneva	город	
+Брюссель	Brussels	город	
+Антверпен	Antwerp	город	
+Амстердам	Amsterdam	город	
+Мадрид	Madrid	город	
+Барселона	Barcelona	город	
+Сан-Себастьян	San Sebastián	город	
+Лиссабон	Lisbon	город	
+Ульсан	Ulsan	город	
+Сеул	Seoul	город	
+Чанчунь	Changchun	город	
+Пекин	Peking	город	до 1949 года; потом — Beijing (и «Гонконг — Пекин»)
+Шанхай	Shanghai	город	
+Бомбей	Bombay	город	
+Дели	Delhi	город	
+Мадрас	Madras	город	
+Пуна	Poona	город	до 1978; потом Pune
+Дакар	Dakar	город	
+Буэнос-Айрес	Buenos Aires	город	
+Альпы	the Alps	место	
+Ла-Манш	the English Channel	место	
+# раздел: гонки и трассы
+Гран-при	Grand Prix	гонка	несклоняемое: French Grand Prix, а не Grand Prix of France
+Гран-при Франции	French Grand Prix	гонка	«Гран-при АКФ» — ACF Grand Prix
+Гран-при Италии	Italian Grand Prix	гонка	
+Гран-при Германии	German Grand Prix	гонка	
+Гран-при Великобритании	British Grand Prix	гонка	
+Гран-при Бельгии	Belgian Grand Prix	гонка	
+Гран-при Испании	Spanish Grand Prix	гонка	
+Гран-при Монако	Monaco Grand Prix	гонка	
+Гран-при Европы	European Grand Prix	гонка	
+Гран-при Швейцарии	Swiss Grand Prix	гонка	
+Гран-при Нидерландов	Dutch Grand Prix	гонка	
+Гран-при Швеции	Swedish Grand Prix	гонка	
+Гран-при Ирландии	Irish Grand Prix	гонка	
+Гран-при Португалии	Portuguese Grand Prix	гонка	
+Гран-при Аргентины	Argentine Grand Prix	гонка	
+Гран-при Бразилии	Brazilian Grand Prix	гонка	
+Гран-при Марокко	Moroccan Grand Prix	гонка	
+Гран-при Японии	Japanese Grand Prix	гонка	
+Гран-при США	United States Grand Prix	гонка	
+Гран-при России	Russian Grand Prix	гонка	
+Гран-при Макао	Macau Grand Prix	гонка	
+Гран-при Триполи	Tripoli Grand Prix	гонка	
+Гран-при Рима	Rome Grand Prix	гонка	
+Гран-при Монцы	Monza Grand Prix	гонка	
+Гран-при Пескары	Pescara Grand Prix	гонка	
+Гран-при Марны	Marne Grand Prix	гонка	
+Гран-при Масарика	Masaryk Circuit	гонка	Masarykův okruh, Брно
+Гран-при Сан-Себастьяна	San Sebastián Grand Prix	гонка	
+Гран-при Зандворта	Zandvoort Grand Prix	гонка	
+Американский Гран-при	American Grand Prize	гонка	так он назывался в 1908–1916 годах
+Большой приз Америки	American Grand Prize	гонка	
+Гран-при вуатюреток	Voiturette Grand Prix	гонка	
+Кубок Гордона Беннетта	Gordon Bennett Cup	гонка	
+Кубок Вандербильта	Vanderbilt Cup	гонка	
+Кубок Флорио	Coppa Florio	гонка	
+Тарга Флорио	Targa Florio	гонка	
+Милле Милья	Mille Miglia	гонка	
+Коппа Ачербо	Coppa Acerbo	гонка	
+Круг Муджелло	Mugello Circuit	гонка	
+Круг Савио	Savio Circuit	гонка	
+Арденнский круг	Circuit des Ardennes	гонка	
+Айфельреннен	Eifelrennen	гонка	
+Кайзерпрайс	Kaiserpreis	гонка	
+Приз принца Генриха	Prince Henry Trial	гонка	Prinz-Heinrich-Fahrt
+Приз Геркомера	Herkomer Trophy	гонка	
+Турист Трофи	Tourist Trophy	гонка	остров Мэн — Isle of Man
+Тур Глиддена	Glidden Tour	гонка	
+Испытание «Тысяча миль»	Thousand Miles Trial	гонка	
+Париж — Бордо — Париж	Paris–Bordeaux–Paris	гонка	маршрут — через короткое тире без пробелов
+Париж — Руан	Paris–Rouen	гонка	
+Париж — Марсель — Париж	Paris–Marseille–Paris	гонка	
+Париж — Амстердам — Париж	Paris–Amsterdam–Paris	гонка	
+Париж — Берлин	Paris–Berlin	гонка	
+Париж — Вена	Paris–Vienna	гонка	
+Париж — Мадрид	Paris–Madrid	гонка	
+Пекин — Париж	Peking to Paris	гонка	
+Нью-Йорк — Париж	New York to Paris	гонка	
+Тур де Франс автомобилей	Tour de France Automobile	гонка	
+Лондон — Брайтон «Пробег эмансипации»	London–Brighton Emancipation Run	гонка	
+Гонка Chicago Times-Herald	Chicago Times-Herald race	гонка	
+Подъём на Ла-Тюрби	La Turbie hill climb	гонка	
+Подъём на Мон-Ванту	Mont Ventoux hill climb	гонка	
+Земмеринг	Semmering hill climb	гонка	
+Клаузен	Klausen hill climb	гонка	Klausenrennen
+Шелсли-Уолш	Shelsley Walsh	гонка	
+Пайкс-Пик	Pikes Peak	гонка	
+Скоростная неделя Ормонд-Бич	Ormond Beach Speed Week	гонка	
+Индианаполис 500	Indianapolis 500	гонка	«Инди-500» — Indy 500
+24 часа Ле-Мана	24 Hours of Le Mans	гонка	
+24 часа Спа	Spa 24 Hours	гонка	
+24 часа Дайтоны	24 Hours of Daytona	гонка	
+12 часов Себринга	12 Hours of Sebring	гонка	
+1000 км Нюрбургринга	Nürburgring 1000 km	гонка	
+Каррера Панамерикана	Carrera Panamericana	гонка	
+Ралли Монте-Карло	Monte Carlo Rally	гонка	
+Ралли «Сафари»	Safari Rally	гонка	
+Ралли Париж — Дакар	Paris–Dakar Rally	гонка	
+Ралли Гонконг — Пекин	Hong Kong–Beijing Rally	гонка	
+Альпийское ралли	Alpine Trial	гонка	Österreichische Alpenfahrt; послевоенное — Alpine Rally
+Дощатый трек Алтуна	Altoona board track	гонка	
+Дощатый трек Беверли-Хиллз	Beverly Hills board track	гонка	
+Санта-Моника	Santa Monica	гонка	
+Элгин	Elgin	гонка	
+Кубок Астора	Astor Cup	гонка	
+«Либерти Свипстейкс»	Liberty Sweepstakes	гонка	
+Бруклендс	Brooklands	трасса	
+Монца	Monza	трасса	
+АФУС	AVUS	трасса	
+Нюрбургринг	Nürburgring	трасса	«Северная петля» — Nordschleife
+Монлери	Montlhéry	трасса	
+Мирамас	Miramas	трасса	
+Сильверстоун	Silverstone	трасса	
+Спа-Франкоршам	Spa-Francorchamps	трасса	
+Зандворт	Zandvoort	трасса	
+Имола	Imola	трасса	
+Бонневиль	Bonneville	трасса	
+Невское кольцо	Nevskoye Koltso	трасса	
+Ваке-Сабуртало	Vake-Saburtalo	трасса	Тбилиси
+Формула-1	Formula One	серия	«Формула-1» — Formula One, в таблицах F1
+Формула-2	Formula Two	серия	
+Формула-3	Formula Three	серия	
+чемпионат мира	World Championship	серия	
+чемпионат мира спортивных машин	World Sportscar Championship	серия	
+чемпионат мира по ралли	World Rally Championship	серия	
+чемпионат Европы	European Championship	серия	
+чемпионат AAA	AAA National Championship	серия	
+чемпионат USAC	USAC Championship	серия	
+чемпионат СССР	Soviet Championship	серия	
+чемпионат мира по мотогонкам	Grand Prix motorcycle World Championship	серия	
+# раздел: марки по-русски в тексте
+Форд	Ford	марка	
+Форд Мотор	Ford Motor Company	марка	фирма героя
+Олдс	Olds	марка	
+Олдс Мотор Воркс	Olds Motor Works	марка	
+Бенц	Benz	марка	
+Бенц и Ко	Benz & Cie.	марка	
+Даймлер	Daimler	марка	
+Мерседес	Mercedes	марка	Mercedes-Benz — с 1926 года
+Майбах Моторенбау	Maybach-Motorenbau	марка	
+Рено	Renault	марка	
+Рено Фрер	Renault Frères	марка	
+Пежо	Peugeot	марка	
+Панар	Panhard	марка	Панар и Левассор — Panhard et Levassor
+Ланчестер Энджин	Lanchester Engine Company	марка	
+Бугатти	Bugatti	марка	
+Скудерия Феррари	Scuderia Ferrari	марка	
+ФИАТ	Fiat	марка	
+Фиат	Fiat	марка	
+Дюрант-Дорт	Durant-Dort	марка	
+Ч. С. Роллс и Ко	C. S. Rolls & Co.	марка	
+Роллс-Ройс	Rolls-Royce	марка	
+Де Дион-Бутон	De Dion-Bouton	марка	
+Моррис Гараж	Morris Garages	марка	
+Вандерер	Wanderer	марка	
+Бьянки	Bianchi	марка	
+Фрезе и Ко	Frese & Co.	марка	
+АМО Рябушинских	Ryabushinsky AMO	марка	
+Дукс	Dux	марка	
+Огайо Аутомобил	Ohio Automobile	марка	
+Кадиллак	Cadillac	марка	
+Додж Бразерс	Dodge Brothers	марка	
+Нэш Моторс	Nash Motors	марка	
+Крайслер	Chrysler	марка	
+Адам Опель	Adam Opel	марка	
+Опель	Opel	марка	
+Хорьх	Horch	марка	
+Остин	Austin	марка	
+А.Л.Ф.А.	A.L.F.A.	марка	
+Альфа-Ромео	Alfa Romeo	марка	
+Ситроен	Citroën	марка	
+Индиан	Indian	марка	
+Триумф	Triumph	марка	
+Харли-Дэвидсон	Harley-Davidson	марка	
+Вабис	Vabis	марка	
+Вольво	Volvo	марка	
+Лаурин и Клемент	Laurin & Klement	марка	
+Нессельсдорфер Вагенбау	Nesselsdorfer Wagenbau	марка	
+Татра	Tatra	марка	
+Ява	Jawa	марка	
+Кайсинся	Kaishinsha	марка	
+Датсун	Datsun	марка	
+Тоёда	Toyoda	марка	фирма до 1937 года; потом Toyota
+Тойота	Toyota	марка	
+Хонда	Honda	марка	
+Мазда	Mazda	марка	
+Субару	Subaru	марка	
+Ниссан	Nissan	марка	
+Хёндэ	Hyundai	марка	
+Киа	Kia	марка	
+Марути	Maruti	марка	
+Тата	Tata	марка	
+Моторные мастерские	Motor Works	марка	
+Первый автозавод	First Automobile Works	марка	FAW
+Второй автозавод	Second Automobile Works	марка	Dongfeng
+Хунци	Hongqi	марка	«Красное знамя» — Red Flag
+Цзефан	Jiefang	марка	«Освобождение» — Liberation
+Ламборгини	Lamborghini	марка	
+Волжский автозавод	Volga Automobile Works	марка	VAZ, марка Lada
+КамАЗ	KamAZ	марка	
+АМО	AMO	марка	
+ЗИС	ZIS	марка	
+ЗИЛ	ZIL	марка	
+ГАЗ	GAZ	марка	
+ЗАЗ	ZAZ	марка	
+ВАЗ	VAZ	марка	
+НАМИ	NAMI	марка	
+Москвич	Moskvitch	марка	
+Жигули	Zhiguli	марка	
+Победа	Pobeda	марка	GAZ-M20 Pobeda; слово «победа» — victory
+Волга	Volga	марка	
+Чайка	Chaika	марка	
+Запорожец	Zaporozhets	марка	
+Нива	Niva	марка	
+Руссо-Балт	Russo-Balt	марка	
+Лесснер	Lessner	марка	
+Пузырёв	Puzyryov	марка	
+Ижмаш	Izhmash	марка	
+Урал	Ural	марка	
+Блерио Аэронотик	Blériot Aéronautique	марка	
+Авионы Фарман	Avions Farman	марка	
+Аэропланы Вуазен	Aéroplanes Voisin	марка	
+Райт Компани	Wright Company	марка	
+Кёртисс Аэроплейн	Curtiss Aeroplane	марка	
+Фоккер Флюгцойгверке	Fokker Flugzeugwerke	марка	
+Юнкерс Флюгцойгверк	Junkers Flugzeugwerk	марка	
+Сопвич Авиэйшн	Sopwith Aviation	марка	
+Де Хэвилленд	de Havilland	марка	
+Капрони	Caproni	марка	
+Сикорский	Sikorsky	марка	
+Гаккель	Gakkel	марка	
+Щетинин и Григорович	Shchetinin & Grigorovich	марка	
+Боинг	Boeing	марка	
+Дуглас	Douglas	марка	
+Ил	Il	марка	Ilyushin; Ил-14 — Il-14
+Ту	Tu	марка	Tupolev; Ту-104 — Tu-104
+МиГ	MiG	марка	
+Импорт	Imports	марка	«Импорт из США» — US imports
+Ввоз	Imports	марка	
+Иномарки	Foreign makes	марка	
+Частная машина	Private entry	марка	
+# раздел: модели-легенды
+Модель T	Model T	модель	
+Модель TT	Model TT	модель	
+Модель A	Model A	модель	
+Кёрвд Дэш	Curved Dash	модель	
+Лимитед	Limited	модель	
+Вело	Velo	модель	
+Блитцен-Бенц	Blitzen Benz	модель	
+Моторный грузовик	Motor-Lastwagen	модель	
+Мерседес 35 PS	Mercedes 35 PS	модель	
+Цеппелин	Zeppelin	модель	
+Вуатюретка Тип A	Voiturette Type A	модель	
+Тип AG «Такси»	Type AG “Taxi”	модель	такси Марны
+Бебе	Bébé	модель	
+Тип 13 «Брешиа»	Type 13 “Brescia”	модель	
+Тип 41 «Руаяль»	Type 41 “Royale”	модель	
+Зеро	Zero	модель	
+Модель 10	Model 10	модель	
+Модель 490	Series 490	модель	
+Серебряный призрак	Silver Ghost	модель	
+Фантом	Phantom	модель	
+Яковлев и Фрезе	Yakovlev & Frese	модель	
+Ф-15	F-15	модель	АМО-Ф-15 — AMO-F-15
+Лямбда	Lambda	модель	
+Дилямбда	Dilambda	модель	
+Лягушка	Laubfrosch	модель	Opel 4 PS, “Tree Frog”
+Семёрка	Seven	модель	Austin 7
+3 литра	3 Litre	модель	Bentley
+Беркэт	Bearcat	модель	
+Сто двадцатый	One-Twenty	модель	
+Клиппер	Clipper	модель	
+Рамблер	Rambler	модель	
+Эйрфлоу	Airflow	модель	
+Олимпия	Olympia	модель	
+Альфетта	Alfetta	модель	
+Траксьон Авант	Traction Avant	модель	
+Тойопет Краун	Toyopet Crown	модель	
+Тополино	Topolino	модель	
+Жук	Beetle	модель	Volkswagen
+Моторваген	Motorwagen	модель	Benz Patent-Motorwagen
+Тип	Type	модель	«Тип 35» — Type 35; у немецких — Typ
+ВСНХ	Supreme Economic Council	ведомство	
+Наркомтяжпром	People’s Commissariat of Heavy Industry	ведомство	
+Совнархоз	Regional Economic Council	ведомство	
+Сергей Дьяконов	Sergei Dyakonov	человек	директор ГАЗ
+Уолтер Ройтер	Walter Reuther	человек	профсоюз UAW
+Стаффорд Криппс	Stafford Cripps	человек	
+Рестайлинг	Facelift	КБ	обновление облика модели
+главк	central board	СССР	главк ВСНХ — central board of the Supreme Economic Council
+хозрасчёт	self-accounting	СССР	завод живёт на свою выручку
+фабзавком	factory committee	СССР	
+наркомат	People’s Commissariat	СССР	до марта 1946 года; потом — ministry
+рассредоточить	disperse	война	цеха по округе от бомбёжек — disperse the workshops
+субсидийный грузовик	subsidy truck	война	доплата казны покупателю за право призвать машину
+полигон	proving ground	война	
+протокол испытаний	test report	война	станция испытаний тракторов (Небраска) — tractor test station
+Мариус Барбару	Marius Barbarou	человек	
+Рауль Дотри	Raoul Dautry	человек	
+Джеймс Казенс	James Couzens	человек	
+Марио Тадини	Mario Tadini	человек	
+Адольф Кегресс	Adolphe Kégresse	человек	
+Джордж Селден	George Selden	человек	
+Пьер Буланже	Pierre Boulanger	человек	
+Реджинальд Маккенна	Reginald McKenna	человек	
+легенда трассы	pace notes	гонка	механик читает легенду — reads the pace notes
+формульная машина	formula car	гонка	
+гоночная подготовка	race preparation	гонка	облегчённая — lightened; Подготовка — Preparation
+машина-лидер	pace car	гонка	
+старт с ходу	rolling start	гонка	у самолёта — flying start
+нейтрализация	neutralised section	гонка	НЕЙТРАЛИЗАЦИЯ — NEUTRALISED
+мастер дождя	rain master	гонка	прозвище Караччиолы — “Rainmaster”
+срыв	stall	авиация	
+глиссада	glide path	авиация	ось полосы — centreline
+щит (стрельба)	target board	авиация	
+Дела	To do	экран	список дел раздела; «Дела и советы» — To do and tips
+отступные	compensation	гонка	за пилота чужой команды
+сбор	concentration run	гонка	ралли Монте-Карло: сбор в Монако из города старта
+черта	trait	глава	личная черта основателя или главы фирмы
+Серии сезона	Season series	экран	
+Гоночная мастерская	Racing workshop	гонка	ступень гоночного отдела
+Запись в чемпионаты	Championship entries	экран	
+Путь героя	Founder’s path	экран	
+Иоганн Винкльхофер	Johann Winklhofer	человек	Wanderer
+Йенике	Jaenicke	человек	Wanderer
+Пётр Фрезе	Pyotr Frese	человек	
+Павел Рябушинский	Pavel Ryabushinsky	человек	АМО
+Юлий Меллер	Julius Meller	человек	«Дукс»; написание не проверено
+Джордж Хенди	George Hendee	человек	Indian
+Оскар Хедстром	Oscar Hedstrom	человек	Indian
+Густаф Эриксон	Gustaf Erikson	человек	Vabis
+Густаф Ларсон	Gustaf Larson	человек	Volvo
+Леопольд Свитак	Leopold Sviták	человек	Tatra
+Фридрих Лутцман	Friedrich Lutzmann	человек	Opel
+Уго Стелла	Ugo Stella	человек	A.L.F.A.
+опека	custody	деньги	имущество противника; опекун — custodian
+Перенос	Transfer	КБ	детали из автомобиля в мотоцикл и обратно
+Внешторг	Vneshtorg	СССР	государственная внешняя торговля
+Мотоков	Motokov	марка	внешнеторговая фирма Чехословакии
+Машимпэкс	Machimpex	марка	внешнеторговая фирма Китая
+первенство	first	КБ	первый в мире: your firsts
+приём	technique	КБ	готовое решение из опыта
+пайщик	partner	сделка	совладелец фирмы; «Совладельцы» — Partners
+не по ТЗ	below spec	КБ	
+большой скачок	Great Leap Forward	история	
+переходящее Красное знамя	Challenge Red Banner	история	
+Го Ли	Guo Li	человек	директор FAW
+Лю Шоухуа	Liu Shouhua	человек	директор FAW
+Ли Ган	Li Gang	человек	директор FAW
+Хуан Чжаолуань	Huang Zhaoluan	человек	директор FAW
+Гэн Чжаоцзе	Geng Zhaojie	человек	директор FAW
+Киситиро Окура	Kishichiro Okura	человек	гонщик Бруклендса 1907 года
+Андре Коуту	André Couto	человек	
+живой соперник	live rival	игра	марка, за которую играет компьютер
+облётан	test-flown	авиация	
+эталон	benchmark	КБ	с чем сравнивают модель или аэроплан
+Переналадка	Changeover	КБ	остановка линии при замене узла
+Гонщики эпохи	Drivers of the era	экран	рейтинг прессы
+Доска вызовов	Challenge board	экран	
+Кабинет трофеев	Trophy room	экран	
+Кубок наций	Nations Cup	гонки	
+Линия Доджа	Dodge Line	сценарии	Япония, 1949
+Противостояние	Rivalry	экран	легендарные сценарии: Ford v Sloan; канат — tug-of-war
+зачёт команд	team standings	гонки	
+испытатель	test driver	гонки	заводской; у самолёта — test pilot
+конкурс элегантности	concours d’élégance	гонка	
+матч-гонка	match race	гонка	один на один
+напарник	teammate	гонки	
+оценка пилота	driver rating	гонки	лётчика — pilot rating
+пробег на надёжность	reliability run	гонка	
+рекордный образец	record car	гонка	
+спор о скорости	speed contest	гонка	
+стартовые	starting money	гонки	плата организаторов за участие
+условный календарь	notional calendar	гонки	

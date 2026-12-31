@@ -1,0 +1,3 @@
+{"file":"62z-memo82","units":1,"words":1,"list":[
+{"id":"rl8b7g6xtu","ru":"цена «{1}» {2}","at":"helperPrice82()","h":["md.name","money(bp.price)"]}
+]}

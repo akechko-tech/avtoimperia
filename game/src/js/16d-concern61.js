@@ -24,7 +24,7 @@ function concernAlive(s){const now=s?mi(s):-1;if(CA_S===s&&CA_T===now&&CA_L)retu
   try{if(s.bots)for(const n in s.bots){if(s.bots[n].gone)continue;L[n]=1;L[coKey(n)]=1;}}catch(_){errQuiet(_);}
   try{if(s.botAcq)for(const n in s.botAcq){L[n]=1;L[coKey(n)]=1;}}catch(_){errQuiet(_);}
   try{for(const T of [COMPS,typeof MCOMPS!=='undefined'?MCOMPS:{}])for(const c in T)T[c].forEach((cp,i)=>{if(pkIs(cp,s)||(T===COMPS&&ctrlByMe(s,c,i)))L[coKey(cp.n)]=1;});}catch(_){errQuiet(_);}
-  try{const k=coKey(s.company);if(k)L[k]=1;}catch(_){errQuiet(_);}
+  try{coNames88(s).forEach(z=>{const k=coKey(z);if(k)L[k]=1;});}catch(_){errQuiet(_);}
   CA_S=s;CA_T=now;CA_L=L;return L;}
 function concernLive(s,key,t){const o=CONCERN_OF[key];if(!o||t<o.y)return key;const L=concernAlive(s);if(L[key]||L[o.n]||o.K.head.some(h=>L[h]))return key;return o.n;}
 function concernName(key){return CONCERN_BY[key]?key:(CONCERN_OF[key]?CONCERN_OF[key].n:'');}

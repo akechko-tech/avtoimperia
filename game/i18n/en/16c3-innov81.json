@@ -1,0 +1,7 @@
+{
+"hrrnb6qv6y":"{1} — {2} (in history {3}, {4}){5}",
+"74z7xhvzem":"· weight {1}",
+"mlz2h0smw8":"· not counted: the part is not yet on a model that has sold 300",
+"oucwn6p1i8":"<1>Innovation — where the numbers come from.</1> Your firsts: {1}. The weight of a first is the importance of the component (engine 1; transmission, frame and brakes 0.8; factory technology 0.6; body and tyres 0.5; equipment 0.4) × how many years ahead of history it is (full weight at 10 years).",
+"mmxdss6tal":"<1>Reputation {1} — what it is made of.</1> It is drawn towards {2}: base {3} + age of the marque {4} ({5} {5|year|years}, full weight at 25) + cars against rivals {7} (score {8}%) + races {9} (wins in 10 years: {10}) + home share {11} ({12}%). 100 is the level of the best marque of the era; gains above 60 taper off."
+}

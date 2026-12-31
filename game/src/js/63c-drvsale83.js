@@ -8,7 +8,7 @@
 function drvYear83(d,s){return driverFee(d,s)+12*driverSalary(d,s);}
 // с какого года пилот в команде (отмечается каждый месяц)
 function drvSince83(s){const S=s.drvS83=s.drvS83||{},L=s.drivers||[];for(const id of L)if(S[id]==null)S[id]=s.y;for(const id in S)if(!L.includes(id))delete S[id];return S;}
-function drvOffer83(s,D,who,k){const S=drvSince83(s),Y=s.drvO83&&s.drvO83.y===s.y?s.drvO83:(s.drvO83={y:s.y,n:0});if(Y.n>=2||s.rdeal80)return false;const B=rbrands80(s.y).map(b=>b[0]).filter(n=>n!==s.company);if(!who&&!B.length)return false;
+function drvOffer83(s,D,who,k){const S=drvSince83(s),Y=s.drvO83&&s.drvO83.y===s.y?s.drvO83:(s.drvO83={y:s.y,n:0});if(Y.n>=2||s.rdeal80)return false;const B=rbrands80(s.y).map(b=>b[0]).filter(n=>!coMine88(s,n));if(!who&&!B.length)return false;
   D=D||(s.drivers||[]).filter(id=>S[id]<s.y).map(id=>DRIVERS.find(d=>d.id===id)).filter(Boolean).sort((a,b)=>b.sk-a.sk)[0];if(!D||!(S[D.id]<s.y))return false;
   const left=0.5+0.5*(12-s.m)/12;Y.n++;s.rdeal80={k:'drv',who:who||B[Math.floor(Math.random()*B.length)],id:D.id,price:Math.round(drvYear83(D,s)*(k||1.5+Math.random())*left/100)*100,t:mi(s)};return true;}
 function drvGone83(s,id,who,p){s.rivDrv80=s.rivDrv80||{};s.rivDrv80[id]={team:who,until:s.y+(s.m>=8||Math.random()<0.5?1:0),p83:p||0};if(s.drvS83)delete s.drvS83[id];}
