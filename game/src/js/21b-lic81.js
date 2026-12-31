@@ -80,7 +80,7 @@ function lic81CardHTML(d){const e=lic81Era(d),cc=lic81Nat(d),[a,b]=lic81Yr(d),ti
     ${wins.length?`<div class="lic81-k" style="margin-top:8px">победы в гонках игры — ${wins.length}</div><div class="lic81-w">${top}</div>`:''}
     ${icons?`<div class="lic81-ic">${icons}</div>`:''}
     ${e==='c30'&&a?`<div class="lic81-stamp">ДОПУЩЕН<br>К ГОНКАМ<br>${Math.min(b,Math.max(a,a+2))}</div>`:''}${e==='c90'?'<div class="lic81-holo"></div>':''}
-    <div class="lic81-f">Карточка игры «Рёв мотора» · не документ</div></div>`;}
+    <div class="lic81-f">Карточка игры «Рёв моторов» · не документ</div></div>`;}
 // фото, которое положит автор (docs/img/drivers/<id>.jpg); список файлов — LIC81_PH (пока пуст)
 const LIC81_PH=typeof LIC81_PHOTOS!=='undefined'?LIC81_PHOTOS:{};
 function lic81Photo(d){return LIC81_PH[d.id]?'img/drivers/'+d.id+'.jpg':'';}
