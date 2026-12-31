@@ -70,7 +70,7 @@ require('./harness.js')(`{
   CK(scenShown()===true&&!/проба/.test(GAME_VER)||scenShown()===true,'«Тестовые сценарии» видны в любой сборке');
   CK(SCEN_LIST.length>=6&&SCEN_LIST.every(x=>fs.existsSync(__SRC+'/../../../docs/scen/'+x.id+'.js')),'шесть тестовых сценариев лежат рядом с игрой');
   CK(codeFileName({company:'Тоёда',y:1960,m:3})==='avtoimperia-Тоёда-1960-04.txt'&&codeFileName({company:'Первый автозавод',y:1961,m:8})==='avtoimperia-Первый-автозавод-1961-09.txt','имя файла с кодом: фирма, год, месяц');
-  CK(/265 тыс\\. знаков/.test(codeSizeText('x'.repeat(265000)))&&/не влезет/.test(codeSizeText('x'.repeat(265000)))&&!/не влезет/.test(codeSizeText('x'.repeat(900))),'подсказка о размере кода');
+  CK(/265 тыс\\. знаков/.test(codeSizeText('x'.repeat(265000)))&&/отправляйте файлом/.test(codeSizeText('x'.repeat(265000)))&&!/отправляйте файлом/.test(codeSizeText('x'.repeat(900))),'подсказка о размере кода');
   CK(typeof ringPush==='function'&&RING.n===12&&typeof saveToP==='function'&&typeof openCode==='function'&&typeof codePickFile==='function','кольцо из 12 автосохранений, запись слота с подтверждением, код слота, загрузка из файла — на месте');
   // ---------- 8.38, 8.40, 8.44, 8.47: военная техника — только армии; даты в нужном падеже ----------
   {const s=load('toyoda-1960-04'),bmp=s.models.find(m=>/БМП/.test(m.name));
