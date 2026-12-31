@@ -35,6 +35,7 @@ function aeroF82(c,v){return c.aK82?1+c.aK82*v*v:1;}
     const A=aeroK82(rc,ya)*(oval&&k==='open'?0.5:1);/* крылья для овала — плоские */c.aK82=A/(AEROV82*AEROV82);c.bC82=tab82(k==='tour'||k==='stock'?BRKC82.tour:BRKC82.form,y)/BRK_CAP;
     if(A>0){const kdA=k==='open'&&oval?tab82([[1972,0.08],[1978,0.09],[1984,0.03],[1995,0]],y):AEROKD82*A,kd=c.kd+kdA,/* на суперовале крылья — плоские: сопротивление меньше */m=c.m,v0=c.vtop;let v=v0;for(let i=0;i<30;i++){const f=kd*v*v*v+c.crr*m*GRAV*v-c.P,df=3*kd*v*v+c.crr*m*GRAV;v=Math.max(3,v-f/df);}c.kd=kd;c.vtop=v;c.gr=c.gr.map(g=>g*v/v0);}
     if(k==='form'||k==='open'||k==='single'||k==='gt')c.shT82=y>=(k==='gt'?1994:k==='form'?1989:1995)?0.25:y>=1965?0.7:0.85;/* переключение: рычаг — подрулевой лепесток (1989) */}catch(err){errQuiet(err);}return c;};}
-brakeDec=function(c,mu){return (c.brakeK||0.5)*Math.min(mu*GRAV,BRK_CAP*(c.bC82?c.bC82*(c.aF82||1):1));};
+// 88.6: предел самих тормозов — это сила, а не замедление: у машины тяжелее средней по полю он ниже (c.brkM88, 72c-mass88.js); предел по сцеплению — прежний
+brakeDec=function(c,mu){return (c.brakeK||0.5)*Math.min(mu*GRAV,BRK_CAP*(c.bC82?c.bC82*(c.aF82||1):1)*(c.brkM88||1));};
 // замедление на скорости, где прижимная сила — в aF раз (подсказка торможения)
 {const f0=brakeReal;brakeReal=function(c,mu,use,aF){if(aF===undefined)return f0(c,mu,use);const s=c.aF82;c.aF82=aF;try{return f0(c,mu,use);}finally{c.aF82=s;}};}

@@ -101,9 +101,15 @@ function gkbCost84(s,k){const C=s.racer.car,u=rkbUnit80(k),l=(C.u&&C.u[k])||0;re
 function gkbUp84(k){const s=G,X=s.racer,C=X&&X.car;if(!C||!GKB84.includes(k)||s.pending.length)return;C.u=C.u||{};C.val0=C.val0||C.val;const l=C.u[k]||0,c=gkbCost84(s,k);if(l>=GKBM84(s.y)||s.cash<c||mi(s)<=(X.gkbT==null?-1:X.gkbT)){toast(mi(s)<=(X.gkbT==null?-1:X.gkbT)?'Мастерская занята до следующего месяца':'Сейчас нельзя');return;}
   s.cash-=c;C.u[k]=l+1;C.val=Math.round(C.val+c*.4);X.gkbT=X.mech?mi(s)-1:mi(s);C.md=Object.assign({},C.md,{u84:Object.assign({},C.u)});addLog(`Доводка «${C.name}»: ${rkbUnit80(k).n.toLowerCase()} — уровень ${l+1}, ${money(c)}.`,'good');save();render();}
 // 88.10: доводка — отдельной функцией: её же применяет поправка машин до 1927 года (70d-early87.js), иначе та пересчитывала мощность и вес заново и доводка пропадала
-function tune84(r,u){const o=Object.assign({},r),P=(1+.03*(u.e||0))*(1+.008*(u.g||0)),kg=1-.007*(u.c||0)-.004*(u.b||0)-.003*(u.g||0),kd=1-.015*(u.b||0);
-  o.P=r.P*P;o.kg=Math.round(r.kg*kg);o.kd=r.kd*kd;if(r.hp)o.hp=r.hp*(1+.03*(u.e||0));if(r.grip)o.grip=r.grip*(1+.01*(u.c||0)+.015*(u.w||0));if(r.brk)o.brk=r.brk*(1+.04*(u.k||0));if(r.vmax)o.vmax=r.vmax*Math.cbrt(P/kd);if(r.acc)o.acc=r.acc*kg/P;if(r.hpKg)o.hpKg=o.hp/o.kg*1000;return o;}
-{const f0=carStats;carStats=function(md){const r=f0.apply(this,arguments),u=md&&md.u84;if(!u||!r)return r;return tune84(r,u);};}
+// 88.6: облегчение — доля сухой массы (без экипажа и топлива), с каждым уровнем меньше: первые дыры в раме сверлить легко, дальше — по граммам.
+// Рама 1,5 / 1,0 / 0,6 / 0,4 %, кузов 1,0 / 0,7 / 0,4 / 0,3 %, коробка 0,4 / 0,3 / 0,2 / 0,1 %: два уровня — 4,9 %, четыре — 6,9 % сухой массы
+// (было 1,4 % полной за все шесть узлов). Цена: облегчённые рама и кузов ломаются чуть чаще — +1,5 % и +1 % отказов за уровень.
+const LITE88={c:[.015,.01,.006,.004],b:[.01,.007,.004,.003],g:[.004,.003,.002,.001]};
+function lite88(u){let f=0;for(const k in LITE88){const l=Math.min(4,u[k]||0);for(let i=0;i<l;i++)f+=LITE88[k][i];}return f;}
+function tune84(r,u,crew){const o=Object.assign({},r),P=(1+.03*(u.e||0))*(1+.008*(u.g||0)),dry=Math.max(0,r.kg-(crew===undefined?185:crew)),kgN=Math.round(r.kg-dry*lite88(u)),kg=kgN/r.kg,kd=1-.015*(u.b||0);
+  o.P=r.P*P;o.kg=kgN;o.kd=r.kd*kd;if(r.hp)o.hp=r.hp*(1+.03*(u.e||0));if(r.grip)o.grip=r.grip*(1+.01*(u.c||0)+.015*(u.w||0));if(r.brk)o.brk=r.brk*(1+.04*(u.k||0));if(r.vmax)o.vmax=r.vmax*Math.cbrt(P/kd);if(r.acc)o.acc=r.acc*kg/P;if(r.hpKg)o.hpKg=o.hp/o.kg*1000;
+  if(r.rel>0&&r.rel<1&&((u.c||0)||(u.b||0)))o.rel=clamp(1-(1-r.rel)*(1+.015*(u.c||0)+.01*(u.b||0)),.3,.995);return o;}
+{const f0=carStats;carStats=function(md){const r=f0.apply(this,arguments),u=md&&md.u84;if(!u||!r)return r;return tune84(r,u,isMoto(md)?85:185);};}
 // расчёт гонки на своей машине — по самой машине, как у всех частников
 function ownPerf84(s,rc,me,sk){return privPerf({md:me.md,prep:me.prep,pw:me.pw,sk,drvName:''},rc);}
 Object.assign(ACT,{gkbUp84:d=>gkbUp84(d.k)});

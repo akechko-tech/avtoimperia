@@ -5,7 +5,7 @@ const F={e:2,g:2,c:2,k:2,w:2,b:2};
 for(const sv of ['ms-1906-05','ms-1905-07','ms-1903-08']){const s=LOAD(sv),C=s.racer.car,M=u=>Object.assign({},C.md,{u84:u}),a=carStats(M({}),2,s.y),b=carStats(M(F),2,s.y);
  CK(Math.abs(b.hp/a.hp-1.06)<.005,sv+': мотор 2 из 2 — мощность '+a.hp.toFixed(1)+' → '+b.hp.toFixed(1)+' л. с. (+6 %)');
  CK(Math.abs(b.P/a.P-1.06*1.016)<.005,sv+': мотор и коробка — мощность на колёсах +'+((b.P/a.P-1)*100).toFixed(1)+' %');
- CK(Math.abs(b.kg/a.kg-(1-.014-.008-.006))<.003,sv+': шасси, кузов, коробка — масса '+a.kg+' → '+b.kg+' кг');
+ CK(Math.abs(b.kg-(a.kg-(a.kg-185)*.049))<1.01,sv+': рама, кузов, коробка — масса '+a.kg+' → '+b.kg+' кг (−4,9 % сухой массы, 88.6)');CK(b.rel<a.rel&&b.rel>a.rel-.02,sv+': облегчённые рама и кузов ломаются чуть чаще — надёжность '+a.rel.toFixed(3)+' → '+b.rel.toFixed(3));
  CK(b.vmax>a.vmax*1.02&&b.acc<a.acc*.97,sv+': наибольшая скорость '+(a.vmax*3.6).toFixed(0)+' → '+(b.vmax*3.6).toFixed(0)+' км/ч, разгон '+a.acc.toFixed(2)+' → '+b.acc.toFixed(2)+' с');
  CK(b.brk>a.brk*1.07&&b.grip>a.grip*1.04,sv+': тормоза и сцепление');
  const r0=rankOf(M({}),2,s.y),r1=rankOf(M(F),2,s.y);CK(r1>r0*1.03,sv+': сила в расчёте '+r0.toFixed(2)+' → '+r1.toFixed(2));
