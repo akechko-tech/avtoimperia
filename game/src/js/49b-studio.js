@@ -35,7 +35,7 @@ function stuRender(spec,o){
   // 0.81 · 3D: вид «За рулём» — изнутри, с места водителя (yaw ≥ 8 — знак этого вида в CAR_VIEWS); у новых кузовов водитель виден за стёклами во всех видах
   // 0.81 · 3D (81.6): «За рулём» изнутри — у всех машин, где есть место водителя (M.eye), не только у новых кузовов
   const crew=o.crew||want||b81;
-  const M=carModel(Object.assign({},spec,{lod:b81?(W<=260&&!want?'lo':W>=400?'hd':'hi'):'hi',crew:crew?1:0,studio:1})),cock=want&&!!M.eye,op=new MB(),gm=new MB();o=Object.assign({},o,{hideCrew:cock});mbFromMesh(op,M,{lift:0.003,step:0.0012,glass:gm});
+  const M=carModel(Object.assign({},spec,{lod:b81?(W<=260&&!want?'lo':W>=400?'hd':'hi'):'hi',crew:crew?1:0,studio:1})),cock=want&&!!M.eye,op=new MB(),gm=new MB();o=Object.assign({},o,{hideCrew:cock,liv88:M.liv88});mbFromMesh(op,M,{lift:0.003,step:0.0012,glass:gm});
   const mOp=g3Mesh(op),mGl=gm.n?g3Mesh(gm):null;if(!mOp)return null;
   const wc=new Float32Array(24);(M.wheels||[]).slice(0,6).forEach((w,k)=>wc.set(w,k*4));const pivot=M.wheels&&M.wheels[0]?Math.abs(M.wheels[0][3]):0.42;
   const bb=op.bb,ctr=[(bb[0]+bb[3])/2,(bb[1]+bb[4])*0.42,(bb[2]+bb[5])/2],rad=Math.hypot(bb[3]-bb[0],bb[4]-bb[1],bb[5]-bb[2])/2;
