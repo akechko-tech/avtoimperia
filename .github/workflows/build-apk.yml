@@ -26,6 +26,15 @@ jobs:
           gradle-version: '8.7'
       - name: Pillow для сжатия фото
         run: python3 -m pip install --quiet --user --break-system-packages pillow || python3 -m pip install --quiet pillow || echo 'без Pillow'
+      - name: Английская страница и выбор языка (0.88, 88.9)
+        # en.html в репозитории не лежит (29 МБ на каждую сборку): собирается здесь из тех же исходников и словаря game/i18n
+        if: env.TRIAL == 'true'
+        run: |
+          python3 game/build.py --lang-ui
+          python3 game/build.py --lang en
+          grep -q "window.LANG88='ru'" app/src/main/assets/index.html
+          grep -q "window.LANG88='en'" app/src/main/assets/en.html
+          grep -q 'Next month' app/src/main/assets/en.html
       - name: Скачать исторические фото
         run: python3 tools/fetch_images.py || echo 'без фото'
       - name: Фото-текстуры гонок (из веб-версии)
