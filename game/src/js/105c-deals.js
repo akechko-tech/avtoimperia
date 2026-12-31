@@ -233,9 +233,9 @@ const BRAND_FATE=[
 function maFateFind(c,n){return (COMPS[c]||[]).findIndex(cp=>cp.n===n);}
 function maPresent(s,c){return c===s.country||dealerCount(s,c)>0||(s.hold||[]).some(h=>h.c===c);}
 function maFates(s){const now=mi(s);for(const f of BRAND_FATE){if(f.y!==s.y||f.m!==s.m)continue;const i=maFateFind(f.c,f.n),key='fate|'+f.n+'|'+f.y;if(i<0||(s.seen&&s.seen[key]))continue;(s.seen=s.seen||{})[key]=1;
-    const cp=COMPS[f.c][i],h=holdOf(s,f.c,i);if(h||!compAlive(cp,s)||pkIs(cp,s))continue;
+    const cp=COMPS[f.c][i],h=holdOf(s,f.c,i);if(h||!compAlive(cp,s)||pkIs(cp,s))continue;if(f.n88&&fateSkip88(s,f,i))continue;/* 88.8: записи после 1930 года — 71c, 71d */
     if(!maPresent(s,f.c)){addLog(`${COUNTRIES[f.c].name}: ${f.txt} Покупатель — ${f.who}.`,'hist');continue;}
-    aucStart(s,f.c,i,{who:f.who,kind:f.kind,cont:f.cont,txt:f.txt,hist:1});return true;}
+    {const w88=f.n88?fateWho88(s,f):f.who;aucStart(s,f.c,i,{who:w88,kind:f.kind,cont:f.cont,txt:f.txt,hist:w88===f.who?1:0});}return true;}
   return false;}
 // рынок раздавлен: если ваша доля в стране выдавила марку (её доля — меньше 40% исторической два года подряд), она разоряется
 function maSqueeze(s){if(s.m!==2)return false;for(const c of Object.keys(COUNTRIES)){const mk=(s.mPrev||{})[c]||0;if(!mk||!maPresent(s,c))continue;
