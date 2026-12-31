@@ -26,12 +26,12 @@ const AUC_T88={sale:'продаётся',merge:'ищет нового хозяи
 function aucRacer88(s){const X=s.racer,now=mi(s);
   if(X.auc88&&now>=X.auc88.until)aucLost88(s);
   for(const f of FATER88){if(f.y!==s.y||f.m!==s.m)continue;const key='fate|'+(f.k||'car')+'|'+f.n+'|'+f.y;s.seen=s.seen||{};if(s.seen[key])continue;s.seen[key]=1;const L=fateLot88(s,f);if(!L)continue;
-    if((X.firms87||[]).some(q=>q.kind===L.k&&q.c===L.c&&q.i===L.i))continue;const O=open87(s,L.c),line=()=>addLog(`${cn87(s,L.c)}: ${f.txt} Покупатель — ${f.who}.`,'hist');
+    if((X.firms87||[]).some(q=>q.kind===L.k&&q.c===L.c&&q.i===L.i))continue;const O=open87(s,L.c),line=()=>addLog(`${cn87(s,L.c)}: ${f.txt} Покупатель — ${f.who.replace(/\.$/,'')}.`,'hist');
     if(O.why||X.auc88){line();continue;}const soft=f.kind==='sale'||f.kind==='merge',pk=O.k>0?O.k:1,start=Math.max(1000,Math.round(L.V*(soft?.7:.3)*pk/1000)*1000);
     if(!aucReach88(s,start)){line();continue;}
     const V=L.V*pk,B=aucBids88(s,f,V,L.nm);X.auc88={k:L.k,c:L.c,i:L.i,key:L.cp.n,nm:L.nm,v:L.v,V:Math.round(V),start,bids:B,until:now+2,who:f.who,kind:f.kind,cont:f.cont,txt:f.txt,what:L.what,note:O.note||'',mdl:((L.cp.models||[]).filter(m=>m[0]<=s.y).slice(-1)[0]||[])[1]||''};
     pushEvent({kicker:soft?'Сделка':'Банкротство',own:1,noArt:1,title:`«${L.nm}» ${AUC_T88[f.kind]}`,deck:`${cn87(s,L.c)} · ${BIZ_K87[L.k][0].toLowerCase()} · стартовая цена ${money(start)}`,
-      text:`${f.txt}\nЧто продают: ${L.what}. Оценка аналитиков — ${money(Math.round(V))}. Ставки — тайные, решение — через два месяца. Вас зовут на торги вместе с другими желающими.\nПокупатель в настоящей истории — ${f.who}.`,choices:[['На торги','rx:au88:go'],['Не участвовать','rx:au88:no']]},true);}}
+      text:`${f.txt}\nЧто продают: ${L.what}. Оценка аналитиков — ${money(Math.round(V))}. Ставки — тайные, решение — через два месяца. Вас зовут на торги вместе с другими желающими.\nПокупатель в настоящей истории — ${f.who.replace(/\.$/,'')}.`,choices:[['На торги','rx:au88:go'],['Не участвовать','rx:au88:no']]},true);}}
 {const f0=racerStep;racerStep=function(s){const ok=s&&!s.over&&!s.pending.length&&s.racer&&s.mode==='racer',t0=ok&&mi(s),r=f0.apply(this,arguments);try{if(ok&&!s.over&&s.mode==='racer'&&mi(s)!==t0)aucRacer88(s);}catch(e){console.warn('auc88',e);}return r;};}
 {const f0=racerResolve;racerResolve=function(s,key){if(key==='rx:au88:go'){s.pending.shift();save();render();aucSheet88();return true;}if(key==='rx:au88:no'){aucLost88(s);return false;}return f0.apply(this,arguments);};}
 // без вас: кто купил и за сколько
