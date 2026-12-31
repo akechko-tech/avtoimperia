@@ -12,5 +12,5 @@ const KS=G.raceLog.filter(r=>r.y===1903).map(r=>r.key);let n=0,badDef=0,wins=0,l
 for(const k of KS)for(const ty of ['soft','hard']){const r=run(k,ty,3);n++;if(r.pos===1&&!r.dnf){wins++;if(r.M.def<80)badDef++;if(r.M.tyr<50&&r.L.hit<2)lowT++;}(ty==='soft'?soft:hard).push(r.M.tyr);if(r.L.tm){if(r.pos<=3)ovMax=Math.max(ovMax,r.L.lo6);if(r.M.start!==undefined||r.M.end!==undefined)CK(false,k+': раздельный старт не меряет «Старт» и «Выносливость»');}}
 CK(wins>=5&&badDef<=1,'победы: '+wins+' из '+n+'; защита ниже 80 — '+badDef);CK(lowT<=1,'победы без ударов, где шины ниже 50, — '+lowT);CK(ovMax<=4,'раздельный старт: обогнали не больше '+ovMax+' раз (было 7–21)');
 const av=a=>a.filter(isFinite).reduce((p,q)=>p+q,0)/a.filter(isFinite).length;CK(Math.abs(av(soft)-av(hard))<10,'мягкие и жёсткие — одна мерка: '+av(soft).toFixed(0)+' и '+av(hard).toFixed(0));
-{const a=run('ventoux-1903','soft',3),b=run('ventoux-1903','soft',3,.35);CK(b.M.tyr<a.M.tyr-8&&/шины стёрты сильнее/.test(b.T),'кто жжёт шины — теряет: '+Math.round(a.M.tyr)+' → '+Math.round(b.M.tyr)+' · '+b.T);}
+{const a=run('ventoux-1903','soft',3),b=run('ventoux-1903','soft',3,.35);CK(b.M.tyr<a.M.tyr-8&&/шины стёрты сильнее|Шины: вы — /.test(b.T),'кто жжёт шины — теряет: '+Math.round(a.M.tyr)+' → '+Math.round(b.M.tyr)+' · '+b.T);}
 END('grade86');}`);

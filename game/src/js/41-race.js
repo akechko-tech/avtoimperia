@@ -612,7 +612,8 @@ function carStep(c,trk,dt){
   // 0.29: протектор съедают нагрузка на шину (поворот на пределе, резкое торможение, разгон), пробуксовка, юз с заблокированными колёсами и покрытие
   // 0.30: по колёсам — задние от тяги и пробуксовки, передние от руля и юза, внешние в повороте сильнее (41f-tyres.js)
   {const use=c.gu||0,lock=brk>0.6&&use>0.95&&sp>5?1:0,surfW=(TYRE_SURF[su.k]||1)/(c.tyreSurf0||1);
-    twWear(c,dist*c.tyreRate*(0.75+0.25*Math.min(2,sp/25))*1.45*surfW*c.wearK*ord*clamp(1-PIL.wear*pq,0.75,1.3),use,spin,lock,v*c.r);}
+    const inc0=dist*c.tyreRate*(0.75+0.25*Math.min(2,sp/25))*1.45*surfW*c.wearK;c.wInc88=inc0;   // 88.3: «положенный» износ чистой езды — тот же счёт без приказа и почерка пилота (72b-tyres88.js)
+    twWear(c,inc0*ord*clamp(1-PIL.wear*pq,0.75,1.3),use,spin,lock,v*c.r);}
   // прокол: свежая шина держит, стёртая лопается чаще; на первых километрах у города дорога хорошая
   twPunctCheck(c,trk,dist);if(c.punct)twFlatStep(c,dist,dt);
   if(!c.punct)c.flat=false;
