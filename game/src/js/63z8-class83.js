@@ -15,7 +15,7 @@ function enLim83(cl,y){return cl==='T'?{kW:tab82(TOUR82.kW,y),kg:tab82(TOUR82.kg
 const GTB83=[['Porsche',1953],['Ferrari',1956],['Shelby',1963,1966],['Chevrolet',1958],['Jaguar',1961,1966],['BMW',1975],['Lancia',1970,1978]],TB83=[['Alfa Romeo',1953],['BMW',1965],['Volvo',1960,1967],['Lancia',1960,1972],['Ford',1964],['Mazda',1978]];
 let ENF83={k:'',m:{}};
 {const f0=raceField;raceField=function(rc,s){const L=f0.apply(this,arguments);if(!enRc83(rc))return L;try{const m={},hw=histWinnerTeam(rc,fieldTeams(rc,s,0)),M=L.filter(e=>e&&!e.you&&!e.priv&&e.cls!=='moto'&&e.md),q=M.filter(e=>!hw||e.name!==hw.n).sort((a,b)=>(a.pw||1)-(b.pw||1)).slice(0,Math.min(4,Math.max(0,M.length-6)));
-    q.forEach((e,i)=>{const cl=i%2?'T':'GT',B=(cl==='T'?TB83:GTB83).filter(b=>rc.y>=b[1]&&(!b[2]||rc.y<=b[2])&&b[0]!==(s&&s.company)&&!(s&&String(s.company).includes(b[0]))),b=B[(i>>1)%Math.max(1,B.length)];if(!b)return;
+    q.forEach((e,i)=>{const cl=i%2?'T':'GT',B=(cl==='T'?TB83:GTB83).filter(b=>rc.y>=b[1]&&(!b[2]||rc.y<=b[2])&&!coNames88(s).some(z=>String(z).includes(b[0]))),b=B[(i>>1)%Math.max(1,B.length)];if(!b)return;
       const body=(cl==='T'?CLSB82.touring:CLSB82.gt).reduce((v,x)=>rc.y>=x[0]?x[1]:v,cl==='T'?'b34':'b35');e.name=b[0];e.label=b[0];e.md=Object.assign({},e.md,{ecl83:cl,clsb82:body,name:b[0],paint:COL82[(i*3+rc.y)%COL82.length]});e.color=e.md.paint;e.spec=1;e.ecl83=cl;if(!LIVE82)e.pw=(e.pw||1)*(CLP83[cl]+(cl==='T'?.14:.1));});
     L.forEach(e=>{if(e)m[(e.drvName||'')+'|'+(e.name||'')]=e.priv&&e.pmy&&s?enCls83(s.models.find(x=>x.id===e.pmy)):e.ecl83||'P';});ENF83={k:rc.key,m};}catch(e){errQuiet(e);}return L;};}
 // ---------- живой заезд: машина класса — в пределах класса ----------

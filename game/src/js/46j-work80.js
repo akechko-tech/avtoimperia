@@ -84,7 +84,7 @@ function w80Car(X,o){const {M,S,K,hi,col,B,tube}=X;w80Wheel(X,S.y,o.sport);
 // Стиль марки — свой у каждой фирмы игрока и одинаковый у всех её моделей: рисунок решётки, полоса по борту, светлая крыша.
 // Выбирается по названию фирмы (одно и то же название — один и тот же стиль); у соперников и легенд — их собственный облик.
 const W80_GRILLES=['bars','mesh','split','shield','slot'];
-function brandStyle80(md){try{if(typeof G==='undefined'||!G||!G.company||!(G.models||[]).includes(md))return '';let h=7;for(const ch of String(G.company))h=(h*31+ch.charCodeAt(0))>>>0;
+function brandStyle80(md){try{if(typeof G==='undefined'||!G||!G.company||!(G.models||[]).includes(md))return '';let h=7;for(const ch of String(coSeed88(G)))h=(h*31+ch.charCodeAt(0))>>>0;
   return W80_GRILLES[h%5]+((h>>3)%2?'+s':'')+((h>>5)%3===0?'+r':'');}catch(e){errQuiet(e);return '';}}
 // видимые узлы: мотор сзади (нет решётки спереди, жалюзи на корме), сильный мотор (выпуклость капота, две трубы), широкие шины
 function visParts80(p,hp){try{const e=p.e||{},w=p.w||{},rear=/сзади|за задней осью|задн(им|ий) мотор/i.test((e.name||'')+' '+(e.note||''))?1:0,big=hp>=250?2:hp>=150?1:0,wide=(w.grip||0)>=1.5?1:0;

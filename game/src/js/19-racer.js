@@ -312,7 +312,7 @@ function racerFirstModel(g,md){const segs=['lux','middle','people'].concat(sport
 // 0.29: первая машина марки — как в истории: Lancia — «Тип 51» (будущая «Альфа»), Chevrolet — «Серия C», Maserati — «Тип 26»
 const RACER_FIRST={lancia:'Тип 51',l_chevrolet:'Серия C',rickenbacker:'Модель A',a_maserati:'Тип 26'};
 function racerModelName(X,nm,c){if(RACER_FIRST[X.id])return RACER_FIRST[X.id];const L={it:'Tipo 1',fr:'Type A',de:'Typ 1',uk:'Model A',us:'Model A',ru:'Тип А'};return `${nm} ${L[c]||'Model A'}`.slice(0,24);}
-function racerFound(opt,name,loan){const s=G,X=s.racer;if(!X||!isRacer(s))return false;
+function racerFound(opt,name,loan,was){const s=G,X=s.racer;if(!X||!isRacer(s))return false;
   const inv=opt==='partner'?racerInvestor(s):0,B=opt==='buy'?racerBrandOffer(s):null,need=racerFoundPrice(s,opt);
   loan=clamp(Math.round(+loan||0),0,racerLoanMax(s));if(s.cash+loan+inv<need+racerFoundWork(s)){toast('Не хватает денег');return false;}
   // гонки и титулы гонщика до основания — его личная слава: в наследие марки не идут (трофеи остаются на витрине)
@@ -340,7 +340,7 @@ function racerFound(opt,name,loan){const s=G,X=s.racer;if(!X||!isRacer(s))return
   if(inv){g.investor={sh:0.35,until:mi(g)+96,n:X.nat==='us'?'Уильям Дюрант':'банкир-партнёр',inv};}
   g.log=(keep.log||[]).slice(-200);
   addLog(`${X.name} основал${/а$/.test(X.name.split(' ')[0])?'а':''} марку «${nm}» (${COUNTRIES[c].city}, ${MONTHS_N[m]} ${y}): ${opt==='buy'?'куплен завод':opt==='partner'?`мастерская с партнёром (${g.investor.n} вложил ${money(inv)} за 35% прибыли на 8 лет)`:'мастерская с нуля'}${loan?`, кредит банка ${money(loan)}`:''}. Первая модель — «${md.name}».`,'good');
-  pushEvent({kicker:'Своё дело',own:1,title:`${X.name} основывает марку «${nm}»`,deck:`Гонщик становится промышленником · ${COUNTRIES[c].city}, ${y}`,
+  pushEvent({kicker:'Своё дело',own:1,title:was?`${X.name} покупает «${was}»: теперь это «${nm}»`:`${X.name} основывает марку «${nm}»`,deck:`${was?`Бывшая «${was}»`:'Гонщик становится промышленником'} · ${COUNTRIES[c].city}, ${y}`,
     text:`Капитал гонщика — призы, жалованье команд и спонсоров — вложен в своё дело.${loan?` Банк дал кредит ${money(loan)}: имя чемпиона — лучший залог.`:''}${inv?` Партнёр вложил ${money(inv)} и получит 35% прибыли за восемь лет.`:''}\nТак было и в истории: ${R0.found?`${R0.n} основал ${R0.brand} в ${R0.found} году.`:'Лянча основал Lancia в 1906 году, Шевроле — Chevrolet в 1911-м, Бентли — Bentley в 1919-м.'} Гонки не бросайте: ваша слава — лучшая реклама новой марки, а за руль своих машин можно садиться самому.`,choices:[['К делу','ok']]},true);
   g.seen=g.seen||{};g.seen.rxFounded=1;
   return true;}
