@@ -63,7 +63,7 @@ function mcScore81(s,rc,res,info){const D=mc81Y(rc),L=mcCities80(rc),era=mcEra81
       const farBest=F.filter(x=>x.mcKm===far[1]).sort((a,b)=>Z.inv?a.mcPts-b.mcPts:b.mcPts-a.mcPts)[0];
       if(far[1]>0&&farBest&&farBest.you){const v=Math.round(pr*0.1/10)*10;won+=v;got.push(`приз за дальний старт (${far[0]}) — ${money(v)}`);}
       const md=r.md&&s.models.find(m=>m.id===r.md.id),B=md&&byId(BODIES,md.b);if(md&&B&&B.closed&&md.t&&md.t!=='t0'&&rc.y<1966){const v=Math.round(pr*0.05/10)*10;won+=v;got.push(`конкурс комфорта — ${money(v)}`);}
-      if(won){s.cash+=won;try{rbudAdd(s,0,won);}catch(_){errQuiet(_);}addLog(`Призы ралли ${rc.y}: ${got.join('; ')} (суммы — оценка: в источниках не найдены).`,'good');
+      if(won){s.cash+=won;try{rbudAdd(s,0,won);}catch(_){errQuiet(_);}addLog(`Призы ралли ${rc.y}: ${got.join('; ')} (суммы — оценка).`,'good');
         try{trophyAdd(s,{kind:'medal',title:`Ралли Монте-Карло ${rc.y}: ${got.map(x=>x.split(' — ')[0]).join(', ')}`,sub:`«${r.label}» · старт — ${r.mcCity}`,story:'Призы года по истории ралли.',key:'mc81|'+rc.key});}catch(_){errQuiet(_);}}
       const D=mc81Y(rc);if(D&&D.pz&&D.pz.length)addLog(`Ралли Монте-Карло ${rc.y} по истории: ${D.pz.slice(0,4).map(z=>`${z[0]} — ${z[1]}${z[2]?' ('+z[2]+')':''}`).join('; ')}${MC81_PRIZE[rc.y]?`. Главный приз года — ${MC81_PRIZE[rc.y]}`:''}.`,'hist');else if(MC81_PRIZE[rc.y])addLog(`Ралли Монте-Карло ${rc.y}: главный приз года по истории — ${MC81_PRIZE[rc.y]}.`,'hist');}}}catch(e){errQuiet(e);}
   return out;};}

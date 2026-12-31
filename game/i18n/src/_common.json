@@ -1,4 +1,4 @@
-{"file":"_common","units":870,"words":967,"list":[
+{"file":"_common","units":871,"words":970,"list":[
 {"id":"xi7y161k9s","ru":"Завод","at":"поле plant","n":5,"en":"Factory","f":"00-errlog80"},
 {"id":"r255afgfm4","ru":"Финансы","at":"поле fin","n":6,"en":"Finance","f":"00-errlog80"},
 {"id":"lj43ljyeso","ru":"Модели","at":"поле models","n":3,"en":"Models","f":"00-errlog80"},
@@ -160,6 +160,7 @@
 {"id":"f3aw8ffp95","ru":"выпуск","at":"поле str","n":5,"f":"01f2-heropack80-data"},
 {"id":"iuvr5axhew","ru":"президент","at":"поле succ","n":3,"f":"01f2-heropack80-data"},
 {"id":"fgsgpxqemp","ru":"владелец","at":"поле succ","n":3,"f":"01f2-heropack80-data"},
+{"id":"db79rbnosu","ru":"уходит от дел","at":"поле leaves","n":3,"f":"01f2-heropack80-data"},
 {"id":"ftyzuy02sy","ru":"грузовики","at":"поле str","n":5,"f":"01f2-heropack80-data"},
 {"id":"ags4n1cbo2","ru":"Витторио Яно","at":"поле weak","n":4,"en":"Vittorio Jano","f":"01f2-heropack80-data"},
 {"id":"9lhg95yfbj","ru":"люкс","at":"поле str","n":5,"f":"01f2-heropack80-data"},

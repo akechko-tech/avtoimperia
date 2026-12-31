@@ -1,4 +1,4 @@
-{"file":"44b-heropack80","units":87,"words":314,"list":[
+{"file":"44b-heropack80","units":86,"words":311,"list":[
 {"id":"pzotzdwlht","ru":"{1} — модель марки {2} года.","at":"поле t","h":["r.n","r.y"],"n":2},
 {"id":"94ou0yxs42","ru":"В разработке — «{1}»: в истории вышла {2}{3} года. Проект уже оплачен, готовность — через {4} мес.","at":"addLog()","h":["x.name","x.m!=null?MONTHS[x.m].toLowerCase()+' ':''","x.y","mo"]},
 {"id":"pltt4t5ikc","ru":"· закрыто: {1}","at":"li","h":["esc(a[3])"]},
@@ -68,7 +68,6 @@
 {"id":"ffqjit0s0q","ru":"Коромо","at":"поле toyoda","n":2},
 {"id":"4cc3tqbf6g","ru":"Хемниц","at":"поле wanderer","n":2},
 {"id":"n40h6wmwmj","ru":"Дейтон","at":"поле wright","n":2},
-{"id":"db79rbnosu","ru":"уходит от дел","at":"addLog()","n":2},
 {"id":"b4gkmilhhx","ru":"Во главе «{1}» — {2}{3}.","at":"addLog()","h":["s.company","S[0]","S[3]?' ('+S[3]+')':''"]},
 {"id":"9mpu8hr7qb","ru":"Смена во главе","at":"поле kicker","n":2},
 {"id":"vlddlbuydu","ru":"Во главе «{1}» — {2}","at":"поле title","h":["s.company","S[0]"],"n":2},

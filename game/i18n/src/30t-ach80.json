@@ -1,4 +1,4 @@
-{"file":"30t-ach80","units":25,"words":68,"list":[
+{"file":"30t-ach80","units":24,"words":68,"list":[
 {"id":"mj27xqj6gr","ru":"Победы в гонках","at":"поле wins"},
 {"id":"hk5ezmszxg","ru":"Выпущено машин","at":"поле cars"},
 {"id":"kzfcho805q","ru":"Выпущено мотоциклов","at":"поле motos"},
@@ -12,11 +12,10 @@
 {"id":"65lp6cr0s2","ru":"особая","at":"ACH80_R"},
 {"id":"8dqfia7lmn","ru":"легендарная","at":"ACH80_R","n":2},
 {"id":"czdj9b36jx","ru":"мифическая","at":"ACH80_R"},
-{"id":"gwnnkpwb4g","ru":"в источниках сравнения не нашлось","at":"achCmp80()"},
-{"id":"vsdic6f25h","ru":"{1} {2}{3} к {4} году{5}","at":"achCmp80()","h":["own?'как':'в мире —'","o.who","own?'':` (${COUNTRIES[o.c]?COUNTRIES[o.c].name:o.c})`","o.y","o.chk?' (сверить)':''"]},
+{"id":"glqyrafzg9","ru":"в истории сравнить не с кем","at":"achCmp80()"},
+{"id":"6cd7zvmxan","ru":"{1} {2}{3} к {4} году","at":"achCmp80()","h":["own?'как':'в мире —'","o.who","own?'':` (${COUNTRIES[o.c]?COUNTRIES[o.c].name:o.c})`","o.y"]},
 {"id":"yfqw6f5pws","ru":"как","at":"achCmp80()"},
 {"id":"41ndl42s5a","ru":"в мире —","at":"achCmp80()"},
-{"id":"3idgmwkaiw","ru":"(сверить)","at":"achCmp80()"},
 {"id":"u5uqa16akt","ru":"Достижение · {1}","at":"поле kicker","h":["R[0]"]},
 {"id":"eafdh3jzbk","ru":"«{1}» — {2} {3}: {4}.{5}\nКарточка — в «Империи», «Достижения».","at":"поле text","h":["s.company","achNum80(k,n)","K[2]","achCmp80(s,k,n)","o&&o.story?'\\n'+o.story:''"]},
 {"id":"2gx6lxz1be","ru":"первая ступень — {1} · у вас {2}","at":"мелкая строка","h":["achNum80(k,S[0])","achNum80(k,Math.round(v))"]},
