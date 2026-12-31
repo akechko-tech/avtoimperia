@@ -22,10 +22,10 @@ function rbMigrate(s){const S=s.soldTo;if(!S||S.mine!==undefined)return;S.mine=M
 function rbLegacy(s){return Math.round((s.pastCos||[]).reduce((a,p)=>a+(p.leg||0),0)*0.5);}
 // заводская оснащённость марки: всё, что в отрасли прижилось хотя бы три года назад
 function rbTech(s){const t={};for(const k in TECH){const T=TECH[k];let n=0;(T.lv||[]).forEach(l=>{if(l.y<=s.y-3)n++;});if(n)t[k]=Math.min(T.max||n,n);}return t;}
-function rbBuy(s,c,i){rbMigrate(s);const cp=(COMPS[c]||[])[i],M=cp&&maStat(s,c,i);if(!M)return false;const price=rbPrice(M),money0=s.soldTo?s.soldTo.mine:s.cash;if(money0<price)return false;
-  const nm=compName(cp,s),v=M.v,old=s.company;
+function rbBuy(s,c,i,name88){rbMigrate(s);const cp=(COMPS[c]||[])[i],M=cp&&maStat(s,c,i);if(!M)return false;const price=rbPrice(M),money0=s.soldTo?s.soldTo.mine:s.cash;if(money0<price)return false;
+  const hn=compName(cp,s),nm=String(name88||'').trim()||hn,v=M.v,old=s.company;
   // новая компания: имя, страна, деньги
-  s.brandRef={c,i,n:cp.n,pk:cp.pk||null,t:mi(s),price};s.company=nm;s.country=c;s.startY=s.y;s.cash=money0-price;s.loan=0;s.over=false;s.soldTo=null;s.final=null;s.fameSaved=0;s.pending=[];
+  s.brandRef={c,i,n:cp.n,pk:cp.pk||null,t:mi(s),price};s.company=hn;delete s.coOld88;delete s.coSeed88;delete s.coT88;if(nm!==hn)coSet88(s,hn,nm);s.country=c;s.startY=s.y;s.cash=money0-price;s.loan=0;s.over=false;s.soldTo=null;s.final=null;s.fameSaved=0;s.pending=[];
   // заводы, рабочие, склад, технологии
   s.cap=Math.max(6,Math.round(M.capU));s.capBuild=[];s.shifts=1;s.staffAuto=true;s.wagePol='market';s.tech=rbTech(s);s.techBuild=null;s.plantVal=Math.round(s.cap*capUnitCost(s)*0.6);
   s.wh=Math.max(12,Math.round(s.cap*1.5));s.whBuild=[];s.military=false;s.orders=[];s.tenders=[];s.strikeNext=false;s.supplyNext=1;
@@ -44,20 +44,20 @@ function rbBuy(s,c,i){rbMigrate(s);const cp=(COMPS[c]||[])[i],M=cp&&maStat(s,c,i
   // машины марки — теперь ваши модели: главный класс и (если марка делала и его) второй
   s.models=[];const cm=compModel(cp,s),mix=Object.entries(cp.mix||{middle:1}).sort((a,b)=>b[1]-a[1]).filter(([g,k],j)=>j===0||k>=0.25).slice(0,2);
   const SUF={people:'Народная',middle:'II',lux:'Люкс',sport:'Спорт',truck:'Грузовик'};
-  mix.forEach(([g,k],j)=>{try{const kind=g==='truck'?'truck':g,d=autoDesign(kind,s),base=String(cm?cm[1]:nm).replace(/\s*«.*?»/g,'').slice(0,24);
+  mix.forEach(([g,k],j)=>{try{const kind=g==='truck'?'truck':g,d=autoDesign(kind,s),base=String(cm?cm[1]:hn).replace(/\s*«.*?»/g,'').slice(0,24);
       const m={id:s.nextId++,name:j?`${base} ${SUF[g]||'II'}`:base,e:d.e,g:d.g,c:d.c,k:d.k,b:d.b,t:d.t,w:d.w,eq:d.eq||[],paint:PAINTS[(j+2)%PAINTS.length].id,price:0,plan:'auto',status:'prod',devLeft:0,launched:mi(s),
-        stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:Math.round(v/12*k),vol:Math.round(v/12*k*10)/10,from:nm};
+        stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:Math.round(v/12*k),vol:Math.round(v/12*k*10)/10,from:hn};
       m.price=Math.round(refPrice(m,s)/10)*10;s.models.push(m);}catch(e){console.warn('rebuy model',e);}});
   // рабочих — сколько нужно под выпуск марки
   try{const hpw=hoursPerWorker(s);s.workers=Math.max(12,Math.ceil(s.models.reduce((a,m)=>a+m.fc*hoursPerCar(m,s),0)/hpw*1.02));}catch(_){s.workers=Math.max(12,Math.round(s.cap*4));}
-  addLog(`Основатель «${old}» купил марку «${nm}» (${COUNTRIES[c].name}) за ${money(price)}: заводы на ${fmtN(s.cap)} ${word82(s.cap,'машин','a')} в месяц, ${s.dealers[c]} ${word82(s.dealers[c],'дилеров')}, ${s.models.length} ${plural(s.models.length,'модель','модели','моделей')}.`,'good');
-  pushEvent({kicker:'Сделка',own:1,title:`Хозяин «${old}» купил «${nm}»`,deck:`${COUNTRIES[c].name} · ${money(price)} · ${fmtN(Math.round(v))} ${word82(Math.round(v),'машин')} в год`,
-    text:`Продав «${old}», вы не ушли из автомобильного дела: за ${money(price)} куплена «${nm}» — с заводами, дилерами, инженерами и машинами. Так Уильям Дюрант, потеряв в 1910 году General Motors, основал Chevrolet — и через шесть лет вернул себе GM.\nПрежняя компания осталась в истории: половина её очков наследия — в вашем зачёте.`,
+  addLog(`Основатель «${old}» купил марку «${hn}»${nm!==hn?`, теперь это «${nm}»,`:''} (${COUNTRIES[c].name}) за ${money(price)}: заводы на ${fmtN(s.cap)} ${word82(s.cap,'машин','a')} в месяц, ${s.dealers[c]} ${word82(s.dealers[c],'дилеров')}, ${s.models.length} ${plural(s.models.length,'модель','модели','моделей')}.`,'good');
+  pushEvent({kicker:'Сделка',own:1,title:`Хозяин «${old}» купил «${hn}»`,deck:`${nm!==hn?`Теперь — «${nm}» · `:''}${COUNTRIES[c].name} · ${money(price)} · ${fmtN(Math.round(v))} ${word82(Math.round(v),'машин')} в год`,
+    text:`Продав «${old}», вы не ушли из автомобильного дела: за ${money(price)} куплена «${hn}» — с заводами, дилерами, инженерами и машинами. Так Уильям Дюрант, потеряв в 1910 году General Motors, основал Chevrolet — и через шесть лет вернул себе GM.\nПрежняя компания осталась в истории: половина её очков наследия — в вашем зачёте.`,
     choices:[['За работу','ok']]},true);
   try{managerPlan.c&&managerPlan.c.clear();}catch(_){errQuiet(_);}
   return true;}
 /* ---------- лист «Купить марку» ---------- */
-let RB_C=null;
+let RB_C=null,RB_N88='';
 function openRebuy(){const s=G;if(!s)return;rbMigrate(s);const cs=Object.keys(COUNTRIES),sel=RB_C||s.country,have=s.soldTo?s.soldTo.mine:s.cash,L=rbList(s,sel);
   const rows=L.map(o=>{const M=o.M,g=maMainClass(o.cp,s,o.c),ok=have>=o.price;return `<div class="deal-row"><div style="flex:1"><b>${esc(M.nm)}</b> <span class="pill">${esc(SEG[g]?SEG[g].name:'')}</span>
       <small class="muted">${fmtN(Math.round(M.v))} ${word82(Math.round(M.v),'машин')} в год · доля ${pct(M.sh,M.sh<0.1?1:0)}${M.tr?` · <span class="${M.tr>0?'good':'bad'}">${M.tr>0?'▲':'▼'}${Math.round(Math.abs(M.tr)*100)}%</span>`:''} · заводы на ${fmtN(Math.round(M.capU))} в месяц · ${fmtN(M.dl)} ${word82(M.dl,'дилеров')}</small></div>
@@ -65,6 +65,7 @@ function openRebuy(){const s=G;if(!s)return;rbMigrate(s);const cs=Object.keys(CO
   openSheet(`<div class="row"><span class="label">Новое дело</span>${X}</div><h2 style="margin-top:4px">Купить другую марку</h2>
     <p class="small" style="margin-top:6px">${s.soldTo?`За «${esc(s.soldTo.co)}» вы получили <b>${money(have)}</b>.`:`У вас ${money(have)}.`} Купите действующую марку целиком — заводы, дилеров, инженеров и машины — и ведите её до 1930 года. Прежняя компания останется в истории: половина её очков наследия — в зачёт.</p>
     <div class="chips sm" style="margin-top:10px">${cs.map(c=>`<button class="chip ${sel===c?'on':''}" data-act="rbC" data-v="${c}">${COUNTRIES[c].name}</button>`).join('')}</div>
+    ${coField88(RB_N88,'Оставьте пустым — у марки останется историческое имя. Модели, дилеры и покупатели останутся при любом названии.')}
     <div style="margin-top:8px">${rows||'<p class="small muted">В этой стране продающихся марок нет.</p>'}</div>
     <p class="small muted" style="margin-top:8px">Цена — оценка аналитиков и 10% сверху: владельцы продают целиком, без торга.</p>`);}
 /* ---------- выкуп долей совладельцев ---------- */
@@ -105,7 +106,7 @@ function bbBuy(s,k,part){const p=(s.partners||[])[k];if(!p)return false;
 function bbInv(s){const c=bbInvPrice(s);if(!c||noPay(s,c))return false;const sh=s.investor.sh;s.cash-=c;s.investor=null;addLog(`Выкуплена доля партнёра-инвестора (${Math.round(sh*100)}%) за ${money(c)}.`,'good');return true;}
 const RB_ACT={
   rbOpen:()=>openRebuy(),
-  rbC:d=>{RB_C=d.v;openRebuy();},
-  rbBuy:d=>{const s=G;if(!confirmOnce('rb'+d.c+d.i,'Нажмите ещё раз: купить марку и вести её'))return;if(rbBuy(s,d.c,+d.i)){closeSheet();tab='plant';save();render();window.scrollTo(0,0);flushToasts();}},
+  rbC:d=>{RB_N88=coRead88('');RB_C=d.v;openRebuy();},
+  rbBuy:d=>{const s=G,n88=coRead88(''),cp88=(COMPS[d.c]||[])[+d.i],w88=n88&&cp88?coWhy88(s,n88,[cp88.n,compName(cp88,s)]):'';if(w88){toast(w88);return;}if(!confirmOnce('rb'+d.c+d.i,'Нажмите ещё раз: купить марку и вести её'))return;if(rbBuy(s,d.c,+d.i,n88)){RB_N88='';closeSheet();tab='plant';save();render();window.scrollTo(0,0);flushToasts();}},
   bbOpen:()=>openBuyback(),
   bbBuy:d=>{if(bbBuy(G,+d.k,+d.part||0)){save();if(d.sh)openBuyback();rerender();flushToasts();}},bbInv:d=>{if(bbInv(G)){save();if(d.sh)openBuyback();rerender();flushToasts();}}};

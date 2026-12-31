@@ -166,7 +166,7 @@ function rkbSoldList80(s,y){return (s.rkbSold80&&s.rkbSold80[y])||[];}
 function rkbSellPrice80(s,k,y,wins){const car=formulaCar(s),base=rkbEngPrice80(s,y)*(k==='e'?1:k==='g'?0.15:k==='c'?0.2:0.08);   /* 0.80 (основной чат): продажа — по цене эпохи, без планки от оборота */   // та же планка, что у цены поставщика
   return Math.max(100,Math.round(base*0.4*(1+0.1*Math.min(5,wins||0))*(1+0.05*rkbLv80(car,k))/100)*100);}
 function rkbTeams80(s,y){const rc=RACES.filter(r=>r.y===y&&formulaRace(r))[0]||RACES.filter(r=>r.y===s.y&&formulaRace(r))[0];if(!rc)return [];
-  try{return fieldTeams(rc,s,0).map(t=>t.n).filter(n=>n&&n!=='Частная машина'&&n!==s.company);}catch(e){errQuiet(e);return [];}}
+  try{return fieldTeams(rc,s,0).map(t=>t.n).filter(n=>n&&n!=='Частная машина'&&!coMine88(s,n));}catch(e){errQuiet(e);return [];}}
 function rkbOffer80(s,force){const car=formulaCar(s);if(!car||s.mode==='racer'||(s.rdept||0)<1)return null;const y=rkbSeason80(s),sold=rkbSoldList80(s,y),T=rkbTeams80(s,y);if(!T.length)return null;
   let r=Math.random(),k='e';for(const x of RKB_SELL80){if(r<x[1]){k=x[0];break;}r-=x[1];}if(force&&typeof force==='string')k=force;
   const free=T.filter(n=>!sold.some(x=>x.who===n&&x.u===k));if(!free.length)return null;const who=free[Math.min(free.length-1,(free.length>1?1:0)+Math.floor(Math.random()*Math.max(1,free.length-1)))];   // чаще не первая команда: сильнейшие строят сами

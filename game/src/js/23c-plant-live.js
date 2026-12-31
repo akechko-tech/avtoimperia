@@ -144,7 +144,7 @@ function plgStreetSpec(y,r){const st=y<1905?['runabout','tonneau','runabout']:y<
   return {key:'pls|'+style+'|'+col+'|'+y+'|'+wheel,style,color:col,y,wheel,mech:false,num:0,b,hp:2,strip:0,lux:0};}
 // Сборка по частям (между частями идут кадры прежней сцены — без заминки на «Следующий месяц»)
 function* plgBuildGen(s,out){
-  const S=plantState(s),L=plgLayout(S),rnd=mulberry32(hashStr('plg|'+s.company+S.y+S.c)),texts=[],lay=plgLay(S),mood=plgMood(S);
+  const S=plantState(s),L=plgLayout(S),rnd=mulberry32(hashStr('plg|'+coSeed88(s)+S.y+S.c)),texts=[],lay=plgLay(S),mood=plgMood(S);
   // вечером и в пасмурный зимний день в окнах цехов и конторы горит свет
   if(mood==='evening'||(S.sea==='w'&&mood==='overcast')){const pk={hall:0.75,office:0.45,rd:0.5,power:0.6,team:0.5};L.it.forEach(({M,k})=>{const p=pk[k];if(!p)return;M.F.forEach(f=>{let on=false;(f.deco||[]).forEach(d=>{if(!d.gl)return;if(!d.k)on=rnd()<p;if(on){d.l=5;d.c=d.k?'#7a5626':'#5e4020';d.gl=0;}});});});}
   // здания — с окнами, рамами и вывесками; для тени — те же стены без мелочей (иначе рамы окон «пачкают» фасад пятнами)

@@ -106,6 +106,6 @@ function ser81Idx(rc){const m=/^s81_[a-z0-9_]+?_(\d+)-\d+$/.exec(rc.key||'');ret
 {const f0=champRecord;champRecord=function(s,rc,order){if(!rc||!rc.ser81)return f0.apply(this,arguments);try{const i=ser81Idx(rc),r=SER81_R[i];if(!r)return f0.apply(this,arguments);
     const pool=[...new Set(ser81Rounds(rc.ser81,rc.y).map(x=>x[11]).filter(Boolean))],win=r[11];
     const rnd=mulberry32((i*2654435761)>>>0),oth=pool.filter(x=>x!==win).sort(()=>rnd()-0.5).slice(0,5);
-    const you=order.findIndex(o=>o.name===s.company),L=(win?[win]:[]).concat(oth).map(n=>({name:n}));
+    const you=order.findIndex(o=>o.name===s.company),L=(win?[win]:[]).concat(oth).map(n=>({name:coMine88(s,n)?s.company:n}));
     if(you>=0)L.splice(Math.min(you,L.length),0,order[you]);
     return f0.call(this,s,rc,L.length?L:order);}catch(e){errQuiet(e);return f0.apply(this,arguments);}};}

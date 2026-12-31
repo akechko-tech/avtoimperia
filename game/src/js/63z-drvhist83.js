@@ -14,7 +14,7 @@ let DRVM83=null;function drvId83(id){if(!DRVM83||DRVM83.n!==DRIVERS.length){DRVM
 /* ---------- настоящая команда года ---------- */
 function drvMq83(d,y){const M=(d.mq||[]);if(!M.length)return '';const B=new Set(rbrands80(y).map(b=>b[0])),L=M.filter(m=>B.has(m)),P=L.length?L:M;return P[Math.min(P.length-1,Math.max(0,Math.floor((y-d.from)/Math.max(1,d.to-d.from+1)*P.length)))];}
 function histTeam83(d,y){if(!d||d.tester||d.cn81||!(y>=d.from&&y<=d.to))return '';const p=d.skP83||d.sk;if(y>=1950){const t=f1Team82(d.id,y);if(t)return p>=.8?t:'';}if(y<1925||p<.87)return '';return drvMq83(d,y);}
-function ownTeam83(s,n){if(!n||n===s.company)return true;const t=RACE_TEAMS.find(x=>x.n===n);return !!(t&&pkIs(t,s));}
+function ownTeam83(s,n){if(!n||coMine88(s,n))return true;const t=RACE_TEAMS.find(x=>x.n===n);return !!(t&&pkIs(t,s));}
 function histCon83(s,id){if(!s||s.mode==='racer'||s.y<1925)return null;const d=drvId83(id);if(!d||(s.drivers||[]).includes(id))return null;const t=histTeam83(d,s.y);if(!t||ownTeam83(s,t))return null;
   if(s.m>=10&&histTeam83(d,s.y+1)!==t)return null;return {team:t,until:s.y,h83:1};}
 {const f0=rivDrv80;rivDrv80=function(s,id){return f0.apply(this,arguments)||histCon83(s,id);};}

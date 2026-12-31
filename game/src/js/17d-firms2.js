@@ -83,7 +83,7 @@ function firmCardBtn(s,F,I,mo){if(mo||!rivPoachCan(s,F))return '';const c=rivPoa
    Ведущему заводу отдана половина продаж соперников; остальные идут за ним с половинной силой (как мелкие марки в классах). */
 const FARM_SH=0.5,
   FARM_FIRM={us:['International Harvester','J. I. Case'],uk:['Austin (тракторы)','Saunderson'],fr:['Renault (тракторы)','Latil'],de:['Lanz','Hanomag'],it:['FIAT (тракторы)','Pavesi'],ru:['Путиловский завод','Харьковский паровозный']};
-function farmName(s,c){const L=FARM_FIRM[c]||['Тракторный завод'],w=String(L[0]).split(/[\s(]/)[0].toLowerCase(),co=String((s&&s.company)||'').toLowerCase();return w&&co.includes(w)?L[1]||L[0]:L[0];}
+function farmName(s,c){const L=FARM_FIRM[c]||['Тракторный завод'],w=String(L[0]).split(/[\s(]/)[0].toLowerCase(),co=coNames88(s).join('|').toLowerCase();return w&&co.includes(w)?L[1]||L[0]:L[0];}
 function farmCp(c,n){return {n:n||'Тракторный завод',fk:'k:'+c+':farm',since:1900,mix:{farm:1},models:[]};}
 function farmGet(s,c){return s&&s.firms?s.firms['k:'+c+':farm']:null;}
 // во сколько раз соперники в тракторах привлекательнее своей истории (ведущий завод и те, кто идёт за ним)
