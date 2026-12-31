@@ -1,0 +1,6 @@
+{"file":"63i-parts83","units":4,"words":13,"list":[
+{"id":"wtt6u3dqfq","ru":"Своя разработка {1} года.","at":"t","h":["s.y"]},
+{"id":"v2ejsvu0a4","ru":"держит на {1} л. с. больше","at":"текст","h":["n(x.max,b.max)"]},
+{"id":"y8bp541pc2","ru":"держит дорогу лучше","at":"текст"},
+{"id":"i6j1g1iqxd","ru":"{1} Из «{2}» {3} года{4}.","at":"ownNote83()","h":["t","b.name","ownBaseY83(b)","L.length?': '+L.slice(0,3).join(', '):''"]}
+]}

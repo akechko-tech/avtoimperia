@@ -1,0 +1,7 @@
+{
+"ii9i5npp64":"{1} {1|order|orders} · next due {3}{4}",
+"e39niuug9s":"{1} · {2} pcs at {3} · {4} in all · by {5}{6}{7}",
+"4v6z9am90n":"Move up the queue",
+"srp4zmyivc":"Move down the queue",
+"9euh5z5s4l":"An order’s price is fixed. Orders are filled in turn, the top one first; free factory places go to orders before dealers. Miss the deadline and you pay a penalty and lose reputation."
+}

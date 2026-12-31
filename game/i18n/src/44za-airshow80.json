@@ -1,0 +1,17 @@
+{"file":"44za-airshow80","units":15,"words":48,"list":[
+{"id":"awb7th7oj9","ru":"Парижский авиасалон","at":"поле air-paris"},
+{"id":"lsavgwsnon","ru":"Авиасалон Фарнборо","at":"поле air-farnborough"},
+{"id":"sh3zjfoqvc","ru":"ILA — авиасалон в Берлине","at":"поле air-ila"},
+{"id":"8xqgptcj50","ru":"Авиавыставка «Олимпия», Лондон","at":"поле air-olympia"},
+{"id":"jvawovxofe","ru":"МАКС, Жуковский","at":"поле air-maks"},
+{"id":"la7lju1iyu","ru":"Выставка SBAC","at":"поле air-sbac"},
+{"id":"5o7t2te5wt","ru":"Авиавыставка в Нью-Йорке","at":"поле air-ny"},
+{"id":"yzhr8yklaw","ru":"Авиасалон","at":"поле kicker"},
+{"id":"ic8yohe86c","ru":"Стенд «{1}» и показ в воздухе","at":"поле deck","h":["s.company"]},
+{"id":"78592zscdl","ru":"{1}{2} Ваши аэропланы — на стенде и в воздухе: слава авиацеха растёт, заказчики присматриваются.","at":"поле text","h":["(a.f||[]).slice(0,2).join(' ')","a.deb&&a.deb.length?` На стендах: ${a.deb.slice(0,3).map(x=>x[0]).join(', ')}.`:''"]},
+{"id":"60v9a9nc8w","ru":"На стендах: {1}.","at":"поле text","h":["a.deb.slice(0,3).map(x=>x[0]).join(', ')"]},
+{"id":"8x70ae7cvn","ru":"{1}: стенд и показ в воздухе — {2}; слава авиацеха +{3}.","at":"addLog()","h":["airshowName80(a)","money(c)","gain"]},
+{"id":"wrvszfrt1d","ru":"Авиасалоны","at":"заголовок"},
+{"id":"hgg91e5xv3","ru":"Были: слава +{1}","at":"абзац","h":["done.gain"]},
+{"id":"ky5t2i3kxq","ru":"Стенд · {1}","at":"кнопка","h":["money(airshowCost80(s,a))"]}
+]}

@@ -1,0 +1,4 @@
+{"file":"61z2-acqmod80","units":2,"words":25,"list":[
+{"id":"ouzdx5wt2j","ru":"Завода «{1}» ({2}) не хватает: сверх его {3} {4} в месяц спрос идёт ввозом — с пошлиной и доставкой. Модернизация за {5} за два года поднимет его до {6} в месяц.","at":"поле text","h":["h.nm||h.n","COUNTRIES[h.c].name","fmtN(Math.round(acqOut80(s,h)))","word82(Math.round(acqOut80(s,h)),'машин','g')","money(c)","fmtN(Math.round(acqOut80(s,{...h,modT80:mi(s)-MOD_M80})))"]},
+{"id":"h5kzpaexrg","ru":"Модернизировать · {1}","at":"поле btn","h":["money(c)"]}
+]}

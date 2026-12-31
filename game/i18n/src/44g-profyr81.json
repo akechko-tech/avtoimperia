@@ -1,0 +1,21 @@
+{"file":"44g-profyr81","units":19,"words":42,"list":[
+{"id":"jas9nw40j3","ru":"весь путь героя","at":"prof81Period()"},
+{"id":"u442pi3jfa","ru":"народный класс","at":"поле people"},
+{"id":"1h7880n94o","ru":"средний класс","at":"поле middle"},
+{"id":"b0vj1ez2fy","ru":"мощности","at":"поле lineCap","n":2},
+{"id":"rdorcp4kk9","ru":"цеха","at":"поле lineCost"},
+{"id":"wkmslb0snc","ru":"выработка","at":"поле workerEff"},
+{"id":"u5x3dpb8xy","ru":"слава гонок","at":"поле raceRep"},
+{"id":"8qjzlwdu92","ru":"пилоты","at":"поле drvFee"},
+{"id":"hfghiirgam","ru":"сроки разработки","at":"поле devTime"},
+{"id":"yhq8tl2b2g","ru":"цена разработки","at":"поле devCost"},
+{"id":"jj1lpcxnkq","ru":"качество","at":"поле quality"},
+{"id":"ewa6x4hbbq","ru":"рамы","at":"поле chassisTol"},
+{"id":"46aavsj6eg","ru":"кредит","at":"поле loan"},
+{"id":"zheescv0m5","ru":"контора","at":"поле org"},
+{"id":"zm5gha3gbx","ru":"покупка марок","at":"поле deal"},
+{"id":"tmrv8yw5vx","ru":"поставщики","at":"поле outsrc"},
+{"id":"g4d0ue5ykf","ru":"в силе","at":"текст"},
+{"id":"lja8i53g8i","ru":"сходит, {1} %","at":"текст","h":["Math.round(kk*100)"]},
+{"id":"bey9qv3jz9","ru":"<1>Черты героя по годам:</1> {1}. <2>Вне своего периода черта сходит на 5 % в год, не ниже половины.</2>","at":"абзац","h":["L.map(esc).join('; ')"]}
+]}

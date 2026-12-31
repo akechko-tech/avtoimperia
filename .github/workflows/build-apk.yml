@@ -50,6 +50,8 @@ jobs:
         if: env.TRIAL == 'true'
         run: |
           sed -i "s/const GAME_VER='[^']*'/const GAME_VER='${TRIAL_VER} · проба №${GITHUB_RUN_NUMBER}'/" app/src/main/assets/index.html
+          # 0.88 (88.9): английская страница, если выбор языка включён
+          if [ -f app/src/main/assets/en.html ]; then sed -i "s/const GAME_VER='[^']*'/const GAME_VER='${TRIAL_VER} · проба №${GITHUB_RUN_NUMBER}'/" app/src/main/assets/en.html; fi
           sed -i 's/applicationId "ru.avtoimperia.game"/applicationId "ru.avtoimperia.game.proba"/' app/build.gradle
           sed -i "s/versionName \"[^\"]*\"/versionName \"${TRIAL_VER}-proba${GITHUB_RUN_NUMBER}\"/" app/build.gradle
           sed -i 's/android:label="Автоимперия"/android:label="Автоимперия · проба"/' app/src/main/AndroidManifest.xml

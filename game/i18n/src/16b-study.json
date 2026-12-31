@@ -1,0 +1,18 @@
+{"file":"16b-study","units":16,"words":85,"list":[
+{"id":"vj9s9dgssg","ru":"{1}, {2}, {3}, тормоза: {4}, {5}","at":"studyPartsLine()","h":["p.e.name","p.g.name.toLowerCase()","p.c.name.toLowerCase()","p.k.name.toLowerCase()","p.w.name.toLowerCase()"]},
+{"id":"iq5mlwtmmp","ru":"Машина конкурента","at":"поле cat"},
+{"id":"xhg3oczvcx","ru":"Куплен {1} ({2}): КБ разбирает машину конкурента.","at":"addLog()","h":["c.name","money(L.price)"]},
+{"id":"xb0v8runr9","ru":"Сравнение с вашей «{1}» (100% — как у {2}): {3}.","at":"cmp","h":["best.m.name","c.name","CHAR_K.filter(k=>best.C.W[k]>0).map(k=>`${CHAR_NAMES[k].toLowerCase()} — ${Math.round(best.C.by[k]*100)}%`)…"]},
+{"id":"xggq86bhwv","ru":"КБ разобрало {1}: {2}.","at":"addLog()","h":["c.name","[G0.fut.length?'новые детали — '+G0.fut.map(x=>x.name).join(', '):'',G0.ups.length?'доводка — '+G0.ups.map(…"]},
+{"id":"mwy6wtals0","ru":"новые детали — {1}","at":"addLog()","h":["G0.fut.map(x=>x.name).join(', ')"]},
+{"id":"f90608mw0f","ru":"доводка — {1}","at":"addLog()","h":["G0.ups.map(x=>x.name+' ★'+upgL(x.id)).join(', ')"]},
+{"id":"as5zajshw0","ru":"изучены все узлы","at":"addLog()"},
+{"id":"phccwffwsj","ru":"🔍 Изучен {1}","at":"текст","h":["c.name"]},
+{"id":"fl17katajb","ru":"КБ разобрало {1}","at":"поле title","h":["c.name"]},
+{"id":"m9sq62t2xu","ru":"▶ Кинохроника: история машины","at":"поле choices"},
+{"id":"08asbnxutv","ru":"{1} соперников {2} года — до последнего винтика","at":"поле deck","h":["isMotoSeg(c.kind)?'Мотоцикл':'Машина'","c.y"]},
+{"id":"bxovwvivi6","ru":"Инженеры «{1}» купили {2} и разобрали его на верстаках: {3}.\n{4}{5}Улучшать изученные детали теперь на 40% быстрее. {6} класса «{7}» три года можно разрабатывать на 20% дешевле и на месяц быстрее.{8}","at":"поле text","h":["s.company","c.name","studyPartsLine(c.md)","G0.fut.length?`Главная находка — ${G0.fut.map(x=>x.name).join(', ')}: у поставщиков такого ещё нет, а тепер…","G0.ups.length?`Соперники годами доводили свою машину — эту доводку КБ переняло: ${G0.ups.map(x=>x.name+' ★'…","isMotoSeg(c.kind)?'Новый мотоцикл':'Новую машину'","KIND_NAME[c.kind]","cmp?'\\n'+cmp:''"]},
+{"id":"3oh6t7txut","ru":"Главная находка — {1}: у поставщиков такого ещё нет, а теперь КБ умеет делать это само. Деталь уже в конструкторе.","at":"поле text","h":["G0.fut.map(x=>x.name).join(', ')"]},
+{"id":"i0gehrcf2k","ru":"Соперники годами доводили свою машину — эту доводку КБ переняло: {1}.","at":"поле text","h":["G0.ups.map(x=>x.name+' ★'+upgL(x.id)).join(', ')"]},
+{"id":"td8wi3u7un","ru":"Новую машину","at":"поле text"}
+]}
