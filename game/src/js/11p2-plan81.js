@@ -105,7 +105,7 @@ planNoteHTML=function(s){const D=planDelivered81(s),y=s.y,ref=reformYear81(s);
   const parts=Object.keys(D.by).map(k=>{const n=D.by[k];return `${{truck:'грузовые',car:'легковые',moto:'мотоциклы'}[k]} — ${fmtN(n)}: ${PLAN81_TO[k].map(([w,f])=>`${w} ${fmtN(Math.round(n*f))}`).join(', ')}`;}).join('<br>');
   return `<section class="card plan80"><span class="label">Плановая экономика · рынок</span><h2 style="margin-top:4px">Рынка у завода нет: продажи в стране — это сданное по плану</h2>
     <p class="small" style="margin-top:6px">За прошлый месяц сдано ${fmtN(D.mon)}, с начала ${y} года — ${fmtN(D.year)}. Покупатель один — государство: машины идут по разнарядке.</p>
-    ${parts?`<p class="small muted" style="margin-top:6px">${parts}<br><span class="muted">Доли получателей — оценка: в источниках не найдены.</span></p>`:''}
+    ${parts?`<p class="small muted" style="margin-top:6px">${parts}<br><span class="muted">Доли получателей — оценка.</span></p>`:''}
     <p class="small" style="margin-top:6px">Цену назначает государство: себестоимость и десятая часть сверху — кнопок цены нет. Дилеров не нанимают. Вывоз — через Министерство внешней торговли, по межгосударственным соглашениям${s.country==='cn'?'; в США — эмбарго с 17 декабря 1950 года до 10 июня 1971 года':''}.${ref?` Свой рынок — после реформы ${ref} года.`:''}</p></section>`;};
 {const f0=priceQuickHTML;priceQuickHTML=function(s){return planOn(s)?'':f0.apply(this,arguments);};}
 {const f0=priceAllApply;priceAllApply=function(s){if(planOn(s))return null;return f0.apply(this,arguments);};}

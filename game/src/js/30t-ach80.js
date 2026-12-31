@@ -15,8 +15,8 @@ function achVal80(s,k){try{switch(k){case 'wins':return (s.raceLog||[]).filter(r
 function achLv80(s,k){const v=achVal80(s,k),S=ACH80_STEPS[k];let i=-1;S.forEach((n,j)=>{if(v>=n)i=j;});return i;}
 function achMs80(s,k,n){const L=ACH80_MS.filter(o=>o.k===k&&o.n===n);return L.find(o=>o.c===s.country)||L.sort((a,b)=>a.y-b.y)[0]||null;}
 function achNum80(k,n){return k==='share'?n+' %':fmtN(n);}
-function achCmp80(s,k,n){const o=achMs80(s,k,n);if(!o)return 'в источниках сравнения не нашлось';const own=o.c===s.country;
-  return `${own?'как':'в мире —'} ${o.who}${own?'':` (${COUNTRIES[o.c]?COUNTRIES[o.c].name:o.c})`} к ${o.y} году${o.chk?' (сверить)':''}`;}
+function achCmp80(s,k,n){const o=achMs80(s,k,n);if(!o)return 'в истории сравнить не с кем';const own=o.c===s.country;
+  return `${own?'как':'в мире —'} ${o.who}${own?'':` (${COUNTRIES[o.c]?COUNTRIES[o.c].name:o.c})`} к ${o.y} году`;}
 // учёт: вывоз и доля по годам, рекорды
 function achTrack80(s){const L=s.last;if(!L)return;const y=s.y;
   let ex=0;for(const c in (L.mk||{})){if(c===s.country)continue;const m=L.mk[c];ex+=(m.sold||0)+(m.msold||0);}s.exY80=s.exY80||{};s.exY80[y]=(s.exY80[y]||0)+ex;s.exMax80=Math.max(s.exMax80||0,s.exY80[y]);

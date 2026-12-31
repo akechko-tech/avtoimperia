@@ -484,7 +484,7 @@ Object.assign(REF80,{us:{people:[{y:1901,n:"Oldsmobile Curved Dash",hp:5.0,mk:"O
     {y:1976,n:"Днепр МТ-10-36",hp:36,mk:"КМЗ «Днепр»",t:1991}],
   moped:[{y:1975,n:"Верховина-6",hp:2.2,mk:"Львовский мотозавод",t:1980},
     {y:1981,n:"Карпаты",hp:2.2,mk:"Львовский мотозавод",t:1982},
-    {y:1983,n:"Рига-13",hp:1.3,mk:"Рижский мотозавод «Саркана Зва",t:1990}]},
+    {y:1983,n:"Рига-13",hp:1.3,mk:"Рижский мотозавод «Саркана Звайгзне»",t:1990}]},
  jp:{people:[{y:1912,n:"Ford Model T",hp:20,mk:"Ford",t:1927,imp:1},
     {y:1928,n:"Ford Model A",hp:40,mk:"Ford",t:1931,imp:1,alt:{n:"Chevrolet Series AC International",hp:46,mk:"General Motors"}},
     {y:1932,n:"Ford Model B",hp:50,mk:"Ford",t:1935,imp:1,alt:{n:"Chevrolet Confederate BA",hp:60,mk:"General Motors"}},

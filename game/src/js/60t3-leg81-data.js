@@ -16,14 +16,14 @@ const SPD81={
   Lamborghini:[
     {y:1964,n:'350 GT',v:250,src:'https://checkengine.fr/documentation-sports-cars/lamborghini-models'},
     {y:1966,n:'400 GT',v:250,src:'https://checkengine.fr/documentation-sports-cars/lamborghini-models'},
-    {y:1966,n:'Miura P400',v:280,src:'https://media.lamborghini.com/english/models/contemporary-and-historical-models/miura',note:'Википедия: заявлено 300, замер 275'},
+    {y:1966,n:'Miura P400',v:280,src:'https://media.lamborghini.com/english/models/contemporary-and-historical-models/miura',note:'заявлено 300, замер 275'},
     {y:1968,n:'Miura P400 S',v:285,src:'https://driving.ca/features/feature-story/these-were-the-fastest-production-cars-of-the-past-50-year'},
     {y:1968,n:'Espada',v:245,src:'https://www.louwmanmuseum.nl/en/exhibitions/the-bulls-of-lamborghini'},
     {y:1971,n:'Miura P400 SV',v:290,src:'https://media.lamborghini.com/english/models/contemporary-and-historical-models/miura'}]};
 // Выпуск соперника по годам, где его нет среди марок рынка игры (COMPS): Ferrari и Lamborghini — дорожные машины
 const OUT81={
   Ferrari:{1963:589,1964:654,1965:740,1966:665,1967:706,1968:729,1969:619,1970:928,1971:1246,1972:1844,src:'https://www2.ferrariclubespana.com/produccion.html'},
-  Lamborghini:{1964:13,1965:67,1966:158,1967:263,1969:411,1970:388,1971:423,1972:308,src:'http://www.lamborghini-drivers.at/cms/index.php/geschichte-mainmenu-71/die-marke',note:'1968 — итога в источнике нет'}};
+  Lamborghini:{1964:13,1965:67,1966:158,1967:263,1969:411,1970:388,1971:423,1972:308,src:'http://www.lamborghini-drivers.at/cms/index.php/geschichte-mainmenu-71/die-marke',note:'1968'}};
 
 /* ---------- противостояния: пара, стороны, акты ----------
    side — id сценария стороны (LEG80); rv — марка соперника (как в COMPS/MCOMPS/RACE_TEAMS); head — кто стоял во главе соперника.
@@ -215,35 +215,35 @@ const LEGP81={
      {y:1927,m:11,t:'2 декабря — Model A показан публике',src:'https://www.thehenryford.org/collections-and-research/digital-resources/popular-topics/ford-company-chronology'}],
    rivals:[{n:'Chevrolet (GM)',share:'12,7 % у GM в 1921 году',src:'https://thebhc.org/sites/default/files/beh/BEHprint/v017/p0049-p0062.pdf'}],
    real:[{t:'Ford первый до 1926 года; в 1927 и 1928 — Chevrolet; в 1929–1930 Ford снова первый, в 1931 — Chevrolet',src:'https://classiccarsarena.com/magazine/features/model-a-won-back-ford-buyers'},
-     {t:'Доля Ford: 55,7 % (1921) → 35 % (1926) → меньше 10 % (1927)',src:'https://thebhc.org/sites/default/files/beh/BEHprint/v017/p0049-p0062.pdf'}],notes:'Выпуск Chevrolet по годам в источниках расходится (1923: 323 182, 464 800 или 480 737) — в игре ряд Chevrolet из таблицы марок рынка.'},
+     {t:'Доля Ford: 55,7 % (1921) → 35 % (1926) → меньше 10 % (1927)',src:'https://thebhc.org/sites/default/files/beh/BEHprint/v017/p0049-p0062.pdf'}],notes:'Выпуск Chevrolet в игре — ряд из таблицы марок рынка.'},
  '10f':{title:'Феррари против Ламборгини',y:1963,m:9,c:'it',brand:'Ferrari',
-   start:{output_y:{v:589,note:'1963 год (другой источник — 598)',src:'https://www2.ferrariclubespana.com/produccion.html'},models:[{n:'250 GT Lusso',note:'240 км/ч',src:'https://www.ferrari.com/en-EN/history/garage/1962/250-gt-berlinetta-lusso'}]},
+   start:{output_y:{v:589,note:'1963 год',src:'https://www2.ferrariclubespana.com/produccion.html'},models:[{n:'250 GT Lusso',note:'240 км/ч',src:'https://www.ferrari.com/en-EN/history/garage/1962/250-gt-berlinetta-lusso'}]},
    events:[{y:1963,m:9,t:'Lamborghini 350 GTV — Турин',src:'https://www.lamborghini.com/en-en/history/milestones'},{y:1966,m:2,t:'Miura — Женева, 10 марта',src:'https://media.lamborghini.com/english/models/contemporary-and-historical-models/miura'},
      {y:1968,m:9,t:'365 GTB/4 Daytona — Париж, 280 км/ч',src:'https://www.ferrari.com/en-EN/auto/365-gtb4'},{y:1969,m:5,t:'21 июня — Fiat берёт половину Ferrari',src:'https://www.ferrari.com/en-AU/history/moments/1969/a-new-partner/more'}],
    rivals:[{n:'Lamborghini',share:'13 машин за 1964 год, 411 — за 1969-й',src:'http://www.lamborghini-drivers.at/cms/index.php/geschichte-mainmenu-71/die-marke'}],
    real:[{t:'Ferrari выпускала больше Lamborghini каждый год: 654 против 13 (1964), 619 против 411 (1969)',src:'https://www2.ferrariclubespana.com/produccion.html'},
-     {t:'В 1972 году Ферруччо продал 51 % Lamborghini, в 1974 — остальное',src:'https://en.wikipedia.org/wiki/History_of_Lamborghini'}],notes:'Легенду о сцеплении подтверждает только сам Ламборгини (интервью 1991 года) и испытатель Бальбони; год ссоры не найден.'},
+     {t:'В 1972 году Ферруччо продал 51 % Lamborghini, в 1974 — остальное',src:'https://en.wikipedia.org/wiki/History_of_Lamborghini'}],notes:'Легенду о сцеплении подтверждает только сам Ламборгини (интервью 1991 года) и испытатель Бальбони.'},
  '12f':{title:'Феррари против Форда',y:1964,m:3,c:'it',brand:'Ferrari',
    start:{output_y:{v:654,note:'1964 год',src:'https://www2.ferrariclubespana.com/produccion.html'},models:[{n:'275 GTB',note:'258 км/ч; $14 500 в Нью-Йорке (1965)',src:'https://sportscardigest.com/cars/ferrari-275-gtb'},{n:'275 P',note:'победитель Ле-Мана 1964',src:'https://en.wikipedia.org/wiki/1964_24_Hours_of_Le_Mans'}]},
    events:[{y:1963,m:4,t:'20–22 мая 1963 года сделка с Ford сорвана: Энцо не отдал Детройту гоночную команду',src:'https://corporate.ford.com/articles/history/ford-gt40-origins.html'},
      {y:1966,m:5,t:'Ле-Ман: Ford 1-2-3, лучший Ferrari — 8-й',src:'https://en.wikipedia.org/wiki/1966_24_Hours_of_Le_Mans'},{y:1967,m:1,t:'Дейтона: Ferrari 330 P4 — 1-2-3',src:'https://en.wikipedia.org/wiki/1967_24_Hours_of_Daytona'}],
    rivals:[{n:'Ford GT40',share:'около 105 машин всех версий',src:'https://www.carwhere.com/ford/history/gt40'}],
    real:[{t:'Ле-Ман: 1964 и 1965 — Ferrari; 1966 и 1967 — Ford',src:'https://en.wikipedia.org/wiki/Ford_GT40'},{t:'Чемпионат марок: 1966 — Ford, 1967 — Ferrari',src:'https://sportauto-heritage.fr/voitures-iconiques/ferrari-330-p4/'}],
-   notes:'Цена сделки 1963 года по источникам — 10 или 18 млн долларов.'},
+   notes:'Цена сделки 1963 года — 10 или 18 млн долларов.'},
  '21h':{title:'Харли против Индиана',y:1910,m:0,c:'us',brand:'Harley-Davidson',
    start:{output_y:{v:3168,note:'1910 год',src:'https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1'}},
    events:[{y:1914,m:6,t:'Додж-Сити 300 — Глен Бойд (Indian); Harley впервые выставил заводскую команду',src:'https://www.cyclenews.com/2019/04/article/archives-the-quiet-member-of-harleys-wrecking-cr'},
      {y:1915,m:6,t:'Додж-Сити 300 — Отто Уокер (Harley-Davidson), шесть Harley в первой семёрке',src:'https://www.ridingvintage.com/2013/01/1914-dodge-city-300-coyote-classic.html'},
      {y:1917,m:3,t:'США вступили в войну: армия покупает мотоциклы',src:'https://ebin.pub/harley-davidson-the-milwaukee-marvel-4th-edition-4nbsped-085429936x-97808'}],
    rivals:[{n:'Indian',share:'6 137 машин за 1910 год',src:'https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1'}],
-   real:[{t:'Harley-Davidson — крупнейшая мотомарка мира к 1920 году: 28 189 машин',src:'https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1'}],notes:'Год, когда Harley-Davidson обогнала Indian, по источникам — 1918, 1920 или 1922.'},
+   real:[{t:'Harley-Davidson — крупнейшая мотомарка мира к 1920 году: 28 189 машин',src:'https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1'}],notes:'Harley-Davidson обогнала Indian в 1918, 1920 или 1922 году.'},
  '21i':{title:'Индиан против Харлея',y:1910,m:0,c:'us',brand:'Indian',
    start:{output_y:{v:6137,note:'1910 год (оценки Джерри Хэтфилда)',src:'https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1'}},
    events:[{y:1911,m:5,t:'Турист Трофи: Indian 1-2-3 (Годфри, Франклин, Мурхаус)',src:'https://en.wikipedia.org/wiki/1911_Isle_of_Man_TT'},{y:1913,m:2,t:'24 марта — Хедстром уходит из Indian',src:'https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1'},
      {y:1913,m:11,t:'Indian — около 32 000 машин за год, крупнейшая марка мира',src:'https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1'},{y:1916,m:0,t:'Indian Powerplus',src:'https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1'}],
    rivals:[{n:'Harley-Davidson',share:'3 168 машин за 1910 год',src:'https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1'}],
    real:[{t:'Армии в 1917–1919 годах Indian отдал почти весь выпуск — дилеры остались без машин и ушли к Harley-Davidson',src:'https://www.indianmotorcycle.co.uk/becoming-legendary'},{t:'В 1953 году Indian остановлен',src:'https://en.wikipedia.org/wiki/Indian_Motorcycle'}],
-   notes:'Выпуск Indian за 1920–1925 годы в источниках не найден; 1920 — оценка таблицы марок игры.'}};
+   notes:'Выпуск Indian за 1920 год — оценка таблицы марок игры.'}};
 // стороны пар и порядок в меню
 const RIV81_SIDE={chev21:'chevford',ford21:'chevford',lambo63:'lambofer',fer63:'lambofer',gt40:'fordfer',fer64:'fordfer',hd10:'indharley',ind10:'indharley'};
 const RIV81_ORDER=['fordfer','lambofer','chevford','indharley'];
