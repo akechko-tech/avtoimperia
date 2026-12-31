@@ -8682,9 +8682,9 @@ const BRAND_FATE=[
 function maFateFind(c,n){return (COMPS[c]||[]).findIndex(cp=>cp.n===n);}
 function maPresent(s,c){return c===s.country||dealerCount(s,c)>0||(s.hold||[]).some(h=>h.c===c);}
 function maFates(s){const now=mi(s);for(const f of BRAND_FATE){if(f.y!==s.y||f.m!==s.m)continue;const i=maFateFind(f.c,f.n),key='fate|'+f.n+'|'+f.y;if(i<0||(s.seen&&s.seen[key]))continue;(s.seen=s.seen||{})[key]=1;
-    const cp=COMPS[f.c][i],h=holdOf(s,f.c,i);if(h||!compAlive(cp,s)||pkIs(cp,s))continue;
+    const cp=COMPS[f.c][i],h=holdOf(s,f.c,i);if(h||!compAlive(cp,s)||pkIs(cp,s))continue;if(f.n88&&fateSkip88(s,f,i))continue;/* 88.8: записи после 1930 года — 71c, 71d */
     if(!maPresent(s,f.c)){addLog(`${COUNTRIES[f.c].name}: ${f.txt} Покупатель — ${f.who}.`,'hist');continue;}
-    aucStart(s,f.c,i,{who:f.who,kind:f.kind,cont:f.cont,txt:f.txt,hist:1});return true;}
+    {const w88=f.n88?fateWho88(s,f):f.who;aucStart(s,f.c,i,{who:w88,kind:f.kind,cont:f.cont,txt:f.txt,hist:w88===f.who?1:0});}return true;}
   return false;}
 // рынок раздавлен: если ваша доля в стране выдавила марку (её доля — меньше 40% исторической два года подряд), она разоряется
 function maSqueeze(s){if(s.m!==2)return false;for(const c of Object.keys(COUNTRIES)){const mk=(s.mPrev||{})[c]||0;if(!mk||!maPresent(s,c))continue;
@@ -8853,10 +8853,10 @@ function rbMigrate(s){const S=s.soldTo;if(!S||S.mine!==undefined)return;S.mine=M
 function rbLegacy(s){return Math.round((s.pastCos||[]).reduce((a,p)=>a+(p.leg||0),0)*0.5);}
 // заводская оснащённость марки: всё, что в отрасли прижилось хотя бы три года назад
 function rbTech(s){const t={};for(const k in TECH){const T=TECH[k];let n=0;(T.lv||[]).forEach(l=>{if(l.y<=s.y-3)n++;});if(n)t[k]=Math.min(T.max||n,n);}return t;}
-function rbBuy(s,c,i){rbMigrate(s);const cp=(COMPS[c]||[])[i],M=cp&&maStat(s,c,i);if(!M)return false;const price=rbPrice(M),money0=s.soldTo?s.soldTo.mine:s.cash;if(money0<price)return false;
-  const nm=compName(cp,s),v=M.v,old=s.company;
+function rbBuy(s,c,i,name88){rbMigrate(s);const cp=(COMPS[c]||[])[i],M=cp&&maStat(s,c,i);if(!M)return false;const price=rbPrice(M),money0=s.soldTo?s.soldTo.mine:s.cash;if(money0<price)return false;
+  const hn=compName(cp,s),nm=String(name88||'').trim()||hn,v=M.v,old=s.company;
   // новая компания: имя, страна, деньги
-  s.brandRef={c,i,n:cp.n,pk:cp.pk||null,t:mi(s),price};s.company=nm;s.country=c;s.startY=s.y;s.cash=money0-price;s.loan=0;s.over=false;s.soldTo=null;s.final=null;s.fameSaved=0;s.pending=[];
+  s.brandRef={c,i,n:cp.n,pk:cp.pk||null,t:mi(s),price};s.company=hn;delete s.coOld88;delete s.coSeed88;delete s.coT88;if(nm!==hn)coSet88(s,hn,nm);s.country=c;s.startY=s.y;s.cash=money0-price;s.loan=0;s.over=false;s.soldTo=null;s.final=null;s.fameSaved=0;s.pending=[];
   // заводы, рабочие, склад, технологии
   s.cap=Math.max(6,Math.round(M.capU));s.capBuild=[];s.shifts=1;s.staffAuto=true;s.wagePol='market';s.tech=rbTech(s);s.techBuild=null;s.plantVal=Math.round(s.cap*capUnitCost(s)*0.6);
   s.wh=Math.max(12,Math.round(s.cap*1.5));s.whBuild=[];s.military=false;s.orders=[];s.tenders=[];s.strikeNext=false;s.supplyNext=1;
@@ -8875,20 +8875,20 @@ function rbBuy(s,c,i){rbMigrate(s);const cp=(COMPS[c]||[])[i],M=cp&&maStat(s,c,i
   // машины марки — теперь ваши модели: главный класс и (если марка делала и его) второй
   s.models=[];const cm=compModel(cp,s),mix=Object.entries(cp.mix||{middle:1}).sort((a,b)=>b[1]-a[1]).filter(([g,k],j)=>j===0||k>=0.25).slice(0,2);
   const SUF={people:'Народная',middle:'II',lux:'Люкс',sport:'Спорт',truck:'Грузовик'};
-  mix.forEach(([g,k],j)=>{try{const kind=g==='truck'?'truck':g,d=autoDesign(kind,s),base=String(cm?cm[1]:nm).replace(/\s*«.*?»/g,'').slice(0,24);
+  mix.forEach(([g,k],j)=>{try{const kind=g==='truck'?'truck':g,d=autoDesign(kind,s),base=String(cm?cm[1]:hn).replace(/\s*«.*?»/g,'').slice(0,24);
       const m={id:s.nextId++,name:j?`${base} ${SUF[g]||'II'}`:base,e:d.e,g:d.g,c:d.c,k:d.k,b:d.b,t:d.t,w:d.w,eq:d.eq||[],paint:PAINTS[(j+2)%PAINTS.length].id,price:0,plan:'auto',status:'prod',devLeft:0,launched:mi(s),
-        stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:Math.round(v/12*k),vol:Math.round(v/12*k*10)/10,from:nm};
+        stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:Math.round(v/12*k),vol:Math.round(v/12*k*10)/10,from:hn};
       m.price=Math.round(refPrice(m,s)/10)*10;s.models.push(m);}catch(e){console.warn('rebuy model',e);}});
   // рабочих — сколько нужно под выпуск марки
   try{const hpw=hoursPerWorker(s);s.workers=Math.max(12,Math.ceil(s.models.reduce((a,m)=>a+m.fc*hoursPerCar(m,s),0)/hpw*1.02));}catch(_){s.workers=Math.max(12,Math.round(s.cap*4));}
-  addLog(`Основатель «${old}» купил марку «${nm}» (${COUNTRIES[c].name}) за ${money(price)}: заводы на ${fmtN(s.cap)} ${word82(s.cap,'машин','a')} в месяц, ${s.dealers[c]} ${word82(s.dealers[c],'дилеров')}, ${s.models.length} ${plural(s.models.length,'модель','модели','моделей')}.`,'good');
-  pushEvent({kicker:'Сделка',own:1,title:`Хозяин «${old}» купил «${nm}»`,deck:`${COUNTRIES[c].name} · ${money(price)} · ${fmtN(Math.round(v))} ${word82(Math.round(v),'машин')} в год`,
-    text:`Продав «${old}», вы не ушли из автомобильного дела: за ${money(price)} куплена «${nm}» — с заводами, дилерами, инженерами и машинами. Так Уильям Дюрант, потеряв в 1910 году General Motors, основал Chevrolet — и через шесть лет вернул себе GM.\nПрежняя компания осталась в истории: половина её очков наследия — в вашем зачёте.`,
+  addLog(`Основатель «${old}» купил марку «${hn}»${nm!==hn?`, теперь это «${nm}»,`:''} (${COUNTRIES[c].name}) за ${money(price)}: заводы на ${fmtN(s.cap)} ${word82(s.cap,'машин','a')} в месяц, ${s.dealers[c]} ${word82(s.dealers[c],'дилеров')}, ${s.models.length} ${plural(s.models.length,'модель','модели','моделей')}.`,'good');
+  pushEvent({kicker:'Сделка',own:1,title:`Хозяин «${old}» купил «${hn}»`,deck:`${nm!==hn?`Теперь — «${nm}» · `:''}${COUNTRIES[c].name} · ${money(price)} · ${fmtN(Math.round(v))} ${word82(Math.round(v),'машин')} в год`,
+    text:`Продав «${old}», вы не ушли из автомобильного дела: за ${money(price)} куплена «${hn}» — с заводами, дилерами, инженерами и машинами. Так Уильям Дюрант, потеряв в 1910 году General Motors, основал Chevrolet — и через шесть лет вернул себе GM.\nПрежняя компания осталась в истории: половина её очков наследия — в вашем зачёте.`,
     choices:[['За работу','ok']]},true);
   try{managerPlan.c&&managerPlan.c.clear();}catch(_){errQuiet(_);}
   return true;}
 /* ---------- лист «Купить марку» ---------- */
-let RB_C=null;
+let RB_C=null,RB_N88='';
 function openRebuy(){const s=G;if(!s)return;rbMigrate(s);const cs=Object.keys(COUNTRIES),sel=RB_C||s.country,have=s.soldTo?s.soldTo.mine:s.cash,L=rbList(s,sel);
   const rows=L.map(o=>{const M=o.M,g=maMainClass(o.cp,s,o.c),ok=have>=o.price;return `<div class="deal-row"><div style="flex:1"><b>${esc(M.nm)}</b> <span class="pill">${esc(SEG[g]?SEG[g].name:'')}</span>
       <small class="muted">${fmtN(Math.round(M.v))} ${word82(Math.round(M.v),'машин')} в год · доля ${pct(M.sh,M.sh<0.1?1:0)}${M.tr?` · <span class="${M.tr>0?'good':'bad'}">${M.tr>0?'▲':'▼'}${Math.round(Math.abs(M.tr)*100)}%</span>`:''} · заводы на ${fmtN(Math.round(M.capU))} в месяц · ${fmtN(M.dl)} ${word82(M.dl,'дилеров')}</small></div>
@@ -8896,6 +8896,7 @@ function openRebuy(){const s=G;if(!s)return;rbMigrate(s);const cs=Object.keys(CO
   openSheet(`<div class="row"><span class="label">Новое дело</span>${X}</div><h2 style="margin-top:4px">Купить другую марку</h2>
     <p class="small" style="margin-top:6px">${s.soldTo?`За «${esc(s.soldTo.co)}» вы получили <b>${money(have)}</b>.`:`У вас ${money(have)}.`} Купите действующую марку целиком — заводы, дилеров, инженеров и машины — и ведите её до 1930 года. Прежняя компания останется в истории: половина её очков наследия — в зачёт.</p>
     <div class="chips sm" style="margin-top:10px">${cs.map(c=>`<button class="chip ${sel===c?'on':''}" data-act="rbC" data-v="${c}">${COUNTRIES[c].name}</button>`).join('')}</div>
+    ${coField88(RB_N88,'Оставьте пустым — у марки останется историческое имя. Модели, дилеры и покупатели останутся при любом названии.')}
     <div style="margin-top:8px">${rows||'<p class="small muted">В этой стране продающихся марок нет.</p>'}</div>
     <p class="small muted" style="margin-top:8px">Цена — оценка аналитиков и 10% сверху: владельцы продают целиком, без торга.</p>`);}
 /* ---------- выкуп долей совладельцев ---------- */
@@ -8936,8 +8937,8 @@ function bbBuy(s,k,part){const p=(s.partners||[])[k];if(!p)return false;
 function bbInv(s){const c=bbInvPrice(s);if(!c||noPay(s,c))return false;const sh=s.investor.sh;s.cash-=c;s.investor=null;addLog(`Выкуплена доля партнёра-инвестора (${Math.round(sh*100)}%) за ${money(c)}.`,'good');return true;}
 const RB_ACT={
   rbOpen:()=>openRebuy(),
-  rbC:d=>{RB_C=d.v;openRebuy();},
-  rbBuy:d=>{const s=G;if(!confirmOnce('rb'+d.c+d.i,'Нажмите ещё раз: купить марку и вести её'))return;if(rbBuy(s,d.c,+d.i)){closeSheet();tab='plant';save();render();window.scrollTo(0,0);flushToasts();}},
+  rbC:d=>{RB_N88=coRead88('');RB_C=d.v;openRebuy();},
+  rbBuy:d=>{const s=G,n88=coRead88(''),cp88=(COMPS[d.c]||[])[+d.i],w88=n88&&cp88?coWhy88(s,n88,[cp88.n,compName(cp88,s)]):'';if(w88){toast(w88);return;}if(!confirmOnce('rb'+d.c+d.i,'Нажмите ещё раз: купить марку и вести её'))return;if(rbBuy(s,d.c,+d.i,n88)){RB_N88='';closeSheet();tab='plant';save();render();window.scrollTo(0,0);flushToasts();}},
   bbOpen:()=>openBuyback(),
   bbBuy:d=>{if(bbBuy(G,+d.k,+d.part||0)){save();if(d.sh)openBuyback();rerender();flushToasts();}},bbInv:d=>{if(bbInv(G)){save();if(d.sh)openBuyback();rerender();flushToasts();}}};
 
@@ -15716,7 +15717,7 @@ function planXDone(s,o){const P=s.plan80,C=P&&P.cur;if(!C||!/^planx-/.test(Strin
 function planCash80(s,r){const P=s.plan80;if(!P||!(s.cash<0))return 0;const d=Math.ceil(-s.cash/100)*100;s.cash+=d;P.sub=(P.sub||0)+d;P.subY=(P.subY||0)+d;if(r)r.planSub=d;
   if(mi(s)-(P.subSaid??-99)>=3){P.subSaid=mi(s);addLog(`Перерасход: ${planWho80(s).toLowerCase()} покрыло его дотацией ${money(d)}. Дотации года вычтут из премии за план.`,'bad');}return d;}
 /* ---------- соревнование заводов страны ---------- */
-function planRivals80(s,y){return (COMPS[s.country]||[]).filter(cp=>!cp.imp&&cp.since<=y&&(!cp.until||cp.until>=y)&&!(typeof pkIs==='function'&&pkIs(cp,s))&&cp.n!==s.company).slice(0,6);}
+function planRivals80(s,y){return (COMPS[s.country]||[]).filter(cp=>!cp.imp&&cp.since<=y&&(!cp.until||cp.until>=y)&&!(typeof pkIs==='function'&&pkIs(cp,s))&&!coMine88(s,cp.n)).slice(0,6);}
 function planCompete80(s,y,R){const L=planRivals80(s,y);if(!L.length)return '';const mine=Math.min(1.2,R.f+(R.over>0&&R.val>0?R.over/R.val:0))-defectRate(s)*0.5;
   const T=L.map(cp=>({n:typeof compName==='function'?compName(cp,s):cp.n,v:0.9+(hashStr('plan|'+cp.n+'|'+y)%1000)/1000*0.18-0.03})).concat([{n:s.company,v:mine,me:1}]).sort((a,b)=>b.v-a.v),pl=T.findIndex(x=>x.me)+1;
   (s.plan80.comp=s.plan80.comp||{})[y]=pl;
@@ -17778,7 +17779,7 @@ function worldMonth(s,r){const W=s.world&&s.world.v?s.world:worldInit(s),y=yf(s)
   try{const mine=airSportYears(s).reduce((a,[y2,v])=>a+v,0);W.my.air=mine;}catch(_){errQuiet(_);}
   if(typeof AIR_EV!=='undefined'){const A=s.air;AIR_EV.forEach(ev=>{const k='air|'+ev.key;if(W.sd[k]||ev.y>s.y-(ev.m!==undefined&&ev.m<=s.m?0:1))return;W.sd[k]=1;const pts=ev.open||ev.prize>=10000?RACE_W.major:RACE_W.normal;W.sport+=pts;
       const mineWin=A&&A.ev&&A.ev[ev.key]&&A.ev[ev.key].place===1;if(!mineWin&&ev.h&&ev.h[1])wco(W,concernLive(s,coKey(ev.h[1]),t),ev.c||'').sport+=pts;});
-    if(typeof AIR_REC!=='undefined')for(const kind in AIR_REC)AIR_REC[kind].forEach((r,i)=>{const k='arec|'+kind+'|'+i;if(W.sd[k]||r[0]>y)return;W.sd[k]=1;W.sport+=4;const n=coKey(String(r[3]||'').split(/[ -]/)[0]);if(n&&n!==coKey(s.company))wco(W,n,'').sport+=4;});
+    if(typeof AIR_REC!=='undefined')for(const kind in AIR_REC)AIR_REC[kind].forEach((r,i)=>{const k='arec|'+kind+'|'+i;if(W.sd[k]||r[0]>y)return;W.sd[k]=1;W.sport+=4;const n=coKey(String(r[3]||'').split(/[ -]/)[0]);if(n&&!coNames88(s).some(z=>coKey(z)===n))wco(W,n,'').sport+=4;});
     if(A&&A.rec)for(const kind in A.rec){const k='myrec|'+kind;if(!W.sd[k]){W.sd[k]=1;W.sport+=4;}}}
   // ---- первенства по истории (0.46: реестр innovLedger — детали, технологии, оснащение, новинки неба, перелёты): считаются, когда срок настал
   // и первенство не ушло вам (или боту — 0.41: бот опередил историю)
@@ -18926,7 +18927,7 @@ function concernAlive(s){const now=s?mi(s):-1;if(CA_S===s&&CA_T===now&&CA_L)retu
   try{if(s.bots)for(const n in s.bots){if(s.bots[n].gone)continue;L[n]=1;L[coKey(n)]=1;}}catch(_){errQuiet(_);}
   try{if(s.botAcq)for(const n in s.botAcq){L[n]=1;L[coKey(n)]=1;}}catch(_){errQuiet(_);}
   try{for(const T of [COMPS,typeof MCOMPS!=='undefined'?MCOMPS:{}])for(const c in T)T[c].forEach((cp,i)=>{if(pkIs(cp,s)||(T===COMPS&&ctrlByMe(s,c,i)))L[coKey(cp.n)]=1;});}catch(_){errQuiet(_);}
-  try{const k=coKey(s.company);if(k)L[k]=1;}catch(_){errQuiet(_);}
+  try{coNames88(s).forEach(z=>{const k=coKey(z);if(k)L[k]=1;});}catch(_){errQuiet(_);}
   CA_S=s;CA_T=now;CA_L=L;return L;}
 function concernLive(s,key,t){const o=CONCERN_OF[key];if(!o||t<o.y)return key;const L=concernAlive(s);if(L[key]||L[o.n]||o.K.head.some(h=>L[h]))return key;return o.n;}
 function concernName(key){return CONCERN_BY[key]?key:(CONCERN_OF[key]?CONCERN_OF[key].n:'');}
@@ -20122,7 +20123,7 @@ function firmCardBtn(s,F,I,mo){if(mo||!rivPoachCan(s,F))return '';const c=rivPoa
    Ведущему заводу отдана половина продаж соперников; остальные идут за ним с половинной силой (как мелкие марки в классах). */
 const FARM_SH=0.5,
   FARM_FIRM={us:['International Harvester','J. I. Case'],uk:['Austin (тракторы)','Saunderson'],fr:['Renault (тракторы)','Latil'],de:['Lanz','Hanomag'],it:['FIAT (тракторы)','Pavesi'],ru:['Путиловский завод','Харьковский паровозный']};
-function farmName(s,c){const L=FARM_FIRM[c]||['Тракторный завод'],w=String(L[0]).split(/[\s(]/)[0].toLowerCase(),co=String((s&&s.company)||'').toLowerCase();return w&&co.includes(w)?L[1]||L[0]:L[0];}
+function farmName(s,c){const L=FARM_FIRM[c]||['Тракторный завод'],w=String(L[0]).split(/[\s(]/)[0].toLowerCase(),co=coNames88(s).join('|').toLowerCase();return w&&co.includes(w)?L[1]||L[0]:L[0];}
 function farmCp(c,n){return {n:n||'Тракторный завод',fk:'k:'+c+':farm',since:1900,mix:{farm:1},models:[]};}
 function farmGet(s,c){return s&&s.firms?s.firms['k:'+c+':farm']:null;}
 // во сколько раз соперники в тракторах привлекательнее своей истории (ведущий завод и те, кто идёт за ним)
@@ -21135,7 +21136,7 @@ function racerFirstModel(g,md){const segs=['lux','middle','people'].concat(sport
 // 0.29: первая машина марки — как в истории: Lancia — «Тип 51» (будущая «Альфа»), Chevrolet — «Серия C», Maserati — «Тип 26»
 const RACER_FIRST={lancia:'Тип 51',l_chevrolet:'Серия C',rickenbacker:'Модель A',a_maserati:'Тип 26'};
 function racerModelName(X,nm,c){if(RACER_FIRST[X.id])return RACER_FIRST[X.id];const L={it:'Tipo 1',fr:'Type A',de:'Typ 1',uk:'Model A',us:'Model A',ru:'Тип А'};return `${nm} ${L[c]||'Model A'}`.slice(0,24);}
-function racerFound(opt,name,loan){const s=G,X=s.racer;if(!X||!isRacer(s))return false;
+function racerFound(opt,name,loan,was){const s=G,X=s.racer;if(!X||!isRacer(s))return false;
   const inv=opt==='partner'?racerInvestor(s):0,B=opt==='buy'?racerBrandOffer(s):null,need=racerFoundPrice(s,opt);
   loan=clamp(Math.round(+loan||0),0,racerLoanMax(s));if(s.cash+loan+inv<need+racerFoundWork(s)){toast('Не хватает денег');return false;}
   // гонки и титулы гонщика до основания — его личная слава: в наследие марки не идут (трофеи остаются на витрине)
@@ -21163,7 +21164,7 @@ function racerFound(opt,name,loan){const s=G,X=s.racer;if(!X||!isRacer(s))return
   if(inv){g.investor={sh:0.35,until:mi(g)+96,n:X.nat==='us'?'Уильям Дюрант':'банкир-партнёр',inv};}
   g.log=(keep.log||[]).slice(-200);
   addLog(`${X.name} основал${/а$/.test(X.name.split(' ')[0])?'а':''} марку «${nm}» (${COUNTRIES[c].city}, ${MONTHS_N[m]} ${y}): ${opt==='buy'?'куплен завод':opt==='partner'?`мастерская с партнёром (${g.investor.n} вложил ${money(inv)} за 35% прибыли на 8 лет)`:'мастерская с нуля'}${loan?`, кредит банка ${money(loan)}`:''}. Первая модель — «${md.name}».`,'good');
-  pushEvent({kicker:'Своё дело',own:1,title:`${X.name} основывает марку «${nm}»`,deck:`Гонщик становится промышленником · ${COUNTRIES[c].city}, ${y}`,
+  pushEvent({kicker:'Своё дело',own:1,title:was?`${X.name} покупает «${was}»: теперь это «${nm}»`:`${X.name} основывает марку «${nm}»`,deck:`${was?`Бывшая «${was}»`:'Гонщик становится промышленником'} · ${COUNTRIES[c].city}, ${y}`,
     text:`Капитал гонщика — призы, жалованье команд и спонсоров — вложен в своё дело.${loan?` Банк дал кредит ${money(loan)}: имя чемпиона — лучший залог.`:''}${inv?` Партнёр вложил ${money(inv)} и получит 35% прибыли за восемь лет.`:''}\nТак было и в истории: ${R0.found?`${R0.n} основал ${R0.brand} в ${R0.found} году.`:'Лянча основал Lancia в 1906 году, Шевроле — Chevrolet в 1911-м, Бентли — Bentley в 1919-м.'} Гонки не бросайте: ваша слава — лучшая реклама новой марки, а за руль своих машин можно садиться самому.`,choices:[['К делу','ok']]},true);
   g.seen=g.seen||{};g.seen.rxFounded=1;
   return true;}
@@ -23114,7 +23115,7 @@ function plgStreetSpec(y,r){const st=y<1905?['runabout','tonneau','runabout']:y<
   return {key:'pls|'+style+'|'+col+'|'+y+'|'+wheel,style,color:col,y,wheel,mech:false,num:0,b,hp:2,strip:0,lux:0};}
 // Сборка по частям (между частями идут кадры прежней сцены — без заминки на «Следующий месяц»)
 function* plgBuildGen(s,out){
-  const S=plantState(s),L=plgLayout(S),rnd=mulberry32(hashStr('plg|'+s.company+S.y+S.c)),texts=[],lay=plgLay(S),mood=plgMood(S);
+  const S=plantState(s),L=plgLayout(S),rnd=mulberry32(hashStr('plg|'+coSeed88(s)+S.y+S.c)),texts=[],lay=plgLay(S),mood=plgMood(S);
   // вечером и в пасмурный зимний день в окнах цехов и конторы горит свет
   if(mood==='evening'||(S.sea==='w'&&mood==='overcast')){const pk={hall:0.75,office:0.45,rd:0.5,power:0.6,team:0.5};L.it.forEach(({M,k})=>{const p=pk[k];if(!p)return;M.F.forEach(f=>{let on=false;(f.deco||[]).forEach(d=>{if(!d.gl)return;if(!d.k)on=rnd()<p;if(on){d.l=5;d.c=d.k?'#7a5626':'#5e4020';d.gl=0;}});});});}
   // здания — с окнами, рамами и вывесками; для тени — те же стены без мелочей (иначе рамы окон «пачкают» фасад пятнами)
@@ -34320,7 +34321,7 @@ function renderRaceSetup(keepScroll){
             <p class="small" style="margin-top:4px">Что можно сделать: нанять пилота на сезон вместо того, кто лечится; ехать меньшим числом машин — снять этот экипаж; или отказаться от гонки.</p>
             <div class="btns" style="margin-top:6px"><button class="btn sm" data-act="rTeam">К команде: нанять пилота</button>${n>1?`<button class="btn sm" data-act="rDel" data-i="${i}">Снять этот экипаж</button>`:''}</div></div>`:'');})()}
       ${d&&d.id?`<div class="row" style="margin-top:6px;gap:10px;justify-content:flex-start">${drvPhoto(d)}<p class="small muted" style="flex:1">${esc(drvNote82(d,G.y))} <button class="linkbtn" data-act="drvBio" data-k="${d.id}">История ▸</button></p></div>`:''}
-      ${e.drv==='me'&&(PIO_RACE[s.pioneer]||{}).note?`<p class="small muted" style="margin-top:6px">${esc(PIONEERS[s.pioneer].name)} за рулём: ${esc(PIO_RACE[s.pioneer].note)}${pioRacer(s)?'':' Опытный пилот проедет быстрее — а в режиме «за рулём» его машину ведёте вы.'}</p>`:''}
+      ${e.drv==='me'&&typeof ownLink88==='function'?ownLink88(s):''}${e.drv==='me'&&(PIO_RACE[s.pioneer]||{}).note?`<p class="small muted" style="margin-top:6px">${esc(PIONEERS[s.pioneer].name)} за рулём: ${esc(PIO_RACE[s.pioneer].note)}${pioRacer(s)?'':' Опытный пилот проедет быстрее — а в режиме «за рулём» его машину ведёте вы.'}</p>`:''}
       ${e.prep===3&&typeof formulaCar==='function'&&formulaCar(s,rc.y)?`<div class="carbox" style="margin-top:10px">${carArt(md,{prep:3,y:rc.y,num:i+1})}</div><p class="small" style="margin-top:4px">🏎 В заявке — формульная машина <b>${esc(formulaName(s,formulaAt(rc.y)))}</b>: одноместная, открытые колёса${formulaLv(s,rc.y)?`, доводок ${formulaLv(s,rc.y)}`:''}. Мотор — ${esc((((st.fb83||{}).n)||'свой').replace(/^Свой/,'свой'))}; сменить — «Гонки» → «Формульная машина».</p>`:''}
       ${e.prep===3&&!isMoto(md)&&typeof fbRace83==='function'&&fbRace83(s,rc)&&!cars.some(isMoto)?'':`<div class="label" style="margin-top:10px">${canMoto&&canCar?'Машина или мотоцикл':isMoto(md)?'Мотоцикл':'Машина'}</div><div class="chips">${cars.map(m=>{const x=carStats(m,e.prep,rc.y);return `<button class="chip ${m.id===md.id?'on':''}" data-act="rset" data-i="${i}" data-k="car" data-v="${m.id}">${esc(m.name)}<small>${Math.round(x.hp)} л.с. · ${Math.round(x.vmax*3.6)} км/ч</small></button>`;}).join('')}</div>`}
       <div class="label" style="margin-top:10px">Подготовка</div><div class="chips">${PREP.map(p=>{const ok=prepAllowed(p.id,s,rc,md),q=prepOf(md,p.id);return `<button class="chip ${e.prep===p.id?'on':''}" data-act="rset" data-i="${i}" data-k="prep" data-v="${p.id}" ${ok?'':'disabled'}>${q.name}<small>${ok?(p.cost?money(prepCost(rc,p.id,s,md)):'бесплатно'):p.id<3&&!isMoto(md)&&typeof formulaMust==='function'&&formulaMust(rc,md)?'в эту гонку — только формульная машина':isTruck(md)&&p.id===2?'грузовику гоночный кузов не поставить':p.id===3?(typeof formulaRace==='function'&&formulaRace(rc)?(formulaCar(s,rc.y)?'нужна легковая модель и гоночная мастерская':'машины под эту формулу нет — «Гонки» → «Формульная машина»'):'только для Гран-при'):'нужна гоночная мастерская'} · ${p.id===1&&cfg.night?'без тента и крыльев; фары остаются — в гонке ночь':q.desc}</small></button>`;}).join('')}</div>
@@ -42219,7 +42220,7 @@ function lsrAt(y,m){const t=y+m/12;let r=null;LSR.forEach(x=>{if(x[0]<=t)r=x;});
 const MATCH_ST={match:'Матч-гонка',record:'Спор о скорости'};
 // своя марка под другим именем (Ford (Манчестер) у Форда) — не соперник
 function ownComp(cp,s){if(!cp||!s)return false;const nm=x=>String(x||'').toLowerCase().replace(/[«»"']/g,'').trim();
-  return pkIs(cp,s)||(!!s.company&&nm(compName(cp,s))===nm(s.company))||Object.values(COMPS).some(L=>L.some(b=>pkIs(b,s)&&cp.n!==b.n&&cp.n.startsWith(b.n+' (')));}
+  return pkIs(cp,s)||coNames88(s).some(z=>nm(compName(cp,s))===nm(z)||nm(cp.n)===nm(z))||Object.values(COMPS).some(L=>L.some(b=>pkIs(b,s)&&cp.n!==b.n&&cp.n.startsWith(b.n+' (')));}
 // детерминированный «жребий»: доска вызовов перерисовывается — предложения в течение месяца не должны прыгать
 function chalRnd(s,salt){return mulberry32(hashStr('ch|'+mi(s)+'|'+s.company+'|'+(salt||'')));}
 function raceByKey(key){return RACES.find(r=>r.key===key)||(typeof G!=='undefined'&&G&&G.chal&&G.chal.rc&&G.chal.rc.key===key?G.chal.rc:null);}
@@ -44147,7 +44148,7 @@ function rkbSoldList80(s,y){return (s.rkbSold80&&s.rkbSold80[y])||[];}
 function rkbSellPrice80(s,k,y,wins){const car=formulaCar(s),base=rkbEngPrice80(s,y)*(k==='e'?1:k==='g'?0.15:k==='c'?0.2:0.08);   /* 0.80 (основной чат): продажа — по цене эпохи, без планки от оборота */   // та же планка, что у цены поставщика
   return Math.max(100,Math.round(base*0.4*(1+0.1*Math.min(5,wins||0))*(1+0.05*rkbLv80(car,k))/100)*100);}
 function rkbTeams80(s,y){const rc=RACES.filter(r=>r.y===y&&formulaRace(r))[0]||RACES.filter(r=>r.y===s.y&&formulaRace(r))[0];if(!rc)return [];
-  try{return fieldTeams(rc,s,0).map(t=>t.n).filter(n=>n&&n!=='Частная машина'&&n!==s.company);}catch(e){errQuiet(e);return [];}}
+  try{return fieldTeams(rc,s,0).map(t=>t.n).filter(n=>n&&n!=='Частная машина'&&!coMine88(s,n));}catch(e){errQuiet(e);return [];}}
 function rkbOffer80(s,force){const car=formulaCar(s);if(!car||s.mode==='racer'||(s.rdept||0)<1)return null;const y=rkbSeason80(s),sold=rkbSoldList80(s,y),T=rkbTeams80(s,y);if(!T.length)return null;
   let r=Math.random(),k='e';for(const x of RKB_SELL80){if(r<x[1]){k=x[0];break;}r-=x[1];}if(force&&typeof force==='string')k=force;
   const free=T.filter(n=>!sold.some(x=>x.who===n&&x.u===k));if(!free.length)return null;const who=free[Math.min(free.length-1,(free.length>1?1:0)+Math.floor(Math.random()*Math.max(1,free.length-1)))];   // чаще не первая команда: сильнейшие строят сами
@@ -45357,7 +45358,7 @@ if(typeof chalCheck==='function'){const f0=chalCheck;chalCheck=function(s){try{h
 /* ---------- М8: Киитиро Тоёда и «Тойота» ----------
    28 августа 1937 года автомобильный отдел стал отдельной фирмой Toyota Motor Co.: имя «Тойота» — восемь черт, на счастье, и легче
    звучит. Фирма героя, названная по умолчанию «Тоёда», с этого месяца — «Тойота» (своё имя игрока не трогаем). */
-function toyotaName80(s){if(!s||s.pioneer!=='toyoda'||s.brandRef||s.company!=='Тоёда'||s.y*12+s.m<1937*12+7)return;s.company='Тойота';
+function toyotaName80(s){if(!s||s.pioneer!=='toyoda'||s.brandRef||s.company!=='Тоёда'||s.y*12+s.m<1937*12+7)return;coKeys88(s,s.company,'Тойота');s.company='Тойота';
   addLog('28 августа 1937 года автомобильный отдел стал фирмой «Тойота»: имя пишется восемью чертами — на счастье — и звучит легче, чем «Тоёда».','hist');}
 if(typeof chalCheck==='function'){const f0=chalCheck;chalCheck=function(s){try{toyotaName80(s);}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
 /* ---------- 8.29, п. 7: кризис Хонды 1954 года — событие по истории ----------
@@ -46415,7 +46416,7 @@ function ser81Idx(rc){const m=/^s81_[a-z0-9_]+?_(\d+)-\d+$/.exec(rc.key||'');ret
 {const f0=champRecord;champRecord=function(s,rc,order){if(!rc||!rc.ser81)return f0.apply(this,arguments);try{const i=ser81Idx(rc),r=SER81_R[i];if(!r)return f0.apply(this,arguments);
     const pool=[...new Set(ser81Rounds(rc.ser81,rc.y).map(x=>x[11]).filter(Boolean))],win=r[11];
     const rnd=mulberry32((i*2654435761)>>>0),oth=pool.filter(x=>x!==win).sort(()=>rnd()-0.5).slice(0,5);
-    const you=order.findIndex(o=>o.name===s.company),L=(win?[win]:[]).concat(oth).map(n=>({name:n}));
+    const you=order.findIndex(o=>o.name===s.company),L=(win?[win]:[]).concat(oth).map(n=>({name:coMine88(s,n)?s.company:n}));
     if(you>=0)L.splice(Math.min(you,L.length),0,order[you]);
     return f0.call(this,s,rc,L.length?L:order);}catch(e){errQuiet(e);return f0.apply(this,arguments);}};}
 
@@ -50251,7 +50252,7 @@ function w80Car(X,o){const {M,S,K,hi,col,B,tube}=X;w80Wheel(X,S.y,o.sport);
 // Стиль марки — свой у каждой фирмы игрока и одинаковый у всех её моделей: рисунок решётки, полоса по борту, светлая крыша.
 // Выбирается по названию фирмы (одно и то же название — один и тот же стиль); у соперников и легенд — их собственный облик.
 const W80_GRILLES=['bars','mesh','split','shield','slot'];
-function brandStyle80(md){try{if(typeof G==='undefined'||!G||!G.company||!(G.models||[]).includes(md))return '';let h=7;for(const ch of String(G.company))h=(h*31+ch.charCodeAt(0))>>>0;
+function brandStyle80(md){try{if(typeof G==='undefined'||!G||!G.company||!(G.models||[]).includes(md))return '';let h=7;for(const ch of String(coSeed88(G)))h=(h*31+ch.charCodeAt(0))>>>0;
   return W80_GRILLES[h%5]+((h>>3)%2?'+s':'')+((h>>5)%3===0?'+r':'');}catch(e){errQuiet(e);return '';}}
 // видимые узлы: мотор сзади (нет решётки спереди, жалюзи на корме), сильный мотор (выпуклость капота, две трубы), широкие шины
 function visParts80(p,hp){try{const e=p.e||{},w=p.w||{},rear=/сзади|за задней осью|задн(им|ий) мотор/i.test((e.name||'')+' '+(e.note||''))?1:0,big=hp>=250?2:hp>=150?1:0,wide=(w.grip||0)>=1.5?1:0;
@@ -70452,7 +70453,7 @@ function retire83(s,md){md.pfOff=md.pf6||0;md.offAt=mi(s);if(md.stock>0){md.sale
 function drvYear83(d,s){return driverFee(d,s)+12*driverSalary(d,s);}
 // с какого года пилот в команде (отмечается каждый месяц)
 function drvSince83(s){const S=s.drvS83=s.drvS83||{},L=s.drivers||[];for(const id of L)if(S[id]==null)S[id]=s.y;for(const id in S)if(!L.includes(id))delete S[id];return S;}
-function drvOffer83(s,D,who,k){const S=drvSince83(s),Y=s.drvO83&&s.drvO83.y===s.y?s.drvO83:(s.drvO83={y:s.y,n:0});if(Y.n>=2||s.rdeal80)return false;const B=rbrands80(s.y).map(b=>b[0]).filter(n=>n!==s.company);if(!who&&!B.length)return false;
+function drvOffer83(s,D,who,k){const S=drvSince83(s),Y=s.drvO83&&s.drvO83.y===s.y?s.drvO83:(s.drvO83={y:s.y,n:0});if(Y.n>=2||s.rdeal80)return false;const B=rbrands80(s.y).map(b=>b[0]).filter(n=>!coMine88(s,n));if(!who&&!B.length)return false;
   D=D||(s.drivers||[]).filter(id=>S[id]<s.y).map(id=>DRIVERS.find(d=>d.id===id)).filter(Boolean).sort((a,b)=>b.sk-a.sk)[0];if(!D||!(S[D.id]<s.y))return false;
   const left=0.5+0.5*(12-s.m)/12;Y.n++;s.rdeal80={k:'drv',who:who||B[Math.floor(Math.random()*B.length)],id:D.id,price:Math.round(drvYear83(D,s)*(k||1.5+Math.random())*left/100)*100,t:mi(s)};return true;}
 function drvGone83(s,id,who,p){s.rivDrv80=s.rivDrv80||{};s.rivDrv80[id]={team:who,until:s.y+(s.m>=8||Math.random()<0.5?1:0),p83:p||0};if(s.drvS83)delete s.drvS83[id];}
@@ -71660,7 +71661,7 @@ let DRVM83=null;function drvId83(id){if(!DRVM83||DRVM83.n!==DRIVERS.length){DRVM
 /* ---------- настоящая команда года ---------- */
 function drvMq83(d,y){const M=(d.mq||[]);if(!M.length)return '';const B=new Set(rbrands80(y).map(b=>b[0])),L=M.filter(m=>B.has(m)),P=L.length?L:M;return P[Math.min(P.length-1,Math.max(0,Math.floor((y-d.from)/Math.max(1,d.to-d.from+1)*P.length)))];}
 function histTeam83(d,y){if(!d||d.tester||d.cn81||!(y>=d.from&&y<=d.to))return '';const p=d.skP83||d.sk;if(y>=1950){const t=f1Team82(d.id,y);if(t)return p>=.8?t:'';}if(y<1925||p<.87)return '';return drvMq83(d,y);}
-function ownTeam83(s,n){if(!n||n===s.company)return true;const t=RACE_TEAMS.find(x=>x.n===n);return !!(t&&pkIs(t,s));}
+function ownTeam83(s,n){if(!n||coMine88(s,n))return true;const t=RACE_TEAMS.find(x=>x.n===n);return !!(t&&pkIs(t,s));}
 function histCon83(s,id){if(!s||s.mode==='racer'||s.y<1925)return null;const d=drvId83(id);if(!d||(s.drivers||[]).includes(id))return null;const t=histTeam83(d,s.y);if(!t||ownTeam83(s,t))return null;
   if(s.m>=10&&histTeam83(d,s.y+1)!==t)return null;return {team:t,until:s.y,h83:1};}
 {const f0=rivDrv80;rivDrv80=function(s,id){return f0.apply(this,arguments)||histCon83(s,id);};}
@@ -71882,7 +71883,7 @@ function enLim83(cl,y){return cl==='T'?{kW:tab82(TOUR82.kW,y),kg:tab82(TOUR82.kg
 const GTB83=[['Porsche',1953],['Ferrari',1956],['Shelby',1963,1966],['Chevrolet',1958],['Jaguar',1961,1966],['BMW',1975],['Lancia',1970,1978]],TB83=[['Alfa Romeo',1953],['BMW',1965],['Volvo',1960,1967],['Lancia',1960,1972],['Ford',1964],['Mazda',1978]];
 let ENF83={k:'',m:{}};
 {const f0=raceField;raceField=function(rc,s){const L=f0.apply(this,arguments);if(!enRc83(rc))return L;try{const m={},hw=histWinnerTeam(rc,fieldTeams(rc,s,0)),M=L.filter(e=>e&&!e.you&&!e.priv&&e.cls!=='moto'&&e.md),q=M.filter(e=>!hw||e.name!==hw.n).sort((a,b)=>(a.pw||1)-(b.pw||1)).slice(0,Math.min(4,Math.max(0,M.length-6)));
-    q.forEach((e,i)=>{const cl=i%2?'T':'GT',B=(cl==='T'?TB83:GTB83).filter(b=>rc.y>=b[1]&&(!b[2]||rc.y<=b[2])&&b[0]!==(s&&s.company)&&!(s&&String(s.company).includes(b[0]))),b=B[(i>>1)%Math.max(1,B.length)];if(!b)return;
+    q.forEach((e,i)=>{const cl=i%2?'T':'GT',B=(cl==='T'?TB83:GTB83).filter(b=>rc.y>=b[1]&&(!b[2]||rc.y<=b[2])&&!coNames88(s).some(z=>String(z).includes(b[0]))),b=B[(i>>1)%Math.max(1,B.length)];if(!b)return;
       const body=(cl==='T'?CLSB82.touring:CLSB82.gt).reduce((v,x)=>rc.y>=x[0]?x[1]:v,cl==='T'?'b34':'b35');e.name=b[0];e.label=b[0];e.md=Object.assign({},e.md,{ecl83:cl,clsb82:body,name:b[0],paint:COL82[(i*3+rc.y)%COL82.length]});e.color=e.md.paint;e.spec=1;e.ecl83=cl;if(!LIVE82)e.pw=(e.pw||1)*(CLP83[cl]+(cl==='T'?.14:.1));});
     L.forEach(e=>{if(e)m[(e.drvName||'')+'|'+(e.name||'')]=e.priv&&e.pmy&&s?enCls83(s.models.find(x=>x.id===e.pmy)):e.ecl83||'P';});ENF83={k:rc.key,m};}catch(e){errQuiet(e);}return L;};}
 // ---------- живой заезд: машина класса — в пределах класса ----------
@@ -73504,24 +73505,24 @@ function airBuy87(g,md,x,role,o,c){const A=g.air,t=yf(g),mil=Object.keys(x.mix).
 function bizFound87(d){const s=G,X=s.racer;if(!X||!isRacer(s)||s.pending.length)return false;const kind=d.kind,buy=d.opt==='buy',o=d.o,c=buy?o.c:X.nat;
   const price=d.paid?0:buy?o.price:bizCost87(s,kind,d.opt),work=buy?bizWork87(s,o):bizNeedWork87(s,kind),loan=clamp(Math.round(+d.loan||0),0,racerLoanMax(s)),inv=d.opt==='partner'||buy&&d.part?racerInvestor(s):0;
   if(!buy&&s.y<bizFrom87(kind,s)){toast('Ещё рано');return false;}if(s.cash+loan+inv<price+work){toast('Не хватает денег');return false;}
-  const nm=(d.name||'').trim()||(buy?o.n:racerFoundName(s)),R0=repFrom87(s,kind,c,buy),fame=X.fame||0,y=s.y,m=s.m,t=yf(s),firms=X.firms87,won=wonIn87(s,c);
-  if(kind==='car'){const h=racerBrandOffer,n0=X.nat;if(buy)racerBrandOffer=()=>({x:{cp:COMPS[c][o.i],i:o.i,v:o.v},price,n:o.n});X.nat=c;if(buy&&inv)s.cash+=inv;const w0=racerFoundWork;racerFoundWork=()=>0;let ok;try{ok=racerFound(d.opt==='partner'?'partner':buy?'buy':'scratch',nm,loan);}finally{racerBrandOffer=h;racerFoundWork=w0;X.nat=n0;}if(!ok){if(buy&&inv)s.cash-=inv;return false;}
+  const hn=buy?o.hn||o.n:'',nm=(d.name||'').trim()||(buy?o.n:racerFoundName(s)),was=buy&&nm!==hn?hn:'',w88=(d.name||'').trim()?coWhy88(s,nm,buy?[hn,o.key,o.n]:[racerFoundName(s)]):'';if(w88){toast(w88);return false;}const R0=repFrom87(s,kind,c,buy),fame=X.fame||0,y=s.y,m=s.m,t=yf(s),firms=X.firms87,won=wonIn87(s,c);
+  if(kind==='car'){const h=racerBrandOffer,n0=X.nat;if(buy)racerBrandOffer=()=>({x:{cp:COMPS[c][o.i],i:o.i,v:o.v},price,n:hn});X.nat=c;if(buy&&inv)s.cash+=inv;const w0=racerFoundWork;racerFoundWork=()=>0;let ok;try{ok=racerFound(d.opt==='partner'?'partner':buy?'buy':'scratch',nm,loan,was);}finally{racerBrandOffer=h;racerFoundWork=w0;X.nat=n0;}if(!ok){if(buy&&inv)s.cash-=inv;return false;}
     if(buy){const g=G,cash=g.cash,ln=g.loan,K=keep87(g),pend=g.pending,rb=rbPrice,h0=g.pastCos;g.hold=[];rbPrice=()=>0;let done=false;try{done=rbBuy(g,c,o.i);}catch(e){console.warn('rb87',e);}finally{rbPrice=rb;}
-      if(done){Object.assign(g,K);g.pastCos=h0;g.pending=pend;g.cash=cash;g.loan=ln;g.company=nm;g.log=g.log.filter(l=>!/^Основатель «/.test(l.text||''));if(y>1935)fixNames87(g,c,o.n);g.models.forEach(m=>{try{const P=normPlan(g,m);if(P)m.eq=P.L;}catch(e){errQuiet(e);}});stock87(g,o.v);}if(inv)g.investor={sh:.35,until:mi(g)+96,n:'банкир-партнёр',inv};}}
+      if(done){Object.assign(g,K);g.pastCos=h0;g.pending=pend;g.cash=cash;g.loan=ln;g.company=nm;g.log=g.log.filter(l=>!/^Основатель «/.test(l.text||''));if(y>1935)fixNames87(g,c,hn);g.models.forEach(m=>{try{const P=normPlan(g,m);if(P)m.eq=P.L;}catch(e){errQuiet(e);}});stock87(g,o.v);}if(inv)g.investor={sh:.35,until:mi(g)+96,n:'банкир-партнёр',inv};}}
   else{(s.raceLog||[]).forEach(r=>{r.rx=1;});(s.titles||[]).forEach(q=>{q.rx=1;});const K=keep87(s),cash=s.cash+loan+inv-price,pinv=s.inv&&invVal87(s)>=1?s.inv:null,tm=X.tm;
     (kind==='moto'?newMotoGame:newAirGame)('r_custom',c,nm,s.diff,'');const g=G;Object.assign(g,K);delete g.y0;g.mode='company';g.y=y;g.m=m;g.pioneer='r_custom';g.company=nm;X.founded={y,m,opt:d.opt,name:nm,loan,inv,cost:price,kind};g.racer=X;if(tm){X.tmOld=(X.tmOld||[]).concat([{n:tm.n,y0:tm.y0,y1:y,yr:tm.yr}]);X.tm=null;}
     g.fleet={};g.mkY={};for(const cc in COUNTRIES)g.fleet[cc]=fleetHist(cc,y+m/12);for(const cc in COUNTRIES){try{const R2=mkCountry(cc,g,[]);g.mkY[cc]=SEGK.reduce((a,gg)=>a+R2.segs[gg].inc,0)*12/SEASON[m];}catch(e){errQuiet(e);}}
     g.cash=Math.round(cash);g.loan=loan;X.capital0=g.cash;if(pinv)X.pinv87=pinv;if(inv)g.investor={sh:.35,until:mi(g)+96,n:'банкир-партнёр',inv};
     if(kind==='moto'){g.motoStart=y;const D=rivalDesign('moto',y),md=g.models[0];Object.assign(md,{e:D.e,g:D.g,c:D.c,k:D.k,b:D.b,w:D.w,launched:mi(g)});md.name=buy&&o.mdl?o.mdl:`${nm} 1`.slice(0,24);md.price=Math.round(refPrice(md,g)/10)*10;g.cap=d.opt==='partner'?2.4:1.2;g.dealers={[c]:d.opt==='partner'?3:1};
-      if(buy){const M=mStat(g,c,o.i);g.cap=Math.max(1.2,(M?M.capU:1)*1.15);g.dealers={[c]:Math.max(2,M?M.dl:2)};g.tech=rbTech(g);g.mfleet={[c]:Math.round(o.v*4)};md.fc=Math.round(o.v/12);md.vol=o.v/12;mholdList(g).push({c,i:o.i,n:o.key,nm:o.n,t:mi(g),sh0:mShares0(g,c,o.i),home:1,paid:price,capM:Math.round(g.cap/Math.max(.02,motoCx(g))),dlAdd:g.dealers[c]});}
+      if(buy){const M=mStat(g,c,o.i);g.cap=Math.max(1.2,(M?M.capU:1)*1.15);g.dealers={[c]:Math.max(2,M?M.dl:2)};g.tech=rbTech(g);g.mfleet={[c]:Math.round(o.v*4)};md.fc=Math.round(o.v/12);md.vol=o.v/12;mholdList(g).push({c,i:o.i,n:o.key,nm:hn,t:mi(g),sh0:mShares0(g,c,o.i),home:1,paid:price,capM:Math.round(g.cap/Math.max(.02,motoCx(g))),dlAdd:g.dealers[c]});}
       g.plantVal=g.cap*capUnitCost(g);g.workers=Math.max(6,Math.round(g.cap*6));if(buy)try{const cp=MCOMPS[c][o.i],mix=Object.entries(cp.mix||{moto:1}).sort((p,q)=>q[1]-p[1]).filter(([q,k],j)=>j===0||k>=.2).slice(0,3);g.rep=R0.rep;const L=[];mix.forEach(([q,k],j)=>{const D=autoDesign(q,g);if(!D||!D.e)return;const m=Object.assign({},md,{id:j?g.nextId++:md.id,name:j?`${o.mdl||nm} ${['','II','III'][j]}`:md.name,eq:D.eq||[],fc:Math.round(o.v/12*k),vol:o.v/12*k});['e','g','c','k','b','t','w'].forEach(z=>{if(D[z])m[z]=D[z];});m.price=Math.round(refPrice(m,g)/10)*10;L.push(m);});if(L.length)g.models=L;
         g.rd=Object.assign(g.rd||{},{lvl:clamp(Math.round(Math.log10(Math.max(10,o.v))*1.1-.5),1,6)});g.workers=Math.max(6,Math.ceil(g.models.reduce((a,m)=>a+m.fc*hoursPerCar(m,g),0)/hoursPerWorker(g)*1.05));g.wh=Math.max(10,Math.round(g.cap*1.5));stock87(g,o.v);}catch(e){errQuiet(e);}}
     else{g.airStart=y+m/12;const A=g.air,q=mi(g);A.models=[];A.proto=[];const x=buy?ACOMPS[c][o.i]:null,role=x?airRole87(x):'sport',D=y<1911&&!buy?airStartDesign(c,y):airRefMd(role,y+m/12);const md=airNewModel(g,Object.assign({},D,{name:buy?(o.mdl||D.name):`${nm} № 1`.slice(0,28)}),{status:'proto',flown:0,pk:1});
       if(buy){md.status='prod';md.flown=1;md.launched=q;md.price=0;airBuy87(g,md,x,role,o,c);A.cap=Math.max(AIRSHOP.cap,o.v/12*1.25);A.wk=Math.max(12,Math.round(A.cap*9));A.fame=clamp(12+fame*.25*R0.fit+10*Math.log10(1+o.v)/2,8,60);g.airOwn87=[o.key];}else{A.proto=[md.id];if(d.opt==='partner'){A.cap*=2;A.wk*=2;}A.fame=clamp(6+fame*.35*R0.fit,6,45);}
       const h=X.disc==='air'?.15:0;if(h)A.fame=clamp(A.fame+8,0,65);g.plantVal=Math.round(Math.max(3000*cpi(g),price*.5));}
-    try{awInit(g,true);}catch(e){errQuiet(e);}g.log=(K.log||[]).slice(-200);addLog(`${X.name}: ${buy?`куплена фирма «${o.n}»`:kind==='moto'?'мотомастерская':'авиамастерская'} — теперь «${nm}» (${COUNTRIES[c].name}).`,'good');g.seen=g.seen||{};g.seen.rxFounded=1;
-    pushEvent({kicker:'Своё дело',own:1,title:`${X.name}: «${nm}»`,deck:`${BIZ_K87[kind][0]} · ${COUNTRIES[c].name}, ${y}`,text:`${kind==='moto'?'Братья Коллиер, Сёртис и Хейлвуд знали: имя гонщика на баке продаёт мотоциклы.':'Фарман, Блерио и Кёртисс начинали лётчиками и гонщиками — и строили аэропланы под своим именем.'} ${repTxt87(s,kind,c,buy)} Гонки не бросайте: за руль и за штурвал своих машин можно садиться самому.`,choices:[['К делу','ok']]},true);}
-  const g=G;g.rep=R0.rep;g.rb87=g.rep;g.rlog87=[];if(kind!=='air'){g.aw=g.aw||{};g.aw[c]=clamp((g.aw[c]||0)+fame/100*.35*R0.fit+.015*Math.min(10,won),0,.95);}g.racer.firms87=(firms||[]).filter(f=>!(d.paid&&f===d.firm));g.racer.own87={kind,fit:R0.fit};if(!buy)g.racer.founded.kind=kind;repNote87(g,R0.rep-25,'имя гонщика-основателя');if(buy&&kind!=='air')try{heirSet87(g,kind,c,o.v/12);}catch(e){errQuiet(e);}return true;}
+    try{awInit(g,true);}catch(e){errQuiet(e);}g.log=(K.log||[]).slice(-200);addLog(`${X.name}: ${buy?`куплена фирма «${hn}»`:kind==='moto'?'мотомастерская':'авиамастерская'} — теперь «${nm}» (${COUNTRIES[c].name}).`,'good');g.seen=g.seen||{};g.seen.rxFounded=1;
+    pushEvent({kicker:'Своё дело',own:1,title:`${X.name}: «${nm}»`,deck:`${was?`Бывшая «${was}» · `:''}${BIZ_K87[kind][0]} · ${COUNTRIES[c].name}, ${y}`,text:`${kind==='moto'?'Братья Коллиер, Сёртис и Хейлвуд знали: имя гонщика на баке продаёт мотоциклы.':'Фарман, Блерио и Кёртисс начинали лётчиками и гонщиками — и строили аэропланы под своим именем.'} ${repTxt87(s,kind,c,buy)} Гонки не бросайте: за руль и за штурвал своих машин можно садиться самому.`,choices:[['К делу','ok']]},true);}
+  const g=G;if(was){if(kind==='car'&&o.key===hn&&!X.brandCp){X.brandCp={c,i:o.i,n:o.key};racerBrandLink();}coSet88(g,was,nm);}g.rep=R0.rep;g.rb87=g.rep;g.rlog87=[];if(kind!=='air'){g.aw=g.aw||{};g.aw[c]=clamp((g.aw[c]||0)+fame/100*.35*R0.fit+.015*Math.min(10,won),0,.95);}g.racer.firms87=(firms||[]).filter(f=>!(d.paid&&f===d.firm));g.racer.own87={kind,fit:R0.fit};if(!buy)g.racer.founded.kind=kind;repNote87(g,R0.rep-25,'имя гонщика-основателя');if(buy&&kind!=='air')try{heirSet87(g,kind,c,o.v/12);}catch(e){errQuiet(e);}return true;}
 /* ---------- покупатели купленной марки ----------
    Фирму с именем продают вместе с её покупателями и салонами. Спрос у себя дома сначала — почти прежний (85 %), верность тает за пять лет:
    за это время имя держат свои модели, цены и дилеры. Модель хуже или дороже прежней верных теряет быстрее. */
@@ -73536,7 +73537,7 @@ function heirSet87(g,kind,c,v){const f=()=>(kind==='moto'?motoDealerCap(g,c):dea
 /* ---------- фирма под директором: дивиденды, цена, продажа ---------- */
 function firmVal87(s,f){const t=yf(s),cp=(f.kind==='car'?COMPS:f.kind==='moto'?MCOMPS:ACOMPS)[f.c][f.i],dead=!cp||cp.until&&cp.until<=t||plan87(f.c,t),v=dead?0:bizV87(f.kind,cp,t,s);if(dead)return {val:0,v:0,dead:1};
   const P=f.kind==='air'?airRefPrice(airRole87(cp),t):f.kind==='moto'?prefP('moto',f.c,s):prefP('middle',f.c,s);return {val:Math.round(f.paid*clamp((v/Math.max(1,f.v0))*(P/Math.max(1,f.p0)),.05,40)/100)*100,v};}
-function firmBuy87(s,o){if(s.cash<o.price||s.pending.length)return false;const cp=(o.kind==='car'?COMPS:o.kind==='moto'?MCOMPS:ACOMPS)[o.c][o.i],t=yf(s);s.cash-=o.price;const X=s.racer;(X.firms87=X.firms87||[]).push({kind:o.kind,c:o.c,i:o.i,n:o.key,nm:o.n,mdl:o.mdl,paid:o.price,v0:o.v,p0:o.kind==='air'?airRefPrice(airRole87(cp),t):prefP(o.kind==='moto'?'moto':'middle',o.c,s),t:mi(s),div:0});addLog(`Куплена фирма «${o.n}» (${COUNTRIES[o.c].name}) за ${money(o.price)}: ею управляет директор.`,'good');try{led84(s,'buy',-o.price);}catch(e){errQuiet(e);}return true;}
+function firmBuy87(s,o,name){const nm=String(name||'').trim()||o.n;if(s.cash<o.price||s.pending.length)return false;const cp=(o.kind==='car'?COMPS:o.kind==='moto'?MCOMPS:ACOMPS)[o.c][o.i],t=yf(s);s.cash-=o.price;const X=s.racer;(X.firms87=X.firms87||[]).push({kind:o.kind,c:o.c,i:o.i,n:o.key,nm,...(nm!==o.n?{nm0:o.n}:{}),mdl:o.mdl,paid:o.price,v0:o.v,p0:o.kind==='air'?airRefPrice(airRole87(cp),t):prefP(o.kind==='moto'?'moto':'middle',o.c,s),t:mi(s),div:0});addLog(`Куплена фирма «${o.n}»${nm!==o.n?`, теперь это «${nm}»`:''} (${COUNTRIES[o.c].name}) за ${money(o.price)}: ею управляет директор.`,'good');try{led84(s,'buy',-o.price);}catch(e){errQuiet(e);}return true;}
 function firmSell87(s,i){const X=s.racer,f=(X.firms87||[])[i];if(!f)return false;const w=open87(s,f.c).why;if(w&&f.c!==X.nat){toast('Сейчас не продать: '+w);return false;}const v=Math.round(firmVal87(s,f).val*.93);X.firms87.splice(i,1);s.cash+=v;addLog(`Продана фирма «${f.nm}» за ${money(v)}.`,v>=f.paid?'good':'');try{led84(s,'sell',v);}catch(e){errQuiet(e);}return true;}
 {const f0=racerStep;racerStep=function(s){const ok=s&&!s.over&&!s.pending.length&&s.racer&&(s.racer.firms87||[]).length&&s.mode==='racer',t0=ok&&mi(s),r=f0.apply(this,arguments);try{if(ok&&mi(s)!==t0&&s.mode==='racer'){const X=s.racer;let sum=0;X.firms87=X.firms87.filter(f=>{const V=firmVal87(s,f),t=yf(s);if(V.dead){const pl=plan87(f.c,t);addLog(`«${f.nm}» ${pl?'национализирована':'закрылась'}: вложенное потеряно.`,'bad');pushEvent({kicker:'Своё дело',own:1,noArt:1,sad:1,title:`«${f.nm}» ${pl?'забрало государство':'закрылась'}`,deck:`Было вложено ${money(f.paid)}, получено дивидендами ${money(f.div)}`,text:pl?'Новая власть забрала заводы без выкупа.':'Продаж не хватало: фирма продала станки и рассчиталась с долгами. Акционерам не осталось ничего.',choices:[['Понятно','ok']]},true);return false;}
       const war=typeof isWar==='function'&&s.y>=1939&&s.y<1946&&isWar(s.y,s.m,f.c),foe=war&&f.c!==X.nat;if(!foe){const d=Math.max(0,Math.round(V.val*.055/12*clamp((econ(s.y,s.m,f.c)||{}).f||1,.1,1.3)));f.div+=d;sum+=d;}return true;});if(sum){s.cash+=sum;X.earnF87=(X.earnF87||0)+sum;if(X.last)X.last.firm87=sum;led84(s,'sp',sum);}}}catch(e){console.warn('firms87',e);}return r;};}
@@ -73563,14 +73564,14 @@ const bizCan87=(s,o)=>({own:bizOwn87(s)>=o.price,lead:bizTop87(s)+racerInvestor(
 function bizRow87(s,o,wh,short){const c=bizCan87(s,o),ok=c.own||c.lead;
   return `<div class="race-item"><div class="row"><div>${wh?`<span class="mo">${esc(BIZ_K87[o.kind][0].toLowerCase())} · ${esc(cn87(s,o.c))}</span>`:''}<h3>${esc(o.n)} · <span class="num">${money(o.price)}</span></h3><p class="small muted">${bizSz87(o)}${short?` · дивиденды ≈ ${money(bizDiv87(o))} в год`:`${o.mdl?` · ${esc(o.mdl)}`:''} · ${esc(o.why)}`}</p>${ok?'':`<p class="small muted">Не хватает ${money(o.price-bizOwn87(s))}.</p>`}</div><button class="btn sm ${ok?'primary':''}" data-act="biz87" data-v="buy" data-k="${o.kind}" data-c="${o.c}" data-i="${o.i}" ${ok&&!s.pending.length?'':'disabled'}>Купить</button></div></div>`;}
 function bizBuySheet87(s,o){const c=bizCan87(s,o),w=bizWork87(s,o),sh=bizSell87(s,o),b=(v,t,on,pr)=>`<button class="btn ${pr?'primary':''} block" style="margin-top:12px" data-act="biz87" data-v="${v}" data-k="${o.kind}" data-c="${o.c}" data-i="${o.i}" ${on?'':'disabled'}>${t}</button>`;
-  openSheet(`<div class="row"><h2>Купить «${esc(o.n)}»</h2>${RX_CLOSE}</div><p style="margin-top:8px">${esc(BIZ_K87[o.kind][0])}, ${esc(cn87(s,o.c))}. ${bizSz87(o)}, ${esc(o.why)}. Цена — <b>${money(o.price)}</b>.</p>
+  openSheet(`<div class="row"><h2>Купить «${esc(o.n)}»</h2>${RX_CLOSE}</div><p style="margin-top:8px">${esc(BIZ_K87[o.kind][0])}, ${esc(cn87(s,o.c))}. ${bizSz87(o)}, ${esc(o.why)}. Цена — <b>${money(o.price)}</b>.</p>${coField88(BIZUI87.nm88||o.n)}
     ${b('buygo','Купить и гоняться дальше',c.own,1)}<p class="small muted" style="margin-top:6px">${c.own?`Управляет директор. Дивиденды — около ${money(bizDiv87(o))} в год.${sh>0?` Продадим вложения на ${money(sh)}.`:''} После покупки на руках — ${money(Math.max(0,s.cash+sh-o.price))}.`:`Не хватает ${money(o.price-bizOwn87(s))}: здесь — только свои деньги.`}</p>
     ${b('lead','Купить и возглавить',c.lead,!c.own)}<p class="small muted" style="margin-top:6px">${c.lead?`Вы — глава фирмы, игра продолжится в режиме магната. Можно с кредитом и партнёром; на оборот нужно ещё ${money(w)}.`:`Не хватает ${money(o.price+w-bizTop87(s)-racerInvestor(s))}, даже с кредитом и партнёром: нужно ещё ${money(w)} на оборот.`}</p>`);}
 // карточка в «Финансах»: три фирмы по карману и ссылка на все
 function finBiz87(s){const M=bizMine87(s),O=M.filter(o=>bizOwn87(s)>=o.price),S=(O.length?O:M).slice(0,3);let x='';
   if(!S.length){let q=null;for(const k in BIZ_K87)for(const c in COUNTRIES)bizList87(s,k,c).forEach(o=>{if(!q||o.price<q.price)q=o;});if(!q)return '';x=`<p class="small muted" style="margin-top:6px">Самая недорогая сейчас — «${esc(q.n)}» за ${money(q.price)}. Не хватает ${money(q.price-bizOwn87(s))}.</p>`;}
   return `<section class="card" id="sec-finbiz87"><h2>Купить фирму</h2>${S.length?`<p class="small muted" style="margin-top:4px">Управляет директор, вы гоняетесь дальше и получаете дивиденды.</p>${S.map(o=>bizRow87(s,o,1,1)).join('')}`:x}<div class="btns" style="margin-top:10px"><button class="btn sm" data-act="biz87go" data-k="buy">${M.length>3?`Все по карману: ${M.length}`:'Все фирмы'}</button><button class="btn sm" data-act="biz87go" data-k="found">Основать своё</button></div></section>`;}
-function firmsCard87(s){const F=(s.racer.firms87||[]);if(!F.length)return '';return `<section class="card"><h2>Мои фирмы</h2>${F.map((f,i)=>{const V=firmVal87(s,f);return `<div class="race-item"><div class="row"><div><span class="mo">${esc(BIZ_K87[f.kind][0].toLowerCase())} · ${esc(cn87(s,f.c))}</span><h3 style="margin-top:2px">${esc(f.nm)}</h3><p class="small muted">${fmtN(Math.round(V.v))} в год · дивидендами получено ${money(f.div)}</p></div><b class="num ${V.val<f.paid*.95?'bad':''}">${money(V.val)}</b></div><div class="btns" style="margin-top:6px"><button class="btn sm" data-act="biz87" data-v="sell" data-i="${i}">Продать</button><button class="btn sm primary" data-act="biz87" data-v="head" data-i="${i}" ${s.pending.length?'disabled':''}>Возглавить</button></div></div>`;}).join('')}</section>`;}
+function firmsCard87(s){const F=(s.racer.firms87||[]);if(!F.length)return '';return `<section class="card"><h2>Мои фирмы</h2>${F.map((f,i)=>{const V=firmVal87(s,f);return `<div class="race-item"><div class="row"><div><span class="mo">${esc(BIZ_K87[f.kind][0].toLowerCase())} · ${esc(cn87(s,f.c))}</span><h3 style="margin-top:2px">${esc(f.nm)}</h3><p class="small muted">${f.nm0&&f.nm0!==f.nm?`Бывшая «${esc(f.nm0)}». `:''}${fmtN(Math.round(V.v))} в год · дивидендами получено ${money(f.div)}</p></div><b class="num ${V.val<f.paid*.95?'bad':''}">${money(V.val)}</b></div><div class="btns" style="margin-top:6px"><button class="btn sm" data-act="biz87" data-v="sell" data-i="${i}">Продать</button><button class="btn sm" data-act="coEd88" data-i="${i}">Переименовать</button><button class="btn sm primary" data-act="biz87" data-v="head" data-i="${i}" ${s.pending.length?'disabled':''}>Возглавить</button></div></div>`;}).join('')}</section>`;}
 function bizCard87(s){const X=s.racer,U=BIZUI87,buy=U.mode==='buy',mine=buy&&U.c==='*';if(!mine&&!COUNTRIES[U.c])U.c=buy&&bizMine87(s).length?'*':X.nat;if(buy&&U.c==='*'&&!mine)return bizCard87(s);const k=U.kind,early=s.y<bizFrom87(k,s),inv=racerInvestor(s),work=bizNeedWork87(s,k),lmax=racerLoanMax(s),have=bizTop87(s),a=bizCost87(s,k,'scratch'),b=bizCost87(s,k,'partner'),pl=plan87(X.nat,yf(s)),O=mine?{why:'',note:''}:open87(s,U.c),L=mine?bizMine87(s):bizList87(s,k,U.c),S=U.all?L:L.slice(0,4);
   const chip=(on,act,v,t,sub)=>`<button class="chip ${on?'on':''}" data-act="${act}" data-v="${v}">${t}${sub?`<small>${sub}</small>`:''}</button>`;
   const opt=(o,t,p,tx,ok)=>`<div class="race-item"><div class="row"><div><span class="mo">${esc(p)}</span><h3 style="margin-top:2px">${esc(t)}</h3></div><button class="btn sm ${ok?'primary':''}" data-act="biz87" data-v="found" data-k="${k}" data-o="${o}" ${ok&&!s.pending.length?'':'disabled'}>Основать</button></div><p class="small muted" style="margin-top:4px">${tx}</p></div>`;
@@ -73589,6 +73590,7 @@ function bizAsk87(s,d){const buy=d.opt==='buy',o=d.o,c=buy?o.c:s.racer.nat,price
   openSheet(`<div class="row"><h2>${buy?`${d.paid?'Возглавить':'Купить'} «${esc(o.n)}»`:`Основать «${esc(d.name)}»`}</h2>${RX_CLOSE}</div>
     <p style="margin-top:8px">${price?`${buy?'Цена':'Мастерская'} — ${money(price)}. `:''}${inv?`Партнёр вкладывает ${money(inv)} за 35% прибыли на восемь лет. `:''}Ваши деньги — ${money(c0)}${sell?`, продадим вложения на ${money(sell)}`:''}${loan?`, кредит — ${money(loan)}`:''}. В кассе фирмы останется ${money(left)}${left<work?` — мало: нужно ${money(work)}`:''}.</p>
     <p class="small" style="margin-top:8px">${esc(repTxt87(s,d.kind,c,buy))}</p>
+    ${buy?coField88(d.name||o.n):''}
     <p class="small muted" style="margin-top:6px">Игра продолжится в режиме магната${c!==s.racer.nat?`, фирма останется в стране «${esc(cn87(s,c))}»`:''}. Титулы и трофеи — с вами, за руль можно садиться самому.${priv0_87(s,sell)}</p>
     <button class="btn primary block" style="margin-top:14px" data-act="bizgo87" ${left<work?'disabled':''}>${buy?'Возглавить':'Основать'}</button>`);}
 function priv0_87(s,sell){const v=(s.inv?invVal87(s):0)-(sell||0);return v>=100?` ${sell?'Остальные вложения':'Вложения'} (${money(v)}) остаются личными.`:'';}
@@ -73596,11 +73598,11 @@ Object.assign(ACT,{bizm87:d=>{BIZUI87.mode=d.v;BIZUI87.c='';BIZUI87.all=0;render
   biz87go:d=>{BIZUI87.mode=d.k==='buy'?'buy':'found';BIZUI87.c='';BIZUI87.all=0;setOpen('found84',true);ACT.tab({t:'log',sec:'sec-biz87'});},
   bizk87:d=>{BIZUI87.kind=d.v;if(BIZUI87.c==='*')BIZUI87.c=G.racer.nat;BIZUI87.all=0;render();},bizc87:d=>{BIZUI87.c=d.v;BIZUI87.all=0;render();},bizall87:()=>{BIZUI87.all=BIZUI87.all?0:1;render();},
   biz87:d=>{const s=G;if(!s||!isRacer(s)||s.pending.length)return;const X=s.racer;if(d.v==='sell'){if(!confirmOnce('biz87s'+d.i,'Нажмите ещё раз: продать фирму'))return;if(firmSell87(s,+d.i)){save();render();}return;}
-    if(d.v==='head'){const f=X.firms87[+d.i],V=firmVal87(s,f);bizAsk87(s,{kind:f.kind,opt:'buy',paid:1,firm:f,o:{kind:f.kind,c:f.c,i:f.i,key:f.n,n:f.nm,mdl:f.mdl,v:V.v,price:0,full:V.val}});return;}
+    if(d.v==='head'){const f=X.firms87[+d.i],V=firmVal87(s,f);bizAsk87(s,{kind:f.kind,opt:'buy',paid:1,firm:f,o:{kind:f.kind,c:f.c,i:f.i,key:f.n,n:f.nm,hn:f.nm0||f.nm,mdl:f.mdl,v:V.v,price:0,full:V.val}});return;}
     if(d.v==='found'){bizAsk87(s,{kind:d.k,opt:d.o,name:((document.getElementById('rxName')||{}).value||'').trim()||racerFoundName(s)});return;}
-    const o=bizList87(s,d.k,d.c).find(x=>x.i===+d.i);if(!o)return;if(d.v==='lead'){bizAsk87(s,{kind:d.k,opt:'buy',o});return;}if(d.v!=='buygo'){bizBuySheet87(s,o);return;}
-    const sh=bizSell87(s,o);if(bizOwn87(s)<o.price)return;if(sh>0)invRaise87(s,sh);if(firmBuy87(s,o)){closeSheet();toast(`Фирма ваша: «${o.n}»`);save();render();}},
-  bizgo87:()=>{const d=BIZUI87.d;if(!d)return;if(d.sell>0){invRaise87(G,d.sell);d.sell=0;}if(bizFound87(d)){closeSheet();tab='plant';shownCash=null;lastDate='';save();render();}}});
+    const o=bizList87(s,d.k,d.c).find(x=>x.i===+d.i);if(!o)return;if(d.v!=='lead'&&d.v!=='buygo'){BIZUI87.nm88='';bizBuySheet87(s,o);return;}const nm=coRead88(o.n),w88=nm===o.n?'':coWhy88(s,nm,[o.key,o.n]);if(w88){toast(w88);return;}BIZUI87.nm88=nm;if(d.v==='lead'){bizAsk87(s,{kind:d.k,opt:'buy',o,name:nm===o.n?'':nm});return;}
+    const sh=bizSell87(s,o);if(bizOwn87(s)<o.price)return;if(sh>0)invRaise87(s,sh);if(firmBuy87(s,o,nm)){closeSheet();toast(`Фирма ваша: «${nm}»`);save();render();}},
+  bizgo87:()=>{const d=BIZUI87.d;if(!d)return;if(d.opt==='buy'){const nm=coRead88(d.name||d.o.n),w88=nm===d.o.n?'':coWhy88(G,nm,[d.o.key,d.o.n,d.o.hn]);if(w88){toast(w88);return;}d.name=nm===d.o.n?'':nm;}else{const w88=coWhy88(G,d.name,[racerFoundName(G)]);if(w88){toast(w88);return;}}if(d.sell>0){invRaise87(G,d.sell);d.sell=0;}if(bizFound87(d)){closeSheet();tab='plant';shownCash=null;lastDate='';save();render();}}});
 {const f0=vRxFound;vRxFound=function(s){const h=f0.apply(this,arguments);try{const i=h.indexOf('</section>');if(i<0)return h;return `<section class="card" id="sec-biz87"><h2>Своё дело</h2>${bizCard87(s)}${h.slice(i)}`;}catch(e){errQuiet(e);return h;}};}
 {const f0=vRxLog84;vRxLog84=function(s){let h=f0.apply(this,arguments);try{h=h.replace('<h2>Своя марка</h2>','<h2>Своё дело: основать или купить</h2>');const f=firmsCard87(s);if(f)h=f+h;}catch(e){errQuiet(e);}return h;};}
 {const f0=vRxFin84;vRxFin84=function(s){let h=f0.apply(this,arguments);try{const v=(s.racer.last||{}).firm87;if(v)h=h.replace('<tr><td><b>Итого</b>',()=>`<tr><td>Дивиденды своих фирм</td><td class="n good">+${money(v)}</td></tr><tr><td><b>Итого</b>`);const i=h.indexOf('</section>');if(i>0)h=h.slice(0,i+10)+firmsCard87(s)+finBiz87(s)+h.slice(i+10);}catch(e){errQuiet(e);}return h;};}
@@ -73750,6 +73752,320 @@ function club87r(rc){return !!rc&&(rc.ser81==='loc_84'||rc.ser81==='m_nat85');}
     if(lost){const w=dchTable(s,+y)[0],me=D.rows[nm];if(w&&me&&w.k===nm&&me.pts-clubs(+y)>=Math.max(0,...dchTable(s,+y).filter(r=>r.k!==nm).map(r=>r.pts))){D.win=me.n;D.wmq=me.mq;D.wid=me.id;D.mine=1;const t=`Гонщик года ${y}: ${me.n}`;
       if(!(s.titles||[]).some(x=>x.name===t)){s.titles.push({y:+y,id:'dch',name:t,w:.25});try{trophyAdd(s,{kind:'medal',title:`Гонщик ${y} года`,sub:me.n,story:`${me.n} — лучший гонщик ${y} года по версии прессы.`,key:'dch|'+y,y:+y,m:11});}catch(e){errQuiet(e);}(s.log=s.log||[]).push({d:dstr(s),text:`🏆 Звание возвращено: гонщик ${y} года — ${me.n}. Раньше его решали клубные гонки, где вас не было.`,kind:'good'});}}
       else if(w){D.win=w.n;D.wmq=w.mq;D.wid=w.id||'';D.mine=0;}}}}}catch(e){errQuiet(e);}return s;};}
+
+/* ================= 0.88 (88.1): СВОЁ НАЗВАНИЕ ФИРМЫ — ПРИ ПОКУПКЕ И ПОЗЖЕ =================
+   Слово автора: «Хочется иметь возможность менять название фирмы при её покупке». Меняется только вывеска: s.company (и racer.founded.name).
+   Связь с историей — по марке (brandRef, brandCp, mhold, airOwn87), её модели, покупатели и дилеры остаются. Имя фирмы — ещё и ключ в записях
+   партии: победители гонок, таблицы сезонов, личный зачёт. Их переводит coKeys88; тексты хроники, газет и трофеев — история, их не трогаем.
+   Прежние имена — s.coOld88: по ним игра узнаёт свою фирму там, где марка названа историческим именем (coMine88). */
+const CO_LEN88=24;
+function coNames88(s){return s?[s.company].concat(s.coOld88||[]).filter(Boolean):[];}
+function coMine88(s,n){return !!(s&&n)&&(n===s.company||!!(s.coOld88&&s.coOld88.includes(n)));}
+// имя, от которого считались рисунок решётки и двор завода: после смены вывески они прежние
+function coSeed88(s){return s&&(s.coSeed88||s.company);}
+/* ---------- проверка имени ---------- */
+const CO_TR88={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ж:'zh',з:'z',и:'i',й:'i',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'c',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
+function coNorm88(n){return String(n||'').toLowerCase().replace(/ё/g,'е').replace(/й/g,'и').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zа-я0-9&]+/g,' ').trim();}
+function coLat88(k){return k.replace(/[а-я]/g,c=>CO_TR88[c]);}
+const CO_SUF88=/ (motors?|motor (car )?(co|company|works)|company|co|cars?|ltd|gmbh|ag|automobiles?|aircraft|aviation)$/;
+let CO_ALL88=null;
+function coAll88(){if(CO_ALL88)return CO_ALL88;const M=new Map(),put=(n,o)=>{String(n||'').replace(/\([^)]*\)/g,'').split(/\s+\/\s+|,\s*|\sи\s/).concat(String(n||'').replace(/\([^)]*\)/g,'')).forEach(p=>{const k=coNorm88(p);if(k.length>1&&!M.has(k))M.set(k,o||String(n));});};
+  [COMPS,MCOMPS,ACOMPS].forEach(T=>{for(const c in T)T[c].forEach(cp=>{if(cp.imp)return;put(cp.n,cp.n);(cp.ren||[]).forEach(x=>put(x[1],x[1]));});});
+  ['Mercedes','Mercedes-Benz','Chrysler','Maxwell','Benz','Rambler','General Motors','GM','British Leyland','Stellantis','Citroen','Skoda','Volkswagen','Форд','Мерседес','Феррари','Порше','БМВ'].forEach(n=>put(n,n));
+  RACE_TEAMS.forEach(t=>{if(t.n==='Частная машина')return;put(t.n,t.n);(t.mq||[]).forEach(m=>put(m,m));});return CO_ALL88=M;}
+// марки, чьё имя фирма вправе носить: своя историческая, купленная, прежние вывески
+function coOwn88(s,more){const S=new Set(),add=n=>{const k=coNorm88(n);if(k)S.add(k);};(more||[]).forEach(add);if(!s||s.mode==='racer')return S;coNames88(s).forEach(add);
+  for(const c in COMPS)COMPS[c].forEach(cp=>{if(pkIs(cp,s)){add(cp.n);add(compName(cp,s));}});(s.airOwn87||[]).forEach(add);return S;}
+// '' — имя годится, иначе причина целой фразой
+function coWhy88(s,name,more){const n=String(name||'').trim();if(!n)return 'Введите название.';if([...n].length>CO_LEN88)return `Название длиннее ${CO_LEN88} знаков.`;if(/[«»"„“”<>]/.test(n))return 'Кавычки в названии не нужны.';
+  const k=coNorm88(n);if(!k)return 'В названии нужна хотя бы одна буква или цифра.';const own=coOwn88(s,more);if(own.has(k))return '';const A=coAll88(),k2=k.replace(CO_SUF88,'').trim(),hit=[k,k2,coLat88(k),coLat88(k2)].map(x=>A.get(x)).find(Boolean);
+  return hit?`Название «${n}» занято: есть марка «${hit}».`:'';}
+/* ---------- перевод ключей ---------- */
+function coKeys88(s,a,b){if(!s||!a||!b||a===b)return 0;let n=0;const r=(o,k)=>{if(o&&o[k]===a){o[k]=b;n++;}};
+  for(const k in s.cres||{}){r(s.cres[k],'w');r(s.cres[k],'mw');}
+  for(const k in s.season||{}){const C=s.season[k];if(!C)continue;r(C,'win');if(C.rows&&C.rows[a]){const A=C.rows[a],B=C.rows[b];C.rows[b]=B?Object.assign({},A,B,{r:Object.assign({},A.r,B.r)}):A;delete C.rows[a];n++;}}
+  for(const y in s.dch||{}){const D=s.dch[y];if(!D)continue;r(D,'wmq');for(const k in D.rows||{})r(D.rows[k],'mq');}
+  for(const k in s.dcar||{})r(s.dcar[k],'mq');for(const k in s.tb84||{}){const d=(s.tb84[k]||{}).d;for(const q in d||{})r(d[q],'mq');}
+  if(s.kings&&s.kings.lines)s.kings.lines=s.kings.lines.map(t=>String(t).split(`«${a}»`).join(`«${b}»`));
+  try{if(draftKeep&&draftKeep.co===a)draftKeep.co=b;if(FB_HID83&&FB_HID83.co===a){FB_HID83.co=b;FB_HID83.m.name=b;}(s.models||[]).forEach(m=>{if(m.status==='fb83')r(m,'name');});CA_S=null;managerPlan.c&&managerPlan.c.clear();}catch(e){errQuiet(e);}return n;}
+// новая вывеска: a — прежнее имя (историческое или своё)
+function coSet88(s,a,b){s.coOld88=(s.coOld88||[]).filter(x=>x!==a&&x!==b);if(a&&a!==b)s.coOld88.push(a);s.company=b;if(s.racer&&s.racer.founded)s.racer.founded.name=b;coKeys88(s,a,b);}
+// историческая таблица сезона может вписать марку под старым именем — сводим к одной строке
+function coSweep88(s){if(s&&s.mode!=='racer'&&s.coOld88)s.coOld88.forEach(a=>coKeys88(s,a,s.company));}
+{const f0=raceResults;raceResults=function(){const s=G,r=f0.apply(this,arguments);try{if(s===G)coSweep88(s);}catch(e){errQuiet(e);}return r;};}
+{const f0=step;step=function(){const s=G,r=f0.apply(this,arguments);try{if(s&&s===G&&!arguments.length)coSweep88(s);}catch(e){errQuiet(e);}return r;};}
+/* ---------- переименовать ---------- */
+function coBan88(s){if(!s||s.mode==='racer'||s.over)return 'Сейчас нельзя.';if(s.leg)return 'В легендарном сценарии имя фирмы — историческое.';if(s.soviet||s.plan80||typeof plan87==='function'&&plan87(s.country,yf(s)))return 'Название завода утверждает министерство.';
+  const t=s.coT88;return t!=null&&mi(s)-t<12?`Вывеску меняют не чаще раза в год. Следующий раз — ${miDateFrom88(t+12)}.`:'';}
+function miDateFrom88(t){return `${MONTHS_N[((t%12)+12)%12]} ${1895+Math.floor(t/12)} года`;}
+function coRename88(s,name){const n=String(name||'').trim(),w=coBan88(s)||coWhy88(s,n);if(w)return {ok:false,why:w};const a=s.company;if(a===n)return {ok:false,why:'Это нынешнее название.'};
+  if(!s.coSeed88)s.coSeed88=a;coSet88(s,a,n);s.coT88=mi(s);
+  pushEvent({kicker:'Своё дело',own:1,noArt:1,title:`«${a}» меняет вывеску на «${n}»`,deck:`${COUNTRIES[s.country].name}, ${s.y}`,text:`С этого месяца на воротах завода и на машинах стоит новое имя — «${n}». Заводы, модели и дилеры остались прежними. Победы, которые фирма одержала под именем «${a}», записаны за ней.`,choices:[['Понятно','ok']]},true);return {ok:true};}
+function firmRename88(s,i,name){const f=((s.racer||{}).firms87||[])[i],n=String(name||'').trim();if(!f)return {ok:false,why:'Такой фирмы нет.'};if(f.t88!=null&&mi(s)-f.t88<12)return {ok:false,why:`Вывеску меняют не чаще раза в год. Следующий раз — ${miDateFrom88(f.t88+12)}.`};
+  const w=coWhy88(s,n,[f.n,f.nm,f.nm0]);if(w)return {ok:false,why:w};if(n===f.nm)return {ok:false,why:'Это нынешнее название.'};const a=f.nm;f.nm0=f.nm0||a;f.nm=n;f.t88=mi(s);addLog(`Фирма «${a}» теперь называется «${n}».`,'good');return {ok:true};}
+/* ---------- поле в листах ---------- */
+function coField88(def,hint){return `<label class="label" for="coNm88" style="display:block;margin-top:12px">Название фирмы</label><input type="text" id="coNm88" value="${esc(def)}" maxlength="${CO_LEN88}" autocomplete="off" style="margin-top:6px"><p class="small muted" style="margin-top:4px">${hint||'Можно оставить историческое имя. Модели, дилеры и покупатели останутся при любом названии.'}</p>`;}
+// что написано в поле: пусто или поля нет — имя по умолчанию
+function coRead88(def){const e=document.getElementById('coNm88'),v=e&&typeof e.value==='string'?e.value.trim():'';return v||def;}
+let CO_ED88=null;
+function coSheet88(i){const s=G,f=i==null?null:((s.racer||{}).firms87||[])[i],nm=f?f.nm:s.company,w=f?'':coBan88(s);CO_ED88=i==null?-1:i;
+  openSheet(`<div class="row"><h2>Переименовать «${esc(nm)}»</h2>${RX_CLOSE}</div>${w?`<p class="small warn" style="margin-top:10px">${esc(w)}</p>`:`${coField88(nm,'Продажи, модели и дилеры не изменятся. Прежние победы останутся за фирмой. Снова сменить имя можно будет через год.')}<button class="btn primary block" style="margin-top:14px" data-act="coGo88">Сменить вывеску</button>`}`);}
+function coWas88(s){const L=(s.coOld88||[]);return L.length?`Бывшая «${L.join('», «')}».`:'';}
+function coCard88(s){return `<section class="card" id="fc-co88"><div class="row"><div><span class="label">Фирма</span><h2 style="margin-top:2px">${esc(s.company)}</h2><p class="small muted">${esc([coWas88(s),`${COUNTRIES[s.country].name}, ${cityOf(s)}.`].filter(Boolean).join(' '))}</p></div><button class="btn sm" data-act="coEd88">Переименовать</button></div></section>`;}
+Object.assign(ACT,{coEd88:d=>{const s=G;if(!s)return;coSheet88(d&&d.i!=null&&d.i!==''?+d.i:null);},
+  coGo88:()=>{const s=G;if(!s||CO_ED88==null)return;const f=CO_ED88>=0?((s.racer||{}).firms87||[])[CO_ED88]:null,v=coRead88(''),r=f?firmRename88(s,CO_ED88,v):coRename88(s,v);if(!r.ok){toast(r.why);return;}CO_ED88=null;closeSheet();save();render();flushToasts();}});
+if(typeof SUB51!=='undefined'&&SUB51.log&&SUB51.log.of)SUB51.log.of['fc-co88']='emp';
+{const f0=vLog;vLog=function(){const h=f0.apply(this,arguments),s=G;if(!s||s.mode==='racer')return h;try{const c=coCard88(s),i=h.indexOf('<section class="card tr-card" id="sec-titles"');return i>=0?h.slice(0,i)+c+h.slice(i):h+c;}catch(e){errQuiet(e);return h;}};}
+
+/* ================= 0.88 (88.7): ГОНЩИК ПРОДОЛЖАЕТ РАСТИ, СТАВ ВЛАДЕЛЬЦЕМ =================
+   Слово автора: «Персонаж-гонщик должен продолжить развиваться и когда стал пилотом» — когда он во главе своей фирмы и сам садится за руль.
+   Было: вся учёба — в racerResults и racerStep, в режиме фирмы их нет; по партии автора семь своих гонок за два года прошли мимо счёта.
+   Стало: после своей гонки (drvId 'me') — те же learn84, оценка пилота и счёт по видам; каждый месяц — atMonth84 (навык ржавеет, годы идут).
+   Не прибавляем второй раз то, что фирма уже начисляет: славу за победу (70e), призовые (касса фирмы), трофеи и «Гонщика года» (dchFinish). */
+function ownX88(s){return s&&s.mode!=='racer'&&s.racer&&s.racer.founded&&s.racer.name?s.racer:null;}
+// чем живёт владелец: у мотофирмы — мотоцикл, у авиафирмы — штурвал, иначе — машина
+function ownDisc88(s){const k=((ownX88(s)||{}).own87||{}).kind;return k==='moto'?'moto':'car';}
+/* ---------- имя: везде — имя гонщика, а не «Гонщик-основатель» ---------- */
+const OWN_NM88='Гонщик-основатель';
+Object.defineProperty(PIONEERS.r_custom,'name',{configurable:true,enumerable:true,get(){const s=typeof G!=='undefined'&&G;return s&&s.pioneer==='r_custom'&&s.racer&&s.racer.name||OWN_NM88;}});
+/* ---------- чего ждали от этой машины: мерка фирмы (mgrPerf), а не прежней личной машины ---------- */
+function ownPw88(s,rc,me){const X=s.racer,e={drv:'me',prep:me.prep==null?1:me.prep},k0=pioSk(s)+kitAdd(s,'sk'),k1=sk84(X.rate)+kitAdd(s,'sk');return mgrPerf(s,rc,e,me.md)*(.8+.4*(k1-.5))/(.8+.4*(k0-.5));}
+{const f0=expectP84;expectP84=function(s,rc,res,me){if(!ownX88(s))return f0.apply(this,arguments);let L=[],v=0;const mo=!!(me&&me.cls==='moto');try{v=me&&me.md?ownPw88(s,rc,me):0;L=raceField(rc,s,1,['me']).filter(e=>(e.cls==='moto')===mo).map(e=>e.priv||mo?privPerf(e,rc):e.pw||1);}catch(e){errQuiet(e);}
+  if(!L.length||!(v>0))return .5;return L.reduce((a,z)=>a+1/(1+Math.exp((z-v)/.05)),0)/L.length;};}
+/* ---------- умение за рулём: по виду техники ---------- */
+{const f0=pioSk;pioSk=function(s){const X=ownX88(s);if(!X)return f0.apply(this,arguments);try{const o=dGet87(s,ownDisc88(s));return (o.at?ATTR81_K.reduce((q,k)=>q+o.at[k],0)/900:o.sk)||f0.apply(this,arguments);}catch(e){errQuiet(e);return f0.apply(this,arguments);}};}
+{const f0=carAttr81;carAttr81=function(c){const s=typeof G!=='undefined'&&G;if(c&&c.drvId==='me'&&c.at81===undefined&&ownX88(s))try{const o=dGet87(s,c.cls==='moto'?'moto':'car');if(o.at){const a=Object.assign({},o.at),m=ATTR81_K.reduce((q,k)=>q+a[k],0)/9;a.avg=m;a.ovr=Math.round(m);return a;}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
+/* ---------- после своей гонки ---------- */
+// res — протокол своего зачёта (машины или мотоциклы); возвращает строки «Для гонщика»
+function ownRace88(s,rc,res,me,mode){const X=ownX88(s),moto=me.cls==='moto'||me.moto85,d=moto?'moto':'car',S=dStat87(s,d),pos=me.dnf?0:me.pos,lines=[];
+  withD87(s,d,()=>{atSync84(X);const sk0=X.sk;X.E84=null;const R0=rateOld84(s,rc,res,me,pos);
+    if(R0){const ex=Math.max(1,Math.round((1-R0.E)*R0.n)+1);lines.push(`Для этой машины ждали ${ex}-е место. Оценка пилота: ${Math.round(R0.r0)} → ${Math.round(X.rate)}.`);}
+    learn84(s,rc,res,me,pos,mode==='drive'&&me.player?'drive':'sim').forEach(t=>lines.push(t));
+    if(Math.round(sk0*100)!==Math.round(X.sk*100))lines.push(`Мастерство: ${Math.round(sk0*100)} → ${Math.round(X.sk*100)}.`);});
+  X.raced=mi(s);X.starts=(X.starts||0)+1;S.st++;if(pos===1){X.wins=(X.wins||0)+1;S.w++;if(rc.major)S.mj++;}if(pos&&pos<=3){X.pods=(X.pods||0)+1;S.pd++;}
+  lines.push(`Счёт гонщика: ${X.starts} ${plural(X.starts,'старт','старта','стартов')}, ${X.wins} ${plural(X.wins,'победа','победы','побед')}, ${X.pods} ${plural(X.pods,'подиум','подиума','подиумов')}.`);return lines;}
+{const f0=raceResults;raceResults=function(rc,res,mode,info){const s=G,X=ownX88(s),ok=X&&rc&&!rc.match&&!rc.dx&&!rc.rec&&Array.isArray(res),me=ok&&res.find(r=>r&&r.you&&r.drvId==='me'),had=me&&s.raceDone[rc.key]!==undefined,fame=X&&X.fame||0,inj0=X&&injOf(s,'me');
+  const r=f0.apply(this,arguments);if(!me||had||G!==s||s.raceDone[rc.key]===undefined)return r;/* промежуточный участок ралли — ещё не итог */
+  try{const mo=me.cls==='moto',L=ownRace88(s,rc,res.filter(o=>(o.cls==='moto')===mo),me,mode),I=injOf(s,'me');if(Math.round(fame)!==Math.round(X.fame))L.unshift(`Слава: ${Math.round(fame)} → ${Math.round(X.fame)}.`);
+    if(I&&!inj0){X.injN=(X.injN||0)+1;L.push(`Травма: ${I.txt}. Лечение ${miDateTill(I.until)}: за руль нельзя, фирма работает.`);}
+    try{award87(s);}catch(e){errQuiet(e);}if(lastRace&&lastRace.rc===rc){lastRace.own88=L;ownPut88();}if(!(info&&info.quiet))save();}catch(e){console.warn('owner88',e);}return r;};}
+function ownHTML88(){const L=lastRace&&lastRace.own88;return L&&L.length?`<div id="own88"><div class="label" style="margin-top:12px">Для гонщика</div>${L.map(t=>`<p class="small" style="margin-top:4px">${esc(t)}</p>`).join('')}<p class="small muted" style="margin-top:4px">Призовые идут в кассу фирмы.</p></div>`:'';}
+function ownPut88(){try{if(typeof sb==='undefined'||!sb||!sb.querySelectorAll||document.getElementById('own88'))return;const h=ownHTML88(),T=h&&sb.querySelectorAll('table.pl.res'),t=T&&T.length&&T[T.length-1];if(!t)return;const n=t.nextElementSibling;(n&&n.tagName==='P'?n:t).insertAdjacentHTML('afterend',h);}catch(e){errQuiet(e);}}
+{const f0=openRaceResult;openRaceResult=function(){const r=f0.apply(this,arguments);if(lastRace&&lastRace.own88)ownPut88();return r;};}
+/* ---------- месяц: без гонок навык ржавеет, годы идут ---------- */
+{const f0=step;step=function(){const s=G,X=!arguments.length&&ownX88(s),t0=X&&mi(s),r=f0.apply(this,arguments);try{if(X&&G===s&&!s.over&&mi(s)!==t0)atMonth84(s);}catch(e){errQuiet(e);}return r;};}
+/* ---------- владелец авиафирмы за штурвалом ---------- */
+function ownFlies88(s){const X=ownX88(s);return !!X&&((X.own87||{}).kind==='air'||X.disc==='air'||!!(X.dr87&&X.dr87.air&&X.dr87.air.st));}
+function ownAir88(s){return s.racer.disc==='air'?{rate:s.racer.rate||0,sk:s.racer.sk||.6}:dGet87(s,'air');}
+{const f0=airHeroSk;airHeroSk=function(s){return ownFlies88(s)?.58+(ownAir88(s).rate||0)/100*.36:f0.apply(this,arguments);};}
+{const f0=airHeroFlies;airHeroFlies=function(s){return ownFlies88(s)?!injOf(s,'me')&&!(s.air&&s.air.heroHurt>mi(s)):f0.apply(this,arguments);};}
+{const f0=airEvApply;airEvApply=function(s,ev,res){const X=res&&res.pil==='hero'&&ownFlies88(s)?ownX88(s):null,r=f0.apply(this,arguments);if(!X)return r;
+  try{const S=dStat87(s,'air'),won=res.place===1,pod=res.place>=1&&res.place<=3&&!res.dnf&&!res.fail,o=ownAir88(s),r0=o.rate||0;let E=.4;try{const h=X.rate,t=X.team;X.rate=r0;X.team=null;E=exp85(s,ev,.5);X.rate=h;X.team=t;}catch(e){errQuiet(e);}
+    const rate=clamp(r0+clamp(15*(sc85(res)-E),-4,10)*(1-r0/160)+(won?1.6:0),0,100),sk=clamp((o.sk||.62)+(Math.max(X.pk||.9,.9)-(o.sk||.62))*.05,.5,.96);
+    if(X.disc==='air'){X.rate=rate;X.sk=sk;}else(X.ds87=X.ds87||{}).air={rate,sk,at:null,y:s.y+s.m/12};
+    X.aev=X.aev||{};X.aev[ev.key]={place:res.place||0,txt:res.txt,y:s.y,m:s.m,fail:res.dnf||res.fail?1:0};X.starts++;S.st++;if(won){X.wins++;S.w++;S.mj++;X.fame=clamp((X.fame||0)+(ev.prize>20000?5:3),0,100);}if(pod){X.pods++;S.pd++;}
+    let t=`${X.name}: полёт в счёт гонщика. Оценка лётчика: ${Math.round(r0)} → ${Math.round(rate)}.`;if(/авария/.test(res.dnf||'')||res.kind==='crash'){const mo=1+Math.floor(Math.random()*3),txt=pick(INJ_TXT[2]);s.inj=s.inj||{};s.inj.me={until:mi(s)+mo,sev:2,txt,race:ev.name};X.injN=(X.injN||0)+1;t+=` Травма: ${txt}. Лечение ${miDateTill(mi(s)+mo)}.`;}
+    addLog(t,won?'good':'');award87(s);}catch(e){console.warn('ownair88',e);}return r;};}
+/* ---------- партии, где владелец уже ездил сам: счёт — по журналу гонок, один раз ---------- */
+function ownMine88(s,r){const n=r&&r.drv;return !!r&&!r.rx&&!('works' in r)&&r.y>=s.racer.founded.y&&(n===s.racer.name||n===OWN_NM88||/^Вы(,|$)/.test(n||''));}
+function ownFix88(s){const X=ownX88(s);if(!X||X.own88)return;X.own88=1;
+  const L=(s.raceLog||[]).filter(r=>ownMine88(s,r)),had=!!X.dr87;let st=0,w=0,pd=0,T=X.raced;const g0=G;
+  if(!had){X.dr87={};const c=(s.raceLog||[]).filter(r=>r.rx&&r.place===1&&r.major).length;X.dr87[X.disc||'car']={st:X.starts||0,w:X.wins||0,pd:X.pods||0,mj:c};}
+  L.forEach(r=>{const d=r.cls==='moto'?'moto':'car',S=X.dr87[d]=X.dr87[d]||{st:0,w:0,pd:0,mj:0};st++;S.st++;if(r.place===1){w++;S.w++;if(r.major)S.mj++;}if(r.place>=1&&r.place<=3){pd++;S.pd++;}const rc=RACES.find(q=>q.key===r.key),t=(r.y-1895)*12+(rc?rc.m:6);if(!(T>=t))T=t;});
+  X.starts=(X.starts||0)+st;X.wins=(X.wins||0)+w;X.pods=(X.pods||0)+pd;if(T!=null)X.raced=Math.min(T,mi(s));void g0;
+  // имя «Гонщик-основатель» в газетах, трофеях и журнале — ошибка записи, а не история
+  if(s.pioneer==='r_custom'){const seen=new Set(),fix=o=>{if(!o||typeof o!=='object'||seen.has(o))return;seen.add(o);for(const k in o){const v=o[k];if(typeof v==='string'){if(v.includes(OWN_NM88))o[k]=v.split(OWN_NM88).join(X.name);}else fix(v);}};fix(s);}
+  if(st)(s.log=s.log||[]).push({d:dstr(s),text:`Гонки за рулём своих машин теперь идут в счёт гонщика: стартов — ${X.starts}, побед — ${X.wins}, подиумов — ${X.pods}.`,kind:'good'});}
+{const f0=migrate;migrate=function(){const s=f0.apply(this,arguments);try{ownFix88(s);}catch(e){console.warn('ownfix88',e);}return s;};}
+{const f0=racerFound;racerFound=function(){const r=f0.apply(this,arguments);if(r&&G&&G.racer)G.racer.own88=1;return r;};}
+{const f0=bizFound87;bizFound87=function(){const r=f0.apply(this,arguments);if(r&&G&&G.racer){G.racer.own88=1;const X=G.racer;if(X.raced==null)X.raced=mi(G);}return r;};}
+/* ---------- страница гонщика в режиме фирмы ---------- */
+function ownStatRow88(s){const X=s.racer,D=X.dr87||{};return ['car','moto','air'].filter(d=>D[d]&&D[d].st||d===ownDisc88(s)&&(X.own87||{}).kind!=='air').map(d=>{const S=D[d]||{st:0,w:0,pd:0};return `<tr><td>${DN87[d][0]}</td><td class="n">${S.st}</td><td class="n">${S.w}</td><td class="n">${S.pd}</td><td class="n">${Math.round(dGet87(s,d).rate||0)}</td></tr>`;}).join('');}
+function ownLic88(s){const X=s.racer,y0=(X.start||{}).y||X.founded.y,nm=X.name,e=lic81Era({from:y0,to:s.y}),ru={uk:'Великобритания'}[X.nat]||(COUNTRIES[X.nat]||{}).name||'';
+  const W=(s.raceLog||[]).filter(r=>r.place===1&&(r.rx||'works' in r||ownMine88(s,r)||r.drv===nm)),M={};W.forEach(r=>{(M[r.name]=M[r.name]||[]).push(r.y);});const top=Object.entries(M).sort((a,b)=>b[1].length-a[1].length||a[1][0]-b[1][0]).slice(0,4).map(([n,Y])=>`${esc(n)}${Y.length>1?` ×${Y.length}`:''} ${Y.length>2?Y[0]+'–'+Y[Y.length-1]:Y.join(', ')}`).join(' · ');
+  return `<div class="lic81 ${e}"><div class="lic81-t">${esc(`${s.y<1950?'Лицензия гонщика':'Лицензия пилота'}${ru?' · '+ru:''}`)}</div><div class="lic81-row"><div class="lic81-mono"><span>${esc(nm.length<4?nm:lic81Ini({n:nm})==='.'?nm.slice(0,2):lic81Ini({n:nm}))}</span></div>
+    <div class="lic81-side">${lic81Flag(X.nat,s.y)}<div class="lic81-k">в гонках</div><div class="lic81-y">${y0}–${s.y}</div><div class="lic81-k">фирма</div><div class="lic81-m">${esc(s.company)}</div></div></div><div class="lic81-n">${esc(nm)}</div>${W.length?`<div class="lic81-k" style="margin-top:8px">победы — ${X.wins}</div><div class="lic81-w">${top}</div>`:''}</div>`;}
+function ownSheet88(from){const s=G,X=ownX88(s);if(!X)return;const I=injOf(s,'me'),a=age84(s),back=from&&typeof RS!=='undefined'&&RS&&RS.entries,T=(s.titles||[]).filter(t=>t.id==='dch'&&String(t.name).endsWith(': '+X.name)||/^d87/.test(t.id||'')),P=PIONEERS[s.pioneer]||{};let at='';if((X.own87||{}).kind!=='air')try{at=withD87(s,ownDisc88(s),()=>attrCard84(s));}catch(e){errQuiet(e);}
+  openSheet(`<div class="row"><h2>${esc(X.name)}</h2>${RX_CLOSE}</div><p class="small muted" style="margin-top:4px">Глава «${esc(s.company)}». Возраст — ${a} ${plural(a,'год','года','лет')}. Слава — ${Math.round(X.fame||0)} из 100.</p>
+    ${I?`<p class="small warn" style="margin-top:8px">🏥 ${esc(I.txt[0].toUpperCase()+I.txt.slice(1))}. Лечение ${miDateTill(I.until)}: за руль нельзя.</p>`:''}
+    <div style="margin-top:12px">${ownLic88(s)}</div>${at}
+    <section class="card"><h2>Послужной список</h2><table class="pl" style="margin-top:6px"><tr><th>Вид</th><th class="n">Старты</th><th class="n">Победы</th><th class="n">Подиумы</th><th class="n">Оценка</th></tr>${ownStatRow88(s)}</table>${T.length?`<ul class="log" style="margin-top:8px">${T.map(t=>`<li class="good"><time>${t.y}</time><p>${esc(t.name)}</p></li>`).join('')}</ul>`:''}
+    <p class="small muted" style="margin-top:8px">За руль своих машин садитесь в заявке на гонку: «Вы за рулём». Без гонок четыре месяца навык слабеет. С 37 лет уходят скорость и реакция, опыт растёт.</p></section>
+    ${(P.plus||[]).length?`<div class="bon" style="margin-top:10px">${P.plus.map(x=>`<span class="p">${x}</span>`).join('')}${(P.minus||[]).map(x=>`<span class="m">${x}</span>`).join('')}</div>`:''}
+    ${back?'<button class="btn primary block" style="margin-top:14px" data-act="ownBack88">Назад к заявке</button>':''}`);}
+Object.assign(ACT,{ownMe88:()=>ownSheet88(1),ownBack88:()=>{if(typeof RS!=='undefined'&&RS)renderRaceSetup();else closeSheet();}});
+{const f0=openFounder;openFounder=function(){return ownX88(G)?ownSheet88():f0.apply(this,arguments);};}
+// строка в заявке под выбранным «Вы за рулём»
+function ownLink88(s){const X=ownX88(s);return X?`<p class="small muted" style="margin-top:6px">${esc(X.name)}: оценка пилота — ${Math.round(dGet87(s,ownDisc88(s)).rate||0)}, стартов — ${X.starts}, побед — ${X.wins}. <button class="linkbtn" data-act="ownMe88">Лицензия и способности ▸</button></p>`:'';}
+// карточка на «Заводе»
+function ownCard88(s){const X=s.racer,P=PIONEERS[s.pioneer]||{},I=injOf(s,'me'),fl=(X.own87||{}).kind==='air',sk=Math.round((fl?airHeroSk(s):pioSk(s))*100);
+  return `<section class="card" id="fc-own88" style="display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center"><button class="pion-link" data-act="founder" style="width:64px" aria-label="О гонщике">${portraitHTML(s.pioneer)}</button><div><h3>${esc(X.name)} <button class="btn sm" data-act="founder">О нём ▸</button></h3><p class="small muted" style="margin:2px 0 4px">${X.starts} ${plural(X.starts,'старт','старта','стартов')} · ${X.wins} ${plural(X.wins,'победа','победы','побед')} · мастерство ${sk}${I?` · 🏥 лечение ${miDateTill(I.until)}`:''}</p><div class="bon">${(P.plus||[]).map(x=>`<span class="p">${x}</span>`).join('')}${(P.minus||[]).map(x=>`<span class="m">${x}</span>`).join('')}</div></div></section>`;}
+function ownView88(h){try{const s=G;if(typeof h==='string'&&ownX88(s)&&HEAD83_RE.test(h))return h.replace(HEAD83_RE,()=>ownCard88(s));}catch(e){errQuiet(e);}return h;}
+{const f0=vPlant;vPlant=function(){return ownView88(f0.apply(this,arguments));};}
+{const f0=airView;airView=function(){return ownView88(f0.apply(this,arguments));};}
+
+/* ================= 0.88 (88.8): КТО И КОМУ ПРОДАВАЛСЯ, 1931–2000 — АВТО, МОТО, АВИА =================
+   Дополнение к BRAND_FATE (105c-deals.js, 1908–1929). Годы, покупатели и цены — по источнику в поле src (сверено 31 декабря 2026 года).
+   k — вид, c — страна, n — имя марки в таблицах COMPS / MCOMPS / ACOMPS, y и m — год и месяц (месяцы с нуля), kind: sale — продают владельцы,
+   merge — ищут слияния, bankrupt — торги за долги, close — закрывают завод; who — покупатель в истории; cont — марка жила дальше;
+   a:1 — источник называет только год, месяц условный. Имени покупателя в txt нет: им может быть фирма самого игрока. */
+const W88='https://en.wikipedia.org/wiki/';
+const FATE88=[
+/* ---------- автомобили ---------- */
+{k:'car',c:'uk',n:'Lanchester',y:1931,m:0,kind:'bankrupt',who:'BSA',cont:1,txt:'Банк потребовал вернуть 38 тысяч фунтов. Lanchester вынуждена продать себя целиком.',src:'https://www.coventrytelegraph.net/news/coventry-news/lanchester-car-maker-coventry-classic-15553771'},
+{k:'car',c:'uk',n:'Bentley',y:1931,m:10,kind:'bankrupt',who:'British Central Equitable Trust (за ним — Rolls-Royce)',cont:1,txt:'С июля Bentley управляет человек, назначенный судом. Претенденты подают цену в запечатанных конвертах.',src:W88+'Bentley'},
+{k:'car',c:'fr',n:'Citroën',y:1934,m:11,kind:'bankrupt',who:'Michelin',cont:1,txt:'Citroën не может платить по счетам. Кредиторы ищут ей нового хозяина.',src:W88+'Citro%C3%ABn'},
+{k:'car',c:'fr',n:'Delage',y:1935,m:3,kind:'bankrupt',who:'Уолтер Уотни',cont:1,txt:'Завод Delage в Курбевуа закрыт, имущество фирмы распродают.',src:W88+'Delage'},
+{k:'car',c:'us',n:'Duesenberg',y:1937,m:7,kind:'close',who:'финансист Виктор Эмануэль',cont:0,txt:'Эррет Корд продаёт свою империю. Новым владельцам автомобили не нужны, и Duesenberg идёт с молотка.',src:'https://npgallery.nps.gov/NRHP/GetAsset/NHLS/78000029_text'},
+{k:'car',c:'us',n:'Pierce-Arrow',y:1938,m:3,kind:'bankrupt',who:'скупщики имущества',cont:0,txt:'Суд в Буффало признал Pierce-Arrow банкротом. Имущества у фирмы на 1,2 миллиона долларов, а долгов — на 1,9 миллиона.',src:'https://headlight.news/2024/05/19/the-end-of-pierce-arrow'},
+{k:'car',c:'us',n:'Willys-Overland',y:1953,m:2,kind:'sale',who:'Kaiser-Frazer',cont:1,txt:'Хозяева Willys-Overland продают заводы в Толидо вместе с «джипом». В истории за них дали около 62 миллионов долларов.',src:'https://www.nytimes.com/1953/03/24/archives/kaiserfrazer-subsidiary-buys-willysoverland-for-62300000-kaiser.html'},
+{k:'car',c:'us',n:'Hudson-Essex',y:1954,m:4,kind:'merge',who:'Nash-Kelvinator',cont:1,txt:'Большие заводы воюют за покупателя, и маленьким достаётся всё меньше. Hudson ищет партнёра.',src:W88+'Hudson_Motor_Car_Company'},
+{k:'car',c:'us',n:'Studebaker',y:1954,m:9,kind:'sale',who:'Packard',cont:1,txt:'Studebaker теряет деньги и готова перейти к новому владельцу.',src:W88+'Packard'},
+{k:'car',c:'fr',n:'Ford France',y:1954,m:10,kind:'sale',who:'Simca',cont:0,txt:'Американцы уходят из Франции и продают завод в Пуасси.',src:W88+'Ford_SAF'},
+{k:'car',c:'uk',n:'Singer',y:1956,m:0,a:1,kind:'sale',who:'братья Рутс',cont:1,txt:'Дорогие машины Singer не находят покупателей. Фирма ищет хозяина.',src:W88+'Singer_Motors'},
+{k:'car',c:'de',n:'DKW / Auto Union',y:1958,m:3,kind:'sale',who:'Daimler-Benz',cont:1,txt:'Фридрих Флик, самый крупный акционер, советует продать Auto Union.',src:W88+'Auto_Union'},
+{k:'car',c:'uk',n:'Daimler (Coventry)',y:1960,m:4,kind:'sale',who:'Jaguar',cont:1,txt:'Концерн BSA продаёт Daimler вместе с заводом в Рэдфорде. В истории за неё дали 3,4 миллиона фунтов.',src:W88+'Daimler_Company'},
+{k:'car',c:'uk',n:'Standard',y:1960,m:11,kind:'sale',who:'Leyland Motors',cont:1,txt:'Standard-Triumph в убытке. Переговоры с несколькими заводами ничего не дали, и фирма снова ищет покупателя.',src:W88+'Standard_Motor_Company'},
+{k:'car',c:'de',n:'Lloyd / Borgward',y:1961,m:8,kind:'bankrupt',who:'кредиторы',cont:0,txt:'Карл Боргвард передал заводы городу Бремену, но это их не спасло. В сентябре Borgward объявлена банкротом.',src:W88+'Borgward'},
+{k:'car',c:'de',n:'DKW / Auto Union',y:1964,m:11,a:1,kind:'sale',who:'Volkswagen',cont:1,txt:'Двухтактные моторы выходят из моды. Владельцы продают Auto Union вместе с заводом в Ингольштадте.',src:W88+'Auto_Union'},
+{k:'car',c:'fr',n:'Panhard et Levassor',y:1965,m:3,a:1,kind:'sale',who:'Citroën',cont:1,txt:'Panhard продавала свои акции по частям, чтобы были деньги на работу. Теперь продаётся всё, что осталось.',src:W88+'Panhard'},
+{k:'car',c:'jp',n:'Prince',y:1966,m:7,kind:'merge',who:'Nissan',cont:0,txt:'Prince Motor объединяется с сильным заводом: одной ей не выстоять.',src:W88+'Prince_Motor_Company'},
+{k:'car',c:'uk',n:'Hillman (Rootes)',y:1967,m:0,kind:'sale',who:'Chrysler',cont:1,txt:'Семья Рутс уступает контроль над своими заводами.',src:W88+'Rootes_Group'},
+{k:'car',c:'fr',n:'Berliet',y:1967,m:7,kind:'sale',who:'Citroën',cont:1,txt:'Семья Берлие отдаёт грузовой завод в обмен на акции покупателя.',src:W88+'Berliet'},
+{k:'car',c:'de',n:'NSU',y:1969,m:2,a:1,kind:'merge',who:'Volkswagen',cont:0,txt:'Роторный мотор обошёлся маленькой NSU слишком дорого, а первые моторы ломались.',src:W88+'NSU_Motorenwerke'},
+{k:'car',c:'it',n:'Lancia',y:1969,m:9,kind:'sale',who:'Fiat',cont:1,txt:'Lancia теряет большие деньги. Её хозяева согласны на продажу.',src:W88+'Lancia'},
+{k:'car',c:'uk',n:'Rolls-Royce',y:1971,m:1,kind:'bankrupt',who:'Rolls-Royce Motors',cont:1,txt:'Авиадвигатель RB211 разорил Rolls-Royce. Четвёртого февраля фирма перешла под внешнее управление, автомобильный завод отделяют.',src:W88+'Rolls-Royce_Limited'},
+{k:'car',c:'fr',n:'Citroën',y:1974,m:11,kind:'bankrupt',who:'Peugeot',cont:1,txt:'Citroën разорена. Michelin согласна передать контроль новому хозяину.',src:W88+'Citro%C3%ABn'},
+{k:'car',c:'it',n:'Innocenti',y:1976,m:1,kind:'bankrupt',who:'Алехандро де Томазо',cont:1,txt:'Завод Innocenti в беде. Государственное агентство GEPI составляет план спасения и ищет, кому его отдать.',src:W88+'Innocenti'},
+{k:'car',c:'fr',n:'Simca',y:1978,m:7,a:1,kind:'sale',who:'Peugeot',cont:1,txt:'Chrysler продаёт все свои европейские заводы.',src:W88+'Simca'},
+{k:'car',c:'it',n:'Alfa Romeo',y:1986,m:10,kind:'sale',who:'Fiat',cont:1,txt:'Тринадцать лет подряд Alfa Romeo не приносит прибыли. Государственный концерн IRI выставил её на продажу.',src:W88+'Alfa_Romeo'},
+{k:'car',c:'us',n:'Nash',y:1987,m:2,kind:'sale',who:'Chrysler',cont:1,txt:'Renault уходит из Америки и продаёт American Motors. В истории сделка обошлась примерно в полтора миллиарда долларов.',src:W88+'American_Motors_Corporation'},
+{k:'car',c:'uk',n:'Rover',y:1988,m:2,kind:'sale',who:'British Aerospace',cont:1,txt:'Британское правительство продаёт Rover Group. В истории покупатель заплатил 150 миллионов фунтов.',src:'https://api.parliament.uk/historic-hansard/commons/1988/mar/29/rover-group-privatisation'},
+{k:'car',c:'uk',n:'Rover',y:1994,m:0,kind:'sale',who:'BMW',cont:1,txt:'British Aerospace продаёт Rover. В истории её доля ушла за 800 миллионов фунтов.',src:W88+'Rover_Group'},
+{k:'car',c:'uk',n:'Rolls-Royce',y:1998,m:4,kind:'sale',who:'Volkswagen',cont:1,txt:'Концерн Vickers продаёт завод в Кру. В истории за него спорили два немецких концерна: один дал 340 миллионов фунтов, другой — 430.',src:'http://news.bbc.co.uk/1/hi/business/the_company_file/107239.stm'},
+{k:'car',c:'kr',n:'Kia',y:1998,m:9,kind:'bankrupt',who:'Hyundai',cont:1,txt:'Kia разорилась ещё летом 1997 года. Два тура торгов кредиторы отменили, идёт третий.',src:'http://news.bbc.co.uk/1/hi/business/the_company_file/196667.stm'},
+{k:'car',c:'se',n:'Volvo',y:1999,m:0,kind:'sale',who:'Ford',cont:1,txt:'Volvo оставляет себе грузовики и продаёт легковые автомобили. В истории за них дали 6,47 миллиарда долларов.',src:W88+'Volvo_Cars'},
+{k:'car',c:'se',n:'Saab',y:2000,m:0,a:1,kind:'sale',who:'General Motors',cont:1,txt:'Шведские владельцы Saab расстаются со своими акциями.',src:W88+'Saab_Automobile'},
+{k:'car',c:'uk',n:'Rover',y:2000,m:4,kind:'sale',who:'«Феникс» Джона Тауэрса',cont:1,txt:'BMW больше не хочет платить за убытки Rover и отдаёт завод в Лонгбридже.',src:W88+'MG_Rover_Group'},
+/* ---------- мотоциклы ---------- */
+{k:'moto',c:'uk',n:'Ariel',y:1932,m:8,a:1,kind:'bankrupt',who:'Джек Сангстер',cont:1,txt:'Концерн Components разорился. Ariel, его мотоциклетный завод, продаёт управляющий.',src:W88+'Ariel_Motorcycles'},
+{k:'moto',c:'uk',n:'Triumph',y:1936,m:0,kind:'sale',who:'Джек Сангстер',cont:1,txt:'Triumph оставляет себе автомобили и продаёт мотоциклетный завод.',src:'https://www.classicbikehub.uk/a-to-z-reference/article/a-to-z-classic-reference-triumph'},
+{k:'moto',c:'uk',n:'Triumph',y:1951,m:0,kind:'sale',who:'BSA',cont:1,txt:'Джек Сангстер продаёт Triumph. В истории он получил 2,45 миллиона фунтов, а сам когда-то заплатил около 50 тысяч.',src:'https://wrap.warwick.ac.uk/id/eprint/2614/1/WRAP_THESIS_Koerner_1995.pdf'},
+{k:'moto',c:'uk',n:'Norton',y:1953,m:1,a:1,kind:'sale',who:'Associated Motor Cycles',cont:1,txt:'Владельцы Norton продают фирму вместе с заводом в Бирмингеме.',src:W88+'Norton_Motorcycle_Company'},
+{k:'moto',c:'uk',n:'Vincent',y:1955,m:9,a:1,kind:'close',who:'никто — завод берёт другие заказы',cont:0,txt:'Самые быстрые мотоциклы мира продаются в убыток. Vincent прекращает их выпуск.',src:W88+'Vincent_Motorcycles'},
+{k:'moto',c:'uk',n:'Douglas',y:1956,m:9,a:1,kind:'sale',who:'Westinghouse Brake and Signal',cont:1,txt:'Douglas продаёт завод под Бристолем.',src:W88+'Douglas_(motorcycles)'},
+{k:'moto',c:'de',n:'DKW',y:1958,m:10,a:1,kind:'merge',who:'Zweirad Union',cont:1,txt:'Auto Union занята автомобилями и отдаёт мотоциклы DKW вместе с патентами и станками.',src:'https://www.spiegel.de/politik/die-sanierung-a-4c621062-0002-0001-0000-000042620968'},
+{k:'moto',c:'de',n:'Horex',y:1960,m:3,a:1,kind:'sale',who:'Daimler-Benz',cont:0,txt:'Horex продаёт свой завод в Бад-Хомбурге.',src:W88+'Horex'},
+{k:'moto',c:'uk',n:'Matchless и AJS',y:1966,m:7,a:1,kind:'bankrupt',who:'Manganese Bronze Holdings',cont:0,txt:'Концерн Associated Motor Cycles не может платить по долгам.',src:W88+'Associated_Motor_Cycles'},
+{k:'moto',c:'uk',n:'Norton',y:1966,m:8,a:1,kind:'bankrupt',who:'Manganese Bronze Holdings',cont:1,txt:'Вместе с разорившимся концерном Associated Motor Cycles продаётся и Norton.',src:W88+'Norton_Motorcycle_Company'},
+{k:'moto',c:'it',n:'Moto Guzzi',y:1967,m:1,kind:'bankrupt',who:'SEIMM — государственный управляющий',cont:1,txt:'Moto Guzzi в долгах, и завод в Манделло берут под внешнее управление.',src:W88+'Moto_Guzzi'},
+{k:'moto',c:'us',n:'Harley-Davidson',y:1969,m:0,a:1,kind:'sale',who:'American Machine and Foundry',cont:1,txt:'Harley-Davidson ищет большого и богатого хозяина.',src:W88+'Harley-Davidson'},
+{k:'moto',c:'it',n:'Gilera',y:1969,m:10,a:1,kind:'bankrupt',who:'Piaggio',cont:1,txt:'Продажи Gilera падали все шестидесятые годы. Фирма под внешним управлением, завод в Аркоре продают.',src:W88+'Gilera'},
+{k:'moto',c:'it',n:'Benelli',y:1971,m:10,a:1,kind:'sale',who:'Алехандро де Томазо',cont:1,txt:'Японские мотоциклы теснят Benelli. Завод в Пезаро ищет нового хозяина.',src:W88+'Benelli_(motorcycles)'},
+{k:'moto',c:'it',n:'Innocenti (Lambretta)',y:1971,m:10,a:1,kind:'close',who:'правительство Индии',cont:0,txt:'Мода на мотороллеры прошла. Станки и чертежи «Ламбретты» продаются.',src:W88+'Lambretta'},
+{k:'moto',c:'it',n:'Moto Guzzi',y:1973,m:0,a:1,kind:'sale',who:'Алехандро де Томазо',cont:1,txt:'Государственный управляющий ищет частного хозяина для Moto Guzzi.',src:W88+'Moto_Guzzi'},
+{k:'moto',c:'us',n:'Harley-Davidson',y:1981,m:5,kind:'sale',who:'тринадцать руководителей завода',cont:1,txt:'Концерн AMF устал от убытков и продаёт Harley-Davidson. В истории за неё дали 81,5 миллиона долларов.',src:'https://infomoto.com.au/features/great-motorcycling-moments-harley-davidson-staff-buyout'},
+{k:'moto',c:'fr',n:'Motobécane',y:1983,m:1,kind:'bankrupt',who:'Yamaha',cont:1,txt:'В феврале Motobécane объявила себя банкротом. Завод «Мобилетт» в Сен-Кантене ищет хозяина.',src:'http://sociomotards.net/index.php/2019/04/02/politique-industrielle'},
+{k:'moto',c:'uk',n:'Triumph',y:1983,m:7,kind:'bankrupt',who:'строитель Джон Блур',cont:1,txt:'Рабочий кооператив в Меридене разорился. Управляющий продаёт имя Triumph и права на выпуск.',src:W88+'Triumph_Engineering'},
+{k:'moto',c:'de',n:'Zündapp',y:1984,m:7,kind:'bankrupt',who:'Tianjin Motorcycle из Китая',cont:0,txt:'Десятого августа Zündapp объявила, что не может платить. Мюнхенский завод продают целиком.',src:'https://de.wikipedia.org/wiki/Z%C3%BCndapp'},
+{k:'moto',c:'it',n:'Ducati',y:1985,m:4,a:1,kind:'sale',who:'Cagiva',cont:1,txt:'Государственные владельцы Ducati делают ставку на дизели, а мотоциклы готовы продать.',src:'https://siusa-archivi.cultura.gov.it/cgi-bin/siusa/pagina.pl?Chiave=59768&RicDimF=2&RicProgetto=imprese&TipoPag=prodente'},
+{k:'moto',c:'se',n:'Husqvarna',y:1987,m:1,a:1,kind:'sale',who:'Cagiva',cont:1,txt:'Концерн Electrolux продаёт мотоциклетное отделение Husqvarna.',src:'https://www.press.bmwgroup.com/global/article/attachment/T0125659EN/207591'},
+{k:'moto',c:'it',n:'Ducati',y:1996,m:8,kind:'sale',who:'Texas Pacific Group',cont:1,txt:'Братья Кастильони попали в долги и продают больше половины Ducati.',src:'https://www.upi.com/Archives/1996/09/30/TPG-buys-51-percent-of-Ducati/7428844056000'},
+{k:'moto',c:'it',n:'Moto Guzzi',y:2000,m:3,kind:'sale',who:'Aprilia',cont:1,txt:'Moto Guzzi снова продаётся. В истории за неё дали 65 миллионов долларов.',src:W88+'Moto_Guzzi'},
+/* ---------- аэропланы ---------- */
+{k:'air',c:'us',n:'Lockheed',y:1932,m:5,kind:'bankrupt',who:'Роберт Гросс и компаньоны',cont:1,txt:'Депрессия разорила хозяев Lockheed. Суд в Лос-Анджелесе ждёт претендентов с конвертами: в истории пришёл только один и дал 40 тысяч долларов.',src:'https://www.lockheedmartin.com/en-us/news/features/history/gross.html'},
+{k:'air',c:'uk',n:'Gloster',y:1934,m:4,a:1,kind:'sale',who:'Hawker',cont:1,txt:'Gloster готова перейти под чужое крыло.',src:W88+'Gloster_Aircraft_Company'},
+{k:'air',c:'it',n:'Caproni',y:1950,m:3,a:1,kind:'close',who:'кредиторы',cont:0,txt:'После войны дела Caproni так и не наладились. Фирма закрывается.',src:W88+'Caproni'},
+{k:'air',c:'us',n:'Consolidated (Convair)',y:1953,m:2,kind:'sale',who:'General Dynamics',cont:1,txt:'Крупный авиазавод Convair меняет хозяина.',src:W88+'Convair'},
+{k:'air',c:'uk',n:'Airco / de Havilland',y:1960,m:0,a:1,kind:'sale',who:'Hawker Siddeley',cont:1,txt:'Британские авиазаводы объединяются в большие группы. De Havilland ищет, к кому примкнуть.',src:W88+'De_Havilland'},
+{k:'air',c:'uk',n:'Fairey',y:1960,m:1,a:1,kind:'sale',who:'Westland',cont:0,txt:'Fairey продаёт своё авиационное отделение.',src:W88+'Fairey_Aviation_Company'},
+{k:'air',c:'us',n:'Bell',y:1960,m:6,kind:'sale',who:'Textron',cont:1,txt:'Bell продаёт вертолётный и ракетный заводы.',src:W88+'Bell_Aircraft'},
+{k:'air',c:'us',n:'Republic (Seversky)',y:1965,m:6,kind:'sale',who:'Fairchild',cont:1,txt:'Акции Republic годами скупают соперники. Теперь продаётся вся фирма.',src:W88+'Republic_Aviation'},
+{k:'air',c:'fr',n:'Potez',y:1966,m:11,a:1,kind:'bankrupt',who:'Sud-Aviation',cont:0,txt:'Potez больше не может работать сама. Имущество фирмы продаётся.',src:W88+'Potez'},
+{k:'air',c:'us',n:'North American',y:1967,m:2,kind:'merge',who:'Rockwell',cont:1,txt:'North American строит корабль «Аполлон» и ведёт переговоры о слиянии.',src:W88+'North_American_Aviation'},
+{k:'air',c:'us',n:'Douglas',y:1967,m:3,kind:'merge',who:'McDonnell',cont:1,txt:'Заказов на DC-8 и DC-9 больше, чем Douglas может выполнить, а деньги кончаются.',src:W88+'Douglas_Aircraft_Company'},
+{k:'air',c:'fr',n:'Breguet',y:1967,m:5,kind:'sale',who:'Марсель Дассо',cont:1,txt:'Сильвен Флуара продаёт контрольный пакет Breguet.',src:'https://www.dassault-aviation.com/en/passion/history/1916-to-2000/1965-1986'},
+{k:'air',c:'uk',n:'Handley Page',y:1969,m:11,a:1,kind:'close',who:'Scottish Aviation',cont:0,txt:'Handley Page отказалась вступать в большие группы и осталась без денег. Фирма закрывается после шестидесяти одного года работы.',src:W88+'Handley_Page'},
+{k:'air',c:'us',n:'Beechcraft',y:1980,m:1,kind:'sale',who:'Raytheon',cont:1,txt:'Олив Энн Бич согласна отдать завод в обмен на акции. В истории за него дали акций примерно на 800 миллионов долларов.',src:'https://www.fundinguniverse.com/company-histories/raytheon-aircraft-holdings-inc-history'},
+{k:'air',c:'de',n:'Dornier',y:1985,m:4,a:1,kind:'sale',who:'Daimler-Benz',cont:1,txt:'Семья Дорнье продаёт свой авиазавод.',src:W88+'Dornier_Flugzeugwerke'},
+{k:'air',c:'us',n:'Cessna',y:1985,m:8,kind:'sale',who:'General Dynamics',cont:1,txt:'Директора Cessna советуют акционерам продать фирму. В истории сделка стоила около 670 миллионов долларов.',src:'https://www.latimes.com/archives/la-xpm-1985-09-14-fi-21767-story.html'},
+{k:'air',c:'us',n:'Piper',y:1991,m:6,kind:'bankrupt',who:'кредиторы',cont:1,txt:'На счету Piper осталась тысяча долларов, а на заводе — сорок пять человек. Суд защищает фирму от кредиторов.',src:W88+'Piper_Aircraft'},
+{k:'air',c:'us',n:'Cessna',y:1992,m:0,kind:'sale',who:'Textron',cont:1,txt:'General Dynamics оставляет себе только военные заказы и продаёт Cessna. В истории за неё дали 600 миллионов долларов.',src:'https://www.upi.com/Archives/1992/01/20/Textron-to-buy-Cessna-for-600-million/1558695883600'},
+{k:'air',c:'us',n:'Grumman',y:1994,m:2,kind:'sale',who:'Northrop',cont:1,txt:'Холодная война кончилась, военных заказов мало. За Grumman спорят два концерна: в истории один дал 1,9 миллиарда долларов, другой — 2,1.',src:W88+'Grumman'}];
+FATE88.forEach(f=>{f.n88=1;});
+
+/* ================= 0.88 (88.8): МАРКА С МОЛОТКА — ГОНЩИКУ ТОЖЕ =================
+   Слово автора: «Когда будут продавать автомарки за долги, то могут предлагать этот вариант и гонщику среди прочих желающих на аукционе».
+   Правила торгов — как у магната (aucStart, 105c-deals.js): тайные ставки двух–трёх претендентов, решение через два месяца, старт — 30 % оценки
+   при банкротстве и закрытии, 70 % при продаже и слиянии. Поводы — BRAND_FATE (1908–1929) и FATE88 (1931–2000, авто, мото, авиа).
+   Победа — покупка по своей ставке: фирма под директором (firmBuy87) или сам во главе (bizFound87). */
+FATE88.forEach(f=>{if(f.k==='car')BRAND_FATE.push(f);});
+const FATER88=BRAND_FATE.concat(FATE88.filter(f=>f.k!=='car'));
+const TB88=k=>k==='car'?COMPS:k==='moto'?MCOMPS:ACOMPS;
+/* ---------- основная игра: новые записи не спорят с тем, что уже случилось в партии ---------- */
+// фирму спасло государство, купил соперник или она закрылась раньше — продавать её по истории уже некому; двух торгов сразу не бывает
+function fateSkip88(s,f,i){if(s.auc)return true;const cp=COMPS[f.c][i],F=firmGet(s,f.c,i);if(ownComp(cp,s)||s.botAcq&&s.botAcq[cp.n])return true;return !!(F&&(F.aid||F.st==='dead'||firmOwner(s,F)));}
+// покупателем в истории была фирма игрока — место свободно для другого претендента
+function fateWho88(s,f){const w=String(f.who||''),k=coNorm88(w);return coNames88(s).some(n=>{const q=coNorm88(n);return q.length>2&&(k===q||k.startsWith(q+' '));})?'банковский синдикат':w;}
+/* ---------- оценка: та же, по которой марку продают магнату ---------- */
+function fateLot88(s,f){const k=f.k||'car',i=(TB88(k)[f.c]||[]).findIndex(cp=>cp.n===f.n);if(i<0)return null;const cp=TB88(k)[f.c][i],t=yf(s);
+  if(k==='air'){if(cp.since>t||cp.until&&cp.until<=t)return null;const v=tabAt(cp.v,t);if(!(v>=1))return null;return {k,c:f.c,i,cp,nm:cp.n,v,V:Math.max(1000,Math.round(Math.max(5000*cpi(s),v*airRefPrice(airRole87(cp),t)*.8)/1000)*1000),what:`${fmtN(Math.round(v))} ${word82(Math.round(v),'аэропланов')} в год, ангары, мастера и чертежи`};}
+  if(!compAlive(cp,s))return null;const M=k==='car'?maStat(s,f.c,i):mStat(s,f.c,i);if(!M||!(M.V>0))return null;
+  return {k,c:f.c,i,cp,nm:M.nm,v:M.v,V:M.V,what:`${fmtN(Math.round(M.v))} ${word82(Math.round(M.v),k==='moto'?'мотоциклов':'машин')} в год, ${fmtN(M.dl)} ${pluralT(M.dl,'дилер','дилера','дилеров')}, имя марки и права на модели`};}
+function aucBids88(s,f,V,nm){const soft=f.kind==='sale'||f.kind==='merge',k='auc|'+nm+'|'+s.y,n=f.kind==='close'?1:2+Math.floor(maRnd(k+'n')*2),out=[];
+  for(let j=0;j<n;j++){const lo=V*(soft?.75:.35),hi=V*(soft?1.15:.8);out.push({lo,hi,b:lo+(hi-lo)*maRnd(k+'|'+j),who:j===0?f.who:['местные промышленники','банковский синдикат','соседний завод'][j%3]});}return out;}
+// сколько гонщик может собрать на покупку и оборот; оборотные деньги нужны только главе фирмы
+function aucO88(A,b){return {kind:A.k,c:A.c,i:A.i,key:A.key,n:A.nm,v:A.v,price:b,why:'',mdl:A.mdl};}
+function aucReach88(s,b){return bizTop87(s)+racerInvestor(s)>=b;}
+/* ---------- повод ---------- */
+const AUC_T88={sale:'продаётся',merge:'ищет нового хозяина',bankrupt:'идёт с молотка',close:'закрывается, завод идёт с молотка'};
+function aucRacer88(s){const X=s.racer,now=mi(s);
+  if(X.auc88&&now>=X.auc88.until)aucLost88(s);
+  for(const f of FATER88){if(f.y!==s.y||f.m!==s.m)continue;const key='fate|'+(f.k||'car')+'|'+f.n+'|'+f.y;s.seen=s.seen||{};if(s.seen[key])continue;s.seen[key]=1;const L=fateLot88(s,f);if(!L)continue;
+    if((X.firms87||[]).some(q=>q.kind===L.k&&q.c===L.c&&q.i===L.i))continue;const O=open87(s,L.c),line=()=>addLog(`${cn87(s,L.c)}: ${f.txt} Покупатель — ${f.who.replace(/\.$/,'')}.`,'hist');
+    if(O.why||X.auc88){line();continue;}const soft=f.kind==='sale'||f.kind==='merge',pk=O.k>0?O.k:1,start=Math.max(1000,Math.round(L.V*(soft?.7:.3)*pk/1000)*1000);
+    if(!aucReach88(s,start)){line();continue;}
+    const V=L.V*pk,B=aucBids88(s,f,V,L.nm);X.auc88={k:L.k,c:L.c,i:L.i,key:L.cp.n,nm:L.nm,v:L.v,V:Math.round(V),start,bids:B,until:now+2,who:f.who,kind:f.kind,cont:f.cont,txt:f.txt,what:L.what,note:O.note||'',mdl:((L.cp.models||[]).filter(m=>m[0]<=s.y).slice(-1)[0]||[])[1]||''};
+    pushEvent({kicker:soft?'Сделка':'Банкротство',own:1,noArt:1,title:`«${L.nm}» ${AUC_T88[f.kind]}`,deck:`${cn87(s,L.c)} · ${BIZ_K87[L.k][0].toLowerCase()} · стартовая цена ${money(start)}`,
+      text:`${f.txt}\nЧто продают: ${L.what}. Оценка аналитиков — ${money(Math.round(V))}. Ставки — тайные, решение — через два месяца. Вас зовут на торги вместе с другими желающими.\nПокупатель в настоящей истории — ${f.who.replace(/\.$/,'')}.`,choices:[['На торги','rx:au88:go'],['Не участвовать','rx:au88:no']]},true);}}
+{const f0=racerStep;racerStep=function(s){const ok=s&&!s.over&&!s.pending.length&&s.racer&&s.mode==='racer',t0=ok&&mi(s),r=f0.apply(this,arguments);try{if(ok&&!s.over&&s.mode==='racer'&&mi(s)!==t0)aucRacer88(s);}catch(e){console.warn('auc88',e);}return r;};}
+{const f0=racerResolve;racerResolve=function(s,key){if(key==='rx:au88:go'){s.pending.shift();save();render();aucSheet88();return true;}if(key==='rx:au88:no'){aucLost88(s);return false;}return f0.apply(this,arguments);};}
+// без вас: кто купил и за сколько
+function aucLost88(s,mine){const X=s.racer,A=X&&X.auc88;if(!A)return null;X.auc88=null;const b=A.bids.slice().sort((p,q)=>q.b-p.b)[0],pr=Math.round(b.b/1000)*1000;
+  addLog(`${cn87(s,A.c)}: «${A.nm}» досталась другим. Покупатель — ${b.who}, цена — ${money(pr)}.${mine?` Ваша ставка — ${money(mine)}.`:''}${A.cont?' Марка продолжает работу.':' Марки больше нет.'}`,'hist');return {who:b.who,b:pr};}
+/* ---------- лист ставки ---------- */
+let AU88={mode:'keep'};
+// откуда деньги: касса, продажа вложений, кредит, партнёр
+function aucPay88(s,A,b,lead){const o=aucO88(A,b),c0=Math.max(0,s.cash),work=lead?bizWork87(s,o):0,need=b+work;if(!lead){const sell=s.cash>=b?0:bizSell87(s,o);return {ok:bizOwn87(s)>=b,sell,loan:0,inv:0,work,own:Math.min(c0,b)};}
+  const lmax=racerLoanMax(s),sell=Math.min(invLiq87(s),Math.max(0,Math.ceil(need-c0))),own=c0+sell,inv=own+lmax<need?racerInvestor(s):0,gap=Math.max(0,need-inv-own),loan=Math.min(lmax,Math.ceil(gap/500)*500);return {ok:own+inv+loan>=need,sell,loan,inv,work,own:c0};}
+function aucSheet88(){const s=G,X=s&&s.racer,A=X&&X.auc88;if(!A||s.mode!=='racer'){toast('Торгов сейчас нет');return;}const lead=AU88.mode==='lead',k=[.45,.6,.75,.9,1.05,1.2].map(q=>Math.round(A.V*q/1000)*1000).filter(b=>b>=A.start),opts=[...new Set((k[0]>A.start?[A.start]:[]).concat(k))];
+  const src=b=>{const P=aucPay88(s,A,b,lead);if(!P.ok)return lead?'не хватает даже с кредитом':'своих денег не хватает';const q=[P.sell>0?`вложения ${money(P.sell)}`:'',P.loan>0?`кредит ${money(P.loan)}`:'',P.inv>0?`партнёр ${money(P.inv)}`:''].filter(Boolean);return q.length?`касса, ${q.join(', ')}`:'из кассы';};
+  const btn=b=>{const ok=aucPay88(s,A,b,lead).ok&&!s.pending.length;return `<button class="btn" data-act="au88bid" data-v="${b}" ${ok?'':'disabled'}>${money(b)}<small>шанс ≈ ${Math.round(aucWinP(A,b)*100)}%<br>${src(b)}</small></button>`;};
+  const chip=(m,t,sub)=>`<button class="chip ${AU88.mode===m?'on':''}" data-act="au88mode" data-v="${m}">${t}<small>${sub}</small></button>`;
+  openSheet(`<div class="row"><div><span class="label">Торги · ${esc(cn87(s,A.c))}</span><h2 style="margin-top:2px">«${esc(A.nm)}»</h2></div>${RX_CLOSE}</div>
+    <p class="small" style="margin-top:8px">${esc(A.txt)}</p><p class="small muted" style="margin-top:6px">Продают: ${esc(A.what)}. Оценка — ${money(A.V)}, стартовая цена — ${money(A.start)}.${A.note?` В цене — ${esc(A.note)}.`:''} Претенденты: ${A.bids.map(b=>esc(b.who)).join(', ')}. Их ставки тайные. Решение — ${esc(miDateIn(A.until))}.</p>
+    <div class="label" style="margin-top:10px">Если выиграете</div><div class="chips">${chip('keep','Гоняться дальше','фирмой управляет директор')}${chip('lead','Возглавить фирму','игра продолжится в режиме магната')}</div>
+    ${coField88(AU88.nm||A.nm)}
+    <div class="label" style="margin-top:10px">Ваша ставка</div><div class="btns deal-offers" style="margin-top:6px">${opts.map(btn).join('')}</div>
+    <p class="small muted" style="margin-top:8px">Ставка одна. Проиграете — деньги останутся у вас.${lead?` На оборот фирме нужно ещё около ${money(aucPay88(s,A,A.start,1).work)} и больше: чем выше ставка, тем больше.`:''}</p>`);}
+function aucBid88(b,name){const s=G,X=s&&s.racer,A=X&&X.auc88;if(!A||s.mode!=='racer'||s.pending.length)return false;const lead=AU88.mode==='lead',P=aucPay88(s,A,b,lead);if(!P.ok||b<A.start){toast('Не хватает денег');return false;}
+  const nm=String(name||'').trim(),w=nm&&nm!==A.nm?coWhy88(s,nm,[A.key,A.nm]):'';if(w){toast(w);return false;}
+  const best=Math.max(...A.bids.map(x=>x.b));if(b<=best){const R0=aucLost88(s,b);closeSheet();toast(`Торги выиграл ${R0.who}: ${money(R0.b)}`);save();render();return false;}
+  const o=aucO88(A,b),near=Math.round(best/1000)*1000,txt=`Ваша ставка — ${money(b)} — оказалась выше всех. Ближайшая — ${money(near)}.`;if(P.sell>0)invRaise87(s,P.sell);X.auc88=null;AU88={mode:'keep'};let ok;
+  if(lead){ok=bizFound87({kind:A.k,opt:'buy',o,name:nm&&nm!==A.nm?nm:'',loan:P.loan,part:P.inv>0?1:0});if(!ok){X.auc88=A;return false;}addLog(`Торги за «${A.nm}» выиграны. ${txt}`,'good');closeSheet();tab='plant';shownCash=null;lastDate='';}
+  else{ok=firmBuy87(s,o,nm);if(!ok){X.auc88=A;return false;}const f=X.firms87[X.firms87.length-1];f.auc=1;{const V=firmVal87(s,f);if(V.v>0)f.v0=V.v;}closeSheet();pushEvent({kicker:'Торги',own:1,noArt:1,title:`Торги выиграны: «${A.nm}» — ваша`,deck:`${money(b)} · ${cn87(s,A.c)}`,text:`${txt} Фирмой управляет директор${f.nm!==A.nm?`, теперь она называется «${f.nm}»`:''}. Возглавить её можно в любой месяц: раздел «Империя», карточка «Мои фирмы».`,choices:[['Гоняться дальше','ok']]},true);}
+  save();render();return true;}
+Object.assign(ACT,{au88:()=>aucSheet88(),au88mode:d=>{AU88.nm=coRead88('');AU88.mode=d.v;aucSheet88();},au88bid:d=>{const A=G&&G.racer&&G.racer.auc88;if(!A)return;const n=coRead88(A.nm);AU88.nm=n;if(!confirmOnce('au88'+d.v,`Нажмите ещё раз: ставка ${money(+d.v)}`))return;aucBid88(+d.v,n);}});
+/* ---------- где видно ---------- */
+function aucCard88(s){const A=s.racer&&s.racer.auc88;return A?`<section class="card" id="sec-auc88"><div class="row"><div><span class="label">Идут торги · ${esc(cn87(s,A.c))}</span><h2 style="margin-top:2px">«${esc(A.nm)}»</h2><p class="small muted">Стартовая цена — ${money(A.start)}. Решение — ${esc(miDateIn(A.until))}.</p></div><button class="btn sm primary" data-act="au88" ${s.pending.length?'disabled':''}>Ставка</button></div></section>`:'';}
+{const f0=vRxLog84;vRxLog84=function(s){const h=f0.apply(this,arguments);try{return aucCard88(s)+h;}catch(e){errQuiet(e);return h;}};}
+{const f0=vRxFin84;vRxFin84=function(s){const h=f0.apply(this,arguments);try{return aucCard88(s)+h;}catch(e){errQuiet(e);return h;}};}
+/* ---------- фирма, спасённая с торгов, живёт и после своей исторической даты ----------
+   Таблица марки кончилась — выпуск держится на последнем уровне и ходит вместе с хозяйством страны. Так же живёт марка, возрождённая магнатом (s.rev). */
+{const f0=firmVal87;firmVal87=function(s,f){const r=f0.apply(this,arguments);if(!f.auc)return r;const t=yf(s),e=(econ(s.y,s.m,f.c)||{}).f||1;if(!r.dead){f.lv88=r.v;f.le88=e;return r;}if(plan87(f.c,t))return r;
+  const v=(f.lv88||f.v0)*clamp(e/(f.le88||1),.4,1.4),cp=TB88(f.kind)[f.c][f.i],P=f.kind==='air'?airRefPrice(airRole87(cp),t):prefP(f.kind==='moto'?'moto':'middle',f.c,s);return {val:Math.round(f.paid*clamp((v/Math.max(1,f.v0))*(P/Math.max(1,f.p0)),.05,40)/100)*100,v};};}
+// возглавить такую фирму позже: её завод и сбыт — нынешние, а не ноль из таблицы
+{const f0=bizFound87;bizFound87=function(d){const o=d&&d.opt==='buy'&&d.o,cp=o&&o.kind!=='air'&&(TB88(o.kind)[o.c]||[])[o.i];if(!cp||!G||compVol(cp,G)>0||!(o.v>0))return f0.apply(this,arguments);const cv=compVol;compVol=function(q){return q===cp?o.v:cv.apply(this,arguments);};try{return f0.apply(this,arguments);}finally{compVol=cv;}};}
 
 /* ================= 0.88 · 88.5: ЦЕНА МОДЕЛИ — ПРЯМО В КРАТКОЙ КАРТОЧКЕ =================
    Слово автора (31 декабря): «Хочу иметь возможность сразу поменять цену в первом экране моделей».
