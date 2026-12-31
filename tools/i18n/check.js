@@ -20,7 +20,7 @@ const plain=s=>s.replace(/\{\d+(?:\|[^}]*)?(?::\w+)?\}/g,'00').replace(/<\/?\d+>
 function one(u,v){const o=typeof v==='string'?{t:v}:v,t=o.t,E=m=>err.push([u.file,u.id,m,u.ru,t]),W=m=>warn.push([u.file,u.id,m,u.ru,t]);
   if(typeof t!=='string'){E('перевод — строка или {"t":"…","h":{…}}');return;}
   const hr=holes(u.ru),he=holes(t);he.filter(n=>!hr.includes(n)).forEach(n=>E('нет такой подстановки {'+n+'}'));
-  hr.filter(n=>!he.includes(n)&&!(o.drop||[]).includes(n)).forEach(n=>{if(isForm(u.h&&u.h[n-1])){if(!/\{\d+\|/.test(t))W('форма числа {'+n+'} пропала, а {n|один|много} нет — верно ли при 1?');}else E('потеряна подстановка {'+n+'} = '+(u.h&&u.h[n-1]||'')+' (нарочно — "drop":['+n+'])');});
+  hr.filter(n=>!he.includes(n)&&!(o.drop||[]).includes(n)).forEach(n=>{const hx=(u.h&&u.h[n-1]||'').trim();if(isForm(hx)||/\{\d+\|/.test(t)&&(!hx||/^[^?]*\?'[^']*':(?:[^?']*\?'[^']*':)?'[^']*'$/.test(hx))){if(!/\{\d+\|/.test(t))W('форма числа {'+n+'} пропала, а {n|один|много} нет — верно ли при 1?');}else E('потеряна подстановка {'+n+'} = '+(u.h&&u.h[n-1]||'')+' (нарочно — "drop":['+n+'])');});
   if(named(u.ru)!==named(t))E('именованные подстановки: было '+named(u.ru)+', стало '+named(t));
   if(tags(u.ru)!==tags(t))E('теги: было '+(tags(u.ru)||'нет')+', стало '+(tags(t)||'нет'));
   const bad=t.replace(/\{\d+(?::[a-z]+|(?:\|[^{}|]*){2,3})?\}|\{[A-Za-z_]\w*\}/g,'').match(/\{[^}]*\}?|\}/);if(bad)E('не понимаю запись '+bad[0]);
