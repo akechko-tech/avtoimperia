@@ -22,7 +22,10 @@ public class ShareProvider extends ContentProvider {
         return f;
     }
     @Override public boolean onCreate() { return true; }
-    @Override public String getType(Uri u) { return "text/plain"; }
+    @Override public String getType(Uri u) {
+        String n = String.valueOf(u.getLastPathSegment());
+        return n.endsWith(".png") ? "image/png" : n.endsWith(".jpg") ? "image/jpeg" : "text/plain";
+    }
     @Override public ParcelFileDescriptor openFile(Uri u, String mode) throws FileNotFoundException {
         return ParcelFileDescriptor.open(fileOf(u), ParcelFileDescriptor.MODE_READ_ONLY);
     }

@@ -99,7 +99,7 @@ in vec2 a_uv;out vec2 v_uv;
 #endif
 uniform mat4 u_vp,u_model,u_shm;uniform float u_time;uniform vec4 u_mat[18];
 #ifdef CAR
-uniform vec4 u_wc[6];uniform vec4 u_wr;uniform vec4 u_body;uniform vec4 u_tf;out vec3 v_op;out vec3 v_on;
+uniform vec4 u_wc[6];uniform vec4 u_wr;uniform vec4 u_body;uniform vec4 u_tf;out vec3 v_op;out vec3 v_on;out vec4 v_lp;out vec3 v_ln;
 #endif
 out vec3 v_wp;out vec3 v_n;out vec4 v_col;flat out vec4 v_m;out vec4 v_sp;flat out float v_lamp;flat out int v_lay;flat out int v_lmode;flat out float v_tk;
 #ifdef ROAD
@@ -108,6 +108,7 @@ out float v_rl;
 void main(){
   vec3 p=a_pos,n=a_nrm.xyz;
 #ifdef CAR
+  v_lp=vec4(a_pos,a_nrm.w);v_ln=a_nrm.xyz;   // 0.88: место на кузове до крена — для раскраски (73b-liv88.js)
   int w=int(a_ext.x+.5);
   if(w>0){vec4 c=u_wc[w-1];vec3 q=p-c.xyz;float an=u_wr.x/abs(c.w),cs=cos(an),sn=sin(an),R=abs(c.w);
     // 0.30: шина этого колеса (угол машины: перед/зад, лево/право): 0 — цела, до 0,85 — спущена, 1 — на ободе (покрышки нет)
@@ -157,7 +158,7 @@ uniform sampler2D u_fol;uniform vec4 u_clr;
 #endif
 uniform highp sampler2DArray u_alb,u_dat;uniform vec4 u_lay[40],u_lavg[40],u_tq;
 #ifdef CAR
-in vec3 v_op;in vec3 v_on;uniform vec4 u_dirt;uniform vec4 u_wc[6];
+in vec3 v_op;in vec3 v_on;uniform vec4 u_dirt;uniform vec4 u_wc[6];in vec4 v_lp;in vec3 v_ln;uniform sampler2D u_liv;uniform vec4 u_livX,u_livB;
 #endif
 #ifdef TERRAIN
 uniform sampler2D u_cmap,u_smap;uniform vec4 u_cm,u_tl,u_tl2,u_tp;
@@ -295,6 +296,12 @@ void main(){
     }
     alb=v_tk>.5?tintBy(c,alb,u_lavg[v_lay].rgb):c;spec=1.;envK=max(envK,.3);}
 #ifdef CAR
+  // 0.88: раскраска слоями — картинка спроецирована на крашеные грани: борта (ряды 0 и 1), верх (2), нос и корма (3)
+  if(u_livX.x>.5&&v_lp.w>.5){vec3 q=v_lp.xyz,ln=normalize(v_ln),dx=dFdx(q),dy=dFdy(q);float u=(q.z-u_livB.x)*u_livB.y,t=(u_livB.z-q.y)*u_livB.w,s=q.x*u_livX.y,sg=q.x>0.?1.:-1.,ku=u_livB.y,kt=u_livB.w,ks=u_livX.y;vec2 a,gx,gy;float r;
+    if(abs(ln.z)>.8&&abs(ln.z)>ln.y){float fs=ln.z>0.?-1.:1.;r=3.;a=vec2(clamp(s*fs+.5,.01,.99)*.5+(fs>0.?.5:0.),t);gx=vec2(dx.x*ks*.5,dx.y*kt);gy=vec2(dy.x*ks*.5,dy.y*kt);}
+    else if(ln.y>.62){r=2.;a=vec2(u,s+.5);gx=vec2(dx.z*ku,dx.x*ks);gy=vec2(dy.z*ku,dy.x*ks);}
+    else{r=sg>0.?0.:1.;a=vec2(sg>0.?u:1.-u,t);gx=vec2(dx.z*ku,dx.y*kt);gy=vec2(dy.z*ku,dy.y*kt);}
+    vec4 lc=textureGrad(u_liv,vec2(a.x,(r+clamp(a.y,.02,.98))*.25),gx*vec2(1.,.25),gy*vec2(1.,.25));alb=alb*(1.-lc.a)+pow(lc.rgb/max(lc.a,.001),vec3(2.2))*lc.a;}
   // пыль и грязь: снизу вверх по кузову, пятнами; брызги грязи — выше
   if(u_dirt.w>.01){float h=v_op.y+(vn2(v_op.xz*6.)-.5)*.35,dm=u_dirt.w*(1.-smoothstep(.2,1.15,h))*(.45+.55*vn2(v_op.zy*8.+v_op.x*4.));
     // 0.30: колёса бросают грязь веером назад и вверх — на крылья, подножки, задний борт: там она копится первой, полосами по ходу
@@ -494,7 +501,7 @@ class MB{
     if(X){const r=X.r,s=X.s;const px=(r[0]*x+r[1]*y+r[2]*z)*s+X.t[0],py=(r[3]*x+r[4]*y+r[5]*z)*s+X.t[1],pz=(r[6]*x+r[7]*y+r[8]*z)*s+X.t[2];
       const qx=r[0]*nx+r[1]*ny+r[2]*nz,qy=r[3]*nx+r[4]*ny+r[5]*nz,qz=r[6]*nx+r[7]*ny+r[8]*nz;x=px;y=py;z=pz;nx=qx;ny=qy;nz=qz;}
     const o=this.n*this.st,fo=o>>2;this.f[fo]=x;this.f[fo+1]=y;this.f[fo+2]=z;
-    const l=Math.hypot(nx,ny,nz)||1;this.b[o+12]=Math.round(nx/l*127);this.b[o+13]=Math.round(ny/l*127);this.b[o+14]=Math.round(nz/l*127);this.b[o+15]=0;
+    const l=Math.hypot(nx,ny,nz)||1;this.b[o+12]=Math.round(nx/l*127);this.b[o+13]=Math.round(ny/l*127);this.b[o+14]=Math.round(nz/l*127);this.b[o+15]=this.lv?127:0;
     this.u[o+16]=c[0];this.u[o+17]=c[1];this.u[o+18]=c[2];this.u[o+19]=m;const e=this.e;this.u[o+20]=e[0];this.u[o+21]=e[1];this.u[o+22]=e[2];this.u[o+23]=e[3];
     if(this.uvOn){this.f[fo+6]=u||0;this.f[fo+7]=w||0;}
     const bb=this.bb;if(x<bb[0])bb[0]=x;if(y<bb[1])bb[1]=y;if(z<bb[2])bb[2]=z;if(x>bb[3])bb[3]=x;if(y>bb[4])bb[4]=y;if(z>bb[5])bb[5]=z;return this.n++;}

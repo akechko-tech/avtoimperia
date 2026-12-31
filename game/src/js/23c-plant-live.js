@@ -134,7 +134,7 @@ function plgPeople(S){const out=[],y=S.y,rnd=mulberry32(hashStr('plgp|'+y+S.c));
 function plgCar(spec,crew){const key=spec.key+'|'+(crew?1:0);let m=PLG.carM.get(key);if(m)return m;
   const M=carModel(Object.assign({},spec,{lod:'lo',crew:crew?1:0})),op=new MB(),gm=new MB();mbFromMesh(op,M,{lift:0.004,step:0.0016,glass:gm,car:true});
   const wc=new Float32Array(24);(M.wheels||[]).slice(0,6).forEach((w,k)=>wc.set(w,k*4));
-  m={op:g3Mesh(op),gl:gm.n?g3Mesh(gm):null,wc,len:M.len||[-1.8,1.8],pivot:M.wheels&&M.wheels[0]?Math.abs(M.wheels[0][3]):0.42};
+  m={op:g3Mesh(op),gl:gm.n?g3Mesh(gm):null,liv88:M.liv88,wc,len:M.len||[-1.8,1.8],pivot:M.wheels&&M.wheels[0]?Math.abs(M.wheels[0][3]):0.42};
   if(PLG.carM.size>40){const [k0,v0]=PLG.carM.entries().next().value;g3Free(v0.op);g3Free(v0.gl);PLG.carM.delete(k0);}
   PLG.carM.set(key,m);return m;}
 // Машины эпохи на улице: чужие марки, тёмные цвета; до 1920 — иногда конная повозка
