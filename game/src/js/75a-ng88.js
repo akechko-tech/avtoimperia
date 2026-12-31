@@ -55,7 +55,7 @@ if(typeof document!=='undefined'&&typeof showMainMenu==='function'){
 /* ---------- открытка: сама — один раз на год, потом — по поздравительной строке ---------- */
 function ngCardSeen88(){try{return +localStorage.getItem(NG88.y)||0;}catch(e){return 9999;}}
 // проверки ставят avt-tips3d или avt-film больше, чем бывает у игрока, — им открытка не мешает (у игрока tips3d — не больше 2)
-function ngTest88(){try{return +localStorage.getItem('avt-tips3d')>2||localStorage.getItem('avt-film')==='9';}catch(e){return false;}}
+function ngTest88(){try{return (navigator.webdriver&&!window.NG88_FORCE)||+localStorage.getItem('avt-tips3d')>2||localStorage.getItem('avt-film')==='9';}catch(e){return false;}}
 function ngCardAuto88(){if(!ngOn88()||ngCardSeen88()>=ngYear88()||ngTest88()||document.getElementById('ng88card'))return false;// сначала — выбор языка (74a-lang88.js), если он на экране; открытка — после него
   const go=()=>{if(MS.hidden||!ngOn88()||ngCardSeen88()>=ngYear88())return;if(document.getElementById('lang88')||typeof sheet!=='undefined'&&sheet&&!sheet.hidden){setTimeout(go,600);return;}ngCard88();};setTimeout(go,650);return true;}
 function ngCardClose88(){const e=document.getElementById('ng88card');if(!e)return false;if(e._sn&&e._sn.stop)e._sn.stop();e.remove();return true;}

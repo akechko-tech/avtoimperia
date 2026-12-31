@@ -15,7 +15,7 @@ function bkHcp81(b){return !!b&&(/Handicap/i.test(b[4])||/\d+m\d+s/.test(String(
 RACES.filter(r=>r.id==='brooklands').forEach(rc=>{const b=BK81_BY[rc.y];if(!b)return;
   const [y,mo,d,meet,ev,km,w,car,mph,,est]=b,laps=Math.max(1,Math.round(km/4.453));
   rc.km=km;rc.name=`Бруклендс: ${meet} BARC`;rc.hcp81=bkHcp81(b)?1:0;rc.bk81=1;
-  rc.hist=`Главный заезд дня — «${ev}», ${String(km).replace('.',',')} км (${laps} ${plural(laps,'круг','круга','кругов')} внешнего овала)${est?' — дистанция по классу заезда':''}. `+
+  rc.hist=`Главный заезд дня — «${ev}», ${String(km).replace('.',',')} км (${laps} ${plural(laps,'круг','круга','кругов')} внешнего овала)${est?' — дистанция по классу заезда, точная не найдена':''}. `+
     (rc.hcp81?'Гандикап: гандикапёр BARC даёт каждой машине фору по прежним замерам на треке — слабые уходят первыми, быстрые — последними, чтобы к финишу сойтись вплотную. ':'Старт общий. ')+
     `По истории победил ${w} (${car}${mph?`, ${Math.round(mph*1.609)} км/ч`:''}). Гонщики — в шёлковых куртках цветов своих конюшен, как жокеи.`;
   try{const P=PASS80[rc.key]=PASS80[rc.key]||{};P.d=`${y}-${String(mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;P.km=km;P.laps=laps;P.lap=4.453;P.w=w;P.car=car;
@@ -37,7 +37,7 @@ RACES.filter(r=>r.id==='brooklands').forEach(rc=>{const b=BK81_BY[rc.y];if(!b)re
   RACES.filter(r=>r.id==='brooklands'&&r.bk81&&!r.heat81).forEach(rc=>{const L=BK81_EV[rc.y]||[];const b=BK81_BY[rc.y];
     L.forEach(([ev,km,w,car,hc,est,src],i)=>{const key=`bkh81_${i+1}-${rc.y}`;if(RACES.some(r=>r.key===key))return;const laps=Math.max(1,Math.round(km/4.453));
       const h=Object.assign({},rc,{key,km,name:`Бруклендс: ${ev}`,heat81:i+1,hcp81:hc?1:0,major:false,
-        hist:`Заезд ${b?b[3].toLowerCase().replace(/^./,c=>c):'митинга'} BARC — «${ev}», ${String(km).replace('.',',')} км (${laps} ${plural(laps,'круг','круга','кругов')} внешнего овала)${est?' — дистанция по классу заезда':''}. `+
+        hist:`Заезд ${b?b[3].toLowerCase().replace(/^./,c=>c):'митинга'} BARC — «${ev}», ${String(km).replace('.',',')} км (${laps} ${plural(laps,'круг','круга','кругов')} внешнего овала)${est?' — дистанция по классу заезда, точная не найдена':''}. `+
           (hc?'Гандикап: фора по прежним замерам на треке — слабые уходят первыми. ':'Старт общий. ')+`По истории победил ${w||'—'}${car?` (${car})`:''}. В тот же день — главный заезд «${b?b[4]:''}» и другие заезды митинга.`});
       delete h.win;add.push(h);
       try{const P0=PASS80[rc.key]||{},P=PASS80[key]=Object.assign({},P0,{km,laps,w,car,st:hc?'handicap':'grid',wb:hc?'handicap':'time',src:src||P0.src});}catch(e){errQuiet(e);}});});
