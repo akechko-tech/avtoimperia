@@ -1,0 +1,6 @@
+{"file":"63s-resume83","units":4,"words":11,"list":[
+{"id":"j2ss0b7w5z","ru":"ПРОДОЛЖАЕМ ЧЕРЕЗ {1}","at":"rMsgT()","h":["k"]},
+{"id":"211awgp0vb","ru":"ПОЕХАЛИ!","at":"rMsg()","n":2},
+{"id":"ncyqooasi4","ru":"Продолжить с {1} %","at":"unshift()","h":["S.pct"]},
+{"id":"4yxam3qwy4","ru":"ПРОДОЛЖИТЬ НЕ ВЫШЛО — ЕДЕМ С НАЧАЛА","at":"rMsg()"}
+]}

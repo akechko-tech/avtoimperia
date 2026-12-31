@@ -1,0 +1,23 @@
+{
+"o1e93mvnkg":"error",
+"f4xzakhctn":"No. {1} · {2} · {3}{4} · version {5}\nWhere: {6}{7}{8}\nWhat: {9}\nStack: {10}",
+"wfbf0rla8l":"· scenario {1}",
+"i0ni5g7uhg":"({1} tab)",
+"sl0mj01l1x":"· times: {1}",
+"r0sfwlqmm8":"Motor Century: error log\n\n{1}",
+"aw1g1agq16":"No errors.",
+"yhnx4xd44g":"Swallowed errors (for development):\n{1}",
+"lau3s9cm00":"Error copied: paste it into an email or a chat",
+"dezlso2cmb":"Error log copied",
+"gt2w132ah2":"Couldn’t copy: open About → Error log",
+"tvauabk3fp":"⚠️ This card didn’t open. The error is in the log.",
+"rxyg3llij0":"Copy the error",
+"3anrlp8206":"The {1} tab didn’t open",
+"pe59w1otdo":"The error is in the log. The other tabs, the turn and events work as usual.",
+"5mvfm19co6":"Error log",
+"20qgq9wzqa":"If something didn’t open or was worked out wrongly, copy the log and send it to the author together with your save code.",
+"x0v87x4lug":"Copy all",
+"n0bii9dg4p":"Clear",
+"ry9xruti73":"{1} · version {2} · No. {3}",
+"20d9cskgsh":"· {1} {1|time|times}"
+}

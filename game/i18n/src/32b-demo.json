@@ -1,0 +1,13 @@
+{"file":"32b-demo","units":11,"words":39,"list":[
+{"id":"d6s0pisg77","ru":"выключена в настройках","at":"demoWhy()"},
+{"id":"qnr47r7dyj","ru":"в настройках выбрана графика 2D","at":"demoWhy()"},
+{"id":"ecnfaz0pyf","ru":"устройство не дало трёхмерную графику (WebGL 2)","at":"demoWhy()"},
+{"id":"23bmlqdf10","ru":"Гонка за меню не идёт: {1}","at":"demoNote()","h":["w"]},
+{"id":"xno5jp9g2d","ru":"нет гонки для показа","at":"demoStart()"},
+{"id":"av32134im8","ru":"ошибка сборки гонки: {1}","at":"demoStart()","h":["e&&e.message||e"]},
+{"id":"x1gvani7zn","ru":"трёхмерная графика не запустилась","at":"demoStart()"},
+{"id":"4cjcjv3rp1","ru":"заряжаем плёнку…","at":"поле tex"},
+{"id":"4nj4yiroux","ru":"выводим машины на старт…","at":"поле build"},
+{"id":"08gplynkic","ru":"киномеханик меняет плёнку…","at":"поле wait"},
+{"id":"lxjqyfh1ct","ru":"ошибка показа: {1}","at":"demoLoop()","h":["e&&e.message||e"]}
+]}

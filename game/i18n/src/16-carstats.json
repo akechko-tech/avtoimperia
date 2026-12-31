@@ -1,0 +1,18 @@
+{"file":"16-carstats","units":16,"words":52,"list":[
+{"id":"4bm9xg384l","ru":"Серийная","at":"поле name","n":2},
+{"id":"kt0jmfmezg","ru":"как в продаже","at":"поле desc"},
+{"id":"h4pykuioq4","ru":"Облегчённая","at":"поле name","n":2},
+{"id":"anfmnu3m8t","ru":"без тента, крыльев и фонарей","at":"поле desc"},
+{"id":"3o10eagx4r","ru":"Заводской гоночный кузов","at":"поле name"},
+{"id":"jsyc7n8doq","ru":"узкий кузов, форсированный мотор","at":"поле desc"},
+{"id":"28a1u3a8zx","ru":"одноместная, построена в КБ под формулу Гран-при","at":"поле desc"},
+{"id":"ik3ix1evgs","ru":"Серийный","at":"поле name"},
+{"id":"m0vnt3h0yw","ru":"Облегчённый","at":"поле name"},
+{"id":"ged7bf3tou","ru":"без фары, крыльев и багажника","at":"поле desc"},
+{"id":"r6smk6esu9","ru":"Заводской гоночный","at":"поле name"},
+{"id":"3f04qyju4w","ru":"форсированный мотор, гоночные бак, руль и седло","at":"поле desc"},
+{"id":"g4yt1p7kpm","ru":"0–60 за {1} с","at":"accText()","h":["st.acc.toFixed(1).replace('.',',')"]},
+{"id":"g03d3ebmdv","ru":"0–30 за {1} с","at":"accText()","h":["st.acc30.toFixed(1).replace('.',',')"]},
+{"id":"fn5iq99yta","ru":"разгон медленный","at":"accText()"},
+{"id":"9g5q1nhz8d","ru":"{1} км/ч · {2} · {3} кг · {4} л.с.","at":"statsLine()","h":["Math.round(st.vmax*3.6)","accText(st)","st.kg","Math.round(st.hp)"]}
+]}

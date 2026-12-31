@@ -5,7 +5,7 @@ function showMainMenu(){
   stopAuto&&stopAuto();closeSheet();closePaper();document.querySelector('.wrap').hidden=true;document.querySelector('.bar-nav').hidden=true;
   const cont=slotInfo('auto'),old=hasOldSave()&&!cont;
   MS.innerHTML=`<div class="menu-in">
-    <div class="menu-titlebox"><img class="menu-logo88" src="${LOGO88}" alt="" width="104" height="97"><div class="menu-kick">1895 — 2000</div><h1 class="menu-title">${GAME_NAME88}</h1><p class="menu-sub">заводы, гонки и небо · сто лет скорости</p><p class="menu-author" style="font-size:11px;opacity:.7;margin-top:4px">© 2026 Алексей Кечко</p></div>
+    <div class="menu-titlebox"><img class="menu-logo88" src="${LOGO88}" alt="" width="104" height="97"><div class="menu-kick"><span class="en88">Motor Century · </span>1895 — 2000</div><h1 class="menu-title">${GAME_NAME88}</h1><p class="menu-sub">заводы, гонки и небо · сто лет скорости</p><p class="menu-author" style="font-size:11px;opacity:.7;margin-top:4px">© 2026 Алексей Кечко</p></div>
     <div class="menu-gap"><div class="menu-leader" aria-hidden="true"><i></i><b>8</b></div></div>
     <p class="menu-cap" id="menuCap"></p>
     <div class="stack menu-btns">
@@ -32,7 +32,7 @@ function showMainMenu(){
 }
 function hideMainMenu(){demoStop();MS.hidden=true;MS.innerHTML='';MS.classList.remove('live','ready');document.querySelector('.wrap').hidden=false;document.querySelector('.bar-nav').hidden=false;}
 function openAbout(){openSheet(`<div class="row"><h2>Об игре</h2><button class="iconbtn" data-act="close" aria-label="Закрыть">×</button></div>
-  <div class="stack small" style="margin-top:10px"><p>«Рёв века» — современная версия классических экономических стратегий об автомобильной индустрии начала XX века в духе Motor City / Oldtimer (1994). Название, графика и код — оригинальные.</p>
+  <div class="stack small" style="margin-top:10px"><p>«Век моторов» — современная версия классических экономических стратегий об автомобильной индустрии начала XX века в духе Motor City / Oldtimer (1994). Название, графика и код — оригинальные.</p>
   <p>Рынки опираются на реальную статистику выпуска машин в США, Франции, Великобритании, Германии и Италии 1895–1929 годов; конкуренты — реальные марки с их объёмами выпуска. Ранние европейские годы и деление по классам — оценки для игры.</p>
   <p>Гонки, пилоты, машины, изобретения — по истории автоспорта и техники. Фотографии — Wikimedia Commons: общественное достояние и свободные лицензии CC BY и CC BY-SA (авторы — в настройках, раздел «Фотографии»).</p>
   <p>Фото-текстуры гоночных трасс, неба и листвы — Poly Haven (CC0).</p>

@@ -1374,3 +1374,10 @@ details.more81[open]>summary{display:none}
 .ng88-b{display:grid;gap:8px;margin-top:14px}.ng88-b .btn{min-height:48px;font-size:16px}.ng88-b .btn.primary{background:#a51d26;border-color:#a51d26;color:#fff}.ng88-b .btn:not(.primary){background:#fff;border-color:#c9a24a;color:#5a3a12}
 @media (prefers-reduced-motion:reduce){.ng88-gar .b,#ng88card{animation:none}}
 .ng88-sal{position:fixed;inset:0;width:100%;height:100%;z-index:97;pointer-events:none}
+.menu-title{white-space:normal;line-height:.98;text-wrap:balance}
+.menu-kick{letter-spacing:.2em;text-transform:uppercase}html[lang=en] .en88{display:none}
+/* 0.88 (88.9): первый запуск — выбор языка */
+#lang88{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,12,20,.86)}
+#lang88 .in{width:100%;max-width:340px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+#lang88 .stack{margin:14px 0 12px}
+#lang88 .btn small{display:block;font-size:12px;font-weight:400;opacity:.8;margin-top:2px}

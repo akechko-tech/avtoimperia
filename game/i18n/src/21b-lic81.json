@@ -1,0 +1,21 @@
+{"file":"21b-lic81","units":19,"words":28,"list":[
+{"id":"7g4ix94il2","ru":"Норвегия","at":"поле no","n":2,"en":"Norway"},
+{"id":"w3ftrre7sj","ru":"Польша","at":"поле pl","n":2,"en":"Poland"},
+{"id":"fxexyfv4nw","ru":"Таиланд","at":"поле th"},
+{"id":"55q6bxeqmp","ru":"Уругвай","at":"поле uy","n":2,"en":"Uruguay"},
+{"id":"co33gx1ay7","ru":"Чили","at":"поле cl","n":2,"en":"Chile"},
+{"id":"1a2rl2liw4","ru":"Венесуэла","at":"поле ve","n":2,"en":"Venezuela"},
+{"id":"9dddg8e0mq","ru":"Родезия","at":"поле rh","n":2,"en":"Rhodesia"},
+{"id":"te7vsp9r5c","ru":"Лицензия гонщика","at":"head","n":2},
+{"id":"09qixeksfl","ru":"Лицензия пилота","at":"head","n":2},
+{"id":"f41eybr9cg","ru":"Карточка игры «Век моторов» · не документ","at":"блок"},
+{"id":"izill6wipm","ru":"в гонках","at":"блок","n":2},
+{"id":"ihmu85bc4m","ru":"команды","at":"lic81CardHTML()","n":2},
+{"id":"jimqo9q6ww","ru":"победы в гонках игры — {1}","at":"блок","h":["wins.length"]},
+{"id":"shbwoesjxr","ru":"ДОПУЩЕН","at":"блок"},
+{"id":"a19lnhx4b3","ru":"К ГОНКАМ","at":"lic81CardHTML()"},
+{"id":"vmeqxbhqll","ru":"{1} · гонки","at":"replace()","h":["cc?esc(LIC81_RU[cc]):'страна не указана'"]},
+{"id":"uns4ci9c2h","ru":"страна не указана","at":"replace()"},
+{"id":"yltavlukx4","ru":"{1}Источник: {2}","at":"абзац","h":["B[1]?'Годы жизни: '+esc(B[1])+' · ':''","esc(host||B[2])"]},
+{"id":"unbvulr1nw","ru":"Годы жизни: {1} ·","at":"replace()","h":["esc(B[1])"]}
+]}

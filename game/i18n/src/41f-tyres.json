@@ -1,0 +1,19 @@
+{"file":"41f-tyres","units":17,"words":31,"list":[
+{"id":"dklyr833z6","ru":"переднее левое","at":"TW_NM"},
+{"id":"c5nr35g23f","ru":"переднее правое","at":"TW_NM"},
+{"id":"ebtf78v9nl","ru":"заднее левое","at":"TW_NM"},
+{"id":"lm46htyzoz","ru":"заднее правое","at":"TW_NM"},
+{"id":"4q5okllx6h","ru":"все шины","at":"twWhat()"},
+{"id":"it1h60cphr","ru":"колесо ({1})","at":"twWhat()","h":["TW_NM[L[0]]"]},
+{"id":"7bdb2ax29v","ru":"колесо","at":"формы числа (1 | 2–4 | 5+)","n":2},
+{"id":"7vcig85zfx","ru":"колеса","at":"формы числа (1 | 2–4 | 5+)"},
+{"id":"4d7iq4wwvl","ru":"колёс","at":"формы числа (1 | 2–4 | 5+)"},
+{"id":"szx917con1","ru":"все четыре шины","at":"twPunctTxt()"},
+{"id":"3j4rlbs1sc","ru":"три шины","at":"twPunctTxt()"},
+{"id":"k3tmgm0leh","ru":"обе передние","at":"twPunctTxt()"},
+{"id":"0vtdxij1zy","ru":"обе задние","at":"twPunctTxt()"},
+{"id":"cprfz0mw7b","ru":"передняя левая","at":"TW_NMF"},
+{"id":"4ecr3pi5at","ru":"передняя правая","at":"TW_NMF"},
+{"id":"qtau8ss21e","ru":"задняя левая","at":"TW_NMF"},
+{"id":"efu911g7vr","ru":"задняя правая","at":"TW_NMF"}
+]}

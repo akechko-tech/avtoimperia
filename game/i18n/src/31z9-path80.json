@@ -1,0 +1,6 @@
+{"file":"31z9-path80","units":4,"words":9,"list":[
+{"id":"vo09zjodto","ru":"<1>Путь к успеху.</1> {1}{2}","at":"блок","h":["esc(P.p)","P.n?` <span class=\"muted\">${esc(P.n)}</span>`:''"]},
+{"id":"r9c706ym81","ru":"◂ сейчас","at":"map()"},
+{"id":"3qh0ot5yml","ru":"Как закрывали слабость: {1}","at":"блок","h":["esc(P.f)"]},
+{"id":"b0e529xo38","ru":"{1} · сильные стороны","at":"подпись","h":["esc(PIONEERS[G.pioneer].name)"]}
+]}

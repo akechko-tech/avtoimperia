@@ -1,0 +1,4 @@
+{"file":"13b2-dmarg81","units":2,"words":7,"list":[
+{"id":"un7z52ykh9","ru":"{1} % цены — как у всех в {2} году","at":"поле get","h":["String(m).replace('.',',')","G.y"]},
+{"id":"by7utgo1n2","ru":"{1} % цены","at":"replace()","h":["String(m).replace('.',',')"]}
+]}

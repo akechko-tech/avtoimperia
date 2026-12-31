@@ -1,0 +1,18 @@
+{
+"e9gwqxlhuu":"dearer",
+"1gr9y22rpx":"cheaper",
+"d5k7jy17ib":"{1} is preparing a {2} car for your class",
+"tz53n84xdd":{"t":"{1} has {2}% of sales {3} {4}, and {5} has no car of this class. The marque has set aside {7} for a new model, {8} than its present ones, and new workshops to build it; it will come out in about {9} mo. In the same way Packard, a marque of expensive cars, took the One-Twenty into the mid-range in 1935: in a year its sales more than tripled.","drop":[6]},
+"kk7iji6bi1":"{1} has moved {2}",
+"y5phvdob0e":"into a new class",
+"ffmhqdm3ir":"{1} has started selling a new car {2} ({3}). Its workshops are planned for about {4}% of the class, and the line will reach full output in three years. It takes buyers from every marque in the class, yours included. From now on it behaves here like any other marque: it answers with prices and new models, and if the line does not pay, it will drop it.",
+"nmk4tkahhm":"{1} has pulled {2}",
+"jqja0d3qgo":"out of the class",
+"vwbagc3yrj":"The {1} line {2} {3} did not pay: it sold less than half of what was planned. The marque has discontinued the car and gone back to its own class.",
+"j1unqofdii":"into the economy class",
+"rjdp0ucmxy":"into the mid-range",
+"vjoi7ysrr8":"into the luxury class",
+"16hq9w4gcs":"out of the economy class",
+"z8jre06mok":"out of the mid-range",
+"nmncevj85b":"out of the luxury class"
+}

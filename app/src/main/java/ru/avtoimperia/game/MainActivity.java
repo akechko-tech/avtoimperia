@@ -34,6 +34,14 @@ public class MainActivity extends Activity {
     private WebView web;
     private TextToSpeech tts;
     private volatile boolean ttsOk = false;
+    private volatile boolean ttsInit = false;
+    private volatile Locale ttsLang = new Locale("ru", "RU");
+
+    private void setTtsLang() {
+        if (!ttsInit || tts == null) return;
+        int r = tts.setLanguage(ttsLang);
+        ttsOk = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED;
+    }
 
     private static final int PICK_SAVE = 4801, PICK_IMAGE = 4802;
     private String imageTag = "";
@@ -221,6 +229,8 @@ public class MainActivity extends Activity {
 
     public class Voice {
         @JavascriptInterface public boolean ttsReady() { return ttsOk; }
+        // 0.88 (88.9): английская сборка просит английский голос
+        @JavascriptInterface public void lang(String l) { ttsLang = "en".equals(l) ? Locale.UK : new Locale("ru", "RU"); setTtsLang(); }
         @JavascriptInterface public void speak(String text) {
             if (ttsOk && tts != null) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "reel");
         }
@@ -266,8 +276,8 @@ public class MainActivity extends Activity {
         try {
             tts = new TextToSpeech(this, status -> {
                 if (status == TextToSpeech.SUCCESS && tts != null) {
-                    int r = tts.setLanguage(new Locale("ru", "RU"));
-                    ttsOk = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED;
+                    ttsInit = true;
+                    setTtsLang();
                     tts.setSpeechRate(0.95f);
                     tts.setPitch(0.9f);
                 }

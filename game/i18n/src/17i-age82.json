@@ -1,0 +1,20 @@
+{"file":"17i-age82","units":18,"words":105,"list":[
+{"id":"1pi1hi8y2h","ru":"0.82: модели стареют — {1} давно без обновления, за два года спрос на них сойдёт. Помогут рестайлинг, новый кузов или новая модель.","at":"поле text","h":["L.map(m=>'«'+m.name+'»').join(', ')"]},
+{"id":"p8bdo5xav2","ru":"Суперкар не редкость: ваших — {1} в год при мировом рынке около {2}","at":"поле txt","h":["fmtN(Math.round(s.img82.exoV))","fmtN(Math.round(tabAt(EXO_W81,yf(s))/1000)*1000)"]},
+{"id":"hmkaylx9xw","ru":"Модель не обновлялась: в глазах покупателя ей {1} {2} — {3}","at":"поле txt","h":["Math.round(lifeAge82(md,s,g))","plural(Math.round(lifeAge82(md,s,g)),'год','года','лет')","dear82(g)?'дорогую машину берут новой':'берут новее'"]},
+{"id":"w5gkaskove","ru":"дорогую машину берут новой","at":"поле txt"},
+{"id":"vr8c9l9vx4","ru":"берут новее","at":"поле txt"},
+{"id":"h53v8i6ale","ru":"Облик {1} года: для класса «{2}» — вчерашний","at":"поле txt","h":["lookYear82(md)","(SEG[g].name||'').toLowerCase()"]},
+{"id":"8iotrlyx44","ru":"Образ марки: в этом классе вы продаёте по {1} % цены класса — дорогая машина дёшево перестаёт быть дорогой","at":"поле txt","h":["Math.round(s.img82[g]*100)"]},
+{"id":"39o6isk9uu","ru":"модель не в выпуске","at":"restyleWhy82()"},
+{"id":"yfydeh01bg","ru":"рестайлинг — у легковых","at":"restyleWhy82()"},
+{"id":"4kxuo6c8na","ru":"рестайлинг ещё не в ходу","at":"restyleWhy82()"},
+{"id":"tcawu3np3a","ru":"облик свежий — рестайлинг через {1} мес.","at":"restyleWhy82()","h":["AGE82.rest.gap-a"]},
+{"id":"htyxkqkwgp","ru":"«{1}»: рестайлинг — {2}, {3} недели простоя. Облик моложе{4}.","at":"addLog()","h":["md.name","money(c)","AGE82.rest.weeks","u/Math.exp(lifeU82(md,s))>1.05?`, спрос ×${(u/Math.exp(lifeU82(md,s))).toFixed(1).replace('.',',')}`:''"]},
+{"id":"w9vyiu8lbf","ru":", спрос ×{1}","at":"addLog()","h":["(u/Math.exp(lifeU82(md,s))).toFixed(1).replace('.',',')"]},
+{"id":"bn5b4h2s09","ru":"В глазах покупателя модели {1} {2}{3}.","at":"абзац","h":["Math.round(a)","plural(Math.round(a),'год','года','лет')","u>0.05?` — спрос ×${Math.exp(-u).toFixed(2).replace('.',',')}`:''"]},
+{"id":"5ky01axgvp","ru":"— спрос ×{1}","at":"restyleLine82()","h":["Math.exp(-u).toFixed(2).replace('.',',')"]},
+{"id":"a23gmkehwm","ru":"Рестайлинг · {1}, {2} нед. простоя","at":"кнопка","h":["money(c)","AGE82.rest.weeks"]},
+{"id":"5ct8rka86v","ru":"«{1}» давно не обновлялась — покупателей ×{2}. Рестайлинг вернёт часть; надолго — новая модель.","at":"поле text","h":["B.m.name","Math.exp(-B.u).toFixed(2).replace('.',',')"]},
+{"id":"2q2qr38plf","ru":"Рестайлинг · {1}","at":"поле btn","h":["money(restyleCost82(s,B.m))"]}
+]}

@@ -1,0 +1,6 @@
+{"file":"69c-range86","units":4,"words":11,"list":[
+{"id":"6hx64melw3","ru":"Мельбурн","at":"crossDest86()"},
+{"id":"tt31u2h0df","ru":"Йоханнесбург","at":"crossDest86()"},
+{"id":"h1gj723y2j","ru":"Дозаправка по пути — бак полный. Этап {1} из {2}","at":"flToast()","h":["M.leg86","n"]},
+{"id":"xoymgci9tk","ru":"этап {1} из {2} ·","at":"replace()","h":["M.leg86","n"]}
+]}

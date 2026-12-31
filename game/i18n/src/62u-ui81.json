@@ -1,0 +1,18 @@
+{"file":"62u-ui81","units":16,"words":68,"list":[
+{"id":"spi58dmves","ru":"Свернуть всё","at":"кнопка"},
+{"id":"4qgbur87wf","ru":"Развернуть всё","at":"кнопка"},
+{"id":"y3tbdxflcu","ru":"не хватает {1} · у завода по плану кредита нет","at":"cr81Short()","h":["moneyC(no)"]},
+{"id":"qp9yqpps9y","ru":"не хватает {1} · банк закрыл кредит","at":"cr81Short()","h":["moneyC(no)"]},
+{"id":"fxuc2msnds","ru":"Завод по плану: банковского кредита нет","at":"cr81Top()"},
+{"id":"c1vjlshsfa","ru":"Долг {1} · свободно {2} · {3}{4}","at":"cr81Top()","h":["moneyC(Math.round(s.loan||0))","moneyC(Math.round(loanOpen(s)?room:0))","pct(loanRate(s),1)","loanOpen(s)?'':' · банк закрыл кредит'"]},
+{"id":"qjkb1oasfa","ru":"· банк закрыл кредит","at":"cr81Top()"},
+{"id":"87mfovsqhf","ru":"из них {1} в кредит · +{2}/мес.","at":"мелкая строка","h":["moneyC(n)","moneyC(Math.round(n*r/12))"]},
+{"id":"bwpbwt84e8","ru":"Финансы ›","at":"кнопка"},
+{"id":"rg8agdmj6b","ru":"{1} Нажмите ещё раз — «Да, в кредит».","at":"confirmOnce()","h":["crNoteText(s,n)"]},
+{"id":"b0pdhy3585","ru":"{1}. <1>Содержание {2} в месяц.</1>","at":"абзац","h":["esc(k.txt)","money(kitUp(s,k))"]},
+{"id":"6xqruuhw1w","ru":"Погашено {1} кредита, осталось {2}.","at":"addLog()","h":["money(n)","money(s.loan)"],"n":2},
+{"id":"vvxiayw6r1","ru":"Кредит погашен полностью.","at":"addLog()"},
+{"id":"97r4r6rcd1","ru":"Настройки — как рекомендовано для вашего телефона","at":"toast()"},
+{"id":"w9u84uqe9t","ru":"Замер телефона ещё не готов — загляните через минуту","at":"toast()"},
+{"id":"khx1bawiiy","ru":"Графика: экономно — с этой гонки","at":"toast()"}
+]}

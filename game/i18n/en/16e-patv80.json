@@ -1,0 +1,10 @@
+{
+"jk4nelro9f":"valid for {1} {1|year|years} (national law of {3})",
+"ko9f8wvylu":"Patent on {1}, version {2}: {3}, valid for {4} {4|year|years}. Earlier licences and copies cover earlier versions.",
+"abwzoxna8q":"Version {1} is not patented: the patent covers version {2}.",
+"eybam5zbh0":"Patent version {1} · {2}",
+"v4bk4iu2er":"Licences: {1}. A new version needs a new licence.",
+"pc9izr3ey4":"{1} — version {2}",
+"0exzrpx31v":"Patent on {1} granted ({2}), valid for {3} {3|year|years} (national law of {5}).{6}",
+"uu9s3nbpoi":"The patent on {1} is yours: you made the component {2} {2|year|years} before the industry. The patent is valid for {4} {4|year|years} (national law of {6}) ({7})."
+}
