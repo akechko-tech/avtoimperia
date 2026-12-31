@@ -74240,17 +74240,20 @@ function massRefFor88(md,prep,y){const s=G;if(s&&s.mode!=='racer'&&md.id&&!md.ai
 const FLEET88={k:'',v:0},MK88=new WeakMap();
 // шины и тормоза подбирают под массу машины: лёгкая едет на шинах поуже и с тормозами поменьше — поправка не дальше 15 % массы в обе стороны
 const mClamp88=K=>clamp(K,.87,1.15);
-function massK88(st,md,prep,y,t){try{if(!st||!md||!(st.kg>0)||md.g84||md.mr87||isMoto(md))return 1;y=y||(G?G.y:1895);const w=MASS88.w[t]!==undefined?MASS88.w[t]:MASS88.w0;let C=MK88.get(st);if(!C)MK88.set(st,C={});const ck=(prep||0)+'|'+y;let q=C[ck];
+function massK88(st,md,prep,y,t){try{if(!st||!md||!(st.kg>0)||md.g84||md.mr87||md.legRace||isMoto(md))return 1;y=y||(G?G.y:1895);const w=MASS88.w[t]!==undefined?MASS88.w[t]:MASS88.w0;let C=MK88.get(st);if(!C)MK88.set(st,C={});const ck=(prep||0)+'|'+y;let q=C[ck];
   if(q===undefined){const mr=massRefFor88(md,prep||0,y);if(!(mr>0)||Math.abs(st.kg/mr-1)<.003)q=1;else{const m1=mr*mClamp88(st.kg/mr),[v1,v2]=accRange88(st),a=accPow88(st,m1,v1,v2,1),b=accPow88(st,mr,v1,v2,1);q=a<999&&b<999&&b>0?a/b:m1/mr;}C[ck]=q;}
   return 1/((1-w)+w*q);}catch(e){errQuiet(e);return 1;}}
 /* ---------- живой заезд ---------- */
+// Живая часть — только до 1950 года. После него машины соперников одной массы (поправка у них ровно 1), менялась одна машина игрока, и этого хватало,
+// чтобы заезд на том же зерне пошёл иначе (Монца 1968, зерно 4: авария, лучший круг 104 с вместо 89; на зёрнах 3, 5, 7 — 92, 89, 86 против 94, 90, 90).
+const LIVE_Y88=1950;
 function carMass88(c,K){if(c.mK88)return;K=mClamp88(K);c.mK88=K;if(Math.abs(K-1)<.003)return;
   c.grip*=Math.pow(K,-MASS88.n);
   const bk=c.brakeK||.5,e=MASS88.n+(1-MASS88.n)*clamp((.86-bk)/.26,0,1);c.brkM88=Math.pow(K,-e);
   if(c.tyreRate)c.tyreRate*=K;
   if(c.fuelRate){const v=.7*(c.vtop||30),roll=c.crr*c.m*GRAV,s=roll/(roll+c.kd*v*v);c.fuelRate*=1+s*(K-1);}}
-function fieldMass88(R0){for(const cls of ['car','moto']){const A=R0.cars.filter(c=>(c.cls||'car')===cls&&c.m>0),B=A.filter(c=>!c.you);if(B.length<2)continue;const ref=B.reduce((a,c)=>a+c.m,0)/B.length;R0['mRef88'+cls]=ref;A.forEach(c=>carMass88(c,c.m/ref));}}
-{const f0=startRace;startRace=function(setup){const r=f0.apply(this,arguments);try{const rc=setup&&setup.rc;if(R&&R.cars&&rc&&!rc.dx&&!rc.rec)fieldMass88(R);}catch(e){errQuiet(e);}return r;};}
+function fieldMass88(R0){for(const cls of ['car']){/* мотоциклы не трогаем: их масса и тормоза настроены отдельно (v51) */const A=R0.cars.filter(c=>(c.cls||'car')===cls&&c.m>0),B=A.filter(c=>!c.you);if(B.length<2)continue;const ref=B.reduce((a,c)=>a+c.m,0)/B.length;R0['mRef88'+cls]=ref;A.forEach(c=>carMass88(c,c.m/ref));}}
+{const f0=startRace;startRace=function(setup){const r=f0.apply(this,arguments);try{const rc=setup&&setup.rc;if(R&&R.cars&&rc&&!rc.dx&&!rc.rec&&rc.y<LIVE_Y88)fieldMass88(R);}catch(e){errQuiet(e);}return r;};}
 /* ---------- экран: «л. с. на тонну» и второй разгон ---------- */
 {const f0=statsLine;statsLine=function(st){let h=f0.apply(this,arguments);try{const a=acc2Text88(st),p=hpTon88(st);if(p)h+=` · ${p} л.с. на тонну`;if(a)h+=` · ${a}`;}catch(e){errQuiet(e);}return h;};}
 // сравнение машин в заявке гонщика: строка второго разгона и сила на этой трассе
