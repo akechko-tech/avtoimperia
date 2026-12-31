@@ -27,8 +27,8 @@ if(A[0]==='run'){const [,lang,way,mon]=A;global.__HASH=s=>crypto.createHash('sha
   T('подпись в атрибуте',JSON.stringify(C.attrs('<button title="Закрыть" data-k="Завод">×</button>'))===JSON.stringify(['Закрыть']));
   // кусок кода → русская и английская строка
   const src=`(function(n,c,cond){return {a:'<p>Продано '+n+' '+plural(n,'машина','машины','машин')+' за месяц</p>',b:\`<b>\${n} км/ч</b>\`,c:[c,'ещё'].join(' · '),d:\`Марка «\${c}» — \${cond?'лучшая':'худшая'}\`,e:'Чемпионат Британии среди марок'.slice(0,20),g:'$'+(12345.5).toLocaleString('ru-RU')};})`;
-  const {out,blk}=X.fileUnits('t.js',src),en={'Продано {1} {2} за месяц':'{1} {1|car|cars} sold this month','{1} км/ч':'{1:speed}','ещё':'more','Марка «{1}» — {2}':'{1} is the {2} marque','лучшая':'best','худшая':'worst','Чемпионат Британии среди марок':'British Manufacturers’ Championship','машина':'car','машины':'cars','машин':'cars'};
-  T('извлечены все фразы образца',out.every(q=>en[q.ru]!==undefined||q.ru==='машины')&&out.length>=10,out.map(q=>q.ru).filter(q=>en[q]===undefined));
+  const {out,blk}=X.fileUnits('t.js',src),en={'Продано {1} {2} за месяц':'{1} {1|car|cars} sold this month','{1} км/ч':'{1:speed}','ещё':'more','Марка «{1}» — {2}':'{1} is the {2} marque','лучшая':'best','худшая':'worst','Чемпионат Британии среди марок':'British Manufacturers’ Championship','машина':'car','машины':'cars','машин':'cars','{1}-е место':'{1:ord} place'};
+  T('извлечены все фразы образца',out.every(q=>en[q.ru]!==undefined)&&out.length>=10,out.map(q=>q.ru).filter(q=>en[q]===undefined));
   globalThis.plural=(n,a,b,c)=>{n=Math.abs(n)%100;const k=n%10;return n>10&&n<20?c:k>1&&k<5?b:k===1?a:c;};globalThis.G={country:'us'};
   globalThis.I18N_DICT={d:Object.entries(en),b:blk};(0,eval)(['core','engine'].map(f=>fs.readFileSync(path.join(__dirname,'../i18n/rt/'+f+'.js'),'utf8')).join('\n')+'\nglobalThis.__E=I18N;');
   const code=I.code(src,'t.js').code,r0=(0,eval)(src)(21,'Форд',1),r=(0,eval)(code)(21,'Форд',1),r1=(0,eval)(code)(1,'Fiat',0);
@@ -39,6 +39,7 @@ if(A[0]==='run'){const [,lang,way,mon]=A;global.__HASH=s=>crypto.createHash('sha
   T('обрезанное имя режется по-английски',/^British/.test(__E.text(r.e))&&!/[А-я]/.test(__E.text(r.e)),__E.text(r.e));
   T('числа: 12,345.5',__E.text(r.g)==='$12,345.5',__E.text(r.g));
   T('без памяти о сборке — по образцу',__E.text('Продано 5 машин за месяц')==='5 cars sold this month'&&__E.text('ЛУЧШАЯ')==='BEST',__E.text('Продано 5 машин за месяц'));
+  T('порядковые: 1st, 12th, 23rd, 1890s',['1','12','23','1890'].map(x=>__E.text(x+'-е место')).join()==='1st place,12th place,23rd place,1890s place',__E.text('1-е место'));
   let n=0,e=0;for(const f of L.files()){n++;try{L.parse(I.code(L.read(f),f).code);}catch(x){e++;console.log('     ',f,x.message.slice(0,200));}}T('все '+n+' файлов размечаются и разбираются',!e);}
 {const r=spawnSync(process.execPath,['--max-old-space-size=2000',path.join(__dirname,'../../tools/i18n/voice_lines_en.js'),'--pseudo'],{encoding:'utf8'}).stdout,m=/строк диктора (\d+) · готовы (\d+)/.exec(r);T('фразы диктора: словарь узнаёт все'+(m?' — '+m[2]+' из '+m[1]:''),m&&+m[2]>=+m[1]*0.995,r.slice(-200));}
 {const r=spawnSync(process.execPath,[path.join(__dirname,'../../tools/i18n/check.js')],{encoding:'utf8'});T('перевод без ошибок: '+(r.stdout.trim().split('\n').pop()||''),r.status===0,r.stdout.slice(0,600));}

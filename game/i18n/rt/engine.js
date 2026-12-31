@@ -37,7 +37,7 @@ function valOf(s){const t=String(s).replace(/<[^>]*>/g,'').replace(/[\u00a0\u202
 const FM={cap:uc1,low:lc1,up:s=>s.toUpperCase(),
   a:s=>{const w=s.replace(/<[^>]*>|["“«]/g,'').trim();return (/^(?:[aeio]|u(?!n[ií]|s[eiu]|r[aeiou]|k|t[ei])|8|11(?!\d)|18(?!\d)|hour|heir|honest|[FHLMNRSX](?=[A-Z\d]))/i.test(w)&&!/^(?:one\b|eu|[UBCDGPTVWYZ](?=[A-Z]))/.test(w)?'an ':'a ')+s;},
   s:s=>s+(/s$/.test(s)?'’':'’s'),bare:s=>s.replace(/["“”«»„]/g,''),
-  ord:s=>{const n=Math.abs(valOf(s));if(isNaN(n))return s;const d=n%10,h=n%100;return s+(h>10&&h<14?'th':d===1?'st':d===2?'nd':d===3?'rd':'th');}};
+  ord:s=>{const n=Math.abs(valOf(s));if(isNaN(n))return s;if(n>=1800&&n<2100&&n%10===0)return s+'s';/* «1890-е» — годы */const d=n%10,h=n%100;return s+(h>10&&h<14?'th':d===1?'st':d===2?'nd':d===3?'rd':'th');}};
 const mphLand=()=>{try{const g=typeof G!=='undefined'&&G;return !!g&&(g.country==='us'||g.country==='uk');}catch(e){return false;}};
 /* {n:speed} — «88 km/h», в США и Британии рядом мили: «88 km/h (55 mph)»; {n:mph} — только добавка */
 function speed(raw,sh){const v=valOf(raw);return sh+' km/h'+(mphLand()&&v>0?' ('+Math.round(v/1.609344)+' mph)':'');}
