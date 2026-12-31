@@ -15,7 +15,7 @@ with sync_playwright() as p:
         load(s)
         H = pg.evaluate("""()=>{const o={};for(const t of ['models','race','log']){tab=t;render();const N=document.querySelectorAll('#subbar button').length||1;for(let i=0;i<N;i++){tab=t;render();const B=document.querySelectorAll('#subbar button')[i];const nm=t+' '+(B?B.textContent.trim():'');if(B)B.click();
           o[nm]=[+(document.documentElement.scrollHeight/844).toFixed(1),[...document.querySelectorAll('#view .sum83')].filter(x=>x.offsetParent&&/undefined|NaN|\\[object/.test(x.textContent)).length,document.documentElement.scrollWidth];}}return o;}""")
-        lim = {k: (4.1 if k.startswith('log') else 3.9) for k in H}
+        lim = {k: (4.1 if k.startswith('log') else 4.5 if k.startswith('models') else 3.9) for k in H}   # 0.88 (88.5, слово автора): строка цены на виду у каждой модели — плюс полэкрана
         CK(all(v[0] <= lim[k] and v[1] == 0 and v[2] <= 390 for k, v in H.items()), '%s: %s' % (s, ' · '.join('%s %s' % (k, v[0]) for k, v in H.items())))
     load('lamborghini-1980-04')
     r = pg.evaluate("""()=>{G.ui.sub={race:'auto'};tab='race';render();const c=document.getElementById('fc-rcal'),vis=()=>[...c.querySelectorAll('.race-item[id^="rc-"]')].filter(x=>x.offsetParent),all=c.querySelectorAll('.race-item[id^="rc-"]').length;

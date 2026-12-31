@@ -4,7 +4,7 @@
 const I18N_VOICE=0;
 {const en=s=>I18N.text(String(s==null?'':s)),reg=(ru,e)=>{if(ru&&e&&/[А-Яа-яЁё]/.test(ru))I18N.reg(ru,e);};
   // «Бельгии» из «Гран-при Бельгии» — в календаре: Belgian GP
-  if(typeof shortRace==='function'){const f0=shortRace;shortRace=function(r){const x=f0.apply(this,arguments);try{const n=String(r&&r.name||'');if(x&&x!==n&&/^(Гран-при|Кубок|Гонка)\s/.test(n))reg(x,en(n.split(/[(:—]/)[0].trim()).replace(/\bGrand Prix\b/,'GP').slice(0,24));}catch(e){errQuiet(e);}return x;};}
+  if(typeof shortRace==='function'){const f0=shortRace;shortRace=function(r){const x=f0.apply(this,arguments);try{const n=String(r&&r.name||'');if(x&&x!==n){let e=en(n.split(/[(:—]/)[0].trim()).replace(/\bGrand Prix\b/,'GP');if(e.length>24)e=e.slice(0,25).replace(/\s+\S*$/,'').slice(0,24);if(!/[А-Яа-яЁё]/.test(e))reg(x,e);}}catch(e){errQuiet(e);}return x;};}
   // гравировка на призе: обрезаем уже английское название, а не русское
   if(typeof engr82==='function'){const f0=engr82;engr82=function(n,k){const x=f0.apply(this,arguments);try{if(/[А-Яа-яЁё]/.test(x)){const e=en(String(n||'').replace(/^.*?выигрывает\s+/,'')).replace(/^.*?\bwins\s+(?:the\s+)?/i,'').replace(/[“”"!]/g,'');if(!/[А-Яа-яЁё]/.test(e))reg(x,f0(e,k));}}catch(e){errQuiet(e);}return x;};}
   // «первыми в мире: мотор бесклапанный 6 цил. 40 л.с.» — имя детали без марки (botFirst, 17b)
