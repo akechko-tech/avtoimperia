@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TRIAL: ${{ github.ref_name != 'main' }}
-      TRIAL_VER: '0.87'
+      TRIAL_VER: '0.88'
       APK: ${{ github.ref_name == 'main' && 'avtoimperia.apk' || 'avtoimperia-proba.apk' }}
     steps:
       - uses: actions/checkout@v4
@@ -49,13 +49,12 @@ jobs:
       - name: Пометить пробную сборку (отдельное приложение, версия в меню)
         if: env.TRIAL == 'true'
         run: |
-          sed -i "s/const GAME_VER='[^']*'/const GAME_VER='${TRIAL_VER} · проба №${GITHUB_RUN_NUMBER}'/" app/src/main/assets/index.html
+          sed -i "s/const GAME_VER='[^']*'/const GAME_VER='${TRIAL_VER} · новогодняя, сборка №${GITHUB_RUN_NUMBER}'/" app/src/main/assets/index.html
           sed -i 's/applicationId "ru.avtoimperia.game"/applicationId "ru.avtoimperia.game.proba"/' app/build.gradle
           sed -i "s/versionName \"[^\"]*\"/versionName \"${TRIAL_VER}-proba${GITHUB_RUN_NUMBER}\"/" app/build.gradle
-          sed -i 's/android:label="Автоимперия"/android:label="Автоимперия · проба"/' app/src/main/AndroidManifest.xml
-          grep -q "проба №" app/src/main/assets/index.html
+          grep -q "сборка №" app/src/main/assets/index.html
           grep -q 'ru.avtoimperia.game.proba' app/build.gradle
-          grep -q 'Автоимперия · проба' app/src/main/AndroidManifest.xml
+          grep -q 'android:label="Рёв века"' app/src/main/AndroidManifest.xml
       - name: Собрать APK
         run: gradle assembleRelease --no-daemon
       - name: Переименовать
@@ -70,10 +69,10 @@ jobs:
         with:
           tag_name: proba
           target_commitish: ${{ github.sha }}
-          name: Автоимперия — пробная сборка ${{ env.TRIAL_VER }}
+          name: Рёв века — новогодняя сборка ${{ env.TRIAL_VER }}
           body: |
-            Пробная сборка из рабочей ветки: не выпуск, баланс не окончательный.
-            Ставится рядом с основной игрой — отдельный значок «Автоимперия · проба» и свои сохранения.
+            Прежнее название — «Автоимперия». Скачайте avtoimperia-proba.apk и установите на Android; интернет нужен только для голоса диктора и части музыки.
+            Ставится рядом с основной игрой — отдельное приложение и свои сохранения.
             Сборка №${{ github.run_number }} от коммита ${{ github.sha }}.
           files: avtoimperia-proba.apk
           prerelease: true
@@ -83,7 +82,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Автоимперия — последняя версия
+          name: Рёв века — последняя версия
           body: |
             Скачайте avtoimperia.apk и установите на Android.
             Сборка №${{ github.run_number }} от коммита ${{ github.sha }}.

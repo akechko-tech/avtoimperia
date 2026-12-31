@@ -62,7 +62,7 @@ function img88Pick(tag){IMG88.wait=tag;try{if(window.AndroidFiles&&AndroidFiles.
   const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.id='img88file';inp.style.cssText='position:fixed;left:-99px;opacity:0';inp.onchange=()=>{const f=inp.files&&inp.files[0];inp.remove();if(f)img88File(tag,f);};const o=document.getElementById('img88file');if(o)o.remove();document.body.appendChild(inp);inp.click();}
 function img88File(tag,f){const u=URL.createObjectURL(f);return img88Load(u).then(im=>{URL.revokeObjectURL(u);img88Got(tag,im);});}
 function img88Got(tag,im){if(!im||!(im.naturalWidth||im.width)){toast('Снимок не читается: выберите фото JPEG или PNG.');return;}crop88Open(tag,img88Fit(im,1600));}
-try{window.onAndroidImage=(tag,u)=>{if(!u||!IMG88_OK.test(u)){toast('Снимок не читается: выберите другое фото.');return;}img88Load(u).then(im=>img88Got(String(tag||IMG88.wait),im));};}catch(_){}
+try{window.onAndroidImage=(tag,u)=>{if(!u||!IMG88_OK.test(u)){toast('Снимок не читается: выберите другое фото.');return;}img88Load(u).then(im=>img88Got(String(tag||IMG88.wait),im));};}catch(_){errQuiet(_);}
 /* ---------- лист кадрирования: сдвиг и масштаб пальцем ---------- */
 // вид кадра по месту: портрет 4:5 с овалом, знак и рисунок — квадрат
 function crop88Kind(tag){return /^(me|drv:|hero:|head:)/.test(tag)?'face':'mark';}
@@ -79,7 +79,7 @@ function crop88Draw(){const cv=document.getElementById('crop88'),C=IMG88.crop;if
   if(C.face){g.save();g.fillStyle='rgba(8,20,34,.55)';g.beginPath();g.rect(0,0,W,H);g.moveTo(W-3,H/2);g.ellipse(W/2,H/2,W/2-3,H/2-3,0,0,6.2832,true);g.fill('evenodd');g.strokeStyle='#d9ab52';g.lineWidth=5;g.beginPath();g.ellipse(W/2,H/2,W/2-3,H/2-3,0,0,7);g.stroke();const B=FACE88_BOX;g.setLineDash([12,9]);g.lineWidth=3;g.strokeStyle='rgba(255,255,255,.85)';g.beginPath();g.ellipse(W*(B[0]+B[2]/2),H*(B[1]+B[3]/2),W*B[2]/2,H*B[3]/2,0,0,7);g.stroke();g.restore();}
   const r=document.getElementById('crop88r');if(r&&document.activeElement!==r)r.value=Math.round(Math.log(C.z*C.k/C.min)/Math.log(8)*100);}
 function crop88Bind(){const cv=document.getElementById('crop88');if(!cv||!cv.addEventListener)return;const C=IMG88.crop,sc=()=>C.W/(cv.getBoundingClientRect().width||C.W);
-  cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId);}catch(_){}C.p.set(e.pointerId,[e.clientX,e.clientY]);e.preventDefault();});
+  cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId);}catch(_){errQuiet(_);}C.p.set(e.pointerId,[e.clientX,e.clientY]);e.preventDefault();});
   const up=e=>C.p.delete(e.pointerId);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   cv.addEventListener('pointermove',e=>{const o=C.p.get(e.pointerId);if(!o)return;const L=[...C.p.values()],k=crop88K(),n=[e.clientX,e.clientY];if(L.length>=2){const b=L.find(q=>q!==o),d0=Math.hypot(o[0]-b[0],o[1]-b[1]),d1=Math.hypot(n[0]-b[0],n[1]-b[1]);if(d0>8)C.z*=d1/d0;C.x-=(n[0]-o[0])/2*sc()/k;C.y-=(n[1]-o[1])/2*sc()/k;}else{C.x-=(n[0]-o[0])*sc()/k;C.y-=(n[1]-o[1])*sc()/k;}C.p.set(e.pointerId,n);crop88Draw();});
   cv.addEventListener('wheel',e=>{C.z*=e.deltaY<0?1.08:.93;crop88Draw();e.preventDefault();},{passive:false});
@@ -116,6 +116,8 @@ function lic88Sheet(s){const d=me88Drv(s),u=pic88('me',s);openSheet(`<div class=
 ACT.lic88=()=>lic88Sheet(G);
 {const f0=openFounder;openFounder=function(){const r=f0.apply(this,arguments);try{const s=G,b=document.querySelector('#sheet .ph-oval');if(!b||!s)return r;const h=!s.racer&&!/custom$/.test(s.pioneer||'')&&typeof headNow82==='function'?headNow82(s):null,k=/custom$/.test(s.pioneer||'')?'me':h&&!h.f?'head:'+h.n:'hero:'+s.pioneer;
   b.insertAdjacentHTML('afterend',`<button class="btn sm" style="display:block;margin:8px auto 0;min-height:44px" data-act="pic88" data-k="${esc(k)}">Сменить фото</button>`);}catch(e){errQuiet(e);}return r;};}
+// страница гонщика-владельца (88.7): тот же портрет на его лицензии и кнопка под ней
+{const f0=ownLic88;ownLic88=function(){let h=f0.apply(this,arguments);try{const u=pic88('me');if(u)h=h.replace('<div class="lic81-mono">',()=>`<div class="lic81-mono"><img src="${u}" alt="">`);h+=`<button class="btn sm" style="display:block;margin:8px auto 0;min-height:44px" data-act="pic88" data-k="me">${u?'Сменить фото':'Добавить своё фото'}</button>`;}catch(e){errQuiet(e);}return h;};}
 // пилоты: своё фото поверх любого; «Сменить фото» — в истории гонщика
 {const f0=drvPhoto;drvPhoto=function(d){const h=f0.apply(this,arguments);if(!d||!d.id)return h;const u=pic88('drv:'+d.id);if(!u)return h;return `<button class="drv-btn" data-act="drvBio" data-k="${esc(d.id)}" aria-label="История: ${esc(d.n)}"><img class="drv-ph own88" src="${u}" alt=""><i>i</i></button>`;};}
 {const f0=drvBioHTML;drvBioHTML=function(d,s){let h=f0.apply(this,arguments);try{if(!d||!d.id||d.id==='me')return h;const k='drv:'+d.id,u=pic88(k);if(u){const im=`<figure class="photo drv-big own88"><img src="${u}" alt=""></figure>`;if(/<figure class="photo drv-big">[\s\S]*?<\/figure>/.test(h))h=h.replace(/<figure class="photo drv-big">[\s\S]*?<\/figure>/,()=>im);}
