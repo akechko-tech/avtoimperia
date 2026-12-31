@@ -70,8 +70,10 @@ function batchOrder(){try{const B=JSON.parse(fs.readFileSync(path.join(I18,'batc
 /* фразы, которых в исходниках целиком нет (собираются правками текста), — вписаны вручную: game/i18n/extra.json */
 function voice(){const p=path.join(I18,'extra_voice.json');return fs.existsSync(p)?JSON.parse(fs.readFileSync(p,'utf8')).map(ru=>({ru,at:'читает диктор',line:0})):[];}
 function extra(){const p=path.join(I18,'extra.json');return fs.existsSync(p)?JSON.parse(fs.readFileSync(p,'utf8')).map(ru=>({ru,at:'вписано вручную',line:0})):[];}
+/* фонотека docs/music/index.js грузится отдельно от игры: названия и исполнители записей */
+function music(){const p=path.join(L.ROOT,'docs/music/index.js'),w={};if(!fs.existsSync(p))return [];new Function('window',fs.readFileSync(p,'utf8'))(w);const S=new Set();for(const t of Object.values(w.MUSIC_INDEX||{}))[t.cap,t.by].forEach(x=>{if(x&&CYR.test(x))S.add(x);});return [...S].map(ru=>({ru,at:'фонотека (docs/music/index.js)',line:0}));}
 function page(){const h=['head.html','body.html'].map(f=>fs.readFileSync(path.join(L.ROOT,'game/src',f),'utf8')).join('\n').replace(/<!--[\s\S]*?-->/g,'').replace(/<script[\s\S]*?<\/script>/g,'');const out=[];
-  C.units(h).forEach(u=>{if(CYR.test(u.k))out.push({ru:u.k,at:'страница',line:0});});C.attrs(h).forEach(a=>{if(CYR.test(a))out.push({ru:a,at:'всплывающая подпись',line:0});});return out.concat(extra(),voice());}
+  C.units(h).forEach(u=>{if(CYR.test(u.k))out.push({ru:u.k,at:'страница',line:0});});C.attrs(h).forEach(a=>{if(CYR.test(a))out.push({ru:a,at:'всплывающая подпись',line:0});});return out.concat(extra(),music(),voice());}
 /* готовое без переводчика: имена из данных и строки глоссария, совпавшие с фразой целиком (страны, города, марки, гонки, вкладки) */
 function ready(){const T=new Map();const p=path.join(I18,'glossary_manual.tsv');if(fs.existsSync(p))fs.readFileSync(p,'utf8').split('\n').forEach(l=>{if(!l||l[0]==='#')return;const [ru,en,kind]=l.split('\t');if(/^(игра|страна|город|место|марка|гонка|трасса|серия|модель|вкладка|кнопка|экран|сложность|технология|оценка|тип гонки|класс)$/.test(kind)&&en!=='—'&&/^[А-ЯЁ«\d]/.test(ru))T.set(C.norm(ru),en);});
   const n=path.join(I18,'names.json');if(fs.existsSync(n)){const N=JSON.parse(fs.readFileSync(n,'utf8'));for(const k in N)if(!T.has(C.norm(k)))T.set(C.norm(k),N[k]);}return T;}
