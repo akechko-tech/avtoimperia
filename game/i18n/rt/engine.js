@@ -60,7 +60,8 @@ const META=new WeakMap();
 function meta(s){dict();let h='';for(let i=0;i<s.length;i++)h+=s[i]+(i<s.length-1?'{'+(i+1)+'}':'');const blk=I18N.blk[h]||null,m={u:[]};
   const add=(raw,at)=>{const hs=[];raw.replace(/\{(\d+)\}/g,(z,n)=>{hs.push(+n);return z;});if(!hs.length)return;m.u.push({raw,at,hs});};
   C.units(h,blk).forEach(u=>add(u.T.map(t=>t.s).join('').trim(),false));C.attrs(h).forEach(a=>add(a,true));return m;}
-function provSet(k,v){const P=I18N.P;if(P.has(k))P.delete(k);P.set(k,v);if(P.size>I18N.pMax){let n=I18N.pMax>>2;for(const q of P.keys()){P.delete(q);if(--n<=0)break;}}}
+function provSet(k,v){const P=I18N.P;P.set(k,v);   // без удаления: перестановка в Map дорога, а строку, которую показывают снова, шаблон снова и зарегистрирует
+  if(P.size>I18N.pMax){let n=I18N.pMax>>2;for(const q of P.keys()){P.delete(q);if(--n<=0)break;}}}
 I18N.reg=(ru,en)=>provSet(keyH(ru),{en});   // перевод готовой строки, когда его знает код (over.js)
 let PEELED=false;   // при сборке ключа сняты лишние теги (подстановка рядом с ними оказалась пустой)
 function keyH(s){s=String(s);PEELED=false;if(s.indexOf('<')<0)return norm(s);const T=C.scan(s),[a,b]=C.peel(T);PEELED=T.slice(0,a).concat(T.slice(b)).some(t=>t.t==='i');return norm(C.keyOf(T.slice(a,b)).k);}
