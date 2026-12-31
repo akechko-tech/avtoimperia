@@ -23,12 +23,16 @@ function loadSlot(k){const x=slotRaw(k);if(!x)return false;G=migrate(x);try{race
 function deleteSlot(k){delete SLOT_MEM[k];try{localStorage.removeItem(slotKey(k));}catch(e){errQuiet(e);}slotDbDel(k);}
 // код сохранения: gzip + base64 (CompressionStream есть в Chrome/WebView с 2020 года; без него — просто base64)
 function saveCode(){return G?codeOfText(JSON.stringify(G)):Promise.resolve('');}   // 0.80: сам код — codeOfText (14b-savecode80.js), он же для любого слота
-function loadCode(code){code=String(code||'').trim();const m=/^(AVT1|AVTZ):([A-Za-z0-9+/=\s]+)$/.exec(code);if(!m)return Promise.resolve(false);
-  let u8;try{const bin=atob(m[2].replace(/\s+/g,''));u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);}catch(e){return Promise.resolve(false);}
+// 0.88 (88.11): почему код не прочитался — в CODE_ERR88: 'cut' — это код игры, но конца нет (текст обрезали по дороге), '' — не код
+let CODE_ERR88='',CODE_LEN88=0;
+function codeErrText88(){return CODE_ERR88==='cut'?`Код пришёл не целиком: ${fmtN(CODE_LEN88)} знаков, конца нет. Перешлите партию кнопкой «Поделиться файлом»`:'Код не читается — проверьте, что это файл или текст кода целиком';}
+function loadCode(code){CODE_ERR88='';code=String(code||'').trim();const m=/^(AVT1|AVTZ):([A-Za-z0-9+/=\s]+)$/.exec(code);if(!m)return Promise.resolve(false);
+  const b88=m[2].replace(/\s+/g,''),cut88=()=>{CODE_ERR88='cut';CODE_LEN88=code.length;return false;};
+  let u8;try{const bin=atob(b88.length%4===1?b88.slice(0,-1):b88);u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);}catch(e){return Promise.resolve(false);}
   const parse=txt=>{try{const x=JSON.parse(txt);if(!x||x.v!==8)return false;G=migrate(x);try{racerBrandLink();}catch(_){errQuiet(_);}return true;}catch(e){return false;}};
-  if(m[1]==='AVT1')return Promise.resolve(parse(new TextDecoder().decode(u8)));
+  if(m[1]==='AVT1')return Promise.resolve(parse(new TextDecoder().decode(u8))||cut88());
   if(typeof DecompressionStream==='undefined')return Promise.resolve(false);
-  return new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text().then(parse).catch(()=>false);}
+  return new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text().then(parse).catch(()=>u8[0]===0x1f&&u8[1]===0x8b?cut88():false);}
 function migrate(x){
   try{xlFold(x);}catch(_){errQuiet(_);}/* 0.60: «свои линии» 0.51 упразднены — их места возвращаются общему заводу */
   try{ownSync(x);}catch(_){errQuiet(_);}/* 0.51, этап 4в: свои узлы партии — в реестр, чтобы их находили модели */

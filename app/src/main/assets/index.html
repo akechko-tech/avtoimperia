@@ -1352,6 +1352,10 @@ details.more81[open]>summary{display:none}
 /* 83.50: прибыль модели — строкой под числами */
 .pf83{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:8px;padding-top:7px;border-top:1px solid var(--line-soft);font-size:12px;font-weight:400;color:var(--muted);text-align:left}.pf83 b{font-size:16px;font-weight:600;white-space:nowrap}.pf83 b.good{color:var(--good)}.pf83 b.bad{color:var(--bad)}
 .drv-ph.car85{border-radius:8px;width:72px}
+
+/* 0.88 (88.5): цена в шапке карточки модели */
+.mc83n{cursor:pointer}.pr88{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:12px;color:var(--muted)}.pr88 small{display:block;font-size:11px}.st88{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex:none}
+.st88 button{background:var(--panel2);border:0;color:var(--text);min-width:48px;height:44px;font-size:20px;cursor:pointer;touch-action:manipulation}.st88 .v88{min-width:92px;padding:0 8px;background:transparent;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;border-left:1px solid var(--line);border-right:1px solid var(--line)}
 </style>
 
 <div class="wrap" hidden>
@@ -17226,12 +17230,16 @@ function loadSlot(k){const x=slotRaw(k);if(!x)return false;G=migrate(x);try{race
 function deleteSlot(k){delete SLOT_MEM[k];try{localStorage.removeItem(slotKey(k));}catch(e){errQuiet(e);}slotDbDel(k);}
 // код сохранения: gzip + base64 (CompressionStream есть в Chrome/WebView с 2020 года; без него — просто base64)
 function saveCode(){return G?codeOfText(JSON.stringify(G)):Promise.resolve('');}   // 0.80: сам код — codeOfText (14b-savecode80.js), он же для любого слота
-function loadCode(code){code=String(code||'').trim();const m=/^(AVT1|AVTZ):([A-Za-z0-9+/=\s]+)$/.exec(code);if(!m)return Promise.resolve(false);
-  let u8;try{const bin=atob(m[2].replace(/\s+/g,''));u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);}catch(e){return Promise.resolve(false);}
+// 0.88 (88.11): почему код не прочитался — в CODE_ERR88: 'cut' — это код игры, но конца нет (текст обрезали по дороге), '' — не код
+let CODE_ERR88='',CODE_LEN88=0;
+function codeErrText88(){return CODE_ERR88==='cut'?`Код пришёл не целиком: ${fmtN(CODE_LEN88)} знаков, конца нет. Перешлите партию кнопкой «Поделиться файлом»`:'Код не читается — проверьте, что это файл или текст кода целиком';}
+function loadCode(code){CODE_ERR88='';code=String(code||'').trim();const m=/^(AVT1|AVTZ):([A-Za-z0-9+/=\s]+)$/.exec(code);if(!m)return Promise.resolve(false);
+  const b88=m[2].replace(/\s+/g,''),cut88=()=>{CODE_ERR88='cut';CODE_LEN88=code.length;return false;};
+  let u8;try{const bin=atob(b88.length%4===1?b88.slice(0,-1):b88);u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);}catch(e){return Promise.resolve(false);}
   const parse=txt=>{try{const x=JSON.parse(txt);if(!x||x.v!==8)return false;G=migrate(x);try{racerBrandLink();}catch(_){errQuiet(_);}return true;}catch(e){return false;}};
-  if(m[1]==='AVT1')return Promise.resolve(parse(new TextDecoder().decode(u8)));
+  if(m[1]==='AVT1')return Promise.resolve(parse(new TextDecoder().decode(u8))||cut88());
   if(typeof DecompressionStream==='undefined')return Promise.resolve(false);
-  return new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text().then(parse).catch(()=>false);}
+  return new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text().then(parse).catch(()=>u8[0]===0x1f&&u8[1]===0x8b?cut88():false);}
 function migrate(x){
   try{xlFold(x);}catch(_){errQuiet(_);}/* 0.60: «свои линии» 0.51 упразднены — их места возвращаются общему заводу */
   try{ownSync(x);}catch(_){errQuiet(_);}/* 0.51, этап 4в: свои узлы партии — в реестр, чтобы их находили модели */
@@ -17299,7 +17307,7 @@ function slotCode(k){if(k==='cur')return G?codeOfText(JSON.stringify(G)):Promise
   if(/^ring-/.test(String(k)))return Promise.resolve(SLOT_MEM[k]||'');return codeOfText(slotText(k));}
 function codeFileName(i){const co=String((i&&i.company)||'партия').replace(/[^\p{L}\p{N} _-]/gu,'').trim().replace(/\s+/g,'-')||'партия';
   return `avtoimperia-${co}-${i&&i.y?i.y:''}-${String(((i&&i.m)||0)+1).padStart(2,'0')}.txt`;}
-function codeSizeText(code){const n=code.length,k=Math.round(n/1000);return `Код — ${k>=1?fmtN(k)+' тыс. знаков':n+' знаков'}.${n>4096?' В мессенджер текстом он не влезет — отправляйте файлом или почтой.':''}`;}
+function codeSizeText(code){const n=code.length,k=Math.round(n/1000);return `Код — ${k>=1?fmtN(k)+' тыс. знаков':n+' знаков'}.${n>4096?' Длинный текст по дороге обрезают — отправляйте файлом.':''}`;}
 function codeCopy(code){const ok=()=>toast('Код в буфере обмена');
   const fb=()=>{try{const ta=document.createElement('textarea');ta.value=code;ta.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.appendChild(ta);ta.focus();ta.select();const r=document.execCommand('copy');ta.remove();if(r)ok();else toast('Не удалось скопировать — отправьте код файлом');}catch(e){toast('Не удалось скопировать — отправьте код файлом');}};
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(ok,fb);return;}}catch(e){errQuiet(e);}fb();}
@@ -17321,7 +17329,7 @@ function slotMeta(k){if(k==='cur')return G?{company:G.company,y:G.y,m:G.m}:null;
 function openCode(k){slotCode(k).then(code=>{if(!code){toast('Кода нет: слот пуст');return;}CODE_CUR={code,name:codeFileName(slotMeta(k)),title:slotTitle(k)};openSheet(codeSheetHTML(CODE_CUR));}).catch(e=>{errNote(e,'код сохранения');toast('Не удалось собрать код');});}
 // загрузка из текста кода (вставка или файл)
 function codeLoadText(txt){const code=String(txt||'').trim();if(!code){toast('Файл пуст');return Promise.resolve(false);}
-  return loadCode(code).then(ok=>{if(!ok){toast('Код не читается — проверьте, что это файл или текст кода целиком');return false;}
+  return loadCode(code).then(ok=>{if(!ok){toast(codeErrText88());return false;}
     closeSheet();hideMainMenu();tab='plant';shownCash=null;lastDate='';save();render();try{AU.lastY=null;if(AU.pl&&AU.pl.length)musBuild(true);}catch(e){errQuiet(e);}toast('Загружено из кода: '+G.company);return true;});}
 function codePickFile(){try{if(window.AndroidFiles&&AndroidFiles.pick())return;}catch(e){errQuiet(e);}
   const inp=document.createElement('input');inp.type='file';inp.accept='.txt,text/plain';inp.style.display='none';
@@ -67802,7 +67810,7 @@ const ACT={
   saveCopy:()=>{saveCode().then(code=>{if(!code){toast('Не удалось собрать код');return;}const ta=document.getElementById('saveCodeOut');const show=()=>{if(ta){ta.style.display='block';ta.value=code;ta.focus();ta.select();}};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(()=>{toast(`Код сохранения в буфере обмена (${fmtN(Math.round(code.length/1024))} КБ)`);show();}).catch(show);else show();});},
   loadCode:()=>{const ta=document.getElementById('saveCodeIn');if(!ta||!ta.value.trim()){toast('Вставьте код сохранения');return;}
-    loadCode(ta.value).then(ok=>{if(!ok){toast('Код не читается — проверьте, что скопировали целиком');return;}closeSheet();hideMainMenu();tab='plant';shownCash=null;lastDate='';save();render();AU.lastY=null;if(AU.pl&&AU.pl.length)musBuild(true);toast('Загружено из кода: '+G.company);});},
+    loadCode(ta.value).then(ok=>{if(!ok){toast(codeErrText88());return;}closeSheet();hideMainMenu();tab='plant';shownCash=null;lastDate='';save();render();AU.lastY=null;if(AU.pl&&AU.pl.length)musBuild(true);toast('Загружено из кода: '+G.company);});},
   loadSlot:d=>{if(loadSlot(d.k)){closeSheet();hideMainMenu();tab='plant';shownCash=null;lastDate='';save();render();AU.lastY=null;if(AU.pl&&AU.pl.length)musBuild(true);toast('Загружено: '+(d.k==='auto'?'автосохранение':'слот '+d.k));}},
   toMenu:()=>{if(G)save();closeSheet();closePaper();showMainMenu();},
   continue:()=>{if(loadSlot('auto')){hideMainMenu();tab='plant';shownCash=null;lastDate='';render();if(G.over&&G.final)openFinal();}},
@@ -71350,13 +71358,14 @@ function mcard83(md,s,many){if(s.mode==='racer')return '';const st=md.status,C=c
   const price=st==='dev'&&!(md.price>0)?Math.round(refPrice(md,s)/10)*10:md.price,margin=price*(1-dMargin(s))-uc,key='md'+md.id,open=isOpen(key,!many),warn=st==='off'?'':mc83Warn(md,s),v=TH?esc(TH.txt):Math.round(TT.r*100)+' % соперника';
   const pill=st==='prod'?(md.halt>0?'<span class="pill warn">Переналадка</span>':''):st==='sale'?'<span class="pill warn">Распродажа</span>':st==='dev'?`<span class="pill warn">Разработка · ${md.devLeft} мес.</span>`:'<span class="pill muted">Снята</span>';
   const cell=(a,b,cls)=>`<div>${a}<b class="${cls||''}">${b}</b></div>`;
-  let NP=null;if(st==='prod')try{NP=modelNet(md,s,priceFc(md,s,md.price));}catch(e){errQuiet(e);}
+  const pr88=!plan&&(st==='prod'||st==='sale');let NP=null,FC88=null;if(st==='prod')try{const f=priceFc(md,s,md.price);NP=modelNet(md,s,f);if(pr88&&md.pPrevM===mi(s)&&md.pPrev&&md.pPrev!==md.price)FC88=f;/* цену меняли в этом месяце — спрос уже прогнозом */}catch(e){errQuiet(e);}
   const nums=st==='off'?cell('Продано всего',fmtN(md.totalSold||0)):st==='dev'?cell('Цена ≈',money(price))+cell('Маржа ≈',money(Math.round(margin)),margin<0?'bad':'')+cell('Готова через',md.devLeft+' мес.')
-    :cell('Цена',money(price))+(st==='sale'?cell('На складе',fmtN(Math.round(md.stock||0))):cell('Спрос',fmtD(md.lastDem||0)))+cell('Продажи',fmtN(md.lastSold||0))+cell('Маржа',money(Math.round(margin)),margin<0?'bad':'good');   // 83.50: прибыль — сразу в кратком виде, то же число, что в «Финансах»
-  const head=`<span class="mc83"><span class="mc83-t"><span class="mthumb">${carArt(md,{thumb:1})}</span><span class="mt"><b class="${TT.tone}">${md.legend?'★ ':''}${esc(md.name)}${warn&&!open?' <em class="warn" title="Нужно внимание">⚠</em>':''}</b><small>${esc(KIND_NAME[rivalKind(md)])} · ${v}</small>${pill}</span></span><span class="q83">${nums}</span>${NP?`<span class="pf83">Прибыль модели в месяц<b class="${NP.net<0?'bad':'good'}">${NP.net<0?'−':''}${Math.abs(NP.net)>=1e6?moneyC(Math.abs(NP.net)):money(Math.abs(Math.round(NP.net)))}</b></span>`:''}</span>`;
-  let body='';if(open){const EQ=st==='prod'||st==='sale'?eqPrice(md,s):null;
-    const ctl=st!=='prod'&&st!=='sale'?'':plan?`<div class="row ctl" style="margin-top:10px"><div><span class="label">Цена</span><p class="small muted">назначена государством — себестоимость и десятая часть сверху; меняется с планом года</p></div><b class="num">${money(md.price)}</b></div>`
-      :`<div class="row ctl" style="margin-top:10px"><div><span class="label">Цена</span><p class="small muted">${EQ?`как у соперников ≈ <span class="num">${money(Math.round(EQ.P/10)*10)}</span>`:`типичная ≈ <span class="num">${money(refPrice(md,s))}</span>`}</p></div><div class="step"><button data-act="price" data-id="${md.id}" data-d="-1" aria-label="Снизить цену">−</button><span>${money(md.price)}</span><button data-act="price" data-id="${md.id}" data-d="1" aria-label="Поднять цену">+</button></div></div>`;
+    :(pr88?'':cell('Цена',money(price)))+(st==='sale'?cell('На складе',fmtN(Math.round(md.stock||0))):FC88?cell('Спрос ≈',fmtD(FC88.want!=null?FC88.want:FC88.d)):cell('Спрос',fmtD(md.lastDem||0)))+cell('Продажи',fmtN(md.lastSold||0))+cell('Маржа',money(Math.round(margin)),margin<0?'bad':'good');   // 83.50: прибыль — сразу в кратком виде, то же число, что в «Финансах»
+  const head=`<span class="mc83"><span class="mc83-t"><span class="mthumb">${carArt(md,{thumb:1})}</span><span class="mt"><b class="${TT.tone}">${md.legend?'★ ':''}${esc(md.name)}${warn&&!open?' <em class="warn" title="Нужно внимание">⚠</em>':''}</b><small>${esc(KIND_NAME[rivalKind(md)])} · ${v}</small>${pill}</span></span></span>`;
+  // 0.88 (88.5): цена меняется прямо в кратком виде; числа под шапкой тоже раскрывают карточку, кнопки цены — нет
+  const nums88=`<div class="mc83n" data-act="fold" data-k="${key}" data-def="${!many?1:0}">${pr88?priceRow88(md,open?s:null):''}<div class="q83">${nums}</div>${NP?`<div class="pf83">Прибыль модели в месяц<b class="${NP.net<0?'bad':'good'}">${NP.net<0?'−':''}${Math.abs(NP.net)>=1e6?moneyC(Math.abs(NP.net)):money(Math.abs(Math.round(NP.net)))}</b></div>`:''}</div>`;
+  let body='';if(open){
+    const ctl=plan&&(st==='prod'||st==='sale')?`<div class="row ctl" style="margin-top:10px"><div><span class="label">Цена</span><p class="small muted">назначена государством — себестоимость и десятая часть сверху; меняется с планом года</p></div><b class="num">${money(md.price)}</b></div>`:'';
     const sec=(k,t,sub,f)=>{const o=isOpen(k,k==='cfg83'&&st==='dev');let h='';if(o)try{h=f();}catch(e){errNote(e,'карточка: '+t);h='<p class="small muted">Этот раздел не открылся. Ошибка записана в журнал.</p>';}return `<div class="sec83${o?' on':''}">${fold(k,t,h,k==='cfg83'&&st==='dev',sub)}</div>`;};
     const N=NP,nC=Object.values(md.soldBy||{}).filter(x=>x>0).length;
     body=`${warn}${ctl}${typeof devCancelHTML80==='function'?devCancelHTML80(md,s):''}
@@ -71364,7 +71373,7 @@ function mcard83(md,s,many){if(s.mode==='racer')return '';const st=md.status,C=c
       ${N?sec('fin83','Финансы',`нетто <b class="${N.net<0?'bad':'good'}">${N.net<0?'−':''}${money(Math.abs(Math.round(N.net)))}</b> в месяц`,()=>mc83Fin(md,s)):''}
       ${st==='dev'?'':sec('mkt83','Рынок и продажи',st==='off'?`всего продано ${fmtN(md.totalSold||0)}`:`${fmtN(md.lastSold||0)} за месяц · ${nC} ${plural(nC,'рынок','рынка','рынков')} · всего ${fmtN(md.totalSold||0)}`,()=>mc83Mkt(md,s))}
       ${st==='prod'?`<div class="btns" style="margin-top:12px"><button class="btn sm" data-act="retire" data-id="${md.id}">Снять с производства</button></div>`:st==='sale'?`<div class="btns" style="margin-top:12px"><button class="btn" data-act="saleNow" data-id="${md.id}">Отдать остаток перекупщикам (−50%)</button></div>`:st==='off'?`<div class="btns" style="margin-top:12px"><button class="btn" data-act="revive" data-id="${md.id}">Вернуть в производство</button></div>`:''}`;}
-  return `<article id="mdc${md.id}" class="card mcard mcard83${open?'':' folded'}"><button class="card-h" data-act="fold" data-k="${key}" data-def="${!many?1:0}" aria-expanded="${open}">${head}<i>${open?'▴':'▾'}</i></button>${body}</article>`;}
+  return `<article id="mdc${md.id}" class="card mcard mcard83${open?'':' folded'}"><button class="card-h" data-act="fold" data-k="${key}" data-def="${!many?1:0}" aria-expanded="${open}">${head}<i>${open?'▴':'▾'}</i></button>${nums88}${body}</article>`;}
 
 /* ================= 0.83 · 83.33: ОСНАЩЕНИЕ СВОЕГО ВРЕМЕНИ =================
    Было: у закрытого внедорожника 1969 года — «Комфорт: тент», а среди «новинок» — ветровое стекло, ацетиленовые фары и стартер.
@@ -73734,6 +73743,29 @@ function club87r(rc){return !!rc&&(rc.ser81==='loc_84'||rc.ser81==='m_nat85');}
     if(lost){const w=dchTable(s,+y)[0],me=D.rows[nm];if(w&&me&&w.k===nm&&me.pts-clubs(+y)>=Math.max(0,...dchTable(s,+y).filter(r=>r.k!==nm).map(r=>r.pts))){D.win=me.n;D.wmq=me.mq;D.wid=me.id;D.mine=1;const t=`Гонщик года ${y}: ${me.n}`;
       if(!(s.titles||[]).some(x=>x.name===t)){s.titles.push({y:+y,id:'dch',name:t,w:.25});try{trophyAdd(s,{kind:'medal',title:`Гонщик ${y} года`,sub:me.n,story:`${me.n} — лучший гонщик ${y} года по версии прессы.`,key:'dch|'+y,y:+y,m:11});}catch(e){errQuiet(e);}(s.log=s.log||[]).push({d:dstr(s),text:`🏆 Звание возвращено: гонщик ${y} года — ${me.n}. Раньше его решали клубные гонки, где вас не было.`,kind:'good'});}}
       else if(w){D.win=w.n;D.wmq=w.mq;D.wid=w.id||'';D.mine=0;}}}}}catch(e){errQuiet(e);}return s;};}
+
+/* ================= 0.88 · 88.5: ЦЕНА МОДЕЛИ — ПРЯМО В КРАТКОЙ КАРТОЧКЕ =================
+   Слово автора (31 декабря): «Хочу иметь возможность сразу поменять цену в первом экране моделей».
+   «−» и «+» — шаг 5 % (ACT.price); нажатие на само число — точный ввод с прогнозом спроса, маржи и прибыли.
+   Строка стоит в шапке карточки вне кнопки сворачивания (63u-mcard83.js, mcard83). При плановой экономике строки нет: цену назначает государство. */
+function priceHint88(md,s){const E=eqPrice(md,s);return E?`как у соперников ≈ ${money(Math.round(E.P/10)*10)}`:`типичная ≈ ${money(refPrice(md,s))}`;}
+function priceRow88(md,s){return `<div class="pr88"><span>Цена${s?`<small>${priceHint88(md,s)}</small>`:''}</span><span class="st88"><button data-act="price" data-id="${md.id}" data-d="-1" aria-label="Снизить цену">−</button><button class="v88" data-act="price88" data-id="${md.id}" aria-label="Ввести цену">${money(md.price)}</button><button data-act="price" data-id="${md.id}" data-d="1" aria-label="Поднять цену">+</button></span></div>`;}
+// прогноз на месяц при цене p: спрос, маржа с машины, прибыль модели — те же числа, что в карточке
+function priceFc88(md,s,p){const f=priceFc(md,s,p),N=md.status==='prod'?modelNet(md,s,f):null;return {want:f.want!=null?f.want:f.d,d:f.d,m:f.m,net:N?N.net:null};}
+function priceFcHTML88(md,s,p){const lo=priceFloor(md,s);if(!(p>0))return '<p class="small muted">Введите цену в долларах.</p>';
+  if(p<lo)return `<p class="small warn">Ниже ${money(lo)} — уже раздача машин. Это половина себестоимости, дешевле продавать нельзя.</p>`;
+  const F=priceFc88(md,s,p),O=priceFc88(md,s,md.price),mn=v=>(v<0?'−':'')+money(Math.abs(Math.round(v))),row=(a,x,y,f,c)=>`<tr><td>${a}</td><td class="n muted">${f(y)}</td><td class="n ${c||''}">${f(x)}</td></tr>`;
+  return `<table class="pl"><tr><th>В месяц · прогноз</th><th class="n">сейчас</th><th class="n">станет</th></tr>${row('Спрос',F.want,O.want,fmtD)}${row('Маржа с машины',F.m,O.m,mn,F.m<0?'bad':'good')}${F.net!=null?row('Прибыль модели',F.net,O.net,mn,F.net<0?'bad':'good'):''}</table>`;}
+function priceSheet88(md){const s=G;openSheet(`<div class="row"><h2>Цена «${esc(md.name)}»</h2>${X}</div>
+    <label class="label" for="pr88in" style="display:block;margin-top:12px">Новая цена, $</label>
+    <input type="text" inputmode="numeric" pattern="[0-9 ]*" id="pr88in" maxlength="11" value="${Math.round(md.price)}" autocomplete="off" style="margin-top:6px;font-size:20px">
+    <p class="small muted" style="margin-top:6px">${priceHint88(md,s)}</p><div id="pr88fc" style="margin-top:10px">${priceFcHTML88(md,s,Math.round(md.price))}</div>
+    <button class="btn primary block" style="margin-top:14px" data-act="price88ok" data-id="${md.id}">Поставить цену</button>`);
+  const i=document.getElementById('pr88in');if(!i)return;let t=0;i.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{const b=document.getElementById('pr88fc');if(b&&G===s)b.innerHTML=priceFcHTML88(md,s,priceIn88());},180);});try{i.focus();i.select();}catch(e){errQuiet(e);}}
+function priceIn88(){const i=document.getElementById('pr88in');return i?+String(i.value).replace(/\D/g,''):0;}
+Object.assign(ACT,{price88:d=>{const md=G&&G.models.find(m=>m.id===+d.id);if(!md)return;if(typeof planOn==='function'&&planOn(G)){toast('Цену назначает государство — вместе с планом года');return;}priceSheet88(md);},
+  price88ok:d=>{const s=G,md=s&&s.models.find(m=>m.id===+d.id),p=priceIn88();if(!md)return;const lo=priceFloor(md,s);if(!(p>0)){toast('Введите цену');return;}if(p<lo){toast(`Ниже ${money(lo)} продавать нельзя: это половина себестоимости`);return;}
+    if(md.pPrevM!==mi(s)){md.pPrev=md.price;md.pPrevM=mi(s);}md.price=Math.min(p,Math.max(1e4,Math.round(refPrice(md,s)*50)));closeSheet();save();rerender();}});
 
 /* ================= 0.80: ОДНА СЛОМАННАЯ КАРТОЧКА НЕ ЗАКРЫВАЕТ РАЗДЕЛ (ТЗ 8.18, 8.37) =================
    Каждая функция, которая строит карточку или лист (имя кончается на HTML или Card), обёрнута: если внутри ошибка, на её месте —

@@ -203,7 +203,7 @@ const ACT={
   saveCopy:()=>{saveCode().then(code=>{if(!code){toast('Не удалось собрать код');return;}const ta=document.getElementById('saveCodeOut');const show=()=>{if(ta){ta.style.display='block';ta.value=code;ta.focus();ta.select();}};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(()=>{toast(`Код сохранения в буфере обмена (${fmtN(Math.round(code.length/1024))} КБ)`);show();}).catch(show);else show();});},
   loadCode:()=>{const ta=document.getElementById('saveCodeIn');if(!ta||!ta.value.trim()){toast('Вставьте код сохранения');return;}
-    loadCode(ta.value).then(ok=>{if(!ok){toast('Код не читается — проверьте, что скопировали целиком');return;}closeSheet();hideMainMenu();tab='plant';shownCash=null;lastDate='';save();render();AU.lastY=null;if(AU.pl&&AU.pl.length)musBuild(true);toast('Загружено из кода: '+G.company);});},
+    loadCode(ta.value).then(ok=>{if(!ok){toast(codeErrText88());return;}closeSheet();hideMainMenu();tab='plant';shownCash=null;lastDate='';save();render();AU.lastY=null;if(AU.pl&&AU.pl.length)musBuild(true);toast('Загружено из кода: '+G.company);});},
   loadSlot:d=>{if(loadSlot(d.k)){closeSheet();hideMainMenu();tab='plant';shownCash=null;lastDate='';save();render();AU.lastY=null;if(AU.pl&&AU.pl.length)musBuild(true);toast('Загружено: '+(d.k==='auto'?'автосохранение':'слот '+d.k));}},
   toMenu:()=>{if(G)save();closeSheet();closePaper();showMainMenu();},
   continue:()=>{if(loadSlot('auto')){hideMainMenu();tab='plant';shownCash=null;lastDate='';render();if(G.over&&G.final)openFinal();}},
