@@ -1,8 +1,8 @@
 # русское	английское	вид	пояснение   (собирается: node tools/i18n/names.js; править glossary_manual.tsv)
 # раздел: игра и экраны
-Рёв моторов	Engine Roar	игра	название игры с 0.88; в тексте без кавычек
-Мелодия «Рёва моторов»	Engine Roar original tune	игра	подпись своих мелодий игры: «…, духовой оркестр» → Engine Roar original tune, brass band
-Автоимперия	Auto Empire	игра	прежнее название; осталось у марша («Auto Empire March») и у ступени фирмы — не заменять на Engine Roar
+Рёв моторов	Motor Century	игра	название игры с 0.88; в тексте без кавычек
+Мелодия «Рёва моторов»	Motor Century original tune	игра	подпись своих мелодий игры: «…, духовой оркестр» → Motor Century original tune, brass band
+Автоимперия	Auto Empire	игра	прежнее название; осталось у марша («Auto Empire March») и у ступени фирмы — не заменять на Motor Century
 Завод	Factory	вкладка	здание завода в тексте — plant или factory; марка как «завод» — works (заводская команда — works team)
 Модели	Models	вкладка	
 Финансы	Finance	вкладка	
