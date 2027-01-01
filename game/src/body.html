@@ -12,7 +12,10 @@
 </div>
 <div class="toast" id="toast" hidden></div>
 <div id="menuScreen" class="live"><div class="menu-in"><div class="menu-titlebox"><div class="menu-logo88"></div><div class="menu-kick"><span class="en88">Motor Century · </span>1895 — 2000</div><h1 class="menu-title">Век моторов</h1><p class="menu-sub">заводы, гонки и небо · сто лет скорости</p></div></div></div>
-<script>(function(){var d=document.documentElement,ok=function(){d.classList.add('fonts-ok');};try{document.fonts.load('900 40px "Playfair Display"','ВЕК МОТОРОВ').then(ok,ok);}catch(e){ok();}setTimeout(ok,2500);})();</script>
+<script>(function(){var d=document.documentElement,ok=function(){d.classList.add('fonts-ok');};window.gf88=function(){try{document.fonts.load('900 40px "Playfair Display"','ВЕК МОТОРОВ').then(ok,ok);}catch(e){ok();}};if(window.GF88)gf88();setTimeout(ok,2500);})();</script>
+<div id="boot88" role="status">Загрузка игры… · Loading…</div>
+<script>(function(){var b=document.getElementById('boot88'),t=setTimeout(function(){if(b&&!window.GAME_OK88)b.innerHTML='Загрузка игры: 6 МБ, на медленной сети — около минуты.<br>Loading: 6 MB, about a minute on a slow network.';},8000);
+document.addEventListener('DOMContentLoaded',function(){clearTimeout(t);if(window.GAME_OK88||!b)return;b.className='bad';b.innerHTML='<b>Игра не запустилась.</b> Обновите систему телефона (на iPhone — iOS 15 или новее) и откройте ссылку в Safari или Chrome.<br><b>The game did not start.</b> Update your phone (iPhone: iOS 15 or later) and open the link in Safari or Chrome.';});})();</script>
 <nav class="bar-nav" hidden>
   <div class="in">
     <div class="player"><button class="plb" data-act="plMode"><span class="plMode">Эпоха</span></button><button class="plb" data-act="plPrev" aria-label="Предыдущая">⏮</button><button class="plb plPlay" data-act="plPlay" aria-label="Пауза">▶</button><button class="plb" data-act="plNext" aria-label="Следующая">⏭</button><span class="plTitle">Фонотека загружается…</span></div>

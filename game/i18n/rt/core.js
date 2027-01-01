@@ -49,7 +49,7 @@ function attrs(html){html=bare(html);const out=[];if(html.indexOf('<')<0)return 
 /* номера подстановок — подряд с единицы внутри каждой единицы; ord — какие это подстановки исходника */
 function renum(k){const ord=[];const s=k.replace(/\{(\d+)\}/g,(m,n)=>{n=+n;let i=ord.indexOf(n);if(i<0){ord.push(n);i=ord.length-1;}return '{'+(i+1)+'}';});return {k:s,ord};}
 /* предложения: код показывает и озвучивает длинный текст по одному предложению. Считаются одинаково для русского и английского */
-function sents(s){return String(s).split(/(?<=[.!?…]["”’»)]?)\s+(?=["“‘«(—–]?\s?(?:[А-ЯЁA-Z0-9]|\{\d|<\d))/).filter(x=>x);}
+function sents(s){return String(s).replace(/([.!?…]["”’»)]?)\s+(?=["“‘«(—–]?\s?(?:[А-ЯЁA-Z0-9]|\{\d|<\d))/g,'$1\u0001').split('\u0001').filter(x=>x);}
 return {CYR,sents,TOK,INL,HASBLK,ATTR,norm,scan,mates,peel,seams,keyOf,runs,units,attrs,renum};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=I18N_CORE;

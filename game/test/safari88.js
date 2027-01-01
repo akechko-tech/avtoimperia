@@ -1,0 +1,6 @@
+// 0.88: страница должна разбираться старым Safari (iOS до 16.4 не знает «(?<=…)» — одна такая запись, и игра не запускается вовсе)
+const fs=require('fs'),path=require('path');let bad=0,ok=0;const CK=(c,m)=>{if(c)ok++;else{bad++;console.log('НЕТ: '+m);}};
+const R=path.join(__dirname,'..');const F=[];for(const d of ['src/js','i18n/rt'])for(const f of fs.readdirSync(path.join(R,d)))if(/\.js$/.test(f))F.push(path.join(R,d,f));F.push(path.join(R,'src/body.html'),path.join(R,'src/head.html'));
+for(const f of F){const t=fs.readFileSync(f,'utf8'),n=path.basename(f);CK(!/\(\?<[=!]/.test(t),n+': просмотр назад в регулярном выражении');CK(!/\bstatic\s*\{/.test(t),n+': static-блок');CK(!/\?\?=|\|\|=|&&=/.test(t)||/\.html$/.test(n),n+': присваивание ??= ||= &&=');CK(!/\.(toSorted|toReversed|findLast)\(|structuredClone\(|Object\.groupBy/.test(t),n+': новый метод, которого нет в iOS 15');}
+const b=fs.readFileSync(path.join(R,'src/body.html'),'utf8'),h=fs.readFileSync(path.join(R,'src/head.html'),'utf8');CK(/id="boot88"/.test(b)&&/GAME_OK88/.test(b),'надпись о загрузке на месте');CK(/fonts\.googleapis[^>]+media="print"/.test(h),'шрифты Google не задерживают страницу');
+console.log('safari88: ok '+ok+(bad?', НЕТ '+bad:''));process.exit(bad?1:0);

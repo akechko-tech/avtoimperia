@@ -45,7 +45,7 @@ function airEvSk82(ev,t){const L=AIR_PILOTS.filter(p=>!p.fic&&p.from<=t&&p.to+0.
 /* ---------- раздел «Лётчики»: найм виден всегда ---------- */
 const AIR_PIL_MAX82=4;
 // в записке — только то, что уже было: годы позже нынешнего и гибель лётчика игроку не рассказываются; фирма — под именем своего года
-function airPilNote82(P,y){if(!P.note)return '';return P.note.split(/(?<=[^ш][.;])\s+|;\s*|,\s+(?=\d{1,2} [а-я]+ \d{4}|в [а-я]* ?\d{4}|затем|с \d{4})/).filter(q=>q&&!/погиб|разбил|умер|смерт/.test(q)&&!(q.match(/\b(1[89]|20)\d\d\b/g)||[]).some(v=>+v>y)).join(', ').replace(/[.,;:—\s]+$/,'');}
+function airPilNote82(P,y){if(!P.note)return '';return P.note.replace(/([^ш][.;])\s+/g,'$1\u0001').split(/\u0001|;\s*|,\s+(?=\d{1,2} [а-я]+ \d{4}|в [а-я]* ?\d{4}|затем|с \d{4})/).filter(q=>q&&!/погиб|разбил|умер|смерт/.test(q)&&!(q.match(/\b(1[89]|20)\d\d\b/g)||[]).some(v=>+v>y)).join(', ').replace(/[.,;:—\s]+$/,'');}
 const AIR_FIRM82=[['Alenia',1990,'Aeritalia'],['Aeritalia',1969,'Fiat'],['British Aerospace',1977,''],['BAC',1960,''],['Sud-Aviation',1957,''],['Aérospatiale',1970,'Sud-Aviation'],['Dassault',1947,'Bloch'],['Airbus',1970,'']];
 function airPilFirm82(f,y){for(const [n,a,b] of AIR_FIRM82)if(f===n&&y<a)f=b;return f;}
 function airHireHTML82(s){const t=tNow(s),A=s.air,L=airPilotsForHire(s),n=(A.pil||[]).length,full=n>=AIR_PIL_MAX82,y=Math.floor(t),cn=(COUNTRIES[s.country]||{}).name||'';

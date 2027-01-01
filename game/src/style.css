@@ -1387,3 +1387,7 @@ details.more81[open]>summary{display:none}
 #tele88 .in{width:100%;max-width:340px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
 #tele88 p{margin-top:8px;text-align:left}#tele88 .stack{margin:14px 0 10px}#tele88 p.muted{text-align:center}
 .menu-btns a.upd88{box-sizing:border-box;width:100%;text-decoration:none;border-color:var(--brass);color:var(--brass);display:block;text-align:center;padding:8px 10px}
+
+/* 0.88: пока страница грузится — видно, что грузится; не запустилась — сказано почему (слово автора 1 января: «не работает ссылка») */
+#boot88{position:fixed;left:16px;right:16px;bottom:calc(18vh + env(safe-area-inset-bottom,0px));z-index:11;text-align:center;color:var(--text);font-size:15px;line-height:1.5;pointer-events:none}
+#boot88.bad{background:#122d4a;border:1px solid var(--line);border-radius:12px;padding:16px;pointer-events:auto}

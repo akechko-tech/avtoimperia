@@ -6,7 +6,7 @@
    в список записей голоса через tools/export_voice.js, как вся кинохроника). Тон — хроника: что, где, зачем; без сцен боя.
    Где: в приказе на вылет — кнопка «▶ Хроника операции»; в «Кинохронике» ролик остаётся. */
 function opReel81Id(h){return 'op:'+h.id;}
-function opReel81Sents(t){return String(t||'').replace(/\s+/g,' ').split(/(?<=[.!?…])\s+(?=[«А-ЯЁA-Z0-9])/).filter(Boolean);}
+function opReel81Sents(t){return String(t||'').replace(/\s+/g,' ').replace(/([.!?…])\s+(?=[«А-ЯЁA-Z0-9])/g,'$1\u0001').split('\u0001').filter(Boolean);}
 (function(){if(typeof FR_HIST==='undefined'||typeof REELS==='undefined')return;
   for(const h of FR_HIST){const id=opReel81Id(h);if(REELS[id])continue;const S=opReel81Sents(h.d);if(!S.length)continue;
     const half=Math.ceil(S.length/2),a=S.slice(0,half).join(' '),b=S.slice(half).join(' ');

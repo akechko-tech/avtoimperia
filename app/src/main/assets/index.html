@@ -10,7 +10,7 @@
 <meta name="author" content="Алексей Кечко">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@900&family=UnifrakturMaguntia&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@900&family=UnifrakturMaguntia&display=swap" media="print" onload="this.media='all';window.GF88=1;if(window.gf88)gf88()">
 <style>
 :root{
   color-scheme: dark;
@@ -1401,6 +1401,10 @@ details.more81[open]>summary{display:none}
 #tele88 .in{width:100%;max-width:340px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
 #tele88 p{margin-top:8px;text-align:left}#tele88 .stack{margin:14px 0 10px}#tele88 p.muted{text-align:center}
 .menu-btns a.upd88{box-sizing:border-box;width:100%;text-decoration:none;border-color:var(--brass);color:var(--brass);display:block;text-align:center;padding:8px 10px}
+
+/* 0.88: пока страница грузится — видно, что грузится; не запустилась — сказано почему (слово автора 1 января: «не работает ссылка») */
+#boot88{position:fixed;left:16px;right:16px;bottom:calc(18vh + env(safe-area-inset-bottom,0px));z-index:11;text-align:center;color:var(--text);font-size:15px;line-height:1.5;pointer-events:none}
+#boot88.bad{background:#122d4a;border:1px solid var(--line);border-radius:12px;padding:16px;pointer-events:auto}
 </style>
 
 <div class="wrap" hidden>
@@ -1416,7 +1420,10 @@ details.more81[open]>summary{display:none}
 </div>
 <div class="toast" id="toast" hidden></div>
 <div id="menuScreen" class="live"><div class="menu-in"><div class="menu-titlebox"><div class="menu-logo88"></div><div class="menu-kick"><span class="en88">Motor Century · </span>1895 — 2000</div><h1 class="menu-title">Век моторов</h1><p class="menu-sub">заводы, гонки и небо · сто лет скорости</p></div></div></div>
-<script>(function(){var d=document.documentElement,ok=function(){d.classList.add('fonts-ok');};try{document.fonts.load('900 40px "Playfair Display"','ВЕК МОТОРОВ').then(ok,ok);}catch(e){ok();}setTimeout(ok,2500);})();</script>
+<script>(function(){var d=document.documentElement,ok=function(){d.classList.add('fonts-ok');};window.gf88=function(){try{document.fonts.load('900 40px "Playfair Display"','ВЕК МОТОРОВ').then(ok,ok);}catch(e){ok();}};if(window.GF88)gf88();setTimeout(ok,2500);})();</script>
+<div id="boot88" role="status">Загрузка игры… · Loading…</div>
+<script>(function(){var b=document.getElementById('boot88'),t=setTimeout(function(){if(b&&!window.GAME_OK88)b.innerHTML='Загрузка игры: 6 МБ, на медленной сети — около минуты.<br>Loading: 6 MB, about a minute on a slow network.';},8000);
+document.addEventListener('DOMContentLoaded',function(){clearTimeout(t);if(window.GAME_OK88||!b)return;b.className='bad';b.innerHTML='<b>Игра не запустилась.</b> Обновите систему телефона (на iPhone — iOS 15 или новее) и откройте ссылку в Safari или Chrome.<br><b>The game did not start.</b> Update your phone (iPhone: iOS 15 or later) and open the link in Safari or Chrome.';});})();</script>
 <nav class="bar-nav" hidden>
   <div class="in">
     <div class="player"><button class="plb" data-act="plMode"><span class="plMode">Эпоха</span></button><button class="plb" data-act="plPrev" aria-label="Предыдущая">⏮</button><button class="plb plPlay" data-act="plPlay" aria-label="Пауза">▶</button><button class="plb" data-act="plNext" aria-label="Следующая">⏭</button><span class="plTitle">Фонотека загружается…</span></div>
@@ -42123,7 +42130,7 @@ function nextStep(s){if(!s.over&&typeof airOnly==='function'&&airOnly(s))return 
   {const C=s.chal;if(C&&C.acc&&C.rc){const T=(C.rc.y-1895)*12+C.rc.m,t=mi(s);if(t>=T-1&&t<=T)return {icon:'⚔️',text:`${MATCH_ST[C.type]} с ${C.mq}: ${C.rc.venue} — выставьте машину${t===T?' (последний месяц!)':''}`,tab:'race',rk:C.rc.key};}}
   const rc=RACES.filter(r=>raceOpen(r,s)&&raceEligible(r,s)&&!raceWarBlocked(r,s)&&!s.cres[r.key]&&s.raceDone[r.key]===undefined).sort((a,b)=>a.m-b.m)[0];
   if(rc&&raceCarsFor(s,rc).length)return {icon:'🏁',text:`${rc.m===s.m?'Гонка в этом месяце':'Запись на гонку'}: «${rc.name}» — выставьте машину`,tab:'race',rk:rc.key};
-  if(!DIF().helper){try{const A=adviceList(s).slice().sort((a,b)=>b.p-a.p)[0];if(A&&A.p>=60)return {icon:A.icon||'💡',text:String(A.text).replace(/<[^>]+>/g,'').split(/(?<=[.!?])\s/)[0],tab:A.tab||'plant'};}catch(_){errQuiet(_);}}
+  if(!DIF().helper){try{const A=adviceList(s).slice().sort((a,b)=>b.p-a.p)[0];if(A&&A.p>=60)return {icon:A.icon||'💡',text:String(A.text).replace(/<[^>]+>/g,'').replace(/([.!?])\s[\s\S]*$/,'$1'),tab:A.tab||'plant'};}catch(_){errQuiet(_);}}
   return {icon:'▶',text:'Жмите «Следующий месяц» — время идёт, машины продаются',tab:null};}
 function showcaseMonth(s){try{const t=legacyTable(s);s.legPrev=s.legNow===undefined?t.me.total:s.legNow;s.legNow=t.me.total;}catch(_){errQuiet(_);}}
 let EC_FLASH=false;
@@ -42978,7 +42985,7 @@ function airEvSk82(ev,t){const L=AIR_PILOTS.filter(p=>!p.fic&&p.from<=t&&p.to+0.
 /* ---------- раздел «Лётчики»: найм виден всегда ---------- */
 const AIR_PIL_MAX82=4;
 // в записке — только то, что уже было: годы позже нынешнего и гибель лётчика игроку не рассказываются; фирма — под именем своего года
-function airPilNote82(P,y){if(!P.note)return '';return P.note.split(/(?<=[^ш][.;])\s+|;\s*|,\s+(?=\d{1,2} [а-я]+ \d{4}|в [а-я]* ?\d{4}|затем|с \d{4})/).filter(q=>q&&!/погиб|разбил|умер|смерт/.test(q)&&!(q.match(/\b(1[89]|20)\d\d\b/g)||[]).some(v=>+v>y)).join(', ').replace(/[.,;:—\s]+$/,'');}
+function airPilNote82(P,y){if(!P.note)return '';return P.note.replace(/([^ш][.;])\s+/g,'$1\u0001').split(/\u0001|;\s*|,\s+(?=\d{1,2} [а-я]+ \d{4}|в [а-я]* ?\d{4}|затем|с \d{4})/).filter(q=>q&&!/погиб|разбил|умер|смерт/.test(q)&&!(q.match(/\b(1[89]|20)\d\d\b/g)||[]).some(v=>+v>y)).join(', ').replace(/[.,;:—\s]+$/,'');}
 const AIR_FIRM82=[['Alenia',1990,'Aeritalia'],['Aeritalia',1969,'Fiat'],['British Aerospace',1977,''],['BAC',1960,''],['Sud-Aviation',1957,''],['Aérospatiale',1970,'Sud-Aviation'],['Dassault',1947,'Bloch'],['Airbus',1970,'']];
 function airPilFirm82(f,y){for(const [n,a,b] of AIR_FIRM82)if(f===n&&y<a)f=b;return f;}
 function airHireHTML82(s){const t=tNow(s),A=s.air,L=airPilotsForHire(s),n=(A.pil||[]).length,full=n>=AIR_PIL_MAX82,y=Math.floor(t),cn=(COUNTRIES[s.country]||{}).name||'';
@@ -44871,7 +44878,7 @@ function frLateTxt(x,m){if(typeof x!=='string')return x;const it=m&&m.h&&m.h.it;
    в список записей голоса через tools/export_voice.js, как вся кинохроника). Тон — хроника: что, где, зачем; без сцен боя.
    Где: в приказе на вылет — кнопка «▶ Хроника операции»; в «Кинохронике» ролик остаётся. */
 function opReel81Id(h){return 'op:'+h.id;}
-function opReel81Sents(t){return String(t||'').replace(/\s+/g,' ').split(/(?<=[.!?…])\s+(?=[«А-ЯЁA-Z0-9])/).filter(Boolean);}
+function opReel81Sents(t){return String(t||'').replace(/\s+/g,' ').replace(/([.!?…])\s+(?=[«А-ЯЁA-Z0-9])/g,'$1\u0001').split('\u0001').filter(Boolean);}
 (function(){if(typeof FR_HIST==='undefined'||typeof REELS==='undefined')return;
   for(const h of FR_HIST){const id=opReel81Id(h);if(REELS[id])continue;const S=opReel81Sents(h.d);if(!S.length)continue;
     const half=Math.ceil(S.length/2),a=S.slice(0,half).join(' '),b=S.slice(half).join(' ');
@@ -75722,6 +75729,9 @@ loadImages();
 try{texPrefetch();}catch(_){errQuiet(_);}
 try{slotsInit();}catch(_){errQuiet(_);}   // 0.39: слоты 1–12 из IndexedDB — в память (список и загрузка работают сразу)
 if(!(typeof sess82Boot==='function'&&sess82Boot()))showMainMenu();   // 0.82 (82.39): оборванная партия открывается на том же месте, а не с меню
+
+// 0.88: дошли до конца — игра запустилась, надпись «Загрузка игры…» больше не нужна (body.html)
+try{window.GAME_OK88=1;const b=document.getElementById('boot88');if(b&&b.remove)b.remove();}catch(_){errQuiet(_);}
 </script>
 
 </body></html>

@@ -9,3 +9,6 @@ loadImages();
 try{texPrefetch();}catch(_){errQuiet(_);}
 try{slotsInit();}catch(_){errQuiet(_);}   // 0.39: слоты 1–12 из IndexedDB — в память (список и загрузка работают сразу)
 if(!(typeof sess82Boot==='function'&&sess82Boot()))showMainMenu();   // 0.82 (82.39): оборванная партия открывается на том же месте, а не с меню
+
+// 0.88: дошли до конца — игра запустилась, надпись «Загрузка игры…» больше не нужна (body.html)
+try{window.GAME_OK88=1;const b=document.getElementById('boot88');if(b&&b.remove)b.remove();}catch(_){errQuiet(_);}

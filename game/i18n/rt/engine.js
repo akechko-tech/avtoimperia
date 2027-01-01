@@ -8,7 +8,7 @@ const I18N={lang:'en',D:null,P:new Map(),pMax:60000,R:new Map(),miss:new Map(),b
 {const C=I18N_CORE,CYR=C.CYR;
 /* сборка и правки текста в коде дают «!.» и «л.с.» там, где в исходнике «!» и «л. с.» — для поиска это одно и то же */
 const norm=s=>{s=C.norm(s);if(/[!?]\.|л\. с/.test(s))s=s.replace(/([!?])\.(?=[\s"<]|$)/g,'$1').replace(/л\. с\./g,'л.с.');
-  return /\d \d{3}/.test(s)?s.replace(/(?<![\d.,])\d{1,3}(?: \d{3})+(?!\d)/g,m=>m.replace(/ /g,'\u00a0')):s;};   // «12 345» — одно число
+  return /\d \d{3}/.test(s)?s.replace(/(^|[^\d.,])(\d{1,3}(?: \d{3})+)(?!\d)/g,(m,a,b)=>a+b.replace(/ /g,'\u00a0')):s;};   // «12 345» — одно число
 /* словарь: I18N_DICT={d:[[рус, англ | {t,h}],…], b:{шаблон:[номера подстановок с блочным HTML]}} */
 let D=null,LOW=null,PAT=null,UNK=null;   // UNK — фразы, которые переводчик ещё не перевёл (пока перевод не полный): остаются по-русски целиком, без каши
 function dict(){if(D)return D;D=new Map();LOW=new Map();UNK=new Set();const TL=[];const X=typeof I18N_DICT!=='undefined'?I18N_DICT:{d:[],b:{}};I18N.blk=X.b||{};
