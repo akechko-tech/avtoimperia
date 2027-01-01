@@ -75447,7 +75447,7 @@ const UPD88={api:'https://api.github.com/repos/akechko-tech/avtoimperia/releases
 function upd88Mine(){try{const m=String(GAME_VER).match(/(?:№|build)\s*(\d+)/);return m?+m[1]:0;}catch(e){return 0;}}
 function upd88Read(){try{return JSON.parse(localStorage.getItem(UPD88.k)||'null');}catch(e){return null;}}
 function upd88Check(force){const mine=upd88Mine();if(!mine||typeof fetch!=='function')return Promise.resolve(null);const c=upd88Read();if(!force&&c&&Date.now()-c.at<UPD88.day){UPD88.last=c;return Promise.resolve(c);}
-  try{return fetch(UPD88.api,{credentials:'omit'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return null;const m=String(j.body||'').match(/№\s*(\d+)/),A=j.assets||[],a=A.find(x=>/^Motor-Century-.*\.apk$/.test(x.name||''))||A[0]||{};const o={at:Date.now(),n:m?+m[1]:0,url:String(a.browser_download_url||''),mb:Math.round((a.size||0)/1048576)};
+  try{return fetch(UPD88.api,{credentials:'omit'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return null;const m=String(j.body||'').match(/№\s*(\d+)/),A=j.assets||[],a=A.find(x=>/^Motor-Century-\d+\.apk$/.test(x.name||''))||A[0]||{};const o={at:Date.now(),n:m?+m[1]:0,url:String(a.browser_download_url||''),mb:Math.round((a.size||0)/1048576)};
       try{localStorage.setItem(UPD88.k,JSON.stringify(o));}catch(e){errQuiet(e);}UPD88.last=o;return o;}).catch(()=>null);}catch(e){return Promise.resolve(null);}}
 function upd88HTML(){const c=UPD88.last,mine=upd88Mine();if(!c||!mine||!(c.n>mine)||!/^https:\/\/github\.com\//.test(c.url))return '';
   return `<a class="btn block upd88" href="${esc(c.url)}" target="_blank" rel="noopener"><b>Вышла новая сборка №${c.n}</b><small>Скачать и установить поверх — партии останутся${c.mb?` · ${c.mb} МБ`:''}</small></a>`;}

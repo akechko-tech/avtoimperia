@@ -71,8 +71,8 @@ jobs:
       - name: Переименовать
         run: |
           cp app/build/outputs/apk/release/app-release.apk "$APK"
-          # имя как у игры, с версией и номером (слово автора 1 января 2027); прежнее имя остаётся копией — на него ведут разосланные ссылки
-          if [ "$TRIAL" = "true" ]; then V="Motor-Century-${TRIAL_VER}-${GITHUB_RUN_NUMBER}.apk"; cp "$APK" "$V"; echo "VAPK=$V" >> "$GITHUB_ENV"; else echo "VAPK=$APK" >> "$GITHUB_ENV"; fi
+          # имя как у игры, с версией (слово автора 1 января 2027: «просто Motor Century 88.apk»; пробелы GitHub в именах файлов не хранит); прежнее имя остаётся копией — на него ведут разосланные ссылки
+          if [ "$TRIAL" = "true" ]; then V="Motor-Century-${TRIAL_VER#0.}.apk"; cp "$APK" "$V"; echo "VAPK=$V" >> "$GITHUB_ENV"; else echo "VAPK=$APK" >> "$GITHUB_ENV"; fi
       - uses: actions/upload-artifact@v4
         with:
           name: avtoimperia-apk
@@ -93,14 +93,6 @@ jobs:
             avtoimperia-proba.apk
           prerelease: true
           make_latest: false
-      - name: Убрать файлы прошлых сборок
-        if: env.TRIAL == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api "repos/$GITHUB_REPOSITORY/releases/tags/proba" -q '.assets[]|"\(.id) \(.name)"' | while read -r id name; do
-            case "$name" in "$VAPK"|avtoimperia-proba.apk) ;; Motor-Century-*.apk) gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$id" && echo "убран $name" ;; esac
-          done
       - name: Опубликовать релиз
         if: env.TRIAL != 'true'
         uses: softprops/action-gh-release@v2
