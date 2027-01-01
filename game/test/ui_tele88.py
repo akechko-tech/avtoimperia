@@ -23,14 +23,14 @@ with sync_playwright() as p:
             else: r.continue_()
         pg.route('**/*', route); pg.goto(DIST_URL); return pg, er, posts
     # 1. ключа нет — вопроса нет даже по принуждению
-    pg, er, posts = page("window.TELE88_FORCE=1;"); pg.evaluate("()=>{TELE88.key='';}"); pg.wait_for_timeout(2600)
+    pg, er, posts = page("window.TELE88_FORCE=1;"); pg.evaluate("()=>{TELE88.key='';TELE88.form='';}"); pg.wait_for_timeout(2600)
     CK(pg.evaluate("()=>!document.getElementById('tele88')&&!tele88Can()"), 'без ключа проекта экрана согласия нет')
     pg.evaluate("()=>openSettings()"); pg.wait_for_timeout(300); CK(pg.evaluate("()=>!document.querySelector('#sheet [data-act=teleSet88]')"), 'без ключа выключателя нет'); pg.context.close()
     # 2. под автопроверкой вопрос сам не выскакивает
-    pg, er, posts = page(""); pg.evaluate("()=>{TELE88.key='phc_test';showMainMenu();}"); pg.wait_for_timeout(2600)
+    pg, er, posts = page(""); pg.evaluate("()=>{TELE88.key='phc_test';TELE88.form='';showMainMenu();}"); pg.wait_for_timeout(2600)
     CK(pg.evaluate("()=>!document.getElementById('tele88')"), 'автопроверкам экран не мешает'); pg.context.close()
     # 3. вопрос, «Да», отправка
-    pg, er, posts = page("window.TELE88_FORCE=1;"); pg.evaluate("()=>{TELE88.key='phc_test';showMainMenu();}"); pg.wait_for_timeout(2600)
+    pg, er, posts = page("window.TELE88_FORCE=1;"); pg.evaluate("()=>{TELE88.key='phc_test';TELE88.form='';showMainMenu();}"); pg.wait_for_timeout(2600)
     CK(pg.evaluate("()=>!!document.getElementById('tele88')&&document.querySelectorAll('#tele88 [data-act=tele88]').length===2"), 'экран согласия с двумя кнопками')
     w = pg.evaluate("()=>{const r=document.querySelector('#tele88 .in').getBoundingClientRect();return [r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight,[...document.querySelectorAll('#tele88 .btn')].every(e=>e.getBoundingClientRect().height>=44)];}")
     CK(w[0] and w[1], 'экран согласия влезает на 360×740, кнопки не ниже 44'); out = os.environ.get('SHOTS');
@@ -55,7 +55,7 @@ with sync_playwright() as p:
     CK(pg.evaluate("()=>tele88Ans()==='no'&&tele88Q().length===0&&/выкл/.test(document.querySelector('#sheet [data-act=teleSet88]').textContent)"), 'выключил — очередь стёрта')
     CK(not er, 'ошибок страницы нет %s' % er[:2]); pg.context.close()
     # 6. «Нет»
-    pg, er, posts = page("window.TELE88_FORCE=1;"); pg.evaluate("()=>{TELE88.key='phc_test';showMainMenu();}"); pg.wait_for_timeout(2600); pg.click('#tele88 [data-act=tele88][data-v="0"]'); pg.wait_for_timeout(300)
+    pg, er, posts = page("window.TELE88_FORCE=1;"); pg.evaluate("()=>{TELE88.key='phc_test';TELE88.form='';showMainMenu();}"); pg.wait_for_timeout(2600); pg.click('#tele88 [data-act=tele88][data-v="0"]'); pg.wait_for_timeout(300)
     pg.evaluate("()=>{errNote(new Error('x'),'y');tele88('z');}"); pg.wait_for_timeout(300); CK(pg.evaluate("()=>tele88Ans()==='no'&&tele88Q().length===0") and not posts, '«Нет»: ничего не копится и не уходит'); pg.context.close()
     # 7. новая сборка: строка в меню у APK со старым номером
     pg, er, posts = page(""); pg.evaluate("()=>{upd88Mine=()=>129;showMainMenu();}"); pg.wait_for_timeout(1200)

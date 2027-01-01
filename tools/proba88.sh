@@ -13,7 +13,7 @@ for d in $(cd "$W/b/docs"; ls -d */); do [ "$d" = proba/ ] && continue; rm -rf "
 python3 - "$W/b/docs" "$P" "$VER" "$N" <<'PY'
 import re,sys,json,shutil,os
 D,P,ver,N=sys.argv[1:5]
-for f,tag in(('index.html','новогодняя (веб)'),('en.html','New Year (web)')):
+for f,tag in(('index.html','новогодняя (веб '+N+')'),('en.html','New Year (web '+N+')')):
     s=open(f'{D}/{f}',encoding='utf-8').read()
     for a,b in(("const SAVE_PREFIX='avt8-'","const SAVE_PREFIX='avt8p-'"),("indexedDB.open('avtoimperia-saves'","indexedDB.open('avtoimperia-proba-saves'"),("localStorage.getItem('avtoimperia-v3')","localStorage.getItem('avtoimperia-proba-v3')")):
         if a not in s:sys.exit(f'{f}: нет строки {a}')
