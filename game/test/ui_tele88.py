@@ -1,6 +1,8 @@
 # 0.88: сведения автору — экран согласия, выключатель, отправка; новая сборка в меню.   python3 game/test/ui_tele88.py
 from playwright.sync_api import sync_playwright
 import sys, os, json
+from urllib.parse import parse_qs
+FORMS = []
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _paths import DIST_URL
 ok = bad = 0
@@ -16,6 +18,7 @@ with sync_playwright() as p:
         posts = []
         def route(r):
             if '/batch/' in r.request.url: posts.append(json.loads(r.request.post_data or '{}')); r.fulfill(status=200, content_type='application/json', body='{"status":1}')
+            elif 'formResponse' in r.request.url: FORMS.append((r.request.url, r.request.method, r.request.post_data or '', r.request.headers.get('content-type', ''))); r.fulfill(status=200, content_type='text/html', body='ok')
             elif 'api.github.com' in r.request.url: r.fulfill(status=200, content_type='application/json', body=json.dumps({'body': 'Сборка №999 от коммита x', 'assets': [{'browser_download_url': 'https://github.com/akechko-tech/avtoimperia/releases/download/proba/avtoimperia-proba.apk', 'size': 320000000}]}))
             else: r.continue_()
         pg.route('**/*', route); pg.goto(DIST_URL); return pg, er, posts
@@ -42,8 +45,10 @@ with sync_playwright() as p:
     pg.click('[data-act=newgame]'); pg.wait_for_timeout(200)
     for q in ('[data-act=ngDir][data-v=car]', '[data-act=country][data-v=us]', '[data-act=pion][data-v=custom]', '[data-act=startgame]'): pg.evaluate("(q)=>{const e=document.querySelector(q);e&&e.click()}", q); pg.wait_for_timeout(250)
     pg.wait_for_timeout(600); pg.evaluate("()=>{try{closePaper()}catch(e){}errNote(new RangeError('проба экрана'),'проверка');}")
-    r = pg.evaluate("()=>{const Q=tele88Q();return [Q.some(e=>e.event==='vm_newgame'&&e.properties.country==='us'),Q.some(e=>e.event==='$exception'),JSON.stringify(Q).includes(G.company)&&G.company.length>3];}")
-    CK(r[0] and r[1], 'новая игра и ошибка — в очереди'); CK(not r[2], 'названия фирмы в очереди нет')
+    # на медленной машине часть событий к этому мигу уже ушла — смотрим и очередь, и отправленное
+    Q = pg.evaluate("()=>tele88Q()") + [e for P in posts for e in P.get('batch', [])]; firm = pg.evaluate("()=>G.company")
+    CK(any(e['event'] == 'vm_newgame' and e['properties'].get('country') == 'us' for e in Q) and any(e['event'] == '$exception' for e in Q), 'новая игра и ошибка — в очереди или отправлены')
+    CK(not (len(firm) > 3 and firm in json.dumps(Q, ensure_ascii=False)), 'названия фирмы в событиях нет')
     # 5. выключатель
     pg.evaluate("()=>{showMainMenu();openSettings();}"); pg.wait_for_timeout(300); CK(pg.evaluate("()=>/вкл/.test((document.querySelector('#sheet [data-act=teleSet88]')||{}).textContent||'')"), 'выключатель в «Звук и графика»: вкл')
     pg.click('#sheet [data-act=teleSet88]'); pg.wait_for_timeout(300)
@@ -57,5 +62,19 @@ with sync_playwright() as p:
     CK(pg.evaluate("()=>{const a=document.querySelector('#menuScreen .upd88');return !!a&&/№999/.test(a.textContent)&&/avtoimperia-proba\\.apk$/.test(a.href);}"), 'в меню — «Вышла новая сборка №999» со ссылкой')
     if out: pg.screenshot(path=out + '/tele88-upd.png')
     pg.evaluate("()=>{upd88Mine=()=>0;showMainMenu();}"); pg.wait_for_timeout(500); CK(pg.evaluate("()=>!document.querySelector('#menuScreen .upd88')"), 'у веб-версии строки нет'); CK(not er, 'ошибок страницы нет %s' % er[:2])
+    # 8. свой сборщик: настоящий браузер шлёт пачку в форму Google (адрес перехвачен), ответ прочесть нельзя — очередь всё равно очищается
+    FORM = 'https://docs.google.com/forms/d/e/1FAIpQLtest_-x/formResponse'
+    pg, er, posts = page("window.TELE88_FORCE=1;"); pg.evaluate("(f)=>{TELE88.key='';TELE88.form=f;TELE88.ent='entry.12345';showMainMenu();}", FORM); pg.wait_for_timeout(2600)
+    CK(pg.evaluate("()=>!!document.getElementById('tele88')"), 'форма задана, ключа нет — вопрос задаётся')
+    pg.click('#tele88 [data-act=tele88][data-v="1"]'); pg.wait_for_timeout(300); pg.evaluate("()=>{errNote(new RangeError('проба формы'),'проверка');}")
+    r = pg.evaluate("()=>tele88Flush(true).then(ok=>[ok,tele88Q().length,TELE88.sent,TELE88.fail])"); pg.wait_for_timeout(300)
+    CK(r[0] is True and r[1] == 0 and r[2] >= 2 and r[3] == 0, 'форма: пачка ушла, очередь пуста %s' % r)
+    CK(1 <= len(FORMS) <= 2 and all(f[0] == FORM and f[1] == 'POST' and 'application/x-www-form-urlencoded' in f[3] for f in FORMS) and not posts, 'форма: запросы только на адрес формы, в PostHog ничего %s' % [f[:2] for f in FORMS])
+    H = {}; EV = []; L = ['']; n = 0
+    try:
+        for f in FORMS: L = (parse_qs(f[2]).get('entry.12345') or [''])[0].split('\n'); H = json.loads(L[1]); n += H.get('n', 0); EV += [json.loads(x) for x in L[2:]]
+    except Exception as e: CK(False, 'форма: ячейка разбирается — %s' % e)
+    CK(n == len(EV) >= 2 and str(H.get('id', '')).startswith('vm-') and any(e['e'] == 'vm_start' for e in EV) and any(e['e'] == '$exception' and e.get('etype') == 'RangeError' and 'проба формы' in e.get('msg', '') for e in EV), 'форма: в ячейке запуск и ошибка — %s' % L[0])
+    CK(not er, 'ошибок страницы нет %s' % er[:2]); pg.context.close()
     b.close()
 print('ui_tele88: ' + ('ПРОВАЛОВ: %d, ' % bad if bad else '') + 'ok %d' % ok); sys.exit(1 if bad else 0)

@@ -75352,14 +75352,18 @@ ACT.ngRace88=()=>{if(!ngRace88()&&!NGR88.on)toast('Новогодний заез
    Правила:
    • ничего не уходит, пока игрок не ответил «Да» на экране при первом запуске; выключатель — в «Звук и графика»;
    • без имён, названий фирм, своих фото и текста партий: только версия, устройство, выбранные страна и герой, годы, гонки, ошибки;
-   • чужого кода в игре нет: события копятся в памяти телефона и уходят пачкой обычным запросом, когда есть сеть (PostHog, Европа);
-   • место на карте по адресу не определяется ($geoip_disable), профиль человека не заводится ($process_person_profile:false);
-   • пока ключ проекта пуст (TELE88.key), нет ни экрана, ни отправки — сборка ведёт себя как прежде;
+   • чужого кода в игре нет: события копятся в памяти телефона и уходят пачкой обычным запросом, когда есть сеть;
+   • получатель — один из двух. Свой сборщик (слово автора 1 января: «пока используем свой сборщик»): форма Google автора,
+     каждая пачка — одна строка его таблицы (TELE88.form — адрес …/formResponse, TELE88.ent — поле entry.N). Либо PostHog, Европа
+     (TELE88.key): место по адресу не определяется ($geoip_disable), профиль человека не заводится. Задана форма — идёт в форму;
+   • пока не задано ни формы, ни ключа, нет ни экрана, ни отправки — сборка ведёт себя как прежде;
    • на ход партии, деньги и сохранение сбор не влияет.
    Отдельно от сбора: раз в сутки APK спрашивает у GitHub номер последней сборки и в меню предлагает скачать новую (upd88). */
-const TELE88={host:'https://eu.i.posthog.com',key:'',k:'avt-tele88',q:'avt-tele88q',idk:'avt-tele88id',max:300,pack:40,ses:'',t0:Date.now(),busy:0,timer:0,fail:0,
+const TELE88={host:'https://eu.i.posthog.com',key:'',form:'',ent:'',cell:24000,slow:45000,due:0,k:'avt-tele88',q:'avt-tele88q',idk:'avt-tele88id',max:300,pack:40,ses:'',t0:Date.now(),busy:0,timer:0,fail:0,
   seen:{},exc:0,excMax:25,tabs:{},tabLast:'',months:0,races:0,games:0,sent:0};
-function tele88Can(){try{return !!TELE88.key&&typeof fetch==='function'&&typeof localStorage!=='undefined';}catch(e){return false;}}
+// свой сборщик задан, только если адрес — форма Google, а поле — entry.N: иначе в чужое место ничего не уйдёт
+function tele88Form(){return /^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/formResponse$/.test(String(TELE88.form||''))&&/^entry\.\d+$/.test(String(TELE88.ent||''));}
+function tele88Can(){try{return (!!TELE88.key||tele88Form())&&typeof fetch==='function'&&typeof localStorage!=='undefined';}catch(e){return false;}}
 function tele88Ans(){try{const v=localStorage.getItem(TELE88.k);return v==='yes'||v==='no'?v:'';}catch(e){return '';}}
 function tele88On(){return tele88Can()&&tele88Ans()==='yes';}
 function tele88Rnd(n){let s='';try{const a=new Uint8Array(n);crypto.getRandomValues(a);for(const x of a)s+=(x<16?'0':'')+x.toString(16);}catch(e){for(let i=0;i<n;i++)s+=Math.floor(Math.random()*256).toString(16).padStart(2,'0');}return s;}
@@ -75376,20 +75380,35 @@ function tele88Q(){try{const a=JSON.parse(localStorage.getItem(TELE88.q)||'[]');
 function tele88QSave(a){try{localStorage.setItem(TELE88.q,JSON.stringify(a.slice(-TELE88.max)));}catch(e){try{localStorage.removeItem(TELE88.q);}catch(_){errQuiet(_);}}}
 function tele88(ev,props,raw){if(!tele88On())return false;
   try{const a=tele88Q();a.push({event:raw?ev:'vm_'+ev,properties:Object.assign(tele88Base(),props||{},{distinct_id:tele88Id()}),timestamp:new Date().toISOString()});tele88QSave(a);
-    clearTimeout(TELE88.timer);TELE88.timer=setTimeout(tele88Flush,a.length>=TELE88.pack?200:6000);}catch(e){errQuiet(e);}
+    tele88Plan(a.length>=TELE88.pack?200:tele88Form()&&ev!=='$exception'?TELE88.slow:6000);}catch(e){errQuiet(e);}
   return true;}
+// отправка назначается на ближайший из сроков: новое событие не отодвигает уже назначенную (иначе при частых событиях она бы не наступала)
+function tele88Plan(ms){const at=Date.now()+ms;if(TELE88.timer&&TELE88.due&&TELE88.due<=at)return;clearTimeout(TELE88.timer);TELE88.due=at;TELE88.timer=setTimeout(()=>{TELE88.timer=0;TELE88.due=0;tele88Flush();},ms);}
+/* Строка таблицы для своего сборщика. Первая строка ячейки — для глаз (копия, версия, что внутри), вторая — общее для пачки,
+   дальше по событию на строку: только то, чем оно отличается от общего. Служебные поля PostHog ($…) не пишутся. */
+function tele88Row(x,head){const p=x.properties||{},o={t:x.timestamp,e:x.event};if(p.distinct_id!==head.id)o.id=p.distinct_id;if(p.$session_id!==head.ses)o.ses=p.$session_id;
+  for(const k in p){if(k[0]==='$'||k==='distinct_id')continue;if(k in head&&head[k]===p[k])continue;o[k]=p[k];}return JSON.stringify(o);}
+function tele88Cell(part){const p0=part[0].properties||{},head={id:p0.distinct_id,ses:p0.$session_id};for(const k of ['ver','plat','lang','scr','dpr','ua'])if(k in p0)head[k]=p0[k];
+  const cnt={};for(const x of part)cnt[x.event]=(cnt[x.event]||0)+1;const what=Object.keys(cnt).map(k=>k.replace(/^vm_/,'').replace(/^\$exception$/,'ERR')+(cnt[k]>1?' ×'+cnt[k]:'')).join(', ');
+  return [`${head.id} · ${head.plat||''} · ${head.ver||''} · ${what}`,JSON.stringify(Object.assign({n:part.length},head))].concat(part.map(x=>tele88Row(x,head))).join('\n');}
+// сколько событий с начала очереди влезает в одну ячейку таблицы (у Google — 50 000 знаков на ячейку, берём с запасом)
+function tele88Fit(a){let n=Math.min(a.length,TELE88.pack);while(n>1&&tele88Cell(a.slice(0,n)).length>TELE88.cell)n--;return n;}
 // отправка пачкой; не ушло — останется в очереди до следующего раза
 function tele88Flush(last){if(!tele88On()||TELE88.busy)return Promise.resolve(false);const a=tele88Q();if(!a.length)return Promise.resolve(false);
-  const part=a.slice(0,TELE88.pack),body=JSON.stringify({api_key:TELE88.key,batch:part});TELE88.busy=1;
+  const own=tele88Form(),part=a.slice(0,own?tele88Fit(a):TELE88.pack);TELE88.busy=1;
   const done=ok=>{TELE88.busy=0;if(ok){TELE88.fail=0;TELE88.sent+=part.length;const now=tele88Q(),first=part[0].timestamp+part[0].event,i=now.findIndex(x=>x.timestamp+x.event===first);tele88QSave(i>=0?now.slice(0,i).concat(now.slice(i+part.length)):now);
-      if(tele88Q().length&&!last)TELE88.timer=setTimeout(tele88Flush,1500);}else TELE88.fail++;return ok;};
+      if(tele88Q().length&&!last)tele88Plan(1500);}else TELE88.fail++;return ok;};
+  // свой сборщик: ответ формы с чужого адреса прочесть нельзя (no-cors) — запрос дошёл до сети, значит считаем отправленным
+  if(own){try{const body=new URLSearchParams();body.set(TELE88.ent,tele88Cell(part).slice(0,TELE88.cell+6000));const len=String(body).length;
+      return fetch(TELE88.form,{method:'POST',mode:'no-cors',body,keepalive:len<60000,credentials:'omit'}).then(r=>done(!!r&&(r.ok||r.type==='opaque')),()=>done(false));}catch(e){return Promise.resolve(done(false));}}
+  const body=JSON.stringify({api_key:TELE88.key,batch:part});
   try{return fetch(TELE88.host+'/batch/',{method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:body.length<60000,credentials:'omit'}).then(r=>done(!!r&&r.ok),()=>done(false));}catch(e){return Promise.resolve(done(false));}}
 /* ---------- ошибки ---------- */
 function tele88Frames(st){return String(st||'').split(' ← ').filter(Boolean).slice(0,6).map(x=>{const m=x.match(/^(.*?)\s*\(?([^\s()]+?):(\d+):(\d+)\)?$/);return m?{platform:'custom',lang:'javascript',function:m[1]||'?',filename:m[2],lineno:+m[3],colno:+m[4],in_app:true}:{platform:'custom',lang:'javascript',function:x,filename:'game',in_app:true};});}
 function tele88Err(r,e){if(!r||!tele88On())return;const key=r.where+'|'+r.msg;if(TELE88.seen[key]||TELE88.exc>=TELE88.excMax)return;TELE88.seen[key]=1;TELE88.exc++;
   const type=e&&typeof e==='object'&&/Error$/.test(String(e.name||''))?String(e.name):'Error';
   tele88('$exception',Object.assign({$exception_list:[{type,value:String(r.msg).slice(0,400),mechanism:{handled:true,synthetic:false},stacktrace:{type:'raw',frames:tele88Frames(r.st)}}],
-    $exception_level:'error',where:String(r.where).slice(0,120),tab:r.tab||'',stack:String(r.st||'').slice(0,600)},tele88Game(typeof G!=='undefined'?G:null)),true);}
+    $exception_level:'error',etype:type,msg:String(r.msg).slice(0,400),where:String(r.where).slice(0,120),tab:r.tab||'',stack:String(r.st||'').slice(0,600)},tele88Game(typeof G!=='undefined'?G:null)),true);}
 {const f0=errNote;errNote=function(){const id=f0.apply(this,arguments);try{const r=ERRLOG.list.find(x=>x.id===id);if(r&&(r.n||1)===1)tele88Err(r,arguments[0]);}catch(e){/* сбор не должен ломать журнал */}return id;};}
 /* ---------- ход игры ---------- */
 {const f0=newGame;newGame=function(){const r=f0.apply(this,arguments);try{TELE88.games++;setTimeout(()=>{try{tele88('newgame',tele88Game(G));}catch(e){errQuiet(e);}},0);}catch(e){errQuiet(e);}return r;};}
@@ -75427,7 +75446,7 @@ if(typeof lang88Close==='function'){const f0=lang88Close;lang88Close=function(){
 {const f0=openSettings;openSettings=function(){const r=f0.apply(this,arguments);try{if(tele88Can()&&typeof sb!=='undefined'&&sb&&sb.insertAdjacentHTML){const on=tele88Ans()==='yes';
     sb.insertAdjacentHTML('beforeend',`<div class="hr"></div><h3>Сведения автору</h3><div class="btns" style="margin-top:8px"><button class="btn${on?' primary':''}" data-act="teleSet88">Сведения автору: ${on?'вкл':'выкл'}</button></div><p class="small muted" style="margin-top:6px">Ошибки и ход партии без имён, названий фирм и фото. Помогают чинить игру.</p>`);}}catch(e){errQuiet(e);}return r;};}
 if(typeof window!=='undefined'&&typeof document!=='undefined'){TELE88.ses=tele88Rnd(8);
-  try{document.addEventListener('visibilitychange',()=>{if(document.hidden)tele88Bye();});window.addEventListener('pagehide',tele88Bye);}catch(e){errQuiet(e);}
+  try{document.addEventListener('visibilitychange',()=>{if(document.hidden){tele88Bye();tele88Flush(true);}});window.addEventListener('pagehide',tele88Bye);}catch(e){errQuiet(e);}
   setTimeout(()=>{try{tele88Hello();tele88Flush();}catch(e){errQuiet(e);}},3000);}
 
 /* ================= Новая сборка: APK сам не обновляется — раз в сутки спрашиваем номер последней и зовём скачать ================= */
