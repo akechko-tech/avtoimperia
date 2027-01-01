@@ -1382,3 +1382,8 @@ details.more81[open]>summary{display:none}
 #lang88 .stack{margin:14px 0 12px}
 #lang88 .btn small{display:block;font-size:12px;font-weight:400;opacity:.8;margin-top:2px}
 .ng88-snow.ng88-rs{position:absolute;z-index:2}
+/* 0.88: сведения автору — вопрос при первом запуске; новая сборка — строка в меню */
+#tele88{position:fixed;inset:0;z-index:390;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,12,20,.86)}
+#tele88 .in{width:100%;max-width:340px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+#tele88 p{margin-top:8px;text-align:left}#tele88 .stack{margin:14px 0 10px}#tele88 p.muted{text-align:center}
+.menu-btns a.upd88{box-sizing:border-box;width:100%;text-decoration:none;border-color:var(--brass);color:var(--brass);display:block;text-align:center;padding:8px 10px}
