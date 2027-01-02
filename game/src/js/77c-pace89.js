@@ -2,8 +2,8 @@
    89.7. Автор: «Разница в массе 200 кг, но ТТХ всё равно в пользу более тяжёлой машины — не понимаю».
    1. Число передач — настоящее, по коробке (решение автора): у планетарной и ремённой две, у трёхступенчатой три — во все годы, у игрока и у
       соперников (раньше: до 1905 года три, после — четыре у всех). Мотор тянет в верхней половине оборотов: ниже половины оборотов передачи тяга
-      падает (постоянный момент). У коробок с тремя и более передачами соседние передачи перекрывают этот провал — для них ничего не изменилось,
-      кроме более раннего перехода вниз; у двухскоростной между передачами дыра: с низшей она уходит на 35 % оборотов высшей. Автоматы с
+      падает (постоянный момент). У коробок с тремя и более передачами соседние передачи перекрывают этот провал — для них разгон и наибольшая
+      скорость те же, что с рядом 0.88 (замер test/zamer89-lap.js); у двухскоростной между передачами дыра: с низшей она уходит на 35 % оборотов высшей. Автоматы с
       гидротрансформатором и вариатор провала не имеют. В расчёте без заезда — та же дыра: время разгона 0,3–0,8 наибольшей скорости с коробкой
       против ровной тяги, вес — доля разгона в круге по типу трассы (как у массы, MASS88.w). Мотоциклы — как были.
    2. Предел поправки на массу — плавный (mSoft89 вместо жёсткого 0,87–1,15): две машины разной массы не получают одну и ту же поправку.
@@ -45,8 +45,10 @@ function gearQ89(st,B,v1,v2,mu){if(!B||!B.hole||!st||!(st.vmax>3))return 1;const
 function gearK89(md,prep,y,t){try{const B=gearBox89(md);if(!B||!B.hole||md.g84||md.legRace)return 1;const st=carStats(md,prep,y),vm=st.vmax,q=gearQ89(st,B,GB89.v1*vm,GB89.v2*vm,0),w=MASS88.w[t]!==undefined?MASS88.w[t]:MASS88.w0;return 1/((1-w)+w*q);}catch(e){errQuiet(e);return 1;}}
 {const f0=rankOf;rankOf=function(md,prep,y,t){return f0.apply(this,arguments)*gearK89(md,prep,y,t);};}
 // заезд: коробка у машины, ранний переход вниз и провал тяги ниже половины оборотов передачи
-{const f0=mkRaceCar;mkRaceCar=function(e,y,trk){const c=f0.apply(this,arguments);try{if(c.cls!=='moto'){const B=gearBox89(e.md);if(B&&c.gr&&c.gr.length===B.n)c.gb89=B;}}catch(x){errQuiet(x);}return c;};}
-{const f0=carStep;carStep=function(c,T,h){const B=c.gb89;if(!B||B.tc||B.n<2||c.rev||c.dnf)return f0.apply(this,arguments);const v=c.vx,G0=c.gr;let g=c.gear;
+// У коробок без провала (три передачи и больше, автоматы) темп прежний, как с рядом 0.88: переход вниз и тяга — прежние, а пауза переключения короче
+// во столько раз, во сколько переходов от первой до высшей больше прежних трёх (пять передач — четыре перехода по 3/4 паузы): разгон тот же
+{const f0=mkRaceCar;mkRaceCar=function(e,y,trk){const c=f0.apply(this,arguments);try{if(c.cls!=='moto'){const B=gearBox89(e.md);if(B&&c.gr&&c.gr.length===B.n){c.gb89=B;if(B.n>4)c.shT82=(c.shT82||1)*3/(B.n-1);}}}catch(x){errQuiet(x);}return c;};}
+{const f0=carStep;carStep=function(c,T,h){const B=c.gb89;if(!B||!B.hole||c.rev||c.dnf)return f0.apply(this,arguments);const v=c.vx,G0=c.gr;let g=c.gear;
     if(g>1&&c.shift<=0&&v>.5&&v<GB89.r*G0[g-1]&&v<.8*G0[g-2]){c.gear=--g;c.shift=.2*(c.shT82||1);}
     if(g<2||v>=GB89.r*G0[g-1])return f0.apply(this,arguments);
     const P0=c.P;c.P=P0*Math.max(GB89.min,v/(GB89.r*G0[g-1]));try{return f0.apply(this,arguments);}finally{c.P=P0;}};}
