@@ -1,4 +1,4 @@
-{"file":"_common","units":957,"words":1038,"list":[
+{"file":"_common","units":957,"words":1034,"list":[
 {"id":"xi7y161k9s","ru":"Завод","at":"поле plant","n":5,"en":"Factory","f":"00-errlog80"},
 {"id":"r255afgfm4","ru":"Финансы","at":"поле fin","n":6,"en":"Finance","f":"00-errlog80"},
 {"id":"lj43ljyeso","ru":"Модели","at":"поле models","n":3,"en":"Models","f":"00-errlog80"},
@@ -253,7 +253,7 @@
 {"id":"3on215pznh","ru":"Марио Андретти","at":"P()","n":3,"en":"Mario Andretti","f":"02d-races2000"},
 {"id":"xsctdaqvnf","ru":"Финляндия","at":"P()","n":8,"en":"Finland","f":"02d-races2000"},
 {"id":"a3ujxqt2l0","ru":"Эй Джей Фойт","at":"P()","n":3,"f":"02d-races2000"},
-{"id":"8gqfgaglzm","ru":"Эл Ансер","at":"P()","n":3,"f":"02d-races2000"},
+{"id":"8gqfgaglzm","ru":"Эл Ансер","at":"P()","n":3,"en":"Al Unser","f":"02d-races2000"},
 {"id":"cm47bkwks7","ru":"Рик Мирс","at":"P()","n":3,"en":"Rick Mears","f":"02d-races2000"},
 {"id":"f82i1lyzps","ru":"Дания","at":"P()","n":5,"en":"Denmark","f":"02d-races2000"},
 {"id":"idvc55ml2y","ru":"Мишель Мутон","at":"P()","n":3,"en":"Michèle Mouton","f":"02d-races2000"},
@@ -290,7 +290,7 @@
 {"id":"fq0inku9pl","ru":"Роджер Маккласки","at":"поле 1963","n":3,"en":"Roger McCluskey","f":"02h-indy81-data"},
 {"id":"d5vjpjb4qe","ru":"Уолт Хансген","at":"поле 1964","n":3,"en":"Walt Hansgen","f":"02h-indy81-data"},
 {"id":"naobwagsri","ru":"Гордон Джонкок","at":"поле 1965","n":3,"en":"Gordon Johncock","f":"02h-indy81-data"},
-{"id":"qn0y4rys6b","ru":"Бобби Ансер","at":"поле 1966","n":3,"f":"02h-indy81-data"},
+{"id":"qn0y4rys6b","ru":"Бобби Ансер","at":"поле 1966","n":3,"en":"Bobby Unser","f":"02h-indy81-data"},
 {"id":"nwwac26iyl","ru":"Джордж Фоллмер","at":"поле 1971","n":3,"en":"George Follmer","f":"02h-indy81-data"},
 {"id":"dv6bm61g5n","ru":"Кейл Ярборо","at":"поле 1972","n":3,"en":"Cale Yarborough","f":"02h-indy81-data"},
 {"id":"hfvujsoehn","ru":"Дэвид Хоббс","at":"поле 1973","n":3,"en":"David Hobbs","f":"02h-indy81-data"},

@@ -231,8 +231,8 @@ function warn89(s,c,i,d,M,Q,W){const L=W.slice(),h=holdOf(s,c,i),have=h?h.st:0,t
   if(Q&&Q.ser>0)L.push(`Это ваша ${maSerial(s)+1}-я покупка за десять лет: просят на <b>${Math.round(Q.ser*100)} %</b> больше`);if(Q&&Q.gr>0)L.push(`Здесь помнят обиду (${esc(grudge89(s,c,i))}): просят ещё на <b>${Math.round(Q.gr*100)} %</b> больше`);return L;}
 // совладельцы (доля игрока меньше 75 %) поглощать не дают — это видно сразу, а не после нажатия (30q-fin80.js)
 function coVeto89(s){try{return coBlock80(s,'int')||'';}catch(e){errQuiet(e);return '';}}
-function getsHTML89(s,c,i,d,P,Q,co){const X=gets89(s,c,i,d,P),W=warn89(s,c,i,d,P.M,Q,X.W);if(co)W.unshift(esc(co.replace(/\.$/,'')));
-  return `<div class="get89"><h3>Что вы получите</h3><ul>${X.G1.join('')}${X.N1.length?li89(capF(X.N1.join('; '))+'.','muted'):''}</ul></div>${W.length?`<div class="warn89"><b>Чего это стоит</b><ul>${W.map(t=>li89(t,'')).join('')}</ul></div>`:''}`;}
+function getsHTML89(s,c,i,d,P,Q,co){const X=gets89(s,c,i,d,P),W=warn89(s,c,i,d,P.M,Q,X.W);if(co)W.unshift(esc(co));
+  return `<div class="get89"><h3>Что вы получите</h3><ul>${X.G1.join('')}${X.N1.length?li89(X.N1.map((t,i)=>i?t:capF(t)).join('; ')+'.','muted'):''}</ul></div>${W.length?`<div class="warn89"><b>Чего это стоит</b><ul>${W.map(t=>li89(t,'')).join('')}</ul></div>`:''}`;}
 
 /* ---------- карточка её модели, рядом — ваша того же класса ---------- */
 function mini89(md,s,o){const st=o.st,km=Math.round(st.vmax*3.6),m=md.price*(1-dMargin(s))-o.uc,r=o.sc,tone=r>=1.08?'good':r>=0.9?'warn':'bad';

@@ -113,7 +113,7 @@ function md89(s,a){if(!a)return null;const e={model:a[3],key:a[0]};if(a[6]||!(a[
 function topMd89(s,moto){const L=(s.models||[]).filter(m=>!!isMoto(m)===!!moto&&m.status!=='dev');return L.sort((a,b)=>(b.totalSold||0)-(a.totalSold||0))[0]||null;}
 function mine89(s,k,lv){const D=def89(k),n=D.st[lv],a=at89(s,k,lv),h=pick89(s,k,lv),v=D.v(s),M={carId:null,y:0,m:null,race:'',text:'',ahead:''};
   if(a){const rc=raceByKey(a[0]),md=md89(s,a);M.carId=md?md.id:null;M.y=a[1];M.m=rc&&rc.m!=null?rc.m:null;M.race=a[4];M.drv=a[5];M.model=a[3];
-    const wn=`${D.lv?LV89_1[D.lv]+' ':''}победа${D.who==='firm'?' фирмы':''}`;M.full=`${D.tot||n>1?`${fullN89(n)}-я ${wn}`:`Первая ${wn}`} — ${a[4].replace(/^Клубная гонка: /,'')}, ${M.m!=null?MONTHS_N[M.m]+' ':''}${a[1]}${M.m!=null?' года':' год'}${a[3]?` · ${a[3]}`:''}${D.who!=='me'&&a[5]?` · ${a[5]}`:''}`;
+    const wn=`${D.lv?LV89_1[D.lv]+' ':''}победа${D.who==='firm'?' фирмы':''}`;M.full=`${D.tot||n>1?`${fullN89(n)}-я ${wn}`:`Первая ${wn}`} — ${a[4].replace(/^Клубная гонка: /,'')}, ${M.m!=null?`${MONTHS_N[M.m]} ${a[1]} года`:`${a[1]} год`}${a[3]?` · ${a[3]}`:''}${D.who!=='me'&&a[5]?` · ${a[5]}`:''}`;
     M.text=`${D.who==='me'?'Ваша ':''}${D.tot||n>1?`${fullN89(n)}-я ${wn}`:`${D.who==='me'?'первая':'Первая'} ${wn}`}${M.carId==null&&a[3]?`, машина — ${a[3]}`:''}${D.who!=='me'&&a[5]?`, за рулём — ${a[5]}`:''}.`;}
   else if(k==='me:air'){const q=airMe89(s)[n-1];if(q){let nm='';try{const ev=(typeof AIR_EV!=='undefined'?AIR_EV:[]).find(x=>x.key===q.k);nm=ev&&ev.name||'';}catch(e){errQuiet(e);}M.y=q.y;M.m=q.m;M.race=nm;M.text=`${n>1?`Ваша ${n}-я победа`:'Ваша первая победа'} в небе${nm?`: ${nm}`:''}.`;}}
   else if(D.ser){const T=titOf89(s,D.who,D.ser),t=T[n-1]||T[T.length-1];if(t){M.carId=t.carId==null?null:t.carId;M.y=t.y;M.race=serNm89(D.ser)[1];M.text=`${plural(T.length,'Титул','Титулы','Титулы')}: ${T.map(x=>x.y).join(', ')}`;}}
@@ -161,7 +161,7 @@ function achSpec89(s,k,lv){const D=def89(k);if(!D||lv<0||!D.st[lv])return null;c
   }else{const md=M.carId!=null&&(s.models||[]).find(m=>m.id===M.carId);sp.brand=D.who==='me'?meN89(s):String(s.company||'');sp.sub=D.tot?D.n:D.who==='me'?'за рулём':'';
     if(D.tot&&k!=='titles'){const o=wBy89(s,D.who==='all'?'':D.who),P=LV89.filter(l=>o[l]).map(l=>`${LV89_N[l][1]} ${fullN89(o[l])}`);L.push(P.slice(0,2).join(' · '));L.push(P.slice(2).join(' · '));L.push(nx?`Впереди — ${numT89(k,nx)}`:'Выше ступеней нет');}
     else{if(D.ser){const T=TT89[D.ser],X=T&&T[D.who==='me'?'d':'m'];if(D.ser==='aaa'&&D.who==='firm'||!X||!X.length){L.push(D.who==='firm'?'Зачёта марок в истории':'Личного зачёта в истории');L.push('в этом чемпионате не было');}else{L.push('Столько титулов в этой серии');L.push('до 2000 года не было ни у кого');}}
-      else{L.push(M.race||String(s.company||''));L.push(M.y?`${M.m!=null?MONTHS_N[M.m]+' ':''}${M.y} ${M.m!=null?'года':'год'}`:'');}L.push(next);}
+      else{L.push(M.race||String(s.company||''));L.push(!M.y?'':M.m!=null?`${MONTHS_N[M.m]} ${M.y} года`:`${M.y} год`);}L.push(next);}
     sp.plate=[(md&&md.name)||M.model||sp.brand,M.y||''].filter(Boolean).join(' · ');sp.plate2='Ваша машина';}
   while(L.length<3)L.push('');sp.head=sp.head.replace(/:?$/,':');sp.sc=scene89(k,h);return sp;}
 // какая машина стоит в окне: мотоцикл, закрытая (сток-кары, ралли, туринг), двухместная (Ле-Ман); пусто — гоночная по году
