@@ -35,12 +35,12 @@ function stuRender(spec,o){
   // 0.81 · 3D: вид «За рулём» — изнутри, с места водителя (yaw ≥ 8 — знак этого вида в CAR_VIEWS); у новых кузовов водитель виден за стёклами во всех видах
   // 0.81 · 3D (81.6): «За рулём» изнутри — у всех машин, где есть место водителя (M.eye), не только у новых кузовов
   const crew=o.crew||want||b81;
-  const M=carModel(Object.assign({},spec,{lod:b81?(W<=260&&!want?'lo':W>=400?'hd':'hi'):'hi',crew:crew?1:0,studio:1})),cock=want&&!!M.eye,op=new MB(),gm=new MB();o=Object.assign({},o,{hideCrew:cock,liv88:M.liv88});mbFromMesh(op,M,{lift:0.003,step:0.0012,glass:gm});
+  const M=carModel(Object.assign({},spec,{lod:b81?(W<=260&&!want?'lo':W>=400?'hd':'hi'):'hi',crew:crew?1:0,studio:1})),cock=want&&!!M.eye,op=new MB(),gm=new MB();o=Object.assign({},o,{hideCrew:cock||!!o.noCrew,liv88:M.liv88});mbFromMesh(op,M,{lift:0.003,step:0.0012,glass:gm});
   const mOp=g3Mesh(op),mGl=gm.n?g3Mesh(gm):null;if(!mOp)return null;
   const wc=new Float32Array(24);(M.wheels||[]).slice(0,6).forEach((w,k)=>wc.set(w,k*4));const pivot=M.wheels&&M.wheels[0]?Math.abs(M.wheels[0][3]):0.42;
   const bb=op.bb,ctr=[(bb[0]+bb[3])/2,(bb[1]+bb[4])*0.42,(bb[2]+bb[5])/2],rad=Math.hypot(bb[3]-bb[0],bb[4]-bb[1],bb[5]-bb[2])/2;
   // камера: три четверти спереди, чуть сверху, длиннофокусный объектив — без искажений
-  const dist=rad*7.5,eye=[ctr[0]+Math.sin(yaw)*Math.cos(pitch)*dist,ctr[1]+Math.sin(pitch)*dist,ctr[2]+Math.cos(yaw)*Math.cos(pitch)*dist];
+  const dist=rad*(o.dist||7.5),eye=[ctr[0]+Math.sin(yaw)*Math.cos(pitch)*dist,ctr[1]+Math.sin(pitch)*dist,ctr[2]+Math.cos(yaw)*Math.cos(pitch)*dist];
   const fw=v3n([ctr[0]-eye[0],ctr[1]-eye[1],ctr[2]-eye[2]]),rt=v3n(v3x([0,1,0],fw)),up=v3x(fw,rt);
   const V=m4(),P=m4(),VP=m4();m4view(V,eye,rt,up,fw);m4persp(P,2*Math.atan(rad*1.15/dist),1,dist-rad*3,dist+rad*3);m4mul(VP,P,V);
   // рамка: машина и её тень на полу целиком, с полями
@@ -54,7 +54,7 @@ function stuRender(spec,o){
     const A=new Float32Array([ax,0,0,0, 0,ay,0,0, 0,0,1,0, -ax*cxN,-ay*cyN,0,1]);m4mul(VPf,A,VP);}
   const w2=W*SS,h2=H*SS;if(!stuTarget(gl,w2,h2)){STU.fail++;g3Free(mOp);g3Free(mGl);return null;}
   // свет: ключевой — сверху слева спереди, заполняющий — небо софтбокса
-  const E={sun:v3n([-0.45,0.95,0.5]),sunC:[2.45,2.38,2.25],skyC:[0.62,0.64,0.68],gndC:[0.2,0.19,0.18],hzC:[0.34,0.35,0.37],zeC:[0.95,0.96,1.0],fogS:[1,1,1]};
+  const E={sun:v3n([-0.45,0.95,0.5]),sunC:[2.45,2.38,2.25],skyC:[0.62,0.64,0.68],gndC:[0.2,0.19,0.18],hzC:[0.34,0.35,0.37],zeC:[0.95,0.96,1.0],fogS:[1,1,1]};if(o.E)Object.assign(E,o.E);/* 0.89 (89.18): свой свет — вечер для щита достижения */
   // тень: карта глубины от ключевого света на квадрат вокруг машины
   const SHM=m4();let shOn=!!G3.shFB;
   if(shOn){const S=rad*1.25,f=[-E.sun[0],-E.sun[1],-E.sun[2]],srt=v3n(v3x([0,1,0],f)),sup=v3x(f,srt),se=[ctr[0]-f[0]*20,ctr[1]-f[1]*20,ctr[2]-f[2]*20],SV=m4(),SP=m4();
@@ -67,11 +67,11 @@ function stuRender(spec,o){
     gl.uniform3fv(u.u_sun,E.sun);gl.uniform3fv(u.u_sunC,E.sunC);gl.uniform3fv(u.u_skyC,E.skyC);gl.uniform3fv(u.u_gndC,E.gndC);gl.uniform3fv(u.u_hzC,E.hzC);gl.uniform3fv(u.u_zeC,E.zeC);gl.uniform3fv(u.u_fogS,E.fogS);
     gl.uniform3fv(u.u_cam,eye);gl.uniform1f(u.u_fogD,0);gl.uniform1f(u.u_exp,o.exp||1.05);gl.uniform1f(u.u_time,0);gl.uniform1f(u.u_vig,0);gl.uniform2f(u.u_res,w2,h2);
     if(u.u_mat)gl.uniform4fv(u.u_mat,MPAR);if(u.u_sh){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,G3.sh);gl.uniform1i(u.u_sh,0);gl.uniform3f(u.u_shI,3.2/G3.shS,shOn?1:0,0);}
-    if(u.u_hl)gl.uniform1f(u.u_hl,0);if(u.u_lamp)gl.uniform4f(u.u_lamp,0,0,0,0);return u;};
+    if(u.u_hl)gl.uniform1f(u.u_hl,0);if(u.u_lamp)gl.uniform4f(u.u_lamp,0,o.hl||0,0,0);return u;};
   // пол: только тень и мягкая «пыль» контакта под машиной — остальное прозрачно
   if(!STU.floor||STU.floorGL!==gl){const mb=new MB();mb.poly([[-9,0,-9],[9,0,-9],[9,0,9],[-9,0,9]],[0,1,0],[128,128,128],MID.matte);STU.floor=g3Mesh(mb);STU.floorGL=gl;}
   let u=use(G3.P.sfloor);gl.uniformMatrix4fv(u.u_model,false,m4());gl.uniform4f(u.u_foot,ctr[0],ctr[2],(bb[3]-bb[0])*0.5+0.12,(bb[5]-bb[2])*0.5+0.1);
-  gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);g3Draw(STU.floor);gl.depthMask(true);gl.disable(gl.BLEND);
+  gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);if(!o.noFloor)g3Draw(STU.floor);gl.depthMask(true);gl.disable(gl.BLEND);
   // 0.81 · 3D: изнутри машины — дорога до горизонта (иначе за стёклами пусто)
   if(cock){if(!STU.gnd||STU.gndGL!==gl){const mb=new MB();mb.poly([[-60,-0.003,-60],[60,-0.003,-60],[60,-0.003,60],[-60,-0.003,60]],[0,1,0],[112,110,106],MID.matte);STU.gnd=g3Mesh(mb);STU.gndGL=gl;}
     u=use(G3.P.scar);gl.uniformMatrix4fv(u.u_model,false,m4());stuCarU(gl,G3.P.scar,new Float32Array(24),pivot,o);g3Draw(STU.gnd);}
@@ -85,7 +85,7 @@ function stuRender(spec,o){
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);g3Free(mOp);g3Free(mGl);
   const big=mkCanvas(w2,h2),bg=big.getContext('2d'),id=bg.createImageData(w2,h2),row=w2*4;for(let yy=0;yy<h2;yy++)id.data.set(px.subarray((h2-1-yy)*row,(h2-yy)*row),yy*row);bg.putImageData(id,0,0);
   const cv=mkCanvas(W,H),c=cv.getContext('2d');c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(big,0,0,W,H);
-  return cv;}
+  cv.vp=VPf;cv.bb=bb;cv.wh=M.wheels;cv.lamps=M.lamps;/* 0.89: куда на снимке попадает точка земли — для отражения в асфальте */return cv;}
 // Колёса и кузов в студии: стоят ровно, передние чуть повёрнуты к зрителю — как на рекламном снимке
 function stuCarU(gl,P,wc,pivot,o){gl.uniform4fv(P.u.u_wc,wc);gl.uniform4f(P.u.u_wr,0.35,o.steer===undefined?-0.22:o.steer,o.hideCrew?1:0,0);gl.uniform4f(P.u.u_body,0,0,0,pivot);if(P.u.u_tf)gl.uniform4f(P.u.u_tf,0,0,0,0);}
 // Картинка машины для интерфейса: данные-URL (кэш по облику и размеру)

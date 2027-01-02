@@ -46,6 +46,8 @@ jobs:
           if [ -d docs/samples ]; then cp docs/samples/index.js docs/samples/pack.js app/src/main/assets/samples/ 2>/dev/null || true; fi
           if [ -d docs/film ]; then cp -r docs/film/. app/src/main/assets/film/; fi
           if [ -f docs/img/extra.js ]; then mkdir -p app/src/main/assets/img/x && cp docs/img/extra.js app/src/main/assets/img/ && cp -r docs/img/x/. app/src/main/assets/img/x/; fi
+          # 0.89 (89.18): щиты достижений — рамки, шрифты, картины
+          if [ -d docs/img/shield ]; then mkdir -p app/src/main/assets/img/shield && cp -r docs/img/shield/. app/src/main/assets/img/shield/; fi
           if [ -f docs/voice/index.js ]; then cp docs/voice/index.js app/src/main/assets/voice/; fi
           # 0.34: голос механика (легенда трассы, крики) — вшит одним файлом, работает без сети
           if [ -f docs/voice/nav.js ]; then cp docs/voice/nav.js app/src/main/assets/voice/; fi
