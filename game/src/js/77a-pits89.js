@@ -6,7 +6,7 @@
    сторону уже не успеть — на рельс машина не берётся: «ПРОЕХАЛИ СЪЕЗД», следующий шанс через круг (plCan89). Соперник и автопилот
    перед съездом заранее встают к краю со стороны боксов и сбрасывают ход так, чтобы успеть.
    89.2. Было: «не больше 80 км/ч» на экране, а предел держался только 26 м у своего бокса (83.29), дальше — до 161 км/ч.
-   Стало: с линии въезда (pl.sIn) до линии выезда (pl.sOut0) все машины идут не быстрее предела своего года и серии; линия видна —
+   Стало: с черты въезда до черты выезда (plZone89: у ряда боксов) все машины идут не быстрее предела своего года и серии; линия видна —
    поперечная черта и знак перед ней; до черты — «СЪЕЗД В БОКСЫ · тормозите до N», с черты — «ПИТ-ЛЕЙН · не больше N».
    За скорость отвечает автопилот: вёл он — штрафа нет. Штраф — только когда управление передано так поздно, что до черты уже не
    затормозить (мера — тормозной путь в миг передачи): добавка ко времени остановки. Соперникам — то же правило.
@@ -24,10 +24,21 @@ const PL89={hw:1.0,mar:0.4,      // половина ширины машины �
   aLat:12,slope:0.22,tLat:1.25,   // поперёк: ускорение не больше 12 м/с², уклон пути не круче 0,22; на переход со края трассы — 1,25 с
   lead:320,                       // м до съезда: соперник и автопилот встают к краю со стороны боксов
   share:0.04,minStop:1.2,         // остановка — не больше 4 % гонки; стоянка не короче 1,2 с
+  zIn:40,zOut:30,                 // черта предела — за 40 м до первого занятого бокса и через 30 м после последнего (оценка)
   fuCap:0.97,fuBank:2.5,fuOk:1.05};// бензин: расход игрока — не больше 0,97 расчётного; запас на рывки — 2,5 % бака; «хватит» — с запасом 5 %
 const PEN89={gp:{s:10},stock:{s:15},indy:{s:10,est:1},lm:{s:10,est:1}};
 // предел скорости в пит-лейне этой гонки, км/ч (0 — предела нет)
 function pitLim89(rc){rc=rc||(typeof R!=='undefined'&&R?R.rc:null);if(!rc)return 0;try{const L=plLimit81(rc);if(L)return L;const P=pitProc81(rc);return P&&P.vlim||0;}catch(e){errQuiet(e);return 0;}}
+/* Черты предела. Предел держат между чертой въезда и чертой выезда пит-лейна (formula1.com, «Why are there pit lane speed limits in F1
+   and how are they measured?»: «applies between the entry line and exit line», знак — у черты въезда). Черта стоит у самого пит-лейна,
+   перед боксами, а не там, где дорожка съезда отходит от трассы: в Сильверстоуне от съезда до выезда по карте 780 м за стенкой, боксы
+   занимают меньше половины. Поэтому зона предела — ряд занятых боксов с запасом; до черты дорожка съезда — как в годы без предела
+   (pitSpeed83), к черте машина тормозит до предела. Без этого остановка в гонке на два круга отнимала на 3 с больше. */
+function plZone89(T){const P=T&&T.pl;if(!P)return null;const Rr=typeof R!=='undefined'?R:null;if(P.z89&&P.z89.R===Rr&&Rr)return P.z89;let a=P.sIn,b=P.sOut0;
+  if(!Rr||!Rr.cars||!Rr.cars.length||Rr.trk!==T)return {R:null,a,b};
+  try{if(P.form==='lane'){let lo=1e9,hi=-1e9;for(const c of Rr.cars){const bx=plBox81(c,T);if(bx.s<lo)lo=bx.s;if(bx.s>hi)hi=bx.s;}const h=(P.slotUse||P.slot||10)/2;
+      if(hi>=lo){a=clamp(lo-h-PL89.zIn,P.sIn,P.sOut0);b=clamp(hi+h+PL89.zOut,a,P.sOut0);}}}catch(e){errQuiet(e);}
+  return P.z89={R:Rr,a,b};}
 // ---------- 89.1: стенка ----------
 // где начинается стенка, м от линии финиша
 function plWall89(P,trk){const W=trk.W,g=s=>plD81(P,s)-P.lw-W/2;let mx=0;for(let s=P.sIn;s<=P.sOut0;s+=P.ds)mx=Math.max(mx,g(s));
@@ -70,13 +81,15 @@ function plMiss89(c,T,s){if(!R)return;const P=T.pl,lat=c.lat*P.sd,me=c.player&&R
     const r=f0.apply(this,arguments);if(r)try{c.ln89=0;if(c.player&&R.mode==='drive'&&!c.ho89)c.ho89=pitLate89(c,T);}catch(e){errQuiet(e);}return r;};}
 // ---------- 89.2: честный предел ----------
 // с линии въезда до линии выезда — предел; до линии рельс тормозит к нему (pitTick81)
-{const f0=pitSpeed83;pitSpeed83=function(c,T,bx){if(pitLim89(R&&R.rc))return pitVLim(c);return f0.apply(this,arguments);};}
+{const f0=pitSpeed83;pitSpeed83=function(c,T,bx){if(!pitLim89(R&&R.rc))return f0.apply(this,arguments);const lim=pitVLim(c),Z=plZone89(T);if(!Z||!c.pitRail||!(c.pS<Z.a-1.5||c.pS>Z.b))return lim;
+    const K=pitMan83(c),fast=Math.max(lim,Math.min(R.rc&&R.rc.t==='oval'?PSP83.oval:PSP83.v,(c.vtop||30)*PSP83.k)*K.vk);   // вне черт — ход дорожки, как в годы без предела
+    return c.pS>Z.b?fast:Math.min(fast,Math.sqrt(lim*lim+2*K.dec*0.9*(Z.a-1.5-c.pS)));};}
 // скорость, с которой приходят на съезд: к черте — уже на пределе, до стенки — успеть перейти на дорожку
 {const f0=pitEntry83;pitEntry83=function(c,T){let v=f0.apply(this,arguments);try{const P=T.pl;if(P){const K=pitMan83(c),lim=pitVLim(c);
-      if(pitLim89(R&&R.rc))v=Math.min(v,Math.sqrt(lim*lim+2*K.dec*0.8*Math.max(0,P.sIn-P.s0-6)));
+      if(pitLim89(R&&R.rc))v=Math.min(v,Math.sqrt(lim*lim+2*K.dec*0.8*Math.max(0,plZone89(T).a-P.s0-6)));
       if(P.w0!==undefined)v=Math.min(v,(P.w0-plLen81(c)/2-1.5-P.s0)/PL89.tLat);v=Math.max(v,lim);}}catch(e){errQuiet(e);}return v;};}
 // миг передачи управления: хватает ли тормозного пути до черты
-function pitLate89(c,T){const P=T.pl;if(!P||!pitLim89(R.rc))return null;const lim=pitVLim(c),v=Math.max(0,c.vx);let d=P.sIn-pitS(T,c);if(d<-40)d+=T.len;d=Math.max(0,d);
+function pitLate89(c,T){const P=T.pl;if(!P||!pitLim89(R.rc))return null;const lim=pitVLim(c),v=Math.max(0,c.vx);let d=plZone89(T).a-pitS(T,c);if(d<-40)d+=T.len;d=Math.max(0,d);
   const need=v>lim?(v*v-lim*lim)/(2*pitMan83(c).dec):0;return {late:need>d+0.5,need,d,v};}
 function pitPen89(rc){const q=PEN89[pitSer81(rc)]||PEN89.indy;return {real:q.s,est:!!q.est,t:Math.round(clamp(pitShown81(q.s),2,4))};}
 // соперник и автопилот: заранее к краю со стороны боксов; соперник решил заехать — это и есть его «передача управления»
@@ -89,23 +102,26 @@ function pitPen89(rc){const q=PEN89[pitSer81(rc)]||PEN89.indy;return {real:q.s,e
 // черта: скорость на ней; штраф — только за позднюю передачу управления
 {const f0=pitTick;pitTick=function(c,T,dt){
     // управление взято вовремя, а ход всё ещё велик (мокро, стёртые шины) — рельс дотормаживает к черте сам: вёл автопилот, штрафа не бывает
-    try{const P=T.pl;if(P&&c.pitRail===1&&c.pS<P.sIn-1.5&&!(c.ho89&&c.ho89.late)&&pitLim89(R.rc)){const lim=pitVLim(c),d=P.sIn-1.5-c.pS,K=pitMan83(c),v=c.vx,a=(v*v-lim*lim)/(2*Math.max(0.5,d));
+    try{const P=T.pl,zA=P?plZone89(T).a:0;if(P&&c.pitRail===1&&c.pS<zA-1.5&&!(c.ho89&&c.ho89.late)&&pitLim89(R.rc)){const lim=pitVLim(c),d=zA-1.5-c.pS,K=pitMan83(c),v=c.vx,a=(v*v-lim*lim)/(2*Math.max(0.5,d));
         if(v>lim&&a>K.dec*0.9){const want=Math.sqrt(lim*lim+2*K.dec*0.9*d),base=v>want+6?14:K.dec,ex=Math.min(a,26)-base;if(ex>0)c.vx=Math.max(lim,v-ex*dt);}}}catch(e){errQuiet(e);}
-    const r=f0.apply(this,arguments);try{const P=T.pl;if(P&&c.pitRail===1&&!c.ln89&&c.pS>=P.sIn){c.ln89=1;c.vLine89=c.vx;
+    const r=f0.apply(this,arguments);try{const P=T.pl;if(P&&c.pitRail===1&&!c.ln89&&c.pS>=plZone89(T).a){c.ln89=1;c.vLine89=c.vx;
         if(pitLim89(R.rc)&&c.ho89&&c.ho89.late&&c.vx>pitVLim(c)+0.56){const q=pitPen89(R.rc);c.pen89=q.t;c.penN89=(c.penN89||0)+1;(R.pen89=R.pen89||[]).push({n:c.drvName||c.label,you:!!c.you,v:c.vx,t:q.t});
           if(c.player&&R.mode==='drive')rMsg('ШТРАФ: ПОЗДНО ТОРМОЗИЛИ ПЕРЕД ПИТ-ЛЕЙНОМ — +'+q.t+' С СТОЯНКИ',3.2);}}
       if(!c.pitRail&&c.ln89){c.ln89=0;if(!(c.player&&R.mode==='drive'))c.ho89=null;}}catch(e){errQuiet(e);}return r;};}
 // доля гонки: сколько отнимает дорога по пит-лейну на пределе и сколько остаётся бригаде
-function pitCut89(c,T,t){if(!pitLim89(R.rc)||!T.pl)return t;let lap=0;try{const tm=etaProf82(c,T);lap=tm[T.n];}catch(e){errQuiet(e);}if(!(lap>5))lap=T.len/Math.max(12,(c.vtop||40)*0.6);
-  const P=T.pl,K=pitMan83(c),lim=pitVLim(c),vr=T.len/lap,Lz=Math.max(0,P.sOut0-P.sIn),dv=Math.max(0,vr-lim),lane=Lz/lim-Lz/vr+dv*dv/(2*vr)*(1/K.dec+1/K.acc);
+function pitCut89(c,T,t){if(!pitLim89(R.rc)||!T.pl)return t;let lap=0,tm=null;try{tm=etaProf82(c,T);lap=tm[T.n];}catch(e){errQuiet(e);}if(!(lap>5)){lap=T.len/Math.max(12,(c.vtop||40)*0.6);tm=null;}
+  const P=T.pl,K=pitMan83(c),lim=pitVLim(c),Z=plZone89(T),Lz=Math.max(0,Z.b-Z.a),n=T.n,st=T.step,fast=Math.max(lim,Math.min(R.rc&&R.rc.t==='oval'?PSP83.oval:PSP83.v,(c.vtop||30)*PSP83.k)*K.vk);
+  // мимо пит-лейна по трассе — по профилю круга; по дорожке — съезд и выезд её ходом, между чертами на пределе, торможение к боксу и разгон от него
+  const at=s=>{const u=s/st,k=Math.floor(u/n);return k*lap+tm[Math.floor(u-k*n)];},trk=tm?Math.max(0,at(P.s1)-at(P.s0)):(P.s1-P.s0)*lap/T.len;
+  const lane=Math.max(0,Math.max(0,Z.a-P.s0+P.s1-Z.b)/fast+Lz/lim+lim/2*(1/(K.dec*0.72)+1/K.acc)-trk);
   c.cut89={race:lap*T.cfg.laps,lane,t0:t};return clamp(PL89.share*lap*T.cfg.laps-lane,Math.min(t,PL89.minStop),t);}
 {const f0=pitPlan;pitPlan=function(c,T){const S=f0.apply(this,arguments);try{const t=pitCut89(c,T,S.t);if(t<S.t){S.t=t;const J=c.job81;if(J&&J.real>0){J.shown=t;J.k=J.real/t;}}
       if(c.pen89>0){S.t+=c.pen89;S.what=S.what.concat(['штраф '+c.pen89+' с']);}}catch(e){errQuiet(e);}return S;};}
 {const f0=pitDone;pitDone=function(c){const r=f0.apply(this,arguments);if(c)c.pen89=0;return r;};}
 // надписи: до черты — «СЪЕЗД В БОКСЫ · тормозите до N», с черты до линии выезда — «ПИТ-ЛЕЙН · не больше N»
 function pitHudTxt89(){const m=R&&R.me,T=R&&R.trk;if(!m||!T||!T.pl||R.mode!=='drive'||m.dnf||m.fin!==null)return '';const L=pitLim89(R.rc);if(!L)return '';const P=T.pl;
-  if(m.pitRail===1&&m.pS<P.sIn||!m.pitRail&&m.apit===1)return 'СЪЕЗД В БОКСЫ · тормозите до '+L+' км/ч';
-  if(m.pitRail===1||m.pitRail===3&&m.pS<P.sOut0)return 'ПИТ-ЛЕЙН · не больше '+L+' км/ч';return '';}
+  const Z=plZone89(T);if(m.pitRail===1&&m.pS<Z.a||!m.pitRail&&m.apit===1)return 'СЪЕЗД В БОКСЫ · тормозите до '+L+' км/ч';
+  if(m.pitRail===1||m.pitRail===3&&m.pS<Z.b)return 'ПИТ-ЛЕЙН · не больше '+L+' км/ч';if(m.pitRail===3&&m.pS<P.sOut0)return 'ПИТ-ЛЕЙН';/* за чертой выезда предела нет */return '';}
 {const f0=pitHUD;pitHUD=function(){const r=f0.apply(this,arguments);try{const t=pitHudTxt89(),el=t&&document.getElementById('rPit');
       if(el&&el.textContent!==t){el.textContent=t;el.hidden=false;el.className='r-pit lane';el.dataset.s='89|'+t;}}catch(e){errQuiet(e);}return r;};}
 // черта и знак в 3D: белая полоса поперёк дорожки на линии въезда и выезда, перед линией въезда — знак с числом
@@ -114,9 +130,9 @@ function pl3Line89(S,lit){const T=R3.T,P=T&&T.pl;if(!P)return;const L=pitLim89(T
   const pt=(ss,lat,dy)=>{const f=ss/st,j0=((Math.floor(f)%n)+n)%n,j1=(j0+1)%n,t=f-Math.floor(f),pa=T.pts[j0],pb=T.pts[j1],na=T.N[j0],nb=T.N[j1],o=sd*lat;
     return [pa[0]+(pb[0]-pa[0])*t+(na[0]+(nb[0]-na[0])*t)*o,pl3Y81(j0,o)*(1-t)+pl3Y81(j1,o)*t+dy,pa[2]+(pb[2]-pa[2])*t+(na[1]+(nb[1]-na[1])*t)*o];};
   const lo=s=>P.form==='lane'?Math.max(W/2+0.1,plD81(P,s)-P.lw+0.1):W/2+0.2,hi=s=>P.form==='lane'?plD81(P,s)+P.lw-0.3:W/2+PLN81.road-0.2;
-  for(const s of [P.sIn,P.sOut0]){if(!inCh(s))continue;mbGrid(lit,[[pt(s-0.2,lo(s),0.016),pt(s-0.2,hi(s),0.016)],[pt(s+0.2,lo(s),0.016),pt(s+0.2,hi(s),0.016)]],null,[240,236,226],MID.matte);R3.pl89=(R3.pl89||0)+1;}
+  const Z=plZone89(T);for(const s of [Z.a,Z.b]){if(!inCh(s))continue;mbGrid(lit,[[pt(s-0.2,lo(s),0.016),pt(s-0.2,hi(s),0.016)],[pt(s+0.2,lo(s),0.016),pt(s+0.2,hi(s),0.016)]],null,[240,236,226],MID.matte);R3.pl89=(R3.pl89||0)+1;}
   // знак: белый щит с красным кругом и числом, лицом к подъезжающим, за внешним краем дорожки, за 8 м до черты
-  const sS=P.sIn-8;if(!inCh(sS)||typeof X3!=='function')return;const j=((Math.floor(sS/st)%n)+n)%n,tt=T.T[j],nn=T.N[j],c=pt(sS,hi(sS)+1.1,0),ry=Math.atan2(tt[0],tt[1]);
+  const sS=Z.a-8;if(!inCh(sS)||typeof X3!=='function')return;const j=((Math.floor(sS/st)%n)+n)%n,tt=T.T[j],nn=T.N[j],c=pt(sS,hi(sS)+1.1,0),ry=Math.atan2(tt[0],tt[1]);
   pBox(lit,c[0],c[1]-0.1,c[2],0.05,1.75,0.05,'#6a6e74',MID.matte,0);pBox(lit,c[0],c[1]+1.6,c[2],0.03,1.1,0.55,'#e9e6dc',MID.paint,Math.atan2(nn[0],nn[1]));
   const lab=r3dLabel('pl89|'+L,128,128,(g,w,h)=>{g.fillStyle='#f3f0e6';g.fillRect(0,0,w,h);g.strokeStyle='#c8281e';g.lineWidth=13;g.beginPath();g.arc(w/2,h/2,w/2-12,0,6.2832);g.stroke();
     g.fillStyle='#15161a';let fs=62;const F=()=>{g.font='bold '+fs+'px "Arial Black",Impact,sans-serif';};F();const tx=String(L);while(g.measureText(tx).width>w*0.58&&fs>14){fs-=2;F();}g.textAlign='center';g.textBaseline='middle';g.fillText(tx,w/2,h*0.53);});

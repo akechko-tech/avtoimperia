@@ -4,7 +4,7 @@ require('./_sv83.js');require('./_race83.js');require('./harness.js')(`{${PRE83}
   const strip=(P,m,y,mode)=>{RACE83(Object.assign({},RC83('itgp',y)||rc0),{seed:5});const T=R.trk,c=R.me;R.cars=[c];R.keep83=1;R.t=30;R.time=30;if(R.scn){R.scn.greenAt=0;R.scn.st='go';}AU.on.gas83=mode;c.prep=2;c.wait=false;c.rel=1;c.punctRate=0;c.P=P*735.5;c.mBase81=undefined;c.m=m;c.Iz=m*1.9;c.fuelRate=0;
     // самая длинная прямая
     let bi=0,bl=0;for(let i=0,l=0;i<T.n*2;i++){if(Math.abs(T.K[i%T.n])<0.0012)l++;else l=0;if(l>bl&&l<T.n){bl=l;bi=i-l;}}
-    c.idx=(bi+8)%T.n;respawn(c);c.lap=0;trackLocal(T,c);c.vx=0;c.gear=1;return c;};
+    c.idx=(bi+8)%T.n;respawn(c);c.lap=0;trackLocal(T,c);c.vx=0;c.gear=1;c.pilSt=1;/* 0.89: без жребия «заглох на старте» (pilTick, случай от часов): заглохшая машина к рывку руля едет втрое медленнее, и сравнение сдвига плавало */return c;};
   const run=(c,sec,steer)=>{const o={t100:null,t160:null,sp:0,ang:0,lat0:null,lat:0,off:0};const T=R.trk,yT=()=>Math.atan2(T.T[c.idx][0],T.T[c.idx][1]);rKeys.gas=true;c.vtop=95;const top=c.vtop;c.gr=c.gr.map((g,i,a)=>g*top/a[a.length-1]);
     GO83(sec,t=>{rKeys.left=!!steer&&t>2.2&&t<2.2+steer;if(o.lat0===null&&t>2.1)o.lat0=c.lat;if(c.spinw>0.1)o.sp+=1/60;if(o.t100===null&&c.vx>27.8)o.t100=t;if(o.t160===null&&c.vx>44.7)o.t160=t;if(t>2.2&&latOut(c,T)<0.3){o.ang=Math.max(o.ang,Math.abs(Math.atan2(c.vy,Math.max(3,c.vx)))*57.3);if(t<3.6)o.lat=Math.max(o.lat,Math.abs(c.lat-o.lat0));if(t<2.2+(steer||0)+0.9&&latOut(c,T)>0.5)o.off=1;}return true;},1/60);rKeys.gas=rKeys.left=false;o.v=c.vx*3.6;return o;};
   for(const [n,P,m,y] of [['GT40',430,990,1968],['«Мустанг»',480,1350,1968],['100 л. с.',100,900,1938],['1000 л. с.',1000,760,1985]]){
