@@ -1,4 +1,4 @@
-{"file":"63d-exit83","units":19,"words":79,"list":[
+{"file":"63d-exit83","units":21,"words":86,"list":[
 {"id":"34gsiaqmf9","ru":"Не ехать{1}","at":"rzChoices83()","h":["c>0?` · вернуть ${money(c)}`:''"]},
 {"id":"il2cw4cg6k","ru":"· вернуть {1}","at":"rzChoices83()","h":["money(c)"]},
 {"id":"j0kp88hgye","ru":"Решу позже","at":"rzChoices83()"},
@@ -14,7 +14,9 @@
 {"id":"dxnv5li01b","ru":"соперником","at":"addLog()"},
 {"id":"7kgb9w1dil","ru":"Выйти из заезда?","at":"заголовок"},
 {"id":"yrlrll0x97","ru":"Проехано {1} %.","at":"абзац","h":["pr"]},
-{"id":"kew9wt0nvc","ru":"Доверить пилоту","at":"кнопка"},
+{"id":"oqq5ausq31","ru":"Доехать без показа","at":"exitAsk83()"},
+{"id":"51wpgvn1rj","ru":"Остаток пути посчитает игра","at":"мелкая строка"},
+{"id":"kew9wt0nvc","ru":"Доверить пилоту","at":"exitAsk83()"},
 {"id":"lyvz4arcq0","ru":"{1} доедет с этого места без показа","at":"мелкая строка","h":["esc(who)"]},
 {"id":"nanuotsnto","ru":"Прекратить попытку","at":"exitAsk83()"},
 {"id":"p74df2shl5","ru":"Сойти с гонки","at":"exitAsk83()"}

@@ -86,9 +86,9 @@ function d89Annot(res,rc){const F=D89F;if(!F||F.rc!==rc||!res)return;res.forEach
   const o=F.cars.find(o=>!!o.you===!!r.you&&o.num===r.num&&o.name===r.name&&o.drvName===r.drv);if(o)r.col89=o.col89=o.col89||d89Of(o,rc);});}
 const d89Own=(s,r)=>s.mode!=='racer'?s.company:r.works?r.works:(s.racer.car&&s.racer.car.mq?s.racer.car.mq:s.racer.name);
 function d89Trim(o,max){const k=Object.keys(o);if(k.length>max)k.slice(0,k.length-max/2).forEach(x=>delete o[x]);}
-function d89Keep(res,rc){const s=G;if(!s||!rc||!res||rc.match)return;const K=s.col89=s.col89||{m:{},d:{}},put=(o,k,t)=>{delete o[k];o[k]=t;};
+function d89Keep(res,rc){const s=G;if(!s||!rc||!res||rc.match)return;const K=s.col89=s.col89||{m:{},d:{}},put=(o,k,t)=>{delete o[k];o[k]=t;},seen=new Set();
   res.forEach(r=>{if(!r.col89)return;const t=r.col89.concat(rc.y),n=r.you?d89Own(s,r):r.name;
-    if(n&&!r.priv)put(K.m,n,t);   // частник на машине марки цвет марки в таблице не меняет
+    if(n&&!r.priv&&!seen.has(n)){seen.add(n);put(K.m,n,t);}   // частник на машине марки цвет марки в таблице не меняет; две машины марки — цвет лучшей
     [r.drvId,r.drv,r.you&&s.mode==='racer'?racerKey(s):''].forEach(k=>{if(k)put(K.d,k,t);});});
   d89Trim(K.m,400);d89Trim(K.d,800);}
 {const f0=raceResults;raceResults=function(rc,res,mode,info){try{d89Annot(res,rc);d89Keep(res,rc);}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}

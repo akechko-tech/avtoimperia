@@ -1,10 +1,9 @@
-{"file":"30r-orders80","units":22,"words":93,"list":[
+{"file":"30r-orders80","units":21,"words":92,"list":[
 {"id":"dn35ygrtmp","ru":"Заказчик","at":"String()"},
 {"id":"85zhybjp6p","ru":"📜 Заказы","at":"подпись","n":2},
 {"id":"ov11trtf5e","ru":"{1} · сдано в прошлом месяце {2}","at":"подпись","h":["L.length","fmtN((s.last&&(s.last.ordN||0)+(s.last.mordN||0))||0)"]},
 {"id":"0f2tsyny8a","ru":"Машины для заказов завод делает сверх плана и отдаёт раньше дилеров. Не успеете к сроку — неустойка и удар по репутации.","at":"абзац"},
 {"id":"8kzv6p5wqj","ru":"«{1}» · {2} шт. по {3} · до {4} {5}{6}","at":"абзац","h":["esc(md?md.name:'?')","fmtN(o.n)","money(o.price)","MONTHS[(due%12+12)%12].toLowerCase()","1895+Math.floor(due/12)","o.rush80?' · <b>вперёд дилеров</b>':''"]},
-{"id":"d9garsc2wf","ru":"новый","at":"map()","n":2},
 {"id":"2cd4ccnkf0","ru":"· <1>вперёд дилеров</1>","at":"map()","n":2},
 {"id":"pooicmfs8n","ru":"Не успевается: осталось {1} шт. за {2} мес. Неустойка — 15 % остатка.","at":"абзац","h":["fmtN(o.left)","Math.max(0,due-mi(s))"]},
 {"id":"403dtczcal","ru":"Отказать · −{1}","at":"кнопка","h":["money(Math.round(o.left*o.price*0.1))"],"n":2},

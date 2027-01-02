@@ -57,7 +57,7 @@
 {"id":"aq63s8ivie","ru":"владелец сам выиграл «{1}»","at":"repSync87()","h":["rc.name"]},
 {"id":"pda2cps4zy","ru":"владелец разбил машину: «{1}»","at":"repSync87()","h":["rc.name"]},
 {"id":"o8sv294bd2","ru":"Чехия","at":"cn87()"},
-{"id":"drn8ipdg9p","ru":"{1} {2} в год","at":"bizSz87","h":["fmtN(Math.round(o.v))","word82(Math.round(o.v),o.kind==='air'?'аэропланов':o.kind==='moto'?'мотоциклов':'машин')"]},
+{"id":"drn8ipdg9p","ru":"{1} {2} в год","at":"bizSz87","h":["fmtN(Math.round(o.v))","word82(Math.round(o.v),o.kind==='air'?'аэропланов':o.kind==='moto'?'мотоциклов':'машин')"],"n":2},
 {"id":"bjrsi5tbi0","ru":"· дивиденды ≈ {1} в год","at":"bizRow87()","h":["money(bizDiv87(o))"]},
 {"id":"uvu8q6gkhv","ru":"Не хватает {1}.","at":"абзац","h":["money(o.price-bizOwn87(s))"]},
 {"id":"1ueth352tc","ru":"{1}, {2}. {3}, {4}. Цена — <1>{5}</1>.","at":"абзац","h":["esc(BIZ_K87[o.kind][0])","esc(cn87(s,o.c))","bizSz87(o)","esc(o.why)","money(o.price)"]},

@@ -232,5 +232,9 @@
 "piipg8hag5":"The {1}, a model of the absorbed marque {2}, went into production as a {3} (tooling {4}).",
 "gev3n5gym7":"🤝 {1} is on the Models tab",
 "xwr73t5u1b":"Tap again: the marque will vanish into your brand",
-"uktvterki7":"{1} is absorbed: its factories, dealers, model rights and technology now belong to {2}."
+"uktvterki7":"{1} is absorbed: its factories, dealers, model rights and technology now belong to {2}.",
+"2bn75h4dub":"taken over and now goes under the {1} marque: its factories (+{2} {2|car|cars} a month), {4} {4|dealer|dealers}{6} and the rights to the model are yours{7}{8}{9}",
+"y8ijn1jvzs":"Buy a stake in a rival marque: it stays a separate marque with its own directors, and you receive dividends. Or take it over whole: its factory, dealers and model become yours, and the marque disappears. The owners answer at once.",
+"vw89lxwzfm":"The factory and dealers of {1} pass to your brand, and the rights to the model are yours{2}.",
+"q8dujhavhw":"{1} has been taken over: its factory, dealers and the rights to the model now go under the {2} marque{3}."
 }

@@ -5,7 +5,7 @@
 {"id":"0mdiheqe5g","ru":"слабые","at":"chal81ChanceWord()"},
 {"id":"8qnlzklbaz","ru":"Цифры: за {1} в классе «{2}»{3} у вас продано {4}, у {5} — {6}. За {7} {8} вызова при том же темпе: у вас ≈ {9}, у {10} ≈ {11}{12}. Шансы выиграть — {13} ({14} %).","at":"chal81NumsText()","h":["N.n===1?'прошлый месяц':N.n+' '+plural(N.n,'месяц','месяца','месяцев')","g","where","fmtN(N.you3)","C.mq","fmtN(N.them3)","N.mo","plural(N.mo,'месяц','месяца','месяцев')","fmtN(N.pY)","C.mq","fmtN(N.pT)","C.hc&&C.hc!==1?` (${hcText(C.hc)})`:''","chal81ChanceWord(N.p)","N.p"]},
 {"id":"3pzo45bbaj","ru":"народные","at":"поле people"},
-{"id":"ojlwz3o096","ru":"средние","at":"поле middle"},
+{"id":"ojlwz3o096","ru":"средние","at":"поле middle","n":2},
 {"id":"f85vy1o003","ru":"фургоны","at":"поле van"},
 {"id":"321uxvm6qp","ru":"автобусы","at":"поле bus"},
 {"id":"gvi5dih19r","ru":"такси","at":"поле taxi"},

@@ -1,4 +1,4 @@
-{"file":"43i-airev","units":102,"words":438,"list":[
+{"file":"43i-airev","units":101,"words":436,"list":[
 {"id":"j0ty2q6bkm","ru":"гонка вокруг пилонов","at":"поле speed"},
 {"id":"7gsjaaca6i","ru":"дальность по кругу","at":"поле dist"},
 {"id":"1cey3tnhfy","ru":"военные испытания","at":"поле trial"},
@@ -46,7 +46,6 @@
 {"id":"tzgizfcoov","ru":"{1}Неплохо — но помнят только победителей.","at":"поле text","h":["prize?`Приз за ${res.place}-е место — ${money(prize)}. `:''"]},
 {"id":"ycz1ah3ge1","ru":"Приз за {1}-е место — {2}.","at":"поле text","h":["res.place","money(prize)"]},
 {"id":"cp61k3j5wf","ru":"Толпа расходится разочарованной. Механики уже разбирают мотор.","at":"поле text"},
-{"id":"4c74qojv78","ru":"Рекорд скорости","at":"поле speed","n":2},
 {"id":"ftltrv2ezk","ru":"м","at":"поле alt"},
 {"id":"w174kb3dwy","ru":"Рекорд дальности","at":"поле dist"},
 {"id":"fhrn5md242","ru":"{1} км по кругу","at":"airRecTry()","h":["fmtN(v)"]},
