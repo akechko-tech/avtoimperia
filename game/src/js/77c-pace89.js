@@ -53,3 +53,72 @@ function gearK89(md,prep,y,t){try{const B=gearBox89(md);if(!B||!B.hole||md.g84||
 /* ---------- 2. масса: плавный предел поправки ---------- */
 // до ±10 % массы поля (у лёгкой — до −9 %) поправка равна отношению масс; дальше растёт всё медленнее и стремится к +18 % и −15 %, не достигая их
 function mSoft89(K){const d=K-1,a=Math.abs(d),d0=d>0?.10:.09,L=d>0?.18:.15;return !(a>d0)?K:1+(d>0?1:-1)*(d0+(L-d0)*(1-Math.exp(-(a-d0)/(L-d0))));}
+/* ---------- 3. темп гонок до 1919 года: состояние дороги по паспорту гонки (89.14 п. 1) ---------- */
+const PACE89={y0:1895,y1:1918,e:1,lo:.55,hi:1.4,vhi:1.1,c:1.2,off:0,
+  def:{road:[[1895,1],[1900,.97],[1906,.86],[1914,.84],[1918,.88]],hill:[[1895,1],[1901,.8],[1914,.8],[1918,.85]],oval:[[1907,.82],[1918,.85]]}};
+function paceSec89(t){t=String(t||'');let q=/(\d+):(\d\d):(\d\d)/.exec(t);if(q)return +q[1]*3600+ +q[2]*60+ +q[3];q=/^(\d+):(\d\d)(?:[.,]\d+)?(?:\s|$)/.exec(t);if(q)return +q[1]*60+ +q[2];
+  q=/(?:(\d+)\s*[hч])?\s*(?:(\d+)\s*(?:m|мин))?\s*(?:([\d.,]+)\s*(?:s|с))?/.exec(t);return q?(+q[1]||0)*3600+(+q[2]||0)*60+(parseFloat((q[3]||'0').replace(',','.'))||0):0;}
+// средняя победителя в истории, км/ч: из паспорта или по дистанции и времени («5:14» на 552 км — часы и минуты)
+function paceHist89(rc){try{const P=pass80(rc)||{};if(P.avg>5)return P.avg;let s=paceSec89(P.tm);const km=P.km||rc.km;if(s>60&&km/s*3600>230)s*=60;const v=s>60&&km>0?km/s*3600:0;return v>5&&v<230?v:0;}catch(e){errQuiet(e);return 0;}}
+function paceOn89(rc){return !!rc&&!PACE89.off&&rc.y>=PACE89.y0&&rc.y<=PACE89.y1&&!rc.match&&!rc.dx&&!rc.rec&&!rc.kind&&['road','circuit','hill','oval','endurance'].includes(rc.t);}
+function paceDef89(rc){const D=PACE89.def;return tab82(rc.t==='hill'?D.hill:rc.t==='oval'?D.oval:D.road,rc.y);}
+// расчётная средняя машины на участке, м/с: профиль скорости автопилота (повороты, разгон, тормоза) и разгон с места
+function paceEst89(c,T){T.eta82={};const tm=etaProf82(c,T),n=T.n;let t;if(T.closed)t=tm[n]*T.raceLen/T.len;else{const a=T.startIdx||0,b=Math.min(n,Math.round(a+T.raceLen/T.step));t=tm[b]-tm[a];}T.eta82={};return T.raceLen/(t*1.03+4);}
+function paceSet89(c,s){c.grip*=s>1?Math.pow(s,1.6):Math.pow(s,PACE89.e);/* быстрее истории машину не разгоняем: прибавка — сцеплением, скорость — не больше 8 % */if(!(c.P>0)||!(c.vtop>3))return;const v0=c.vtop,R0=c.crr*c.m*GRAV;let v=v0*Math.min(s,PACE89.vhi),kd=(c.P-R0*v)/(v*v*v);
+  if(!(kd>c.kd*.35)){kd=c.kd*.35;v=v0;for(let i=0;i<30;i++){const f=kd*v*v*v+R0*v-c.P,df=3*kd*v*v+R0;v=Math.max(3,v-f/df);}}c.kd=kd;c.gr=c.gr.map(x=>x*v/v0);c.vtop=v;}
+// множитель скорости для поля: лучшая машина соперников — на среднюю из паспорта
+function paceSolve89(rc,T,cars){const h=paceHist89(rc),A=cars.filter(c=>c.cls!=='moto'&&!c.you&&c.vtop>3),L=A.length?A:cars.filter(c=>c.cls!=='moto'&&c.vtop>3);if(!L.length)return 1;if(!(h>5))return paceDef89(rc);
+  const tgt=h/3.6*PACE89.c;let best=null,vb=0;for(const c of L){const v=paceEst89(c,T);if(v>vb){vb=v;best=c;}}if(!best)return 1;
+  const f=s=>{const k=Object.assign(Object.create(Object.getPrototypeOf(best)),best);k.gr=best.gr.slice();paceSet89(k,s);return paceEst89(k,T);};
+  let s=clamp(tgt/vb,PACE89.lo,PACE89.hi);for(let i=0;i<7;i++){const v=f(s);if(Math.abs(v/tgt-1)<.004)break;s=clamp(s*Math.pow(tgt/v,.9),PACE89.lo,PACE89.hi);}return Math.abs(s-1)<.02?1:s;}
+{const f0=startRace;startRace=function(setup){const r=f0.apply(this,arguments);try{const rc=setup&&setup.rc;if(R&&R.cars&&R.trk&&!R.demo&&paceOn89(rc)&&!R.ps89){const s=paceSolve89(rc,R.trk,R.cars);R.ps89=s;PACE89_S[rc.key]={s,y:G?G.y:0};if(s!==1){R.cars.forEach(c=>{paceSet89(c,s);c.ps89=s;});R.trk.eta82={};}}}catch(e){errQuiet(e);}return r;};}
+const PACE89_S={};
+// расчёт без заезда: время победителя — от средней из паспорта (раньше — 0,55 наибольшей скорости на любой трассе: «Тарга» 1906 — 92 км/ч против 47)
+{const f0=raceCalc;raceCalc=function(setup){const C=f0.apply(this,arguments);try{const rc=setup.rc;if(!paceOn89(rc)||raceHours82(rc))return C;const h=paceHist89(rc),L=C.res.filter(r=>r.fin>0&&!r.dnf&&r.cls!=='moto');if(!(h>5)||!L.length)return C;
+    const f1=Math.min(...L.map(r=>r.fin)),k=(C.info.len/(h/3.6*(.985+.03*Math.random())))/f1;C.res.forEach(r=>{if(r.fin>0)r.fin*=k;if(r.gap82!==undefined)r.gap82*=k;});}catch(e){errQuiet(e);}return C;};}
+/* ---------- 4. заявка: скорость на покрытии этой гонки, кнопки машин, сравнение и причина (89.7 п. 1–3) ---------- */
+// множитель скорости гонки до старта: как на старте, по полю соперников и дороге (считается раз на гонку и месяц)
+const PACE89_P={};
+function pacePrev89(rc){if(!paceOn89(rc))return 1;const k=rc.key+'|'+(G?G.y+'|'+G.m+'|'+(G.diff||''):'');if(PACE89_P[k]!==undefined)return PACE89_P[k];let s=paceDef89(rc);const r0=Math.random;
+  try{Math.random=mulberry32(hashStr(rc.key));const ai=raceField(rc,G,1,[]).filter(e=>e&&e.md&&!isMoto(e.md));if(ai.length){const vref=Math.max(...ai.map(e=>carStats(e.md,e.prep,rc.y).vmax)),T=buildTrack(rc,vref);s=paceSolve89(rc,T,ai.map((e,i)=>mkRaceCar(Object.assign({},e,{num:i+10}),rc.y,T)));}}catch(e){errQuiet(e);}finally{Math.random=r0;}
+  return PACE89_P[k]=s;}
+// наибольшая скорость машины на покрытии этой гонки, км/ч: сопротивление качению дороги (грунт ×1,5, пляж ×1,6) и состояние дороги до 1919 года
+function vSurf89(st,rc){try{if(!st||!rc||!(st.P>0))return Math.round((st&&st.vmax||0)*3.6);const terr=TERR[trackCfg(rc).terr]||TERR.dirt,g=9.81,m=st.kg,R0=st.crr*(terr.crr||1)*m*g;let v=st.vmax||20;for(let i=0;i<30;i++){const f=st.kd*v*v*v+R0*v-st.P,df=3*st.kd*v*v+R0;v=Math.max(3,v-f/df);}
+    const s=pacePrev89(rc);return Math.round(v*Math.min(s,PACE89.vhi)*3.6);}catch(e){errQuiet(e);return Math.round((st&&st.vmax||0)*3.6);}}
+function statsLine89(st,rc){return statsLine(st).replace(/^\d+ км\/ч/,vSurf89(st,rc)+' км/ч');}
+// итог на этой трассе: во сколько раз дольше лучшей из своих (расчёт: время ∝ сила^−0,56)
+function lagPct89(r,best){return r>0&&best>0?(Math.pow(best/r,.56)-1)*100:0;}
+function lagTxt89(p,only){return only?'':p<.25?'быстрее всех здесь':p>50?'намного медленнее':p<9.95?'медленнее на '+String(Math.round(p*10)/10).replace('.',',')+' %':'медленнее на '+Math.round(p)+' %';}
+function carRows89(s,rc,e,cars){const moto=cars.length&&isMoto(cars.find(m=>m.id===e.car)||cars[0]),L=cars.filter(m=>isMoto(m)===moto).map(m=>({m,st:carStats(m,e.prep,rc.y),r:rankOf(m,e.prep,rc.y,rc.t)})),best=Math.max(...L.map(x=>x.r));L.forEach(x=>{x.lag=lagPct89(x.r,best);});
+  return L.sort((a,b)=>b.r-a.r).concat(cars.filter(m=>isMoto(m)!==moto).map(m=>({m,st:carStats(m,e.prep,rc.y),r:0,lag:-1})));}
+function carChips89(s,rc,e,i,cars,md){const L=carRows89(s,rc,e,cars),one=L.filter(x=>x.lag>=0).length<2,n1=v=>v.toFixed(1).replace('.',',');
+  const h=L.map(x=>{const a=acc2Of88(x.st),t=x.lag<0?'':lagTxt89(x.lag,one);return `<button class="chip ${x.m.id===md.id?'on':''}" data-act="rset" data-i="${i}" data-k="car" data-v="${x.m.id}">${esc(x.m.name)}<small>${Math.round(x.st.hp)} л.с. · ${fmtN(x.st.kg)} кг${a&&a.t<999?` · ${a.a}–${a.b} за ${n1(a.t)} с`:''}</small>${t?`<small class="${x.lag<.25?'good':''}">${t}</small>`:''}</button>`;}).join('');
+  const can=L.filter(x=>x.lag>=0).length>1&&!isMoto(md);
+  return `<div class="chips">${h}</div>${can?`<button class="linkbtn" style="margin-top:6px" data-act="rCmp89">${RS&&RS.cmp89?'Скрыть сравнение ▴':'Сравнить машины ▾'}</button>${RS&&RS.cmp89?cmpHTML89(s,rc,e,L.filter(x=>x.lag>=0),md):''}`:''}`;}
+// причина простыми словами: A и B — {m, st, r}
+function why89(A,B,rc){const out=[],nm=x=>'«'+x.m.name+'»',va=vSurf89(A.st,rc),vb=vSurf89(B.st,rc),dv=Math.abs(va-vb),V=dv>=1?(va>vb?A:B):null,O=V===A?B:A,dk=Math.abs(A.st.kg-B.st.kg),H=dk>=15?(A.st.kg>B.st.kg?A:B):null,Lt=H===A?B:A;
+  if(V){const dh=Math.round(V.st.hp-O.st.hp),ge=(V.st.gb89&&V.st.gb89.eff||0)-(O.st.gb89&&O.st.gb89.eff||0);const c=dh>=2?`: мотор сильнее на ${dh} л.с.`:ge>.009?': её коробка теряет меньше':V.st.kd<O.st.kd*.98?': кузов меньше сопротивляется воздуху':'';
+    out.push(H===V?`${nm(V)} быстрее на прямой на ${dv} км/ч${c}. На разгоне и в поворотах проигрывает: тяжелее на ${fmtN(Math.round(dk))} кг.`:H?`${nm(V)} быстрее на прямой на ${dv} км/ч${c} и легче на ${fmtN(Math.round(dk))} кг.`:`${nm(V)} быстрее на прямой на ${dv} км/ч${c}.`);}
+  else if(H)out.push(`${nm(Lt)} легче на ${fmtN(Math.round(dk))} кг: выигрывает на разгоне и в поворотах.`);
+  for(const x of [A,B]){const g=x.st.gb89,o=x===A?B:A;if(g&&g.hole&&!(o.st.gb89&&o.st.gb89.hole))out.push(`У ${nm(x)} ${g.n===2?'две передачи':gearsTxt89(g)}: между ними мотор теряет тягу.`);}
+  const ra=Math.round(A.st.rel*100),rb=Math.round(B.st.rel*100);if(Math.abs(ra-rb)>=3)out.push(`${nm(ra>rb?A:B)} надёжнее: ${Math.max(ra,rb)} % против ${Math.min(ra,rb)} %.`);
+  const F=A.r>=B.r?A:B,p=lagPct89(Math.min(A.r,B.r),Math.max(A.r,B.r));out.push(p<.25?'На этой трассе машины почти равны.':`Итог на этой трассе: ${nm(F)} быстрее на ${String(Math.round(p*10)/10).replace('.',',')} %.`);return out.join(' ');}
+function cmpHTML89(s,rc,e,L,md){try{const me=L.find(x=>x.m.id===md.id)||L[0],C=[me].concat(L.filter(x=>x!==me).slice(0,2)),n1=v=>v.toFixed(1).replace('.',','),A0=acc2Of88(me.st),rng=A0?[A0.a/3.6,A0.b/3.6]:null;
+    const a2=x=>{if(!rng)return 999;const t=accPow88(x.st,x.st.kg,rng[0],rng[1]);return t<999?t*gearQ89(x.st,x.st.gb89,rng[0],rng[1],.75*(x.st.grip||1)):999;};
+    const F=[['Мощность',x=>`${Math.round(x.st.hp)} л.с.`,x=>x.st.hp],['Масса',x=>`${fmtN(x.st.kg)} кг`,x=>-x.st.kg],['Л.с. на тонну',x=>String(hpTon88(x.st)),x=>x.st.hp/x.st.kg],['Скорость здесь',x=>`${vSurf89(x.st,rc)} км/ч`,x=>vSurf89(x.st,rc)],
+      ['Разгон 0–60',x=>x.st.acc<999?`${n1(x.st.acc)} с`:'—',x=>-x.st.acc],[A0?`Разгон ${A0.a}–${A0.b}`:'Разгон',x=>{const t=a2(x);return t<999?`${n1(t)} с`:'—';},x=>-a2(x)],['Коробка',x=>x.st.gb89?gearsTxt89(x.st.gb89):'—',x=>x.st.gb89?(x.st.gb89.hole?0:1):0],
+      ['Надёжность',x=>`${Math.round(x.st.rel*100)} %`,x=>x.st.rel],['Итог здесь',x=>x.lag<.25?'быстрее всех':x.lag>50?'намного медленнее':'+'+String(Math.round(x.lag*10)/10).replace('.',',')+' % времени',x=>-x.lag]];
+    const other=me.lag<.25?C[1]:L[0];
+    return `<table class="pl" style="margin-top:6px"><tr><th></th>${C.map(x=>`<th class="n">${esc(x.m.name)}</th>`).join('')}</tr>${F.map(f=>{const v=C.map(f[2]),mx=Math.max(...v),eq=v.every(q=>Math.abs(q-mx)<=Math.abs(mx)*.004+1e-9);return `<tr><td>${f[0]}</td>${C.map((x,j)=>`<td class="n ${!eq&&Math.abs(v[j]-mx)<=Math.abs(mx)*.004+1e-9?'good':''}">${f[1](x)}</td>`).join('')}</tr>`;}).join('')}</table>
+      ${other?`<p class="small" style="margin-top:6px">${esc(why89(me,other,rc))}</p>`:''}<p class="small muted" style="margin-top:4px">«Итог здесь» — та же мера, что в расчёте гонки: скорость, разгон, масса и надёжность для этого типа трассы.</p>`;}catch(x){errQuiet(x);return '';}}
+Object.assign(ACT,{rCmp89:()=>{if(!RS)return;RS.cmp89=!RS.cmp89;renderRaceSetup(true);}});
+// совет: двухскоростная коробка — поставить коробку с тремя-четырьмя передачами
+{const f0=raceAdvice;raceAdvice=function(rc,e,md,st,s){const a=f0.apply(this,arguments);try{const B=a&&md&&gearBox89(md);if(!B||!B.hole)return a;const pr=e.prep||0,r0=rankOf(md,pr,rc.y,rc.t);
+    const best=unlockedP(GEARBOX,s,false).filter(g=>!g.moto&&g.id!==md.g&&gearN89(g)>=3).map(g=>({g,r:rankOf(Object.assign({},md,{g:g.id}),pr,rc.y,rc.t)})).sort((p,q)=>q.r-p.r)[0];
+    if(best&&best.r>r0*1.004)a.tips.push(`Коробка: у «${md.name}» две передачи, между ними мотор теряет тягу. ${best.g.name} — быстрее на ${String(Math.round(lagPct89(r0,best.r)*10)/10).replace('.',',')} %: поставьте её на модель в конструкторе.`);}catch(x){errQuiet(x);}return a;};}
+// заявка гонщика: скорость — на покрытии гонки, коробка, итог вместо безымянной «силы», причина словами
+{const f0=carCmp87;carCmp87=function(s,rc){let h=f0.apply(this,arguments);if(!h)return h;try{const X=s.racer,w=racerWorksIn(rc,s),S=RRS;RRS=Object.assign({},S,{works:w.n});const m0=racerRaceMd(s,rc),p0=aiPrep(rc);RRS=Object.assign({},S,{works:''});const m1=racerRaceMd(s,rc),p1=X.car.prod?(S.works?1:S.prep):2;RRS=S;
+    const A={m:{name:'Заводская '+brandShort(w.n)},st:carStats(m0,p0,rc.y),r:rankOf(m0,p0,rc.y,rc.t)},B={m:{name:X.car.name},st:carStats(m1,p1,rc.y),r:rankOf(m1,p1,rc.y,rc.t)},best=Math.max(A.r,B.r),g=(x,y)=>x>y*1.004?'good':'',it=x=>{const p=lagPct89(x.r,best);return p<.25?'быстрее':'+'+String(Math.round(p*10)/10).replace('.',',')+' % времени';};
+    h=h.replace(/<tr><td>Скорость<\/td>.*?<\/tr>/,`<tr><td>Скорость здесь</td><td class="n ${g(vSurf89(A.st,rc),vSurf89(B.st,rc))}">${vSurf89(A.st,rc)} км/ч</td><td class="n ${g(vSurf89(B.st,rc),vSurf89(A.st,rc))}">${vSurf89(B.st,rc)} км/ч</td></tr>`)
+      .replace(/<tr><td>Сила на этой трассе<\/td>.*?<\/tr>/,`<tr><td>Коробка</td><td class="n">${A.st.gb89?gearsTxt89(A.st.gb89):'—'}</td><td class="n">${B.st.gb89?gearsTxt89(B.st.gb89):'—'}</td></tr><tr><td>Итог здесь</td><td class="n ${g(A.r,B.r)}">${it(A)}</td><td class="n ${g(B.r,A.r)}">${it(B)}</td></tr>`);
+    h+=`<p class="small" style="margin-top:6px">${esc(why89(A,B,rc))}</p>`;}catch(e){errQuiet(e);}return h;};}
