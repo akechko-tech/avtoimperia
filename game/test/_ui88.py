@@ -12,7 +12,8 @@ class T:
     def page(s,b,w,save,h=800):
         cx=b.new_context(viewport={'width':w,'height':h},device_scale_factor=1.5);pg=cx.new_page();pg.on('pageerror',lambda e:s.er.append(str(e)[:300]))
         pg.add_init_script("localStorage.setItem('avt-audio',JSON.stringify({music:false,sfx:false,demo:false}));localStorage.setItem('avt-tips3d','9')")
-        pg.goto(DIST_URL);pg.wait_for_timeout(800);pg.mouse.click(10,10);pg.wait_for_timeout(300);pg.click('[data-act=newgame]');pg.wait_for_timeout(200)
+        pg.goto(DIST_URL);pg.wait_for_timeout(800);pg.mouse.click(10,10);pg.wait_for_timeout(300);pg.wait_for_selector('[data-act=newgame]',state='attached',timeout=120000);pg.evaluate("()=>document.querySelector('[data-act=newgame]').click()");# в CI меню с 3D рисуется медленно, обычный щелчок не дожидается
+        pg.wait_for_timeout(200)
         for q in ('[data-act=ngDir][data-v=race]','[data-act=country][data-v=fr]','[data-act=rpick][data-v=custom]','[data-act=startracer]'):pg.evaluate("(q)=>document.querySelector(q).click()",q);pg.wait_for_timeout(200)
         if save:s.load(pg,raw(save))
         return pg
