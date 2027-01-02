@@ -18,5 +18,5 @@ function noStopGP82(rc){return !!rc&&rc.t==='circuit'&&rc.y>=1958&&rc.y<=1981&&r
 const STOCK82={kg:[[1949,1750],[1965,1800],[1981,1760],[1990,1660],[1999,1620]],grip:[[1949,0.95],[1965,1.15],[1972,1.3],[1980,1.38],[1990,1.45],[1999,1.52]],kd:[[1949,0.66],[1969,0.56],[1980,0.57],[1990,0.5],[1999,0.5]]};
 function tab82(A,y){if(y<=A[0][0])return A[0][1];for(let i=1;i<A.length;i++)if(y<=A[i][0]){const a=A[i-1],b=A[i];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]);}return A[A.length-1][1];}
 {const f0=mkRaceCar;mkRaceCar=function(e,y,trk){const c=f0.apply(this,arguments);try{const rc=trk&&trk.rc;if(!rc||rc.cls81!=='stock'||rc.y<1949||c.cls==='moto')return c;
-    const m=Math.max(c.m,tab82(STOCK82.kg,rc.y)),kd=Math.max(c.kd,tab82(STOCK82.kd,rc.y)),v0=c.vtop;c.grip=Math.min(c.grip,tab82(STOCK82.grip,rc.y)*(e.tyre==='soft'?1.03:0.98));if(m===c.m&&kd===c.kd)return c;
+    const m=Math.max(c.m,tab82(STOCK82.kg,rc.y)),kd=Math.max(c.kd,tab82(STOCK82.kd,rc.y)),v0=c.vtop;c.grip=Math.min(c.grip,tab82(STOCK82.grip,rc.y)*tyCap89(e.tyre));if(m===c.m&&kd===c.kd)return c;
     c.Iz*=m/c.m;c.m=m;c.kd=kd;let v=c.vtop;for(let i=0;i<30;i++){const f=kd*v*v*v+c.crr*m*GRAV*v-c.P,df=3*kd*v*v+c.crr*m*GRAV;v=Math.max(3,v-f/df);}c.vtop=v;c.gr=c.gr.map(g=>g*v/v0);}catch(err){errQuiet(err);}return c;};}

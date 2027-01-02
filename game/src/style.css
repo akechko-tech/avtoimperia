@@ -284,7 +284,7 @@ table.pl td small{display:block;color:var(--muted);font-size:11px;font-weight:40
 
 /* v0.8: гоночный штаб, табло, заявка на гонку, сезоны */
 .r-board{position:absolute;left:8px;top:8px;display:flex;flex-direction:column;gap:2px;pointer-events:none;font-family:var(--mono);font-size:10px;width:148px;max-width:40%}
-.r-board div{display:grid;grid-template-columns:13px 4px minmax(0,1fr) 44px;gap:4px;align-items:baseline;background:rgba(5,12,22,.5);padding:2px 6px;border-radius:4px;color:#e8e2d2;white-space:nowrap}
+.r-board div{display:grid;grid-template-columns:13px 4px minmax(0,1fr) 8px 40px;gap:4px;align-items:baseline;background:rgba(5,12,22,.5);padding:2px 6px;border-radius:4px;color:#e8e2d2;white-space:nowrap}
 .r-board div b{font-weight:400;overflow:hidden;text-overflow:ellipsis}
 .r-board div em{text-align:right;overflow:hidden}
 .r-board div>i{display:block;width:4px;height:11px;border-radius:1px;align-self:center;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
@@ -1399,3 +1399,10 @@ details.more81[open]>summary{display:none}
 .rf89-x>span:first-child{flex:1;min-width:0}.rf89-x b{font-size:14px;line-height:1.3}.rf89-x small{display:block;color:var(--muted);font-size:12px;line-height:1.35}.rf89-x>.num{flex:none;font-size:14px;white-space:nowrap}
 .rf89-f{position:sticky;z-index:2;bottom:calc(-18px - env(safe-area-inset-bottom,0px));margin:0 -16px calc(-18px - env(safe-area-inset-bottom,0px));padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -10px 16px rgba(4,12,22,.45)}.rf89-f p{margin:4px 0 0}.rf89-f>.btn.block{margin-top:9px;min-height:46px}
 .rf89-t{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:5px 10px}.rf89-t small{display:block;color:var(--muted);font-size:11px;line-height:1.3}.rf89-t b{font-size:14px;line-height:1.3;white-space:nowrap}.rf89-bw{display:block;font-size:12px;font-weight:400;white-space:normal}
+/* 0.89 (89.12): виды шин — заявка, выбор в боксах, «руковожу» */
+.chips.ty89 .chip{display:flex;align-items:center;gap:8px;min-height:44px}.chips.ty89>small{flex:1 0 100%;font-size:11px;color:var(--muted);margin-bottom:-3px}.r-ty89 button.rec span::after{content:' ✓';color:#7fd08a}.r-board s.tyd89{flex:0 0 auto;display:inline-block;align-self:center;width:8px;height:8px;border:2px solid transparent;border-radius:50%;text-decoration:none;box-sizing:border-box}.chips.ty89 .chip em{font-style:normal;font-size:11px;color:var(--good)}.ty89i{flex:0 0 auto}
+.r-ty89{position:absolute;left:8px;right:92px;bottom:46px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:4px}.r-ty89[hidden]{display:none}
+.r-ty89>small{color:#efe6cf;font-size:12px;font-weight:700;background:rgba(8,16,28,.72);border-radius:8px;padding:2px 8px}
+.r-ty89>div{display:flex;gap:5px;justify-content:center}.r-ty89 button{min-width:46px;height:50px;padding:2px 3px;border-radius:10px;border:1px solid rgba(233,196,106,.45);background:rgba(10,20,34,.8);color:#efe6cf;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;cursor:pointer}
+.r-ty89 button.on{border:2px solid var(--brass);background:rgba(90,66,20,.9)}#raceScreen.filming .r-ty89,#raceScreen.demo .r-ty89{visibility:hidden}
+.mgr-ty89{display:grid;grid-auto-flow:column;grid-template-columns:1.5fr;grid-auto-columns:1fr;gap:6px}.mgr-ty89 button{min-width:0;height:44px;padding:0 2px;border-radius:9px;border:1px solid var(--line);background:rgba(142,168,195,.08);color:var(--text);font-size:11px;line-height:1.15;display:flex;align-items:center;justify-content:center;cursor:pointer}.mgr-ty89 button.on{border-color:var(--brass);background:rgba(217,171,82,.22)}

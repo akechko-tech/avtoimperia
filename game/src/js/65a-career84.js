@@ -110,8 +110,8 @@ let Q84=0;
 {const q=(n,f)=>function(){return Q84?undefined:f.apply(this,arguments);};openRaceResult=q('r',openRaceResult);celebrate=q('c',celebrate);showPaper=q('p',showPaper);save=q('s',save);render=q('n',render);flushToasts=q('f',flushToasts);}
 function auto84(s){const c=ct84(s);if((!c&&!s.racer.guest)||injOf(s,'me'))return 0;let n=0;
   RACES.filter(rc=>rc.y===s.y&&rc.m===s.m&&deal84(s,rc)&&!s.raceDone[rc.key]&&!(s.cres&&s.cres[rc.key])&&!raceWarBlocked(rc,s)).forEach(rc=>{if(injOf(s,'me'))return;if(run84(s,rc,1))n++;});return n;}
-function run84(s,rc,quiet){const st=racerStatus(rc,s);if(!st[2])return false;const d=deal84(s,rc),w=!!d;RACE84=rc;const md0=RRS;RRS={key:rc.key,works:w?d.n:'',prep:w?aiPrep(rc):s.racer.car&&s.racer.car.prod?1:2,tyre:'soft',gear:0,mode:'calc'};
-  const md=racerRaceMd(s,rc),setup={rc,mode:'calc',racer:1,entries:[{drv:'me',md,prep:RRS.prep,tyre:'soft',gear:0,works:RRS.works}]};if(!w){const cs=racerCosts(rc,s);if(s.cash<cs.total){RRS=md0;return false;}s.cash-=cs.total;}
+function run84(s,rc,quiet){const st=racerStatus(rc,s);if(!st[2])return false;const d=deal84(s,rc),w=!!d;RACE84=rc;const md0=RRS;RRS={key:rc.key,works:w?d.n:'',prep:w?aiPrep(rc):s.racer.car&&s.racer.car.prod?1:2,tyre:'auto',gear:0,mode:'calc'};
+  const md=racerRaceMd(s,rc),setup={rc,mode:'calc',racer:1,entries:[{drv:'me',md,prep:RRS.prep,tyre:'auto',gear:0,works:RRS.works}]};if(!w){const cs=racerCosts(rc,s);if(s.cash<cs.total){RRS=md0;return false;}s.cash-=cs.total;}
   const sm=racerStartMoney(rc,s);if(sm&&!w){s.cash+=sm;s.racer.earn+=sm;}RRS=md0;const h=evHold,q=Q84;if(quiet)Q84=1;try{startRace(setup);}finally{Q84=q;if(quiet)evHold=h;}return true;}
 /* ---------- итог гонки: слава по ступени, оценка, напарник, травма ---------- */
 function fameK84(s,rc){if(!on84(s))return 1;const S=SR84[raceSer84(rc)];return S?[.2,.2,.4,.75,1][Math.round(clamp(S.lv,1,4))]:.7;}

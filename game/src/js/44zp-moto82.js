@@ -110,7 +110,7 @@ function mserEnter82(s){if(!s||s.mode==='racer')return;const now=mi(s);[s.y,s.y+
 // ---------- живой заезд: гоночный мотоцикл и мотогонщик ----------
 function mrSeat82(d){let o=DRIVERS.find(x=>x.id==='mrseat82');if(!o){o={id:'mrseat82',from:0,to:0,mq:[],note:'мотогонщик команды',nat:'',n:'',sk:.6};DRIVERS.push(o);DRVID82.set(o.id,o);}o.n=d.n;o.sk=d.sk;o.nat=d.nat;return o;}
 {const f0=RACE_ACT.mr81Go;RACE_ACT.mr81Go=function(d){const s=G,r=mrByKey80(d&&d.k||'');if(!r||!mr81Can(s,r))return f0.apply(this,arguments);const E=s.mr80[r.k];rbPurge82(s);if(E.rb)s.models.push(rbMd82(s,E.rb));const D=mrid82(E.drv)||mrRider82(s,r,clsCc80(E.cls));mrSeat82(D);
-    s.mr81rc=mr81Rc(s,r);RS={key:s.mr81rc.key,entries:[{drv:'mrseat82',car:E.rb?'rb82_'+E.rb:E.md,prep:2,tyre:'soft',gear:0}],open:0,mode:'drive',more:false};try{openRaceSetup(s.mr81rc.key);}catch(e){console.warn(e);toast('Мотогонка не открылась');}};}
+    s.mr81rc=mr81Rc(s,r);RS={key:s.mr81rc.key,entries:[{drv:'mrseat82',car:E.rb?'rb82_'+E.rb:E.md,prep:2,tyre:'mid',gear:0}],open:0,mode:'drive',more:false};try{openRaceSetup(s.mr81rc.key);}catch(e){console.warn(e);toast('Мотогонка не открылась');}};}
 {const f0=driverRaceFee;driverRaceFee=function(d){return d&&d.id==='mrseat82'?0:f0.apply(this,arguments);};}
 {const f0=availDrivers;availDrivers=function(s){const L=f0.apply(this,arguments),rc=ctx82();return rc&&rc.kind==='mr81'?[]:L;};}
 {const f0=drvOut;drvOut=function(s,id){const rc=ctx82();if(rc&&rc.kind==='mr81'&&id!=='mrseat82')return true;return f0.apply(this,arguments);};}

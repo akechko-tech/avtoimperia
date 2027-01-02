@@ -21,7 +21,7 @@ let ENF83={k:'',m:{}};
 // ---------- живой заезд: машина класса — в пределах класса ----------
 {const f0=mkRaceCar;mkRaceCar=function(e,y,trk){const c=f0.apply(this,arguments);try{const rc=trk&&trk.rc;if(!enRc83(rc)||c.cls==='moto')return c;const mine=e.you||e.pmy||e.priv,cl=e.md&&e.md.ecl83||(mine?enCls83(e.md):'P');c.ecl83=cl;if(cl==='P')return c;
     const L=enLim83(cl,rc.y),v0=c.vtop;if(L.kg&&c.m<L.kg){c.Iz*=L.kg/c.m;c.m=L.kg;}if(L.kW&&c.P>L.kW*1000)c.P=L.kW*1000*Math.pow(c.P/(L.kW*1000),.12);
-    if(cl==='T')c.grip=Math.min(c.grip,tab82(TOUR82.grip,y));else if(cl==='GT')c.grip=Math.min(c.grip,tab82(GT83.grip,y));
+    if(cl==='T')c.grip=Math.min(c.grip,tab82(TOUR82.grip,y)*tyW0_89(e.tyre));else if(cl==='GT')c.grip=Math.min(c.grip,tab82(GT83.grip,y)*tyW0_89(e.tyre));
     let v=v0;for(let i=0;i<30;i++){const f=c.kd*v*v*v+c.crr*c.m*GRAV*v-c.P,d=3*c.kd*v*v+c.crr*c.m*GRAV;v=Math.max(3,v-f/d);}const vm=L.v/3.6;if(v>vm){v=vm*Math.pow(v/vm,.15);c.kd=(c.P-c.crr*c.m*GRAV*v)/(v*v*v);}
     if(cl==='T'||cl==='GT'){const kf=(c.P-c.crr*c.m*GRAV*vm)/(vm*vm*vm);if(e.md.ecl83&&kf>0){c.kd=kf;v=vm;}c.aK82=0;}
     c.gr=c.gr.map(g=>g*v/v0);c.vtop=v;}catch(err){errQuiet(err);}return c;};}

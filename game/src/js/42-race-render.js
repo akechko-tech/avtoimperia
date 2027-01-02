@@ -203,7 +203,7 @@ function raceHUD(){
       const who=o===F&&R.mode==='drive'?'Вы':(o.drvName||o.name).split(' ').slice(-1)[0],mq=o.you||o.pmy?(o.label||o.name):o.priv?o.name+' · частник':o.name;
       const sep=prev>=0&&i>prev+1?'<div class="sep">⋯</div>':'';prev=i;
       const ic=st&&!o.dnf&&st!=='финиш'&&st!=='ждёт старта'?st.split(' ')[0]:'';   // ⛽ 🔧 🛞 — значком, без слов
-      return `${sep}<div class="${o.you?'you':o.pmy?'mine':''}${o===F?' me':''}${o.dnf?' out':''}" title="${esc(mq)}"><span>${i+1}</span>${d89Car(o)}<b>${esc(who)}</b><em>${ic||gap}</em></div>`;}).join('');
+      return `${sep}<div class="${o.you?'you':o.pmy?'mine':''}${o===F?' me':''}${o.dnf?' out':''}" title="${esc(mq)}"><span>${i+1}</span>${d89Car(o)}<b>${esc(who)}</b>${tyDot89(o)}<em>${ic||gap}</em></div>`;}).join('');
   const bd=document.getElementById('rBoard'),bk=(R.bid||(R.bid=Math.random().toString(36).slice(2,7)))+'|'+Math.floor(R.time*2);if(bd.dataset.t!==bk){bd.dataset.t=bk;bd.innerHTML=board+markRow82();/* 0.82 (82.31): раздельный старт — отставание на отметке */bd.hidden=order.length<2;}   /* 0.61: один на трассе (рекордный заезд) — табло мест не нужно */
   raceAssistHUD();try{navTick();}catch(e){console.warn('nav',e);}
   const m=document.getElementById('rMsg');
