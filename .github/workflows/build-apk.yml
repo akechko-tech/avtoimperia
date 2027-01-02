@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TRIAL: ${{ github.ref_name != 'main' }}
-      TRIAL_VER: '0.88'
+      TRIAL_VER: '0.89'
       APK: ${{ github.ref_name == 'main' && 'avtoimperia.apk' || 'avtoimperia-proba.apk' }}
     steps:
       - uses: actions/checkout@v4
@@ -60,9 +60,9 @@ jobs:
       - name: Пометить пробную сборку (отдельное приложение, версия в меню)
         if: env.TRIAL == 'true'
         run: |
-          sed -i "s/const GAME_VER='[^']*'/const GAME_VER='${TRIAL_VER} · новогодняя, сборка №${GITHUB_RUN_NUMBER}'/" app/src/main/assets/index.html
+          sed -i "s/const GAME_VER='[^']*'/const GAME_VER='${TRIAL_VER} · сборка №${GITHUB_RUN_NUMBER}'/" app/src/main/assets/index.html
           # 0.88 (88.9): английская страница, если выбор языка включён
-          if [ -f app/src/main/assets/en.html ]; then sed -i "s/const GAME_VER='[^']*'/const GAME_VER='${TRIAL_VER} · New Year build ${GITHUB_RUN_NUMBER}'/" app/src/main/assets/en.html; fi
+          if [ -f app/src/main/assets/en.html ]; then sed -i "s/const GAME_VER='[^']*'/const GAME_VER='${TRIAL_VER} · build ${GITHUB_RUN_NUMBER}'/" app/src/main/assets/en.html; fi
           sed -i 's/applicationId "ru.avtoimperia.game"/applicationId "ru.avtoimperia.game.proba"/' app/build.gradle
           sed -i "s/versionName \"[^\"]*\"/versionName \"${TRIAL_VER}-proba${GITHUB_RUN_NUMBER}\"/" app/build.gradle
           grep -q "сборка №" app/src/main/assets/index.html
@@ -85,7 +85,7 @@ jobs:
         with:
           tag_name: proba
           target_commitish: ${{ github.sha }}
-          name: Motor Century · Век моторов — новогодняя сборка ${{ env.TRIAL_VER }}
+          name: Motor Century · Век моторов — сборка ${{ env.TRIAL_VER }}
           body: |
             Прежнее название — «Автоимперия». Скачайте ${{ env.VAPK }} и установите на Android (avtoimperia-proba.apk — тот же файл под прежним именем); интернет нужен только для голоса диктора и части музыки.
             Ставится рядом с основной игрой — отдельное приложение и свои сохранения.
