@@ -9,7 +9,7 @@ with sync_playwright() as p:
     for w,h in ((360,740),(884,1104)):
         pg=t.page(b,w,'duryea-1908-10',h);js=pg.evaluate;tg=f'{w}'
         js("()=>{G.y=1909;G.m=9;G.pending=[];render();}");i=js(IX,'Pierce-Arrow')
-        js("(i)=>{openDeal('us',i,{st:1,mode:'int'});}",i);pg.wait_for_function("()=>/Прибавка к прибыли/.test(document.getElementById('sheetBody').innerText)",timeout=30000)
+        js("(i)=>{openDeal('us',i,{st:1,mode:'int'});}",i);pg.wait_for_function("()=>/За первый год/.test(document.getElementById('sheetBody').innerText)",timeout=30000)
         r=js("()=>{const g=document.querySelector('.get89').getBoundingClientRect(),b=document.getElementById('sheetBody');return [g.top,g.bottom,innerHeight,b.scrollTop,b.scrollWidth,b.clientWidth]}")
         ck(r[0]>=0 and r[1]<=r[2] and r[3]==0,f'{tg}: «Что вы получите» видно без прокрутки {r}');ck(r[4]<=r[5]+1,f'{tg}: лист без прокрутки вбок {r}')
         t.shot(pg,f'{tg}-1-blok');t.taps(pg,tg,'#sheetBody .btn')

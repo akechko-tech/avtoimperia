@@ -120,8 +120,8 @@ const FY89=[1,3,5],RAMP89=1.6,FC89=new Map(),FCB89={k:'',v:null};let DEFER89=typ
 const fcKeyS89=s=>[mi(s),s.company,(s.hold||[]).map(h=>h.c+h.i+h.mode+h.st).join(),s.models.map(m=>m.id+m.status+m.price+PART_KEYS.map(k=>m[k]).join('')).join(),JSON.stringify(s.dealers),s.cap,s.ad].join('|');
 function fcKey89(s,c,i){return [fcKeyS89(s),c,i].join('|');}
 // одна малая часть расчёта: партия подменяется копией и сразу возвращается
-function fcSlice89(J){const G0=G,T0=pendingToasts,F0=auFanfare,R0=Math.random,S0=SEASON.slice();try{pendingToasts=[];auFanfare=()=>{};Math.random=()=>maRnd('fc89|'+(J.r++));SEASON.fill(S0.reduce((a,x)=>a+x,0)/12);if(J.cl){G=J.cl;ownSync(J.cl);}BFC.clear();BP_CACHE.clear();return J.it.next();}
-  finally{G=G0;pendingToasts=T0;auFanfare=F0;Math.random=R0;S0.forEach((x,i)=>{SEASON[i]=x;});ownSync(G0);BFC.clear();BP_CACHE.clear();}}
+function fcSlice89(J){const G0=G,T0=pendingToasts,F0=auFanfare,R0=Math.random,S0=SEASON.slice();try{pendingToasts=[];auFanfare=()=>{};Math.random=()=>maRnd('fc89|'+(J.r++));SEASON.fill(S0.reduce((a,x)=>a+x,0)/12);if(J.cl){G=J.cl;ownSync(J.cl);}BFC.clear();return J.it.next();}
+  finally{G=G0;pendingToasts=T0;auFanfare=F0;Math.random=R0;S0.forEach((x,i)=>{SEASON[i]=x;});ownSync(G0);BFC.clear();}}
 const fcUse89=(J,cl)=>{J.cl=cl;G=cl;ownSync(cl);BFC.clear();};
 // месяц фирмы при нынешних ценах копии: спрос по странам — по одной за часть, дальше те же функции, что в карточке модели
 function* fcMonth89(s,C){const act=s.models.filter(m=>m.status==='prod'||m.status==='sale'),md=act.find(m=>m.status==='prod');if(!md)return {pre:0,g:0,n:0};const pre={};
@@ -207,13 +207,14 @@ function low89(t){return /^[А-ЯЁ][а-яё]/.test(t)?t.charAt(0).toLowerCase()
 function nodeNew89(B,k){return NEW89[k](node89(B,k))+'; у вас '+(k==='e'||k==='b'?'такого':k==='g'||k==='c'?'такой':'таких')+' нет';}
 function gets89(s,c,i,d,P){const M=P.M,nm=M.nm,G1=[],N1=[],W=[],h=P.h,cn=a=>COUNTRIES[a].name;
   if(P.int){
-    G1.push(li89(`Завод: <b>${fmtN(P.was.cap)} → ${fmtN(P.now.cap)}</b> ${word82(P.now.cap,'машин')} в месяц`));
+    {const d=P.now.cap-P.was.cap,A=fmtN(P.was.cap),B=fmtN(P.now.cap);G1.push(li89(A===B?`Завод: <b>+${fmtN(d)}</b> ${word82(d,'машин')} в месяц к вашим ${A}`:`Завод: <b>${A} → ${B}</b> ${word82(P.now.cap,'машин')} в месяц`));}
     const dh=P.now.dl[c]||0,d0=P.was.dl[c]||0;if(h.dlAdd>0)G1.push(li89(`Дилеры${c===s.country?'':' · '+esc(cn(c))}: <b>${fmtN(d0)} → ${fmtN(dh)}</b>${h.dlSold?`, ещё ${fmtN(h.dlSold)} ${plural(h.dlSold,'салон','салона','салонов')} продадут за ${money(h.dlSoldV)}`:', все в новых городах'}`));
     else N1.push(`новых дилеров нет${h.dlSold?`: ${fmtN(h.dlSold)} ${plural(h.dlSold,'салон','салона','салонов')} продадут за ${money(h.dlSoldV)}`:''}`);
     const nc=[];if(c!==s.country&&!P.was.local.includes(c))nc.push(`${esc(cn(c))} — ${d0?'местный выпуск':'новая: сеть и местный выпуск'}, без пошлины до ${fmtN(h.duty0)} ${word82(h.duty0,'машин','g')} в месяц`);for(const a in h.ab||{})nc.push(`${esc(cn(a))} — ${P.was.dl[a]?`дилеров ${fmtN(P.was.dl[a])} → ${fmtN(P.now.dl[a])}`:`новая: ${fmtN(h.ab[a])} ${pluralT(h.ab[a],'дилер','дилера','дилеров')}`}`);
     if(nc.length)G1.push(li89('Страны: '+nc.join('; ')));else N1.push('новых стран нет');
     if(P.nw.length)P.nw.forEach(k=>G1.push(li89(nodeNew89(P.B,k))));else N1.push('новых узлов нет');
-    if(P.md){const mine=P.mine!=null&&s.models.find(m=>m.id===P.mine),K=KIND_NAME[rivalKind(P.md)];if(mine)N1.push(`класс «${K.toLowerCase()}» у вас уже есть: «${esc(mine.name)}» и «${esc(P.md.name)}» будут делить покупателей`);else G1.push(li89(`Класс: первая ваша модель — ${K.toLowerCase()}`));}
+    if(P.md){const mine=P.mine!=null&&s.models.find(m=>m.id===P.mine),K=KIND_NAME[rivalKind(P.md)].toLowerCase(),pc=Math.round(P.sc*100),own=mine?Math.round(classScore(mine,s,s.country)*100):0,nm1=esc(P.md.name);
+      if(!mine)G1.push(li89(`Модель: «${nm1}» — <b>${pc} %</b> соперника; первая ваша в классе «${K}»`));else{const t=`«${nm1}» — ${K}, <b>${pc} %</b> соперника; у вашей «${esc(mine.name)}» — ${own} %`;if(pc>own)G1.push(li89('Модель сильнее вашей: '+t));else N1.push('модель не сильнее вашей: '+t);N1.push('обе будут делить покупателей');}}
     const a=P.fc?Math.round(P.care.n1):0,z=P.fc?Math.round(P.care.n3):0;if(!P.fc)G1.push(li89(P.nofc?'Покупатели марки — часть перейдёт к вам':'Покупатели: считаем…'));else if(a>0)G1.push(li89(`Покупатели: <b>+${fmtN(a)}</b> ${word82(a,'машин')} в месяц в первый год${z>0?`, на третий — +${fmtN(z)}`:', к третьему разойдутся'}, если следить за ценами`));else N1.push('продажи не вырастут: не хватает мест или дилеров');
     if(P.drop)N1.push(`«${esc(P.md.name)}» отбирает покупателей у более выгодных ваших машин: её лучше сразу снять с производства — так и посчитано`);
     if(h.debt)W.push(`Долги марки — <b>${money(h.debt)}</b>, гасятся два года`);if(h.il)W.push(`Первые два с половиной года завод притирается: убыток около <b>${money(maLossYear1(M))}</b> в первый год`);W.push(`Марки «${esc(nm)}» больше не будет`);
