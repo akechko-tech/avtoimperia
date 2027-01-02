@@ -1,0 +1,555 @@
+[
+ {
+  "where": "tools/gen_ach89.py:71 (DRV89, Дэвенпорт, ступень 100)",
+  "was": "лучшее время дня на подъёмах — 161",
+  "ok": false,
+  "fix_ru": "161 победа в подъёмах на холм и спринтах за 1922–1931 годы (не только подъёмы и не «лучшее время дня»). Счёт Этцродта в соседних ступенях — 6, с 161 он несопоставим.",
+  "src": "https://www.motorsportmagazine.com/archive/article/march-2015/84/amazing-adventures-spider-man"
+ },
+ {
+  "where": "research/0.89/ach/amateurs.json → Helmer Carlsson (Alsed), story_ru",
+  "was": "Начинал на маленьком «Амилькаре», потом пересел на «Бугатти» и «Альфа-Ромео».",
+  "ok": false,
+  "fix_ru": "Сын крестьянина, с 15 лет работал в мастерской брата. Гоняться начал в 1933 году на «Де Сото», потом выступал за команду из Вестероса на «Амилькаре», «Бугатти» и «Альфа-Ромео».",
+  "src": "http://goldenera.fi/dc.htm"
+ },
+ {
+  "where": "research/0.89/ach/drivers.json → Бруно Руффо, story_ru",
+  "was": "В 1952 году после аварии он закончил карьеру.",
+  "ok": false,
+  "fix_ru": "Руффо — трёхкратный чемпион мира: 1949 и 1951 годы в 250 см³, 1950-й в 125 см³. Мотогонки он оставил в 1953 году после второй тяжёлой аварии, на острове Мэн.",
+  "src": "https://it.wikipedia.org/wiki/Bruno_Ruffo ; http://www.motorsportmemorial.org/LWFWIW/focusLWFWIW.php?db=ms&db2=LWF&n=637"
+ },
+ {
+  "where": "research/0.89/ach/drivers.json → Бруно Руффо, date",
+  "was": "1951-07-14 (Гран-при Франции, Альби, 250 см³)",
+  "ok": false,
+  "fix_ru": "1951-07-15 (воскресенье). У en.wikipedia в таблице сезона — 14 июля, три другие Википедии — 15-е.",
+  "src": "https://fr.wikipedia.org/wiki/Grand_Prix_moto_de_France_1951 ; https://nl.wikipedia.org/wiki/Grand_Prix-wegrace_van_Frankrijk_1951"
+ },
+ {
+  "where": "tools/gen_ach89.py:85 (Stanley, plant)",
+  "was": "Ньютон, Массачусетс, США",
+  "ok": false,
+  "fix_ru": "Уотертаун, Массачусетс, США (завод на Hunt Street). Источники расходятся: часть пишет «Ньютон» — братья жили там.",
+  "src": "https://en.wikipedia.org/wiki/Stanley_Motor_Carriage_Company ; https://www.bostonglobe.com/lifestyle/travel/2014/07/05/secret-week-watertown-stanley-brothers-cars-gained-steam/NAtkUhR8IE2CGSB7cE8TEO/story.html"
+ },
+ {
+  "where": "tools/gen_ach89.py:85 (Stanley, race)",
+  "was": "Дайтона-Бич, 205 км/ч",
+  "ok": false,
+  "fix_ru": "Ормонд-Бич, 205 км/ч (пляж Ормонд — Дайтона; en.wikipedia пишет Daytona Beach). Мелкая неточность.",
+  "src": "https://www.ormondbeach.org/DocumentCenter/View/205/Land-Speed-Record-Centennial-Press-Kit?bidId="
+ },
+ {
+  "where": "BRL89 fw/Marmon, story_ru (brands-ladder) и DRV89 Харрун",
+  "was": "Рэй Харроун в рассказе марки и Рэй Харрун в записи пилота",
+  "ok": false,
+  "fix_ru": "Писать одинаково: Рэй Харрун.",
+  "src": "https://en.wikipedia.org/wiki/Ray_Harroun"
+ },
+ {
+  "where": "tools/gen_ach89.py:84 Sunbeam",
+  "was": "5 рекордов 1922–1927; Segrave, Дайтона 1927-03-29, 328 км/ч, два авиамотора, первым за 200 миль/ч; Вулвергемптон",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/List_of_land_speed_records ; https://nationalmotormuseum.org.uk/collections/vehicles/sunbeam-1-000hp"
+ },
+ {
+  "where": "tools/gen_ach89.py:85 Stanley",
+  "was": "1 рекорд; Марриотт 1906-01-26, Stanley Rocket, паровой, 205 км/ч",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/List_of_land_speed_records"
+ },
+ {
+  "where": "tools/gen_ach89.py:86 Gobron-Brillié",
+  "was": "4 рекорда 1903–1904 (Дюре два, Риголли два); Остенде 1904-07-21, 167 км/ч; Булонь-сюр-Сен",
+  "ok": true,
+  "fix_ru": "",
+  "src": "http://www.dlg.speedfreaks.org/archive/lsr/lsr.html ; https://en.wikipedia.org/wiki/Gobron-Brilli%C3%A9"
+ },
+ {
+  "where": "tools/gen_ach89.py:87 Benz",
+  "was": "2 рекорда 1909 и 1914; Эмери, Бруклендс 1909-11-08, 203 км/ч; 200 л. с.; Мангейм",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/List_of_land_speed_records ; https://mercedes-benz-publicarchive.com/marsClassic/en/instance/ko/Benz-200-hp-Lightning-Benz-record-car-1909--1913.xhtml?oid=6780"
+ },
+ {
+  "where": "tools/gen_ach89.py:88 FIAT",
+  "was": "1 рекорд; Элдридж, Арпажон 1924-07-12, 235 км/ч, авиамотор на старом гоночном FIAT",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.goodwood.com/grr/columnists/doug-nye/2019/6/a-brief-history-of-land-speed-record-cars ; https://porschecarshistory.com/wp-content/old/biblio3/123/History_of_Speed.pdf"
+ },
+ {
+  "where": "tools/gen_ach89.py:89 Blériot",
+  "was": "1909-07-25, 36,5 минуты, приз Daily Mail 1000 фунтов",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://airandspace.si.edu/stories/editorial/bleriots-cross-channel-flight"
+ },
+ {
+  "where": "tools/gen_ach89.py:80 Duryea",
+  "was": "1895-11-28, Chicago Times-Herald, Фрэнк Дюрия, Спрингфилд",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.loc.gov/item/today-in-history/november-28"
+ },
+ {
+  "where": "tools/gen_ach89.py:81 Hudson",
+  "was": "79 побед 1951–1955; 27 побед в 1952-м",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.nascarhall.com/blog/fabulous-hudson-hornets ; https://www.jayski.com/race-results/1952-nascar-grand-national-series"
+ },
+ {
+  "where": "tools/gen_ach89.py:78 Hudson (EXTRA)",
+  "was": "50-я победа — Херб Томас, Рочестер 1953-07-03",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.jayski.com/race-results/1953-nascar-grand-national-series (12 побед 1951 + 27 в 1952 + 11 в 1953 по 3 июля = 50)"
+ },
+ {
+  "where": "tools/gen_ach89.py:79, 82 Lotus",
+  "was": "50-й Гран-при — Испания 1973-04-29, Фиттипальди, Lotus 72; всего 79, последняя — Сенна, Детройт 1987",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://lotus-library.com/team-lotus-the-cars-2"
+ },
+ {
+  "where": "tools/gen_ach89.py:50-58 Джуниор Джонсон",
+  "was": "25-я победа без «Дейтоны-500»: 1961-10-28, Гринвилл, Южная Каролина, Pontiac; всего 50 (49 без «Дейтоны-500»), «Дейтона-500» 1960",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.jayski.com/race-results/1961-nascar-grand-national-series ; https://www.travelersrestmonitor.net/single-post/october-1961-junior-johnson-won-one-of-greatest-races-at-greenville-pickens-speedway ; https://www.nascar.com/news-media/2013/04/10/junior-johnson-class-of-2010"
+ },
+ {
+  "where": "research/0.89/ach/drivers.json → Джим Ропер",
+  "was": "Канзас; первая гонка 1949; Даннэуэй дисквалифицирован за подвеску",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.nascarhall.com/blog/the-first-strictly-stock-race"
+ },
+ {
+  "where": "research/0.89/ach/drivers.json → Уэнделл Скотт",
+  "was": "первый темнокожий победитель, Джэксонвилл 1963-12-01; сначала победу отдали Бейкеру; кубок в 2021",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.nascar.com/news-media/2021/08/28/nascar-to-celebrate-wendell-scotts-historic-race-victory-with-presentation-at-daytona"
+ },
+ {
+  "where": "research/0.89/ach/drivers.json → Дик Линдер",
+  "was": "три победы 1950 с августа по октябрь, Oldsmobile; погиб в Трентоне 1959",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/Dick_Linder"
+ },
+ {
+  "where": "research/0.89/ach/drivers.json → Билл Блэр",
+  "was": "самогон, свой трек после войны",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/Bill_Blair_(racing_driver)"
+ },
+ {
+  "where": "research/0.89/ach/drivers.json → Билли Уэйд",
+  "was": "четыре подряд в июле 1964, Айслип — третья; погиб на тестах в январе 1965",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.nascarhall.com/blog/billy-wades-magical-july"
+ },
+ {
+  "where": "research/0.89/ach/drivers.json → Маршалл Тиг",
+  "was": "первым получил заводскую поддержку Hudson",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://porschecarshistory.com/wp-content/old/biblio4/16/50%20Years%20of%20NASCAR.pdf"
+ },
+ {
+  "where": "research/0.89/ach/drivers.json → Фонти Флок",
+  "was": "самогон на велосипеде; братья и сестра Этель",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://georgiaracinghof.com/inductees/truman-fonty-flock"
+ },
+ {
+  "where": "research/0.89/ach/drivers.json → Дик Рэтманн",
+  "was": "настоящее имя Джеймс, братья обменялись именами",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/Dick_Rathmann"
+ },
+ {
+  "where": "research/0.89/ach/drivers.json → Бенни Парсонс",
+  "was": "такси в Детройте, чемпион 1973",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.nascar.com/news-media/2016/05/25/benny-parsons"
+ },
+ {
+  "where": "research/0.89/ach/drivers.json → Тим Флок",
+  "was": "обезьянка Джоко Флоко",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://wemissthat.com/brands/hudson-motors"
+ },
+ {
+  "where": "research/0.89/ach/drivers.json → Бобби Айзек",
+  "was": "ферма, шесть классов",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.charlotteobserver.com/sports/spt-columns-blogs/scott-fowler/article55489020.html"
+ },
+ {
+  "where": "research/0.89/ach/drivers.json → Нед Джарретт",
+  "was": "50-я победа — финал 1965, Мойок 11-07, второй титул, последняя",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.nascar.com/gallery/double-curtain-call-consecutive-races-in-which-winners-won-for-final-time"
+ },
+ {
+  "where": "research/0.89/ach/amateurs.json → Ченек Юнек",
+  "was": "директор банка, ранение руки, погиб на Нюрбургринге 1928",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.cojeco.cz/cenek-junek-1894"
+ },
+ {
+  "where": "research/0.89/ach/amateurs.json → Элишка Юнкова",
+  "was": "жена, тот же банк, секретарь-корреспондент; лучшее время Брно — Собешице 1926 и 1927",
+  "ok": true,
+  "fix_ru": "",
+  "src": "http://www.motorsportmemorial.org/focus.php?db=ct&n=690 ; https://www.frews.cz/eliska-junkova-aneb-pribeh-ceske-zavodnice-ktera-se-zapsala-do-historie"
+ },
+ {
+  "where": "research/0.89/ach/amateurs.json → Хойссер",
+  "was": "из Цюриха, фабрика в Кляйншмалькальдене, умер после аварии 1928",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://de.wikipedia.org/wiki/Huldreich_Heusser"
+ },
+ {
+  "where": "research/0.89/ach/amateurs.json → Исберг",
+  "was": "швед, в Норвегии с 1906, гараж и заправка, без спонсоров",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.goldenera.fi/di.htm"
+ },
+ {
+  "where": "research/0.89/ach/amateurs.json → Дэвенпорт (рассказ)",
+  "was": "семейное производство шёлковой тесьмы и лент, свой «Паук», ушёл в 1931",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.thesahb.com/the-spiders-web ; https://speedreaders.info/24798-the-spiders-web"
+ },
+ {
+  "where": "research/0.89/ach/amateurs.json → Ельм",
+  "was": "заявлен от Hjelms Bil AB на Гран-при Швеции (зимнем, 1931)",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.goldenera.fi/gp3101.htm"
+ },
+ {
+  "where": "research/0.89/ach/amateurs.json → Бартлетт",
+  "was": "заводской мотогонщик Zenith, автобусы в Катумбе и Науре",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://speedcafe.com/maroubra-speedway-legend-hope-bartlett-first-hall-of-fame-inductee-for-2019"
+ },
+ {
+  "where": "research/0.89/ach/amateurs.json → Клейниг",
+  "was": "своя мастерская с 1938, «Клейниг-Гудзон»",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://primotipo.com/2019/12/06/frank-kleinig-kleinig-hudson-special"
+ },
+ {
+  "where": "research/0.89/ach/amateurs.json → Штубер",
+  "was": "механик, гараж в Берне, капитан",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://forums.autosport.com/topic/75337-whatever-happened-to-hans-stuber"
+ },
+ {
+  "where": "research/0.89/ach/amateurs.json → Тадини",
+  "was": "торговля одеждой и тканями, Бергамо, основатель «Скудерии», король Стельвио",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/Mario_Tadini"
+ },
+ {
+  "where": "research/0.89/ach/amateurs.json → Доре",
+  "was": "авиамеханик, лётчик, автосалон",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.goldenera.fi/dd.htm"
+ },
+ {
+  "where": "research/0.89/ach/amateurs.json → Бракко",
+  "was": "последняя победа 1956, Биелла — Петтиненго (motorsportmemorial называет Биелла — Оропу 20 июля)",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://it.wikipedia.org/wiki/Giovanni_Bracco"
+ },
+ {
+  "where": "research/0.89/ach/amateurs.json → Беляев",
+  "was": "директор правления «Невского парохода»; 1898-10-23, 39 вёрст, 1:33:36, Clément",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D1%8F%D0%B5%D0%B2,_%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB_%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B5%D0%B2%D0%B8%D1%87 ; http://www.tsar-auto-club.spb.ru/publishing/kiriletz/beljajeff.html"
+ },
+ {
+  "where": "DRV89 world/major: Сис",
+  "was": "Renault, 1906, механик Луи Рено",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/Ferenc_Szisz"
+ },
+ {
+  "where": "DRV89 world/major: Мерфи",
+  "was": "Гран-при Франции 1921-07-25, Duesenberg; начинал механиком",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.nytimes.com/1924/09/16/archives/jimmy-murphy-dies-in-auto-race-crash-national-speedway-champion.html"
+ },
+ {
+  "where": "DRV89 world/major: Коллинз",
+  "was": "порядок побед: Тарга 1955, Бельгия и Франция 1956, Британия 1958",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/Peter_Collins_%28racing_driver%29"
+ },
+ {
+  "where": "DRV89 world/major: Мутон",
+  "was": "«Акрополис» 1982-06-03, 3-я из 4",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/Mich%C3%A8le_Mouton"
+ },
+ {
+  "where": "DRV89 world/major: Канккунен",
+  "was": "«Сафари» 1991-04-01, 10-я победа",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.juwra.com/safari_1991.html"
+ },
+ {
+  "where": "DRV89 world/major: Доусон",
+  "was": "Cobe Trophy 1910-07-04, Marmon",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/Cobe_Trophy_Race"
+ },
+ {
+  "where": "DRV89 world/major: Вукович",
+  "was": "Детройт 1952-08-30, Kuzma-Offenhauser",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://porschecarshistory.com/wp-content/old/biblio3/33/Indy_Historical_Record_Book.pdf"
+ },
+ {
+  "where": "DRV89 world/major: Ребаке",
+  "was": "«Роуд Америка» 1982-09-19, March; единственная победа (в рассказе яснее: «первую гонку CART на этой трассе»)",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.racing-reference.info/race/1982_Road_America_200/R"
+ },
+ {
+  "where": "DRV89 world/major: Коган",
+  "was": "Финикс 1986-04-06, March",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.champcarstats.com/year/1986.htm"
+ },
+ {
+  "where": "DRV89 world/major: Харрун",
+  "was": "Remy Brassard 1910-05-30, Marmon, 50 миль",
+  "ok": true,
+  "fix_ru": "",
+  "src": "http://www.champcarstats.com/year/1910.htm"
+ },
+ {
+  "where": "DRV89 world/major: Тецлафф",
+  "was": "Такома 1912-07-06",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/1912_AAA_Championship_Car_season"
+ },
+ {
+  "where": "DRV89 world/major: Шоу",
+  "was": "Бриджвилл 1930-07-04, Smith-Miller",
+  "ok": true,
+  "fix_ru": "",
+  "src": "http://www.champcarstats.com/year/1930.htm"
+ },
+ {
+  "where": "DRV89 world/major: Роуз",
+  "was": "Сиракьюс 1939-09-02",
+  "ok": true,
+  "fix_ru": "",
+  "src": "http://www.champcarstats.com/year/1939.htm"
+ },
+ {
+  "where": "DRV89 world/major: Маккласки",
+  "was": "Онтарио 1972-09-03, McLaren-Offy",
+  "ok": true,
+  "fix_ru": "",
+  "src": "http://www.champcarstats.com/races/197208.htm"
+ },
+ {
+  "where": "DRV89 world/major: Рикенбакер",
+  "was": "Шипсхед-Бей 1916-05-13, Maxwell",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/1916_AAA_Championship_Car_season"
+ },
+ {
+  "where": "DRV89 world/major: Реста",
+  "was": "Омаха 1916-07-15, Peugeot",
+  "ok": true,
+  "fix_ru": "",
+  "src": "http://www.champcarstats.com/races/191606.htm"
+ },
+ {
+  "where": "DRV89 world/major: Де Паоло",
+  "was": "Фулфорд 1926-02-22, Duesenberg",
+  "ok": true,
+  "fix_ru": "",
+  "src": "http://www.dlg.speedfreaks.org/archive/book/1926.pdf"
+ },
+ {
+  "where": "DRV89 world/major: Мейс",
+  "was": "Сиракьюс 1941-09-01",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/1941_AAA_Championship_Car_season"
+ },
+ {
+  "where": "DRV89 world/major: Сакс",
+  "was": "Трентон 1959-09-27, Meskowski-Offy",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/Trenton_150"
+ },
+ {
+  "where": "DRV89 world/major: Брэнсон",
+  "was": "Сакраменто 1965-10-24",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/1965_USAC_Championship_Car_season"
+ },
+ {
+  "where": "DRV89 world/major: Купер",
+  "was": "Финикс 1915-11-20, Stutz, 109 миль",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/Phoenix_100"
+ },
+ {
+  "where": "DRV89 world/major: Беттенхаузен",
+  "was": "Лэнгхорн 1951-06-24",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/1951_AAA_Championship_Car_season"
+ },
+ {
+  "where": "DRV89 world/major: Руби",
+  "was": "Трентон 1970-04-26",
+  "ok": true,
+  "fix_ru": "",
+  "src": "http://www.champcarstats.com/year/1970.htm"
+ },
+ {
+  "where": "DRV89 world/major: Эл Анзер",
+  "was": "«Техас 200» 1973-04-07",
+  "ok": true,
+  "fix_ru": "",
+  "src": "http://www.champcarstats.com/history/chronrace2.htm"
+ },
+ {
+  "where": "DRV89 world/major: Бобби Анзер",
+  "was": "Мичиган 1979-07-15; Пайкс-Пик 10 раз в абсолюте",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.industrydocuments.ucsf.edu/docs/pfvb0076 ; https://en.wikipedia.org/wiki/Bobby_Unser"
+ },
+ {
+  "where": "DRV89 world/major: Мирс",
+  "was": "«Мичиган 500» 1991-08-04, последняя победа",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/1991_Michigan_500"
+ },
+ {
+  "where": "DRV89 world/major: Андретти",
+  "was": "Портленд 1986-06-15, Lola",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.champcarstats.com/year/1986.htm"
+ },
+ {
+  "where": "DRV89 world/major: Пагани",
+  "was": "Ассен 1949-07-09, 500 см³",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/1949_Dutch_TT"
+ },
+ {
+  "where": "DRV89 world/major: Грэм",
+  "was": "Берн 1951-05-27, 350 см³, Velocette",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/1951_Swiss_motorcycle_Grand_Prix"
+ },
+ {
+  "where": "DRV89 world/major: Андерсон",
+  "was": "Берн 1954-08-22, 350 см³",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/1954_Grand_Prix_motorcycle_racing_season"
+ },
+ {
+  "where": "DRV89 world/major: Рейни",
+  "was": "Андерсторп 1990-08-12",
+  "ok": true,
+  "fix_ru": "",
+  "src": "http://motorsportwinners.com/defunct/500cc-world-motorcycle-championship"
+ },
+ {
+  "where": "DRV89 world/major: Дьюк",
+  "was": "Берн 1954-08-22, 500 см³",
+  "ok": true,
+  "fix_ru": "",
+  "src": "http://motorsportwinners.com/defunct/500cc-world-motorcycle-championship"
+ },
+ {
+  "where": "DRV89 world/major: Уббиали",
+  "was": "Нюрбургринг 1958-07-20, 125 см³",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/1958_Grand_Prix_motorcycle_racing_season"
+ },
+ {
+  "where": "DRV89 world/major: Хейлвуд",
+  "was": "Заксенринг 1966-07-17, 250 см³",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/1966_Grand_Prix_motorcycle_racing_season"
+ },
+ {
+  "where": "DRV89 world/major: Ньето",
+  "was": "Нюрбургринг 1978-08-20, 125 см³",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/1978_German_motorcycle_Grand_Prix"
+ },
+ {
+  "where": "DRV89 world/major: Агостини",
+  "was": "Иматра 1972-07-30, 350 см³",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.wikipedia.org/wiki/1972_Grand_Prix_motorcycle_racing_season"
+ }
+]
