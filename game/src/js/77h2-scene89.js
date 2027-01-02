@@ -184,7 +184,7 @@ function sh89Scene(s,q,own){if(!own&&!s.hist&&!(s.car&&s.car.style)&&sh89Own(s))
   return Promise.all([sh89Flag(cc,y),fonts]).then(([flag])=>{const cv=mkCanvas(SC89.W*q,SC89.H*q),g=cv.getContext('2d');SC89.k=q;g.scale(q,q);
     const C={kind,y,cc,brand,sign2,flag,flagCol:'#7a2420',seed:hashStr(key.slice(0,40))%9973,brick:['#6e3a2c','#74402e','#643630'][hashStr(brand||'a')%3],gy:0};SC89_P[kind](g,C);if(!C.fly)sh89Ground(g,C,kind);
     let ok=false;SC89.softly=0;const air=md?!!(G.air&&G.air.models||[]).includes(md):sh89Icon(s)==='plane';
-    try{if(air)ok=sh89PutPlane(g,s,C,md);else{const S=md?modelSpec(md,kind==='track'?(isMoto(md)?0:1):0,y,{country:cc,mech:false}):sh89Spec3(s,C);
+    try{if(air)ok=sh89PutPlane(g,s,C,md);else{const S=md?modelSpec(md,kind==='track'?(isMoto(md)?0:2):0,y,{country:cc,mech:false}):sh89Spec3(s,C);
       // в стороне — ряд таких же машин других цветов
       if(kind==='factory'&&q===1&&S.style!=='moto')['#8fae94','#9c2a24','#6f9cc0'].forEach((c,i)=>sh89PutCar(g,Object.assign({},S,{color:c,key:S.key+'|r'+i,lg:S.lg}),C,{small:1,w:132-i*10,h:84,x:62+i*116,wy:494-i*3}));
       ok=sh89PutCar(g,S,C);}}catch(e){errQuiet(e);}

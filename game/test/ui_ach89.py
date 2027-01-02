@@ -32,6 +32,9 @@ with sync_playwright() as p:
         # новая ступень — раскрывается сама
         pg.evaluate("()=>{G.pending=[];tab='log';for(let i=0;i<2;i++)G.raceLog.push({y:1908,key:'vanderbilt-190'+(4+i)+'z',name:'Кубок Вандербильта',model:'MSM 20',place:1,drv:'MS',team:[1]});achCheck80(G);render();}")
         t.shot(pg,f'new-{w}',2500);t.ck(pg.evaluate("()=>!!document.querySelector('.sh89-o')||/Достижение/.test((document.querySelector('#sheet')||{}).innerText||'')"),f'{w}: поздравление показано')
+        # окна — по очереди: пока открыты газета или лист, щит ждёт
+        r=pg.evaluate("()=>{while(sh89Close());G.achShow89=[['cars',0]];const w=document.getElementById('paperWrap');w.hidden=false;achShow89();const a=!!document.querySelector('.sh89-o');w.hidden=true;openSheet('<p>x</p>');achShow89();const b=!!document.querySelector('.sh89-o');closeSheet();achShow89();return [a,b,!!document.querySelector('.sh89-o')];}")
+        t.ck(r==[False,False,True],f'{w}: щит ждёт газету и лист {r}')
         pg.context.close()
     b.close()
 t.end()
