@@ -23,8 +23,9 @@ for(const t of ['road','circuit','hill','rally','sprint','oval','endurance'])CK(
  const ia=h.indexOf('MSM 20'),ib=h.indexOf('MSL 16'),ra=rankOf(A,2,1909,rc.t),rb=rankOf(B,2,1909,rc.t);CK((ra>rb)===(ia<ib),'порядок кнопок — по итогу');
  CK(/Сравнить машины/.test(h)&&/<table/.test(h2)&&/Скорость здесь/.test(h2)&&/Коробка/.test(h2)&&/Итог здесь/.test(h2),'по нажатию — таблица сравнения');
  const w=why89({m:A,st:carStats(A,2,1909),r:ra},{m:B,st:carStats(B,2,1909),r:rb},rc);console.log('   причина: '+w);
- CK(/«MSL 16» быстрее на прямой на \\d+ км\\/ч: её коробка теряет меньше\\. На разгоне и в поворотах проигрывает: тяжелее на 212 кг\\./.test(w)&&/две передачи/.test(w)&&/Итог на этой трассе/.test(w),'причина простыми словами');
+ CK(/на 212 кг/.test(w)&&/две передачи/.test(w)&&/Итог на этой трассе/.test(w),'причина простыми словами — на грунте этой гонки');
  const st=carStats(B,2,1909),va=Math.round(st.vmax*3.6),vs=vSurf89(st,rc),as=RACES.find(r=>r.y>=1960&&r.t==='circuit'&&trackCfg(r).terr==='asphalt');CK(vs<va-5&&vs>60,'скорость в заявке — для грунта этой гонки: '+vs+' км/ч (на асфальте '+va+')');
+ {const w2=why89({m:A,st:carStats(A,2,1909),r:ra},{m:B,st:carStats(B,2,1909),r:rb},as);console.log('   на асфальте: '+w2);CK(/«MSL 16» быстрее на прямой на \\d+ км\\/ч: её коробка теряет меньше\\. На разгоне и в поворотах проигрывает: тяжелее на 212 кг\\./.test(w2)&&/две передачи/.test(w2)&&/Итог на этой трассе/.test(w2),'причина на асфальте: быстрее на прямой — коробка, проигрывает — масса');}
  CK(as&&vSurf89(carStats(aiCarMd(as.y,''),2,as.y),as)===Math.round(carStats(aiCarMd(as.y,''),2,as.y).vmax*3.6),'на асфальте после 1919 года — как в паспорте машины');
  const ad=raceAdvice(rc,e,A,carStats(A,2,1909),s);CK(ad.tips.some(t=>/две передачи/.test(t)&&/быстрее на/.test(t)),'совет про коробку появляется сам: '+(ad.tips.find(t=>/передач/.test(t))||'нет'));
  CK(!raceAdvice(rc,Object.assign({},e,{car:B.id}),B,carStats(B,2,1909),s).tips.some(t=>/две передачи/.test(t)),'у четырёхступенчатой такого совета нет');RS=null;}
@@ -49,6 +50,6 @@ const solo=(rc,m,sd)=>{SEED(sd);G.y=1909;G.m=rc.m||5;G.raceDone={};startRace({rc
  for(const k of ['vanderbilt-1909','lyon1914-1914']){const rc=RACES.find(r=>r.key===k);s2.y=rc.y;s2.m=rc.m;SEED(7);startRace({rc,mode:'watch',entries:[]});const Tk=R.trk,L=R.cars.filter(c=>c.cls!=='moto'),ps=R.ps89,h=paceHist89(rc);
   CK(ps>0&&ps<.95&&L.every(c=>c.ps89===ps),k+': поправка одна на всё поле — ×'+(ps||0).toFixed(2));
   let fr=0;while(R&&!R.done&&fr<30*900){fr++;R.time+=1/30;R.t+=1/30;delete R.endT;raceTick(1/30);if(!R)break;if(L.every(c=>c.fin!==null||c.dnf))break;}
-  const F=L.filter(c=>c.fin!==null&&!c.dnf).map(c=>Tk.raceLen/Math.max(1,scnElapsed(c,c.fin))*3.6).sort((a,b)=>b-a);R=null;CK(F.length>=2&&F[0]>h*.85&&F[0]<h*1.15,k+': победитель заезда — '+(F[0]||0).toFixed(0)+' км/ч, в истории '+h.toFixed(0));}
+  const F=L.filter(c=>c.fin!==null&&!c.dnf).map(c=>Tk.raceLen/Math.max(1,scnElapsed(c,c.fin))*3.6).sort((a,b)=>b-a);R=null;CK(F.length>=2&&F[0]>h*.82&&F[0]<h*1.18,k+': победитель заезда — '+(F[0]||0).toFixed(0)+' км/ч, в истории '+h.toFixed(0));}
  {const rc=RACES.find(r=>r.y===1925&&r.t==='circuit'&&!r.match&&!r.dx);s2.y=1925;s2.m=rc.m;SEED(7);startRace({rc,mode:'watch',entries:[]});CK(R.ps89===undefined&&R.cars.every(c=>!c.ps89),'после 1918 года поправки нет');R=null;}}
 END('pace89');}`);

@@ -54,7 +54,7 @@ function gearK89(md,prep,y,t){try{const B=gearBox89(md);if(!B||!B.hole||md.g84||
 // до ±10 % массы поля (у лёгкой — до −9 %) поправка равна отношению масс; дальше растёт всё медленнее и стремится к +18 % и −15 %, не достигая их
 function mSoft89(K){const d=K-1,a=Math.abs(d),d0=d>0?.10:.09,L=d>0?.18:.15;return !(a>d0)?K:1+(d>0?1:-1)*(d0+(L-d0)*(1-Math.exp(-(a-d0)/(L-d0))));}
 /* ---------- 3. темп гонок до 1919 года: состояние дороги по паспорту гонки (89.14 п. 1) ---------- */
-const PACE89={y0:1895,y1:1918,e:1,lo:.55,hi:1.4,vhi:1.1,c:1.2,off:0,
+const PACE89={y0:1895,y1:1918,e:1,lo:.55,hi:1.4,vhi:1.1,c:1.17,off:0,
   def:{road:[[1895,1],[1900,.97],[1906,.86],[1914,.84],[1918,.88]],hill:[[1895,1],[1901,.8],[1914,.8],[1918,.85]],oval:[[1907,.82],[1918,.85]]}};
 function paceSec89(t){t=String(t||'');let q=/(\d+):(\d\d):(\d\d)/.exec(t);if(q)return +q[1]*3600+ +q[2]*60+ +q[3];q=/^(\d+):(\d\d)(?:[.,]\d+)?(?:\s|$)/.exec(t);if(q)return +q[1]*60+ +q[2];
   q=/(?:(\d+)\s*[hч])?\s*(?:(\d+)\s*(?:m|мин))?\s*(?:([\d.,]+)\s*(?:s|с))?/.exec(t);return q?(+q[1]||0)*3600+(+q[2]||0)*60+(parseFloat((q[3]||'0').replace(',','.'))||0):0;}
@@ -83,8 +83,9 @@ function pacePrev89(rc){if(!paceOn89(rc))return 1;const k=rc.key+'|'+(G?G.y+'|'+
   try{Math.random=mulberry32(hashStr(rc.key));const ai=raceField(rc,G,1,[]).filter(e=>e&&e.md&&!isMoto(e.md));if(ai.length){const vref=Math.max(...ai.map(e=>carStats(e.md,e.prep,rc.y).vmax)),T=buildTrack(rc,vref);s=paceSolve89(rc,T,ai.map((e,i)=>mkRaceCar(Object.assign({},e,{num:i+10}),rc.y,T)));}}catch(e){errQuiet(e);}finally{Math.random=r0;}
   return PACE89_P[k]=s;}
 // наибольшая скорость машины на покрытии этой гонки, км/ч: сопротивление качению дороги (грунт ×1,5, пляж ×1,6) и состояние дороги до 1919 года
-function vSurf89(st,rc){try{if(!st||!rc||!(st.P>0))return Math.round((st&&st.vmax||0)*3.6);const terr=TERR[trackCfg(rc).terr]||TERR.dirt,g=9.81,m=st.kg,R0=st.crr*(terr.crr||1)*m*g;let v=st.vmax||20;for(let i=0;i<30;i++){const f=st.kd*v*v*v+R0*v-st.P,df=3*st.kd*v*v+R0;v=Math.max(3,v-f/df);}
-    const s=pacePrev89(rc);return Math.round(v*Math.min(s,PACE89.vhi)*3.6);}catch(e){errQuiet(e);return Math.round((st&&st.vmax||0)*3.6);}}
+function vSurf89(st,rc){return Math.round(vSurfF89(st,rc));}
+function vSurfF89(st,rc){try{if(!st||!rc||!(st.P>0))return (st&&st.vmax||0)*3.6;const terr=TERR[trackCfg(rc).terr]||TERR.dirt,g=9.81,m=st.kg,R0=st.crr*(terr.crr||1)*m*g;let v=st.vmax||20;for(let i=0;i<30;i++){const f=st.kd*v*v*v+R0*v-st.P,df=3*st.kd*v*v+R0;v=Math.max(3,v-f/df);}
+    const s=pacePrev89(rc);return v*Math.min(s,PACE89.vhi)*3.6;}catch(e){errQuiet(e);return (st&&st.vmax||0)*3.6;}}
 function statsLine89(st,rc){return statsLine(st).replace(/^\d+ км\/ч/,vSurf89(st,rc)+' км/ч');}
 // итог на этой трассе: во сколько раз дольше лучшей из своих (расчёт: время ∝ сила^−0,56)
 function lagPct89(r,best){return r>0&&best>0?(Math.pow(best/r,.56)-1)*100:0;}
@@ -96,7 +97,7 @@ function carChips89(s,rc,e,i,cars,md){const L=carRows89(s,rc,e,cars),one=L.filte
   const can=L.filter(x=>x.lag>=0).length>1&&!isMoto(md);
   return `<div class="chips">${h}</div>${can?`<button class="linkbtn" style="margin-top:6px" data-act="rCmp89">${RS&&RS.cmp89?'Скрыть сравнение ▴':'Сравнить машины ▾'}</button>${RS&&RS.cmp89?cmpHTML89(s,rc,e,L.filter(x=>x.lag>=0),md):''}`:''}`;}
 // причина простыми словами: A и B — {m, st, r}
-function why89(A,B,rc){const out=[],nm=x=>'«'+x.m.name+'»',va=vSurf89(A.st,rc),vb=vSurf89(B.st,rc),dv=Math.abs(va-vb),V=dv>=1?(va>vb?A:B):null,O=V===A?B:A,dk=Math.abs(A.st.kg-B.st.kg),H=dk>=15?(A.st.kg>B.st.kg?A:B):null,Lt=H===A?B:A;
+function why89(A,B,rc){const out=[],nm=x=>'«'+x.m.name+'»',va=vSurfF89(A.st,rc),vb=vSurfF89(B.st,rc),dv=Math.max(1,Math.round(Math.abs(va-vb))),V=Math.abs(va-vb)>=.5?(va>vb?A:B):null,O=V===A?B:A,dk=Math.abs(A.st.kg-B.st.kg),H=dk>=15?(A.st.kg>B.st.kg?A:B):null,Lt=H===A?B:A;
   if(V){const dh=Math.round(V.st.hp-O.st.hp),ge=(V.st.gb89&&V.st.gb89.eff||0)-(O.st.gb89&&O.st.gb89.eff||0);const c=dh>=2?`: мотор сильнее на ${dh} л.с.`:ge>.009?': её коробка теряет меньше':V.st.kd<O.st.kd*.98?': кузов меньше сопротивляется воздуху':'';
     out.push(H===V?`${nm(V)} быстрее на прямой на ${dv} км/ч${c}. На разгоне и в поворотах проигрывает: тяжелее на ${fmtN(Math.round(dk))} кг.`:H?`${nm(V)} быстрее на прямой на ${dv} км/ч${c} и легче на ${fmtN(Math.round(dk))} кг.`:`${nm(V)} быстрее на прямой на ${dv} км/ч${c}.`);}
   else if(H)out.push(`${nm(Lt)} легче на ${fmtN(Math.round(dk))} кг: выигрывает на разгоне и в поворотах.`);
