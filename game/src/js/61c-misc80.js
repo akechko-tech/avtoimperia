@@ -11,8 +11,6 @@ ACT.devCancel80=d=>{if(typeof confirm==='function'&&!confirm('Отменить �
 
 // 8.3: «Заменить» в строке узла (31z2-swap83.js)
 ACT.swap83=function(d){const s=G,md=(s.models||[]).find(m=>m.id===+d.id);if(md)swapSheet83(s,md,d.k);};
-ACT.swap83do=function(d){const s=G,md=(s.models||[]).find(m=>m.id===+d.id);if(!md)return;const why=swapWhy(s,md,d.k,d.x);if(why){toast(capF(why));return;}
-  if(swapDo(s,md,d.k,d.x)){closeSheet();save();rerender();flushToasts();}};
 // 8.4: «Рынок» — новая страна и цена по стране (30p-market80.js)
 ACT.mkNew80=function(){mkNewSheet80(G);};
 {const m0=ACT.mk9;ACT.mk9=function(d){try{if(!sheet.hidden)closeSheet();}catch(e){errQuiet(e);}return m0.apply(this,arguments);};}

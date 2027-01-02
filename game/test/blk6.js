@@ -23,9 +23,9 @@ require('./harness.js')(`{
    const Lw=swapList83(s,md,'w'),Le=swapList83(s,md,'e');CK(Lw.length>0&&Le.length>0,'есть из чего выбрать: шины '+Lw.length+', моторы '+Le.length);
    const lw=swapLoss83(s,md,'w'),le=swapLoss83(s,md,'e');CK(lw.w===0&&lw.n===0&&le.w===4&&le.n>0,'шины — без простоя; мотор — 4 недели, потеря '+le.n+' машин');
    CK(Lw[0].c<Le[0].c,'шины дешевле мотора: '+Lw[0].c+' против '+Le[0].c);
-   let html='';const os=openSheet;openSheet=x=>{html=x;};try{swapSheet83(s,md,'e');}finally{openSheet=os;}CK(/4 недели/.test(html)&&/прибыли/.test(html)&&/data-act="swap83do"/.test(html),'лист замены: цена, срок и потеря выпуска до замены');
+   let html='';const os=openSheet;openSheet=x=>{html=x;};try{swapSheet83(s,md,'e');}finally{openSheet=os;}CK(/data-act="rf89pick"/.test(html)&&/data-act="rf89row"/.test(html),'лист замены — общий лист «Переоснастить» (0.89), раскрыт нужный узел');
    const c0=s.cash,o=Le[0];s.cash=Math.max(s.cash,o.c*3);const c1=s.cash;CK(swapDo(s,md,'e',o.x.id)&&md.e===o.x.id&&md.halt>0&&Math.round(c1-s.cash)===o.c,'замена мотора: узел стоит, линия встала, деньги списаны');
-   CK(/Заменить/.test(swapRowsHTML83(md,s))&&/disabled/.test(swapRowsHTML83(md,s)),'пока идёт переналадка — вторую не начать');}
+   CK(/Заменить/.test(swapRowsHTML83(md,s))&&!/disabled/.test(swapRowsHTML83(md,s))&&/в ту же остановку/.test(swapRowsHTML83(md,s)),'пока идёт переналадка — узлы добавляются в ту же остановку (0.89)');}
   // ================= 8.4. «Рынок»: весь мир и страна =================
   {const s=load('ford-1957-06');s.ui=s.ui||{};delete s.ui.mk9;CK(mk9C(s)==='world','8.4: «Весь мир» открыт сразу');
    const cs=mkOrder80(s),bar=mk9BarHTML(s);CK(cs[0]===s.country&&cs.every(c=>mkHere80(s,c))&&/Весь мир/.test(bar)&&bar.indexOf('Весь мир')<bar.indexOf(COUNTRIES[s.country].name),'полоса: мир, дома, потом страны, где вы есть ('+cs.join(',')+')');

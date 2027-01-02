@@ -51,9 +51,11 @@ with sync_playwright() as p:
     CK(n == 5, '8.3, 83.49: в «Комплектации» — «Заменить» у пяти узлов (кузов — новой моделью): %d' % n)
     pg.evaluate("id=>document.querySelector('#mdc'+id+' [data-act=swap83][data-k=e]').click()", mid); pg.wait_for_timeout(300)
     sh = pg.evaluate("()=>sheet.hidden?'':sb.innerText")
-    CK('недел' in sh and 'Поставить' in sh, 'лист замены мотора: простой, потеря выпуска, «Поставить»')
+    CK('переоснастить' in sh.lower() and 'себестоимость' in sh, 'лист «Переоснастить» (0.89): раскрыты замены мотора')
+    pg.evaluate("()=>sb.querySelector('[data-act=rf89pick]').click()"); pg.wait_for_timeout(200)
+    sh = pg.evaluate("()=>sb.innerText"); CK('недел' in sh and 'прибыл' in sh.lower(), 'итог: простой и потеря выпуска')
     pg.screenshot(path=out + 'swap_engine.png')
-    pg.evaluate("()=>sb.querySelector('[data-act=swap83do]:not([disabled])').click()"); pg.wait_for_timeout(300)
+    pg.evaluate("()=>sb.querySelector('[data-act=rf89do]:not([disabled])').click()"); pg.wait_for_timeout(300)
     CK(pg.evaluate("id=>G.models.find(x=>x.id===id).halt>0", mid), '«Поставить» — линия встала на переналадку')
     CK(not errs and pg.evaluate("()=>ERRLOG.list.length") == 0, 'без ошибок страницы и журнала (8.3): ' + '; '.join(errs[:2]))
     # ---------- 8.4: «Рынок» — весь мир и страна ----------
