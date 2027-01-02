@@ -140,7 +140,7 @@ function achSpec89(s,k,lv){const D=def89(k);if(!D||lv<0||!D.st[lv])return null;c
   const nh=nx?pick89(s,k,lv+1):null,next=nx?(nh?`Впереди — ${nh.t==='drv'||D.who==='me'?nh.who:brn89(nh.who)}: ${numT89(k,nx)}`:`Впереди — ${numT89(k,nx)}`):'Выше ступеней нет';
   const rc=k==='records'&&rec89(s);if(rc){head=rc.k==='h24'?'Суточный рекорд':rc.k==='mlsr'?'Рекорд скорости, мото':'Рекорд скорости';num=String(rc.v).replace('.',',');unit='км/ч';}
   const sp={id:k+'|'+lv,k,lv,n,metal:R[1],rare:R[0],brand:'',sub:'',head,num,unit,lines:L,plate:'',plate2:'',img:'',icon:{'📊':'town','🚢':'ship'}[D.ic]||D.ic,who:D.who,c:s.country,y:M.y||s.y,hist:null,mine:M};
-  if(h){sp.img=h.img||'';sp.c=h.c||sp.c;sp.y=h.ym||h.y||sp.y;sp.car=h.car||'';const hw=h.t==='drv'||h.t==='tt'&&D.who==='me';sp.brand=hw?surn89(h.who).toUpperCase():h.who.replace(/\s*\(.*$/,'');
+  if(h){sp.img=h.img||'';sp.c=h.c||sp.c;sp.y=h.ym||h.y||(/^\d{4}/.test(h.years||'')?+h.years.slice(0,4)+10:0)||sp.y;sp.car=h.car||'';const hw=h.t==='drv'||h.t==='tt'&&D.who==='me';sp.brand=hw?surn89(h.who).toUpperCase():h.who.replace(/\s*\(.*$/,'');
     const own=h.t==='br'&&String(h.who).split(' ')[0].toLowerCase()===String(s.company||'').split(' ')[0].toLowerCase();
     L.push(own?'Вы повторили собственную историю:':`Вы повторили путь ${hw?gen89(h.who):brp89(h.who)}:`);
     if(h.t==='drv'){const ht=h.lv==='club'&&/hill/.test(h.kind)?' на подъёмах':'',d=date89(h.date),sh=String(h.race).split(/[:(]/)[0].replace(/^Подъём (на гору |на )?/,'').trim().replace(/^(Гонка|Приз) /,x=>x.toLowerCase()),sh2=sh.split(',')[0];sp.sub=[h.ser||(h.lv==='club'?'клубные гонки':''),cn89(h.c)].filter(Boolean);
