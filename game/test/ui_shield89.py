@@ -30,6 +30,10 @@ def main():
                 t.taps(pg,f'{nm} {w}','.sh89-o button');pg.click('.sh89-tb');pg.wait_for_timeout(900);t.ck(pg.evaluate("()=>document.querySelector('.sh89-o .sh89').classList.contains('back')"),f'{nm} {w}: перевернулся')
                 if nm=='ru':
                     pg.wait_for_function("()=>!document.querySelector('.sh89-own:empty')&&!SH89.q.length",timeout=60000);pg.wait_for_timeout(400);o=pg.evaluate("()=>{const e=document.querySelector('.sh89-bi'),c=document.querySelector('.sh89-own canvas').getContext('2d').getImageData(620,420,1,1).data;return [e.scrollWidth<=e.clientWidth+1,c[3]];}");t.ck(o[0] and o[1]==255,f'оборот {w}: {o}');t.shot(pg,f'back-{w}',100)
+                    o=pg.evaluate("()=>{const q=s=>document.querySelector('.sh89-o '+s),r=e=>e.getBoundingClientRect(),b=r(q('.sh89-bi'));const y=['.sh89-bt b','.sh89-bt span','.sh89-own','.sh89-sl','.sh89-bi h4','.sh89-ah','.sh89-old'].map(s=>r(q(s)).top);return {por:y.every((v,i)=>!i||v>=y[i-1]-1),sil:!!q('.sh89-sil canvas'),old:!!q('.sh89-old canvas'),oh:r(q('.sh89-old')).height,ow:r(q('.sh89-own')).width/b.width,x:r(q('.sh89-bi')).right<=innerWidth,top:r(q('.sh89-b')).top>=r(q('.sh89-x')).bottom-4||r(q('.sh89-b')).right<r(q('.sh89-x')).left};}")
+                    t.ck(o['por'],f'оборот {w}: порядок макета');t.ck(o['sil'] and o['old'],f'оборот {w}: контур и старое фото {o}');t.ck(o['oh']>=70 and o['ow']>.97,f'оборот {w}: полоса и картина во всю ширину {o}');t.ck(o['x'] and o['top'],f'оборот {w}: крестик не на рамке {o}')
+                    # длинный рассказ: полоса уменьшается, дальше — прокрутка
+                    z=pg.evaluate("()=>{const q=s=>document.querySelector('.sh89-o '+s),p=q('.sh89-bi h4').nextElementSibling,t=p.textContent,h0=q('.sh89-old').offsetHeight;p.textContent=t.repeat(12);const e=q('.sh89-bi'),r=[h0,q('.sh89-old').offsetHeight,e.scrollHeight>e.clientHeight];p.textContent=t;return r;}");t.ck(z[1]<=z[0] and z[1]>=70 and z[2],f'оборот {w}: длинный рассказ {z}')
                 if nm=='ru':pg.click('.sh89-o .go')
                 elif nm=='en':pg.click('.sh89-x')
                 elif nm=='crosley':pg.keyboard.press('Escape')

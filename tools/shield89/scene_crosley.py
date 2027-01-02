@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """0.89 (89.18): картина «Crosley CC 1948» — сцена второго образца автора без надписей: название марки, заголовок, рамка и лавр убраны,
    небо под названием и мокрый асфальт под заголовком восстановлены. Остаются вывеска завода, башня и номер машины — это часть сцены.
-   python3 tools/shield89/scene_crosley.py <образец.png> [куда.webp]   → docs/img/shield/crosley-cc-1948.webp (1060×596 точек)"""
+   python3 tools/shield89/scene_crosley.py <образец.png> [куда.webp]   → docs/img/shield/crosley-cc-1948.webp (1060×850 точек)"""
 import sys, os
 import cv2, numpy as np
 from PIL import Image
@@ -39,8 +39,12 @@ b = (np.clip(im, 0, 1) * 255).astype(np.uint8); b = cv2.inpaint(b, (frame > .5).
 ks = blur(b, 4); f = blur(frame, 1)[..., None]; im = im * (1 - f) + ks * f
 # низ — в тёмно-синий
 t = np.clip((yy - 598) / 62, 0, 1)[..., None]; im = im * (1 - t) + np.array([.028, .085, .14], np.float32) * t
-c = (np.clip(im[Y0:Y1, X0:X1], 0, 1) * 255 + .5).astype(np.uint8); I = Image.fromarray(c)
-for q in range(88, 50, -4):
-    I.save(OUT, 'WEBP', quality=q, method=6)
-    if os.path.getsize(OUT) <= 95 * 1024: break
-print(I.size, q, round(os.path.getsize(OUT) / 1024), 'КБ')
+c = (np.clip(im[Y0:Y1, X0:X1], 0, 1) * 255 + .5).astype(np.uint8)
+from picture import fit, put
+def sky(w, h):
+    """вечернее небо с облаками — в цвет сцены"""
+    r = np.random.default_rng(8); f = np.zeros((h, w), np.float32); a = 1
+    for i in range(5): f += a * cv2.resize(r.random((3 * 2 ** i + 2, 4 * 2 ** i + 2)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC); a *= .55
+    f = (f - f.mean()) / f.std(); y = np.linspace(0, 1, h, dtype=np.float32)[:, None, None]; b = np.array([20, 44, 82], np.float32) * (1 - y) + np.array([44, 78, 122], np.float32) * y
+    c = np.clip((f - .35) / 1.3, 0, 1)[..., None] * .5; lit = np.array([150, 128, 138], np.float32) * (.75 + .35 * y); return b * (1 - c) + lit * c
+put(fit(Image.fromarray(c), .55, 1.07, sky), OUT)                             # 89.19: картина выше — небо сверху продолжено
