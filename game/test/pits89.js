@@ -17,6 +17,6 @@ require('./zamer89-pits.js');
 globalThis.F89_DONE=(F,CK,END)=>{for(const r of F.rows){const lim=r.lim>0;
     if(lim){CK(r.fin&&!r.dry&&r.fuelEnd>3,r.k+': игрок с газом в пол финиширует с бензином — в баке '+r.fuelEnd.toFixed(0)+' %, наименьшее '+r.minF.toFixed(0)+' %'+(r.dnf?', сход: '+r.dnf:''));
       CK(r.badOk===0,r.k+': указатель не обещал «хватит» за круг до пустого бака');CK(r.pitN>=1&&r.fAfter>=99,r.k+': после остановки бак полный — '+(r.fAfter===null?'остановки не было':r.fAfter.toFixed(0)+' %'));}
-    CK(r.aiDry===0,r.k+': соперники без топлива не сходят');CK(r.nStops>=3&&r.share<(r.L<=4?0.095:0.045)/* гонка в 2–4 круга: честный пит-лейн отнимает 6–8 % (замер 2 января: 6,1–8,3), от пяти кругов — цель ТЗ, до 4 % */,r.k+': остановка — '+(r.share*100).toFixed(1)+' % гонки ('+r.loss.toFixed(1)+' с из '+r.win.toFixed(0)+')');}
+    if(r.pitN>=1)CK(r.st0!=='low'&&r.st0!=='bad',r.k+': на старте с полным баком и плановой заправкой указатель не пугает — «'+r.st0+'»');CK(r.aiDry===0,r.k+': соперники без топлива не сходят');CK(r.nStops>=3&&r.share<(r.L<=4?0.095:0.045)/* гонка в 2–4 круга: честный пит-лейн отнимает 6–8 % (замер 2 января: 6,1–8,3), от пяти кругов — цель ТЗ, до 4 % */,r.k+': остановка — '+(r.share*100).toFixed(1)+' % гонки ('+r.loss.toFixed(1)+' с из '+r.win.toFixed(0)+')');}
   END('pits89');};
 if(!process.env.P89_MAPS){process.argv[2]='bgp-1994,gpacf-1996,jpgp-1999,monaco-1995:5,indy-1995,indy-1968';require('./zamer89-fuel.js');}   // P89_MAPS=1 — только заезды по картам
