@@ -158,10 +158,11 @@ with sync_playwright() as p:
     load(pg, 'ford-1957-06')
     pg.evaluate("()=>{tab='log';subSet(G,'log','emp');render();}"); pg.wait_for_timeout(400)
     pg.evaluate("()=>{subGo('fc-ach80');}")   # 0.83 (83.11): раздел по умолчанию свёрнут
-    CK(pg.evaluate("()=>document.querySelectorAll('#fc-ach80 [data-act=ach80]').length") == 8, '8.9: восемь карточек достижений')
-    pg.evaluate("()=>document.querySelector('#fc-ach80 [data-k=cars]').scrollIntoView()"); pg.screenshot(path=out + 'ach80.png')
-    pg.click('#fc-ach80 [data-k=cars]'); pg.wait_for_timeout(300)
-    CK('Ford' in pg.evaluate("()=>sheet.hidden?'':sb.textContent"), 'лестница «Выпущено машин» — со сравнением')
+    CK(pg.evaluate("()=>document.querySelectorAll('#fc-ach80 .on89 [data-act=ach89s]').length") == 8 and pg.evaluate("()=>!document.querySelector('#fc-ach80 .off89')&&!!document.querySelector('#fc-ach80 [data-k=ach89all]')"), '8.9, 89.18: на виду восемь взятых щитов, остальные — по кнопке')
+    pg.evaluate("()=>document.querySelector('#fc-ach80 [data-k=ach89all]').click()"); pg.wait_for_timeout(300)
+    pg.evaluate("()=>document.querySelector('#fc-ach80 [data-act=ach89][data-k=cars]').scrollIntoView({block:'center'})"); pg.screenshot(path=out + 'ach80.png')
+    pg.click('#fc-ach80 [data-act=ach89][data-k=cars]'); pg.wait_for_timeout(300)
+    CK('DeSoto' in pg.evaluate("()=>sheet.hidden?'':sb.textContent"), 'лестница «Выпущено машин» — со сравнением')
     pg.screenshot(path=out + 'ach80_sheet.png'); pg.evaluate("()=>closeSheet()")
     CK(not errs and pg.evaluate("()=>ERRLOG.list.length") == 0, 'без ошибок страницы и журнала (8.9 ступени): ' + '; '.join(errs[:2]))
     # ---------- 8.28: кабинет трофеев ----------

@@ -19,7 +19,7 @@ function fold83Def(k,sec,where){const T=F83_SHUT[where];if(!T||!sec)return true;
 const F83_SUM={
   'sec-dom':s=>s.dom?`победа ${s.dom.y?s.dom.y+' года':'одержана'} — партия продолжается`:'',
   'sec-trophies':()=>'кубки и медали по годам и по видам',
-  'fc-ach80':(s,sec)=>{const b=[...sec.querySelectorAll('b')].map(x=>x.textContent.trim()).filter(x=>x.length>3);return b.length?'последние: '+b.slice(0,2).join(', '):'';},
+  'fc-ach80':(s,sec)=>{if(typeof wBy89==='function'){const f=s.mode==='racer'?0:wBy89(s,'firm').all,m=wBy89(s,'me').all;return [f?`побед фирмы — ${fmtN(f)}`:'',m?`за рулём — ${fmtN(m)}`:''].filter(Boolean).join(', ')||'побед пока нет';}const b=[...sec.querySelectorAll('b')].map(x=>x.textContent.trim()).filter(x=>x.length>3);return b.length?'последние: '+b.slice(0,2).join(', '):'';},
   'sec-titles':()=>'кто впереди в этом году: гонки, техника, выпуск',
   'sec-board':(s,sec)=>{const n=sec.querySelectorAll('.btn:not([disabled])').length;return n?'есть предложения: пари и цели года':'пари с соперниками и цели года';},
   'sec-rivdrv80':(s,sec)=>{const n=sec.querySelectorAll('h3').length;return n?`${n} ${plural(n,'пилот','пилота','пилотов')} — перекупить или позвать на гонку`:'';},
