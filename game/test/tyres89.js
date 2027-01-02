@@ -32,10 +32,10 @@ for(const [id,y] of [['gpacf',1909],['gpacf',1908],['monaco',1937],['monaco',196
 {const rc=RCK('monaco',1965),md=LEAD83(rc),L=k=>tyreLife(md,rc,{tyre:k});CK(L('soft')<L('mid')&&L('mid')<L('hard'),'пробег: мягкие '+L('soft')+', средние '+L('mid')+', жёсткие '+L('hard')+' км');}
 // ---------- дождь с середины гонки: смена окупает остановку, короткий дождь — нет ----------
 const plan0=scnWxPlan;
-const go=(rc,P,sw)=>{scnWxPlan=()=>P;const me=put(rc,'mid');scnWxPlan=plan0;me.fuelRate=0;me.plan83=null;me.punctRate=0;me.tyreRate=1e-7;R.mode='watch';const pl=tyPlan89;if(!sw)tyPlan89=()=>{};R.keep83=1;GO83(900,()=>{me.err=0;if(me.fin!==null||me.dnf)return false;});tyPlan89=pl;const r={t:me.fin,n:me.tyN89||0,k:me.tyreType,d:me.dnf};R=null;return r;};
-{const rc=Object.assign({},RCK('monaco',1985),{laps83:0}),long=[[0,'cloudy',0,0],[.3,'overcast',.9,0]],short=[[0,'cloudy',0,0],[.3,'overcast',.35,0],[.36,'clear',0,0]];
+const go=(rc,P,sw)=>{scnWxPlan=()=>P;const me=put(rc,'mid');scnWxPlan=plan0;me.fuelRate=0;me.plan83=null;me.punctRate=0;me.tyreRate=1e-7;R.mode='watch';const pl=tyPlan89;if(sw!==1)tyPlan89=()=>{};GO83(900,()=>{me.err=0;me.fixNeed=0;me.dmg=0;if(sw===2&&me.lap===1&&!me.fs){me.fs=1;me.tyNext89='rain';me.pitCall=true;}if(me.fin!==null||me.dnf)return false;});tyPlan89=pl;const r={t:me.fin,n:me.tyN89||0,k:me.tyreType,d:me.dnf};R=null;return r;};
+{const rc=RCK('monaco',1985),long=[[0,'cloudy',0,0],[.3,'overcast',.9,0]],short=[[0,'cloudy',0,0],[.3,'overcast',.35,0],[.36,'clear',0,0]];
   const a=go(rc,long,0),b=go(rc,long,1);CK(a.t&&b.t&&b.n>=1&&b.t<a.t,'дождь до финиша: со сменой '+(b.t||0).toFixed(1)+' с ('+b.k+'), без смены '+(a.t||0).toFixed(1)+' с');
-  const c=go(rc,short,0),d=go(rc,short,1);CK(d.n===0,'короткий дождь: в боксы не зовут (смен '+d.n+'), время '+(d.t||0).toFixed(1)+' против '+(c.t||0).toFixed(1));}
+  const c=go(rc,short,0),d=go(rc,short,1),e=go(rc,short,2);CK(e.n>=1&&e.t>c.t+3,'короткий дождь: поехал за дождевыми — проиграл '+((e.t||0)-(c.t||0)).toFixed(1)+' с');CK(d.n===0,'короткий дождь: в боксы не зовут (смен '+d.n+'), время '+(d.t||0).toFixed(1)+' против '+(c.t||0).toFixed(1));}
 // ---------- боксы: вид меняют на всех четырёх ----------
 {const me=put(RCK('monaco',1985),'mid');R.wetK=0;me.tw=[5,5,5,5];twSync(me);CK(twPlan(me,true).length===0,'свежие средние менять незачем');me.tyNext89='rain';CK(twPlan(me,true).length===4,'другой вид — все четыре колеса');const S=pitPlan(me,R.trk);CK(S.what.includes('дождевые шины'),'подпись: '+S.what.join(', '));pitDone(me);CK(me.tyreType==='rain'&&me.tyNext89===null&&me.tw.every(x=>x===0),'после остановки — дождевые');
   R.wetK=1;R.rainK=.9;me.tyreType='mid';pitPlan(me,R.trk);CK(me.tyGo89==='rain','ничего не выбрано — ставят то, что отметил инженер');R=null;}
