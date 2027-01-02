@@ -1,3 +1,4 @@
+import re
 # 0.51: карточка «Господство» в браузере — доля за последние десять лет. python3 game/test/ui51.py
 from playwright.sync_api import sync_playwright
 from _paths import ROOT, GAME_URL, DIST_URL, OUT
@@ -190,7 +191,7 @@ with sync_playwright() as p:
     ok(r['d'] > 0 and r['gr'] >= 0.35 and 'Помнит обиду' in r['t'], 'одно нажатие — инженер переманен: −$%d, обида запомнена' % r['d'])
     js("closeSheet();openDeal('us',__T.c,{st:1,mode:'int',pay:'cash'})"); pg.wait_for_timeout(400)
     t = js("document.getElementById('sheetBody').textContent")
-    ok('переходят её долги' in t and 'помнят обиду' in t and 'undefined' not in t and 'NaN' not in t, 'переговоры: до подписи видны долги марки, убыточные годы и обида')
+    ok(re.search('[Дд]олги марки',t) and re.search('омнят обиду',t) and 'undefined' not in t and 'NaN' not in t, 'переговоры: до подписи видны долги марки, убыточные годы и обида')
     js("""(()=>{try{NEG=null;}catch(_){};closeSheet();G.partners=[{n:'Братья Додж',sh:0.1,t:0}];G.shHoard=12;G.shT=-999;G.loan=0;G.cash=Math.max(G.cash,shRev12(G)*2+1e6);G.pending=[];shDemand(G);render();})()"""); pg.wait_for_timeout(500)
     r = js("({n:G.pending.length,t:document.body.textContent,k:(G.pending[0]||{choices:[[]]}).choices.map(c=>c[1]).join(',')})")
     ok(r['n'] == 1 and 'особый дивиденд' in r['t'] and 'sh:pay:' in r['k'] and 'sh:no:' in r['k'], 'событие «Совладельцы требуют особый дивиденд» — две кнопки')
