@@ -166,7 +166,7 @@ require('./harness.js')(`{
    CK(rdActive(s).length===n1+1&&pj&&pj.kind==='own'&&pj.forMd===md.id,'проект, начатый из карточки модели, помнит модель');
    const e0=md.e,c0=s.cash;s.pending=[];pj.prog=pj.need;s.rd.projs=s.rd.projs.filter(p=>p!==pj);ownDone(s,pj);const x=s.custom[s.custom.length-1];
    const evS=s.pending.find(e=>e.kicker==='КБ · свой узел'),evP=s.pending.find(e=>e.kicker==='КБ · своя разработка');
-   CK(x&&x.name==='Проба-мотор'&&evS&&evP&&/Поставить на «/.test(evS.choices[0][0])&&/Оставить для новой модели/.test(evS.choices[1][0])&&/Запатентовать/.test(evP.choices[0][0]),'узел готов — две газеты: «Поставить на модель / оставить» и отдельно патент');
+   CK(x&&x.name==='Проба-мотор'&&evS&&evP&&/Поставить на «/.test(evS.choices[0][0])&&/Оставить для новой модели/.test(evS.choices[2][0])&&/Запатентовать/.test(evP.choices[0][0]),'узел готов — две газеты: «Поставить на модель / оставить» и отдельно патент');
    CK(/или на модель в выпуске/.test(evP.text),'газета о готовом узле говорит и о модели в выпуске');
    const cost=swapCost(s,md,'e',x.id);s.pending=[evS];resolve(evS.choices[0][1]);
    CK(md.e===x.id&&Math.abs((c0-s.cash)-cost)<1&&md.halt>0.9&&md.swaps&&md.swaps.length===1,'«Поставить»: модель ездит с новым мотором, переналадка оплачена ('+money(cost)+'), выпуск встанет на четыре недели');
@@ -181,7 +181,7 @@ require('./harness.js')(`{
    CK(swapWhy(s2,mB,'e',mB.e)==='этот узел уже стоит на модели'&&/автомобильный|мотоциклетный/.test(swapWhy(s2,s2.models.find(m=>m.status==='prod'&&!isMoto(m)),'e','xe_t1')),'мотоциклетный мотор на автомобиль не ставится; тот же узел — не ставится');
    const A=adviceList(s2).filter(t=>/Свой узел «Запас-мотор» готов, но не стоит ни на одной модели/.test(t.text));
    CK(A.length<=1&&(A.length===0||/Поставить/.test(A[0].btn)),'совет о готовом узле без модели: '+(A[0]?A[0].text.slice(0,100):'узел не лучше прежнего — совета нет'));
-   ACT.mdSwap({id:String(mB.id),k:'e',x:'xe_t1'});CK(mB.e==='xe_t1','кнопка «Поставить» в карточке ставит узел');
+   ACT.mdSwap({id:String(mB.id),k:'e',x:'xe_t1'});ACT.rf89do();CK(mB.e==='xe_t1','кнопка «Поставить» в карточке открывает лист с этим узлом (0.89), кнопка листа его ставит');
    // модель в КБ: узел меняется без денег
    const dv=s2.models.find(m=>m.status==='dev'&&isMoto(m));if(dv){const c1=s2.cash,x3=Object.assign({},x2,{id:'xe_t2',name:'Запас-2'});s2.custom.push(x3);ownSync(s2);CK(swapDo(s2,dv,'e','xe_t2')&&dv.e==='xe_t2'&&s2.cash===c1,'модель в КБ получает узел без переналадки');}
    OWN_UI.md=null;ownDraft=null;}

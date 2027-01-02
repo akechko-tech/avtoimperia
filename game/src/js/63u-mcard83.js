@@ -8,8 +8,8 @@ function mc83Bar(p,tone,w){return `<div class="cmp-bar"><i style="width:${Math.m
 // ---------- комплектация ----------
 function mc83Node(md,s,k,C){const x=parts(md)[k];if(!x)return '';const R=comp81Row(md,s,k,C),rv=R.rv,r=rv?1+rv.p:1,pc=Math.round(r*100),tone=!rv||rv.same||Math.abs(rv.p)<0.005?'muted':rv.p>0?'good':'bad';
   const own=!!x.own,early=(x.y||0)>s.y,cost=!rv?'у соперника такого узла нет':rv.same?'тот же узел, что у соперника':Math.abs(rv.dc)<0.5?'цена — как у соперника':`${rv.dc>0?'дороже':'дешевле'} соперника на ${money(Math.abs(Math.round(rv.dc)))}`;
-  const live=md.status==='prod'||md.status==='dev',lock=md.status==='prod'&&k==='b',dis=md.halt>0?' disabled':'';
-  const b1=live&&!lock?`<button class="btn sm" data-act="swap83" data-id="${md.id}" data-k="${k}"${dis}>Заменить</button>`:'',b2=live&&s.rd&&OWN_CAT[k]?`<button class="btn sm" data-act="mcDev83" data-id="${md.id}" data-k="${k}">Доработать</button>`:'';
+  const live=md.status==='prod'||md.status==='dev',lock=md.status==='prod'&&k==='b';
+  const b1=live&&!lock?`<button class="btn sm" data-act="swap83" data-id="${md.id}" data-k="${k}">Заменить</button>`:'',b2=live&&s.rd&&OWN_CAT[k]?`<button class="btn sm" data-act="mcDev83" data-id="${md.id}" data-k="${k}">Доработать</button>`:'';
   return `<div class="nd83"><div class="nd83-h"><span><b>${comp81Nm(md,k)}</b> ${esc(x.name)}${upgL(x.id)?' ★'+upgL(x.id):''}${early?' 🔬':own?' 🧪':''}</span><span class="num ${tone}">${rv?pc+' %':'—'}</span></div>
     ${mc83Bar(r,tone,50+(r-1)*250)}<div class="nd83-f"><span class="small muted">${money(Math.round(partCost(x,s)))} · ${cost}${lock?' · смена кузова — новой моделью':''}</span>${b1||b2?`<span class="nd83-b">${b1}${b2}</span>`:''}</div></div>`;}
 function mc83Cfg(md,s,C){const ref=C.ref||{},K=PART_KEYS.filter(k=>parts(md)[k]);
@@ -23,7 +23,7 @@ function mc83Cfg(md,s,C){const ref=C.ref||{},K=PART_KEYS.filter(k=>parts(md)[k])
     ${typeof restyleLine82==='function'?restyleLine82(md,s):''}${typeof ser83Line==='function'?ser83Line(md,s):''}
     ${(md.rr||0)>0.002?`<p class="small good" style="margin-top:6px">🏁 Доведена гонками: поломок меньше на ${Math.round(md.rr*100)} %, мощность +${(Math.round((md.rp||0)*1000)/10).toString().replace('.',',')} %</p>`:''}
     ${md.legend&&LEGEND_BY[md.legend]?`<p class="small good" style="margin-top:6px">★ Легенда марки: ${esc(legendFxText(LEGEND_BY[md.legend]))}</p>`:''}${md.from?`<p class="small muted" style="margin-top:6px">🤝 Конструкция поглощённой марки «${esc(md.from)}».</p>`:''}
-    <p class="small muted" style="margin-top:6px">На линии занимает ${placesTxt(placesOf(md,s))} ${placesWord(placesOf(md,s))} (простая машина — 1).${md.halt>0?' <b>Сейчас идёт переналадка.</b>':''}</p>
+    <p class="small muted" style="margin-top:6px">На линии занимает ${placesTxt(placesOf(md,s))} ${placesWord(placesOf(md,s))} (простая машина — 1).${md.halt>0?' <b>Сейчас идёт переналадка: другие узлы можно добавить в ту же остановку.</b>':''}</p>
     ${trialModelLine(md,s)}
     ${fold('look83','Как выглядит',isOpen('look83',false)?`<div class="carbox">${carArt(md,{anim:md.status==='prod'})}</div>${carGallery(md)}`:'',false,'рисунок и виды со всех сторон')}`;}
 ACT.mcDev83=d=>{const s=G,md=s&&s.models.find(m=>String(m.id)===String(d.id));if(!md||!OWN_CAT[d.k])return;OWN_UI.md=md.id;ownDraft=null;openOwn(d.k,isMoto(md));};
