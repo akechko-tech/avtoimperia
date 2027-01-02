@@ -1,0 +1,1052 @@
+[
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 1000000,
+  "c": "cn",
+  "who": "FAW Jiefang (грузовики)",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/FAW_Group"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 1000000,
+  "c": "cz",
+  "who": "Škoda 1000 MB / 110 (заднемоторные)",
+  "ok": false,
+  "fix_ru": "Это миллионный заднемоторный Škoda (счёт серии, а не марки); марка на ступени «1 000 000» не стоит: в 2006 году Škoda прошла 10 миллионов.",
+  "src": "https://www.skoda-media.de/press/detail/376"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "air",
+  "n": 1,
+  "c": "de",
+  "who": "Германия (Gordon Bennett, воздушные шары)",
+  "ok": false,
+  "fix_ru": "не марка (ТЗ 89.9 п.5): убрать из сравнения",
+  "src": ""
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 1000,
+  "c": "de",
+  "who": "Volkswagen",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Volkswagen_Beetle"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 10000,
+  "c": "de",
+  "who": "Volkswagen",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Volkswagen_Beetle"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 100000,
+  "c": "de",
+  "who": "Volkswagen",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Volkswagen_Beetle"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 1000000,
+  "c": "de",
+  "who": "Volkswagen",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Volkswagen_Beetle"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 10000000,
+  "c": "de",
+  "who": "Volkswagen Käfer",
+  "ok": false,
+  "fix_ru": "Десятимиллионный «жук» собран 15 сентября 1965 года — через десять лет после первого миллиона. (y=1965)",
+  "src": "https://365daysofmotoring.com/the-10000000th-volkswagen-beetle-rolled-off-the-production-line"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "export",
+  "n": 10000,
+  "c": "de",
+  "who": "Volkswagen",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Volkswagen_Beetle"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "export",
+  "n": 100000,
+  "c": "de",
+  "who": "Volkswagen",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Volkswagen_Beetle"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "motos",
+  "n": 100000,
+  "c": "de",
+  "who": "BMW",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/BMW_Motorrad"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "motos",
+  "n": 1000000,
+  "c": "de",
+  "who": "BMW",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/BMW_Motorrad"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "records",
+  "n": 1,
+  "c": "de",
+  "who": "BMW (Эрнст Хенне)",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Ernst_Jakob_Henne"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "records",
+  "n": 10,
+  "c": "de",
+  "who": "BMW (Эрнст Хенне)",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Ernst_Jakob_Henne"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "share",
+  "n": 25,
+  "c": "de",
+  "who": "Volkswagen",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Volkswagen_Beetle"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "wins",
+  "n": 1,
+  "c": "de",
+  "who": "Mercedes-Benz",
+  "ok": false,
+  "fix_ru": "Нарушает правило лестницы: итог марки дотягивает до следующей ступени — заменить по brands-ladder.json или убрать (итоги по памяти).",
+  "src": "https://en.wikipedia.org/wiki/Mercedes-Benz_W196"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "air",
+  "n": 1,
+  "c": "fr",
+  "who": "Deperdussin Monocoque",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Deperdussin_Monocoque"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 1000000,
+  "c": "fr",
+  "who": "Renault 4CV",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Renault_4CV"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "export",
+  "n": 100000,
+  "c": "fr",
+  "who": "Renault (Dauphine)",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Renault_Dauphine"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "titles",
+  "n": 1,
+  "c": "fr",
+  "who": "Matra",
+  "ok": false,
+  "fix_ru": "Матра взяла Кубок конструкторов 1969 года: на MS80 выступали Джеки Стюарт и Жан-Пьер Бельтуаз (не Икс).",
+  "src": "https://en.wikipedia.org/wiki/Matra"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "wins",
+  "n": 1,
+  "c": "fr",
+  "who": "Renault",
+  "ok": false,
+  "fix_ru": "Нарушает правило лестницы: итог марки дотягивает до следующей ступени — заменить по brands-ladder.json или убрать (итоги по памяти).",
+  "src": "https://en.wikipedia.org/wiki/Renault_RS10"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "wins",
+  "n": 10,
+  "c": "fr",
+  "who": "Renault",
+  "ok": false,
+  "fix_ru": "Десятая победа Renault в Формуле-1 — Гран-при Франции 25 июля 1982 года в Поль-Рикаре: Рене Арну обошёл Алена Проста вопреки приказу команды. Нарушает правило лестницы: итог марки дотягивает до следующей ступени — заменить по brands-ladder.json или убрать (итоги по памяти).",
+  "src": "https://en.wikipedia.org/wiki/1982_French_Grand_Prix"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 1000000,
+  "c": "in",
+  "who": "Maruti Udyog (Maruti 800)",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.marutisuzuki.com/corporate/media/press-releases/2011/march/maruti-suzuki-rolls-out-its-1-crore-ten-millionth-car"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "motos",
+  "n": 100000,
+  "c": "in",
+  "who": "Bajaj Auto",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Bajaj_Auto"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "motos",
+  "n": 1000000,
+  "c": "in",
+  "who": "Hero Honda",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.heromotocorp.com/content/dam/hero-aem-website/in/media-center/press-release/20210121092005-pdf-123.pdf"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "motos",
+  "n": 10000000,
+  "c": "in",
+  "who": "Bajaj Auto",
+  "ok": null,
+  "fix_ru": "сомнительно: 10 млн у Bajaj к 1995 не подтверждено, вероятно считаны разные виды техники; лучше Hero — 10 млн в 2004",
+  "src": "https://www.heromotocorp.com/content/dam/hero-aem-website/in/media-center/press-release/20210121092005-pdf-123.pdf"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "air",
+  "n": 1,
+  "c": "it",
+  "who": "Savoia S.12",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Savoia_S.12"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 1000000,
+  "c": "it",
+  "who": "Fiat 600",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Fiat_600"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "motos",
+  "n": 1000000,
+  "c": "it",
+  "who": "Vespa (Piaggio)",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.museopiaggio.it/en/blog/2-stories/55-the-millionth-vespa"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "motos",
+  "n": 10000000,
+  "c": "it",
+  "who": "Vespa (Piaggio)",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://en.ilsole24ore.com/art/vespa-eighty-years-and-counting-AI0O0RDC"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "records",
+  "n": 1,
+  "c": "it",
+  "who": "Gilera",
+  "ok": null,
+  "fix_ru": "рекорд Таруффи 1937 года был, но «первый для Италии» сомнительно (Moto Guzzi и др. раньше) — убрать слово «первый»",
+  "src": "https://en.wikipedia.org/wiki/Gilera"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "share",
+  "n": 25,
+  "c": "it",
+  "who": "Fiat",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Fiat"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "share",
+  "n": 50,
+  "c": "it",
+  "who": "Fiat",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Fiat"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "titles",
+  "n": 1,
+  "c": "it",
+  "who": "Ferrari",
+  "ok": false,
+  "fix_ru": "Нарушает правило лестницы: итог марки дотягивает до следующей ступени — заменить по brands-ladder.json или убрать (итоги по памяти).",
+  "src": "https://en.wikipedia.org/wiki/Ferrari_156_F1"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "titles",
+  "n": 5,
+  "c": "it",
+  "who": "Ferrari",
+  "ok": false,
+  "fix_ru": "Нарушает правило лестницы: итог марки дотягивает до следующей ступени — заменить по brands-ladder.json или убрать (итоги по памяти).",
+  "src": "https://en.wikipedia.org/wiki/Ferrari_312T"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "wins",
+  "n": 1,
+  "c": "it",
+  "who": "Ferrari",
+  "ok": false,
+  "fix_ru": "Нарушает правило лестницы: итог марки дотягивает до следующей ступени — заменить по brands-ladder.json или убрать (итоги по памяти).",
+  "src": "https://en.wikipedia.org/wiki/Scuderia_Ferrari"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "wins",
+  "n": 10,
+  "c": "it",
+  "who": "Ferrari",
+  "ok": false,
+  "fix_ru": "Нарушает правило лестницы: итог марки дотягивает до следующей ступени — заменить по brands-ladder.json или убрать (итоги по памяти).",
+  "src": "https://en.wikipedia.org/wiki/Ferrari_500"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "wins",
+  "n": 50,
+  "c": "it",
+  "who": "Ferrari",
+  "ok": false,
+  "fix_ru": "Нарушает правило лестницы: итог марки дотягивает до следующей ступени — заменить по brands-ladder.json или убрать (итоги по памяти).",
+  "src": "https://en.wikipedia.org/wiki/Ferrari_312B"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "wins",
+  "n": 100,
+  "c": "it",
+  "who": "Ferrari",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Ferrari_641"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 100000,
+  "c": "jp",
+  "who": "Toyota",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Toyota"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 1000000,
+  "c": "jp",
+  "who": "Toyota",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Toyota"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 10000000,
+  "c": "jp",
+  "who": "Toyota",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://global.toyota/en/detail/7585383"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "export",
+  "n": 10000,
+  "c": "jp",
+  "who": "Toyota",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Toyota"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "export",
+  "n": 100000,
+  "c": "jp",
+  "who": "Toyota",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Toyota_Corona"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "export",
+  "n": 1000000,
+  "c": "jp",
+  "who": "Toyota",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Toyota"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "motos",
+  "n": 100000,
+  "c": "jp",
+  "who": "Honda Super Cub",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Honda_Super_Cub"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "motos",
+  "n": 1000000,
+  "c": "jp",
+  "who": "Honda Super Cub",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Honda_Super_Cub"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "motos",
+  "n": 10000000,
+  "c": "jp",
+  "who": "Honda",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Honda"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "share",
+  "n": 25,
+  "c": "jp",
+  "who": "Toyota",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Toyota"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "titles",
+  "n": 1,
+  "c": "jp",
+  "who": "Honda",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Honda_in_motorcycle_racing"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "wins",
+  "n": 1,
+  "c": "jp",
+  "who": "Honda",
+  "ok": false,
+  "fix_ru": "Нарушает правило лестницы: итог марки дотягивает до следующей ступени — заменить по brands-ladder.json или убрать (итоги по памяти).",
+  "src": "https://en.wikipedia.org/wiki/Honda_in_motorcycle_racing"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "wins",
+  "n": 100,
+  "c": "jp",
+  "who": "Honda",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Luigi_Taveri"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 1000000,
+  "c": "kr",
+  "who": "Hyundai",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.hyundaimotorgroup.com/story/CONT0000000000168447"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 10000000,
+  "c": "kr",
+  "who": "Hyundai",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.hyundaimotorgroup.com/story/CONT0000000000168447"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "export",
+  "n": 100000,
+  "c": "kr",
+  "who": "Hyundai",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Hyundai_Pony"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "share",
+  "n": 25,
+  "c": "kr",
+  "who": "Hyundai (Pony)",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Hyundai_Pony"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "share",
+  "n": 50,
+  "c": "kr",
+  "who": "Hyundai (Pony)",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Hyundai_Pony"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 100000,
+  "c": "ru",
+  "who": "ВАЗ (Жигули)",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://ru.wikipedia.org/wiki/АвтоВАЗ"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 1000000,
+  "c": "ru",
+  "who": "ГАЗ",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://ru.wikipedia.org/wiki/ГАЗ-51"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 10000000,
+  "c": "ru",
+  "who": "ВАЗ (Лада)",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://ru.wikipedia.org/wiki/ВАЗ-2108"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "export",
+  "n": 10000,
+  "c": "ru",
+  "who": "ВАЗ (Lada/Жигули)",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://ru.wikipedia.org/wiki/ВАЗ-2101"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 1000000,
+  "c": "se",
+  "who": "Volvo 140",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Volvo_140"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "air",
+  "n": 1,
+  "c": "uk",
+  "who": "Sopwith Tabloid",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Sopwith_Tabloid"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "air",
+  "n": 5,
+  "c": "uk",
+  "who": "Supermarine S.6B",
+  "ok": false,
+  "fix_ru": "Пять британских побед в Кубке Шнейдера одержали разные фирмы — это счёт страны, а не Supermarine; как марку не брать.",
+  "src": "https://en.wikipedia.org/wiki/Supermarine_S.6B"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 1000000,
+  "c": "uk",
+  "who": "Morris Minor",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Morris_Minor"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "records",
+  "n": 1,
+  "c": "uk",
+  "who": "Британские марки (British-Anzani, Claude Temple)",
+  "ok": false,
+  "fix_ru": "не марка (ТЗ 89.9 п.5): убрать из сравнения",
+  "src": ""
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "records",
+  "n": 5,
+  "c": "uk",
+  "who": "Zenith-JAP (Owen Baldwin)",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Brough_Superior"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "share",
+  "n": 25,
+  "c": "uk",
+  "who": "BMC",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/British_Motor_Corporation"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "titles",
+  "n": 1,
+  "c": "uk",
+  "who": "Vanwall",
+  "ok": false,
+  "fix_ru": "В 1958 году британская Vanwall выиграла самый первый Кубок конструкторов Формулы-1, опередив Ferrari.",
+  "src": "https://en.wikipedia.org/wiki/Vanwall"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "titles",
+  "n": 5,
+  "c": "uk",
+  "who": "Lotus",
+  "ok": false,
+  "fix_ru": "Нарушает правило лестницы: итог марки дотягивает до следующей ступени — заменить по brands-ladder.json или убрать (итоги по памяти).",
+  "src": "https://en.wikipedia.org/wiki/Team_Lotus"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "wins",
+  "n": 1,
+  "c": "uk",
+  "who": "Lotus",
+  "ok": false,
+  "fix_ru": "Нарушает правило лестницы: итог марки дотягивает до следующей ступени — заменить по brands-ladder.json или убрать (итоги по памяти).",
+  "src": "https://en.wikipedia.org/wiki/Lotus_18"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "wins",
+  "n": 10,
+  "c": "uk",
+  "who": "McLaren",
+  "ok": false,
+  "fix_ru": "Факт о десятой победе верен, но McLaren потом дошёл далеко за 100: по правилу лестницы на ступени «10» стоять не может. Нарушает правило лестницы: итог марки дотягивает до следующей ступени — заменить по brands-ladder.json или убрать (итоги по памяти).",
+  "src": "https://en.wikipedia.org/wiki/McLaren"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "wins",
+  "n": 50,
+  "c": "uk",
+  "who": "Lotus",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Lotus_72"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "wins",
+  "n": 100,
+  "c": "uk",
+  "who": "McLaren",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/McLaren_MP4/8"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "air",
+  "n": 1,
+  "c": "us",
+  "who": "Curtiss CR-3 (ВМС США)",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Curtiss_CR-3"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "air",
+  "n": 5,
+  "c": "us",
+  "who": "США (Gordon Bennett, воздушные шары)",
+  "ok": false,
+  "fix_ru": "не марка (ТЗ 89.9 п.5): убрать из сравнения",
+  "src": ""
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 1000000,
+  "c": "us",
+  "who": "Ford Model T",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Ford_Model_T"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "cars",
+  "n": 10000000,
+  "c": "us",
+  "who": "Ford Model T",
+  "ok": false,
+  "fix_ru": "Десятимиллионный Ford вышел 4 июня 1924 года: всего за восемь с половиной лет после первого миллиона счёт вырос вдесятеро.",
+  "src": "https://automotivehistory.org/the-ten-millionth-ford"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "motos",
+  "n": 1000,
+  "c": "us",
+  "who": "Harley-Davidson",
+  "ok": false,
+  "fix_ru": "По выпуску по годам к концу 1909-го набралось около 1 800 мотоциклов, из них 1 149 — за 1909 год (не «около 1 200»).",
+  "src": "https://www.harleyclasica.es/cronologia"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "records",
+  "n": 1,
+  "c": "us",
+  "who": "Ford 999 (Генри Форд)",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Land_speed_record"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "records",
+  "n": 5,
+  "c": "us",
+  "who": "Spirit of America (Крейг Бридлав)",
+  "ok": false,
+  "fix_ru": "не марка (ТЗ 89.9 п.5): убрать из сравнения",
+  "src": ""
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "records",
+  "n": 10,
+  "c": "us",
+  "who": "Green Monster (Арт Арфонс)",
+  "ok": false,
+  "fix_ru": "не марка (ТЗ 89.9 п.5): убрать из сравнения",
+  "src": ""
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "share",
+  "n": 50,
+  "c": "us",
+  "who": "Ford (Model T)",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Ford_Model_T"
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "wins",
+  "n": 1,
+  "c": "us",
+  "who": "Offenhauser (двигатель)",
+  "ok": false,
+  "fix_ru": "не марка (ТЗ 89.9 п.5): убрать из сравнения",
+  "src": ""
+ },
+ {
+  "file": "01g-ach80-data.js",
+  "k": "wins",
+  "n": 10,
+  "c": "us",
+  "who": "Offenhauser (двигатель)",
+  "ok": false,
+  "fix_ru": "не марка (ТЗ 89.9 п.5): убрать из сравнения",
+  "src": ""
+ },
+ {
+  "file": "01g2-ach81-data.js",
+  "k": "cars",
+  "n": 1000,
+  "c": "us",
+  "who": "DeLorean",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/DeLorean_Motor_Company"
+ },
+ {
+  "file": "01g2-ach81-data.js",
+  "k": "cars",
+  "n": 1000,
+  "c": "uk",
+  "who": "Allard",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Allard_Motor_Company"
+ },
+ {
+  "file": "01g2-ach81-data.js",
+  "k": "cars",
+  "n": 1000,
+  "c": "fr",
+  "who": "Facel Vega",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Facel_Vega"
+ },
+ {
+  "file": "01g2-ach81-data.js",
+  "k": "cars",
+  "n": 1000,
+  "c": "fr",
+  "who": "Bugatti (Molsheim)",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Bugatti"
+ },
+ {
+  "file": "01g2-ach81-data.js",
+  "k": "cars",
+  "n": 1000,
+  "c": "de",
+  "who": "Maybach (довоенная фирма)",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://de.wikipedia.org/wiki/Maybach-Motorenbau"
+ },
+ {
+  "file": "01g2-ach81-data.js",
+  "k": "cars",
+  "n": 10000,
+  "c": "us",
+  "who": "Crosley",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Crosley_Motors"
+ },
+ {
+  "file": "01g2-ach81-data.js",
+  "k": "cars",
+  "n": 10000,
+  "c": "uk",
+  "who": "Alvis",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://www.alvis.org.au/alvis/alvismarque.htm"
+ },
+ {
+  "file": "01g2-ach81-data.js",
+  "k": "cars",
+  "n": 100000,
+  "c": "us",
+  "who": "Edsel",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://motorcities.org/story-of-the-week/2024/the-edsel-an-entirely-new-kind-of-car"
+ },
+ {
+  "file": "01g2-ach81-data.js",
+  "k": "cars",
+  "n": 100000,
+  "c": "us",
+  "who": "Kaiser-Frazer (Kaiser, Frazer, Henry J)",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Kaiser_Motors"
+ },
+ {
+  "file": "01g2-ach81-data.js",
+  "k": "cars",
+  "n": 100000,
+  "c": "de",
+  "who": "Glas (по Goggomobil)",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://de.wikipedia.org/wiki/Goggomobil"
+ },
+ {
+  "file": "01g2-ach81-data.js",
+  "k": "cars",
+  "n": 1000000,
+  "c": "fr",
+  "who": "Simca",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Simca"
+ },
+ {
+  "file": "01g2-ach81-data.js",
+  "k": "cars",
+  "n": 1000000,
+  "c": "de",
+  "who": "Trabant",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Trabant"
+ },
+ {
+  "file": "01g2-ach81-data.js",
+  "k": "cars",
+  "n": 1000000,
+  "c": "se",
+  "who": "Saab",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Saab_Automobile"
+ },
+ {
+  "file": "01g2-ach81-data.js",
+  "k": "cars",
+  "n": 10000000,
+  "c": "us",
+  "who": "Ford",
+  "ok": false,
+  "fix_ru": "Десять миллионов машин Ford набрал за двадцать один год — к 4 июня 1924 года. (текущее «десятый миллион… меньше чем за двадцать один год» читается как срок одного миллиона)",
+  "src": "https://automotivehistory.org/the-ten-millionth-ford"
+ },
+ {
+  "file": "01g2-ach81-data.js",
+  "k": "cars",
+  "n": 10000000,
+  "c": "de",
+  "who": "Opel",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://www.media.stellantis.com/em-en/opel/press/50-years-ago-opel-celebrated-production-of-10-millionth-automobile"
+ },
+ {
+  "file": "01g2-ach81-data.js",
+  "k": "cars",
+  "n": 10000000,
+  "c": "jp",
+  "who": "Toyota",
+  "ok": true,
+  "fix_ru": "",
+  "src": "https://global.toyota/en/detail/7585383"
+ },
+ {
+  "file": "01g2-ach81-data.js",
+  "k": "cars",
+  "n": 10000000,
+  "c": "uk",
+  "who": "MINI",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://www.press.bmwgroup.com/united-kingdom/article/detail/T0299824EN_GB/10-millionth-mini-built-as-brand-celebrates-60th-year?language=en_GB"
+ },
+ {
+  "file": "01g2-ach81-data.js",
+  "k": "motos",
+  "n": 1000,
+  "c": "uk",
+  "who": "Brough Superior",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://en.wikipedia.org/wiki/Brough_Superior"
+ },
+ {
+  "file": "01g2-ach81-data.js",
+  "k": "motos",
+  "n": 1000,
+  "c": "uk",
+  "who": "Vincent (Vincent HRD)",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://www.corsedimoto.com/en/stories/vincent-from-pushing-the-limits-to-the-black-legend-how-the-worlds-fastest-production-motorcycle-was-born"
+ },
+ {
+  "file": "01g2-ach81-data.js",
+  "k": "cars",
+  "n": 1000000,
+  "c": "fr",
+  "who": "Matra (серийные автомобили)",
+  "ok": null,
+  "fix_ru": "не перепроверено в этом проходе",
+  "src": "https://matra.com/marque"
+ }
+]

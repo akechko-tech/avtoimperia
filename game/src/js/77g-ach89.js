@@ -48,14 +48,14 @@ function serNm89(ser){if(SER89_N[ser])return SER89_N[ser];let n=ser;try{n=(SER81
   const b=String(n).replace(/\s*\([^)]*\)/g,'').replace(/ \/ .*$/,'');return ser==='other'?['Чемпион серии','серия чемпионата']:[/^Чемпионат /.test(b)?'Чемпион '+b.slice(10):/^Немецкий чемпионат/.test(b)?'Чемпион Германии':'Чемпион '+b,b];}
 /* ---------- показатели ---------- */
 // ключ → {who, ic, n — имя, head — строка над цифрой, w — формы слова, st — ступени, v — значение}
-const WST89=[1,3,5,10,25,50,100],TST89=[1,2,3,4,5,7,10],PL89={win:['победа','победы','побед'],car:['машина','машины','машин'],moto:['мотоцикл','мотоцикла','мотоциклов'],rec:['рекорд','рекорда','рекордов'],title:['титул','титула','титулов'],cary:['машина за год','машины за год','машин за год'],pct:['% за год','% за год','% за год']};
+const WST89=[1,3,5,10,25,50,100],TST89=[1,2,3,4,5,7,10],APL89={win:['победа','победы','побед'],car:['машина','машины','машин'],moto:['мотоцикл','мотоцикла','мотоциклов'],rec:['рекорд','рекорда','рекордов'],title:['титул','титула','титулов'],cary:['машина за год','машины за год','машин за год'],pct:['% за год','% за год','% за год']};
 function def89(k){let m=/^(firm|me):(world|major|regional|club)$/.exec(k);
-  if(m)return {k,who:m[1],lv:m[2],ic:m[1]==='me'?'🏁':'🏆',n:`${LV89_N[m[2]][2]}${m[1]==='me'?' за рулём':' фирмы'}`,head:LV89_N[m[2]][2],w:PL89.win,st:WST89,v:s=>wOf89(s,m[1],m[2]).length};
-  m=/^(firm|me):all$/.exec(k);if(m)return {k,who:m[1],tot:1,ic:'🏁',n:m[1]==='me'?'Всего побед за рулём':'Всего побед фирмы',head:'Всего побед',w:PL89.win,st:[10,50,100],v:s=>wOf89(s,m[1]).length};
-  if(k==='old:all')return {k,who:'all',tot:1,ic:'🏁',n:'Всего побед',head:'Всего побед',w:PL89.win,st:[1,10,50,100],v:s=>wOf89(s,'').length};
-  m=/^(firm|me):t:(.+)$/.exec(k);if(m){const N=serNm89(m[2]);return {k,who:m[1],ser:m[2],ic:'🏆',n:`${N[0]} — ${m[1]==='me'?'за рулём':'марка'}`,head:N[0],w:PL89.title,st:TST89,v:s=>titOf89(s,m[1],m[2]).length};}
-  if(k==='titles')return {k,who:'firm',tot:1,ic:'🏆',n:'Титулы чемпиона мира',head:'Титулов чемпиона мира',w:PL89.title,st:[1,5,10],v:s=>titL89(s).filter(t=>WORLD89.has(t.ser)).length};
-  const A={cars:['🚗','Выпущено машин',PL89.car],motos:['🏍','Выпущено мотоциклов',PL89.moto],records:['⏱','Мировые рекорды',PL89.rec],air:['✈','Победы в небе',PL89.win],export:['🚢','Вывоз за год',PL89.cary],share:['📊','Доля рынка дома',PL89.pct]}[k];
+  if(m)return {k,who:m[1],lv:m[2],ic:m[1]==='me'?'🏁':'🏆',n:`${LV89_N[m[2]][2]}${m[1]==='me'?' за рулём':' фирмы'}`,head:LV89_N[m[2]][2],w:APL89.win,st:WST89,v:s=>wOf89(s,m[1],m[2]).length};
+  m=/^(firm|me):all$/.exec(k);if(m)return {k,who:m[1],tot:1,ic:'🏁',n:m[1]==='me'?'Всего побед за рулём':'Всего побед фирмы',head:'Всего побед',w:APL89.win,st:[10,50,100],v:s=>wOf89(s,m[1]).length};
+  if(k==='old:all')return {k,who:'all',tot:1,ic:'🏁',n:'Всего побед',head:'Всего побед',w:APL89.win,st:[1,10,50,100],v:s=>wOf89(s,'').length};
+  m=/^(firm|me):t:(.+)$/.exec(k);if(m){const N=serNm89(m[2]);return {k,who:m[1],ser:m[2],ic:'🏆',n:`${N[0]} — ${m[1]==='me'?'за рулём':'марка'}`,head:N[0],w:APL89.title,st:TST89,v:s=>titOf89(s,m[1],m[2]).length};}
+  if(k==='titles')return {k,who:'firm',tot:1,ic:'🏆',n:'Титулы чемпиона мира',head:'Титулов чемпиона мира',w:APL89.title,st:[1,5,10],v:s=>titL89(s).filter(t=>WORLD89.has(t.ser)).length};
+  const A={cars:['🚗','Выпущено машин',APL89.car],motos:['🏍','Выпущено мотоциклов',APL89.moto],records:['⏱','Мировые рекорды',APL89.rec],air:['✈','Победы в небе',APL89.win],export:['🚢','Вывоз за год',APL89.cary],share:['📊','Доля рынка дома',APL89.pct]}[k];
   return A?{k,who:'firm',ic:A[0],n:A[1],head:A[1],w:A[2],st:(typeof BSTEP89!=='undefined'&&BSTEP89[k])||ACH80_STEPS[k],v:s=>achVal80(s,k)}:null;}
 // серии, где у игрока есть титул или идёт борьба
 function serAct89(s){const T=new Set(),F=new Set();titL89(s).forEach(t=>{if(t.ser&&t.ser!=='gp')T.add((t.kind==='firm'?'firm':t.kind==='me'?'me':'')+':t:'+t.ser);});
@@ -66,15 +66,15 @@ function keys89(s){const rx=s.mode==='racer',K=[];const drv=!!s.racer||wOf89(s,'
   if(!rx)LV89.forEach(l=>{if(l!=='club'||wOf89(s,'firm',l).length)K.push('firm:'+l);});if(drv)LV89.forEach(l=>K.push('me:'+l));
   const A=serAct89(s);K.push(...A.have);if(!rx)K.push('cars','motos','records','air','export','share');
   if(!rx)K.push('firm:all');if(drv)K.push('me:all');if(titL89(s).some(t=>WORLD89.has(t.ser)))K.push('titles');if(s.ach89o)K.push('old:all');return K;}
-function lvl89(s,k){const D=def89(k);if(!D)return -1;const v=D.v(s);let i=-1;D.st.forEach((n,j)=>{if(v>=n)i=j;});if(k==='old:all')i=Math.max(i,s.ach89o||0);return i;}
+function achLvl89(s,k){const D=def89(k);if(!D)return -1;const v=D.v(s);let i=-1;D.st.forEach((n,j)=>{if(v>=n)i=j;});if(k==='old:all')i=Math.max(i,s.ach89o||0);return i;}
 /* ---------- редкость и металл: один на всю игру ---------- */
 const RAR89=[['обычная','bronze','#c07a4e'],['редкая','red','#d8a33a'],['особая','blue','#5c8df6'],['легендарная','violet','#9575cd'],['мифическая','plat','#d9e2ec']];
 function rar89(k,lv){const D=def89(k);if(!D)return RAR89[0];const n=D.st[lv];if(D.lv)return RAR89[{1:0,3:0,5:1,10:1,25:2,50:3,100:4}[n]||0];if(D.ser)return RAR89[{1:0,2:1,3:2,4:3,5:3,7:4,10:4}[n]||0];if(D.tot)return RAR89[{1:0,5:2,10:1,50:3,100:4}[n]||0];if(k==='records')return RAR89[Math.min(4,lv+2)];return RAR89[Math.min(4,lv)];}
 /* ---------- слова ---------- */
 function unit89(k,n){const D=def89(k);return k==='share'?'%':plural(n,D.w[0],D.w[1],D.w[2]);}
 function numT89(k,n){return k==='share'?n+' %':`${fullN89(n)} ${unit89(k,n)}`;}
-const MGEN89=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-function date89(d){const m=/^(\d{4})(?:-(\d\d)(?:-(\d\d))?)?/.exec(String(d||''));if(!m)return '';return m[3]?`${+m[3]} ${MGEN89[m[2]-1]} ${m[1]} года`:m[2]?`${MONTHS_N[m[2]-1]} ${m[1]} года`:`${m[1]} год`;}
+const AMGEN89=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+function date89(d){const m=/^(\d{4})(?:-(\d\d)(?:-(\d\d))?)?/.exec(String(d||''));if(!m)return '';return m[3]?`${+m[3]} ${AMGEN89[m[2]-1]} ${m[1]} года`:m[2]?`${MONTHS_N[m[2]-1]} ${m[1]} года`:`${m[1]} год`;}
 // родительный падеж имени: «Ален Прост» → «Алена Проста». Женские фамилии на согласную и имена на -о, -и, -у, -э не меняются
 const FEM89=new Set(['Элишка','Мишель Мутон','Ширли','Луэлла','Жанна','Паула']);const KEEP89=/^(?:Де|де|ди|Ди|фон|ван|да|дер|Реми|Дюма|Фанхио|Мл\.?|мл\.?)$/;
 function gen89(n){const t=String(n||'').trim();if(!/[а-яё]/i.test(t))return t;const fem=FEM89.has(t)||FEM89.has(t.split(' ')[0]),W=t.split(' ');
@@ -92,11 +92,11 @@ function y89(s,k,lv){const D=def89(k),a=at89(s,k,lv);if(a)return a[1];if(D.ser){
 // строка истории → общий вид
 const drvRow89=r=>({t:'drv',id:r[2]+'|'+r[1],lat:r[2],who:r[3],c:r[4],total:r[5],race:r[6],date:r[7],y:+String(r[7]).slice(0,4)||0,car:r[8],kind:r[9],story:r[10],src:r[11],job:r[12],q:r[13],cap:r[14],img:r[15],last:r[16],ser:r[17],n:r[1],lv:r[0]});
 const brRow89=r=>({t:'br',id:r[3]+'|'+r[1],who:r[3],c:r[2],total:r[4],years:r[5],y:+String(r[12]).slice(0,4)||r[6]||0,ym:r[6],car:r[7],story:r[8],end:r[9],src:r[10],race:r[11],date:r[12],drv:r[13],place:r[14],img:r[15],n:r[1],q:0});
-function rows89(s,k,lv){const D=def89(k),n=D.st[lv],nx=D.st[lv+1]||Infinity;if(!D||D.tot)return [];
+function achRows89(s,k,lv){const D=def89(k),n=D.st[lv],nx=D.st[lv+1]||Infinity;if(!D||D.tot)return [];
   if(D.lv&&D.who==='me')return DRV89.filter(r=>r[0]===D.lv&&r[1]===n).map(drvRow89);
-  if(D.ser){const T=TT89[D.ser];if(!T)return [];return T[D.who==='me'?'d':'m'].filter(r=>r[1].length>=n&&r[1].length<nx).map(r=>{const nm=typeof ruName82==='function'?ruName82(r[0]):r[0],y=r[1][r[1].length-1];return {t:'tt',id:r[0]+'|'+n,who:nm,lat:r[0],c:'',total:r[1].length,Y:r[1],y:r[1][n-1]||y,car:r[2],img:r[3],story:'',src:[D.who==='firm'&&TTSRC89[D.ser+'m']||TTSRC89[D.ser]].filter(Boolean),n,q:(r[1].length===n?0:1)+(D.ser==='aaa'&&y<1916?2:0)};});}
+  if(D.ser){const T=TT89[D.ser];if(!T)return [];return T[D.who==='me'?'d':'m'].filter(r=>r[1].length>=n&&r[1].length<nx).map(r=>{const nm=typeof ruName82==='function'?ruName82(r[0]):r[0],y=r[1][r[1].length-1],E=r[4]||[];return {t:'tt',id:r[0]+'|'+n,who:nm,lat:r[0],c:E[5]||'',total:r[1].length,Y:r[1],y:r[1][n-1]||y,ym:E[3]||0,car:r[2],img:r[3],story:E[0]||'',place:E[4]||'',src:[E[2]||D.who==='firm'&&TTSRC89[D.ser+'m']||TTSRC89[D.ser]||TTSRC89.nat].filter(Boolean),n,q:(r[1].length===n?0:1)+(D.ser==='aaa'&&y<1916?2:0)};});}
   const mk=D.lv?{world:'fw',major:'fm',regional:'fr'}[D.lv]:k;return BRL89.filter(r=>r[0]===mk&&r[1]===n).map(brRow89);}
-function pick89(s,k,lv){const L=rows89(s,k,lv);if(!L.length)return null;const ch=s.ach89c&&s.ach89c[k+'|'+lv];if(ch){const r=L.find(o=>o.id===ch);if(r)return r;}
+function pick89(s,k,lv){const L=achRows89(s,k,lv);if(!L.length)return null;const ch=s.ach89c&&s.ach89c[k+'|'+lv];if(ch){const r=L.find(o=>o.id===ch);if(r)return r;}
   const D=def89(k),a=at89(s,k,lv),rc=a&&raceByKey(a[0]),kd=a?(a[2]&4?'moto':KIND89[rc&&rc.t]||'circuit'):'',y=y89(s,k,lv)||s.y,C=s.racer&&D.who==='me'?s.racer.nat||s.country:s.country,own=o=>o.t==='br'&&String(o.who).split(' ')[0].toLowerCase()===String(s.company||'').split(' ')[0].toLowerCase();
   const sc=o=>{const near=-Math.abs((o.y||y)-y),cty=o.c===C?1:0,reg=o.c&&REGX89(o.c)===REGX89(C)?1:0;
     if(o.t==='drv')return -(o.q||0)*1e4+(o.kind===kd?1e3:0)+near*2+cty*1.5+reg*.5;if(o.t==='tt')return -(o.q||0)*1e4+near;
@@ -139,14 +139,14 @@ function achSpec89(s,k,lv){const D=def89(k);if(!D||lv<0||!D.st[lv])return null;c
       sp.plate=[h.car,h.y].filter(Boolean).join(' · ');sp.plate2=h.cap?'':`${o} победа`;
       const T=h.total||0,nn=nx||0,she=FEM89.has(h.who)||FEM89.has(h.who.split(' ')[0]);const fate=h.cap?`По протоколам чемпионата подъёмов — 6 побед; 161 — счёт ${h.cap.split(' — ')[0].replace('лучшее время','лучшего времени')}.`:T?`Всего — ${T} ${plural(T,'победа','победы','побед')} этого уровня${ht}${h.last&&T>1?`, последняя в ${h.last}-м`:''}.${nn&&T<nn&&T>1?` До ${nn} не ${she?'дошла':'дошёл'}.`:''}`:'';
       sp.hist={who:h.who,story:h.story,end:fate,src:(h.src||[])[0]||'',credit:'',race:h.race,date:d,car:h.car,job:h.job||''};}
-    else if(h.t==='tt'){const Y=h.Y,many=Y.length>1,ys=Y.length>5?`${Y.slice(0,4).join(', ')} … ${Y[Y.length-1]}`:Y.join(', ');sp.sub=serNm89(D.ser)[1];
+    else if(h.t==='tt'){const Y=h.Y,many=Y.length>1,ys=Y.length>5?`${Y.slice(0,4).join(', ')} … ${Y[Y.length-1]}`:Y.join(', ');sp.sub=[h.place,serNm89(D.ser)[1]].filter(Boolean);
       const byCar=D.who==='firm'&&!/^(f1|wrc|wsc|transam|aiacr|imc)$/.test(D.ser);L.push(byCar?`на машинах ${h.who}: ${ys}`:`${many?'титулы':'титул'} ${ys} ${many?'годов':'года'}`);L.push(next);
-      sp.plate=[h.car||(D.who==='firm'?h.who:''),h.car||D.who==='firm'?h.y:''].filter(Boolean).join(' · ')||h.who.toUpperCase();sp.plate2=h.car||D.who==='firm'?'Машина чемпиона':'';
-      sp.hist={who:h.who,story:`${h.who} — ${byCar?'машина чемпионов':'чемпион'} в серии «${serNm89(D.ser)[1].replace(/[«»]/g,'')}»: ${Y.join(', ')}.${D.ser==='aaa'&&Y.some(y=>y>1905&&y<1916)?' Титулы 1909–1915 годов присвоены задним числом.':''}`,end:`Всего титулов до 2000 года — ${Y.length}.`,src:(h.src||[])[0]||'',credit:'',car:h.car};}
-    else{sp.sub=h.place||cn89(h.c);const tt=h.total==null?'':`${k==='share'||k==='export'?'лучший год — ':'всего '}${numT89(k,h.total)}`;
-      L.push(h.race?fit89([`${n===1?'первая':n+'-я'} — ${h.race}, ${date89(h.date)}`,`${n===1?'первая':n+'-я'} — ${h.race}, ${h.y} год`]):fit89([`${tt}${h.years?` за ${h.years}`:''}`,tt]));L.push(next);
+      sp.plate=[h.car||(D.who==='firm'?h.who:''),h.car||D.who==='firm'?h.ym||h.y:''].filter(Boolean).join(' · ')||h.who.toUpperCase();sp.plate2=h.car||D.who==='firm'?'Машина чемпиона':'';
+      sp.hist={who:h.who,story:(h.story?h.story+' ':'')+`${h.who} — ${byCar?'машина чемпионов':'чемпион'} в серии «${serNm89(D.ser)[1].replace(/[«»]/g,'')}»: ${Y.join(', ')}.${D.ser==='aaa'&&Y.some(y=>y>1905&&y<1916)?' Титулы 1909–1915 годов присвоены задним числом.':''}`,end:`Всего титулов до 2000 года — ${Y.length}.`,src:(h.src||[])[0]||'',credit:'',car:h.car};}
+    else{sp.sub=h.place?h.place.split(/,\s*(?=[^,]*$)/).filter(Boolean):cn89(h.c);const tt=h.total==null?'':`${k==='share'||k==='export'?'лучший год — ':'всего '}${numT89(k,h.total)}`;
+      const od=k==='records'||k==='air'?'':`${n===1?'первая':n+'-я'} — `;L.push(h.race?fit89([`${od}${h.race}, ${date89(h.date)}`,`${od}${h.race}, ${h.y} год`]):fit89([`${tt}${h.years?` за ${h.years}`:''}`,tt]));L.push(next);
       sp.plate=[h.car||h.who,h.car?h.ym||h.y:''].filter(Boolean).join(' · ');sp.plate2=/^(cars|motos)$/.test(k)&&h.car?'Самая массовая модель':h.race&&h.drv?h.drv:'';
-      sp.hist={who:h.who,story:h.story,end:[D.lv&&h.total!=null?`Всего — ${numT89(k,h.total)}${h.years?`, ${h.years}`:''}.`:'',h.end].filter(Boolean).join(' '),src:(h.src||[])[0]||'',credit:'',race:h.race,date:date89(h.date),car:h.car};}
+      sp.hist={who:h.who,story:h.story,end:[(D.lv||k==='records')&&h.total!=null&&!/^Всего/.test(h.end)?`Всего — ${numT89(k,h.total)}${h.years?`, ${h.years}`:''}.`:'',h.end].filter(Boolean).join(' '),src:(h.src||[])[0]||'',credit:'',race:h.race,date:date89(h.date),car:h.car};}
   }else{const md=M.carId!=null&&(s.models||[]).find(m=>m.id===M.carId);sp.brand=D.who==='me'?meN89(s):String(s.company||'');sp.sub=D.tot?D.n:D.who==='me'?'за рулём':'';
     if(D.tot&&k!=='titles'){const o=wBy89(s,D.who==='all'?'':D.who),P=LV89.filter(l=>o[l]).map(l=>`${LV89_N[l][1]} ${fullN89(o[l])}`);L.push(P.slice(0,2).join(' · '));L.push(P.slice(2).join(' · '));L.push(nx?`Впереди — ${numT89(k,nx)}`:'Выше ступеней нет');}
     else{if(D.ser){const T=TT89[D.ser],X=T&&T[D.who==='me'?'d':'m'];if(D.ser==='aaa'&&D.who==='firm'||!X||!X.length){L.push(D.who==='firm'?'Зачёта марок в истории':'Личного зачёта в истории');L.push('в этом чемпионате не было');}else{L.push('Столько титулов в этой серии');L.push('до 2000 года не было ни у кого');}}
@@ -156,10 +156,10 @@ function achSpec89(s,k,lv){const D=def89(k);if(!D||lv<0||!D.st[lv])return null;c
 function surn89(n){const W=String(n).split(' ');if(W.length<2)return n;const i=W.findIndex((w,j)=>j>0&&/^(де|ди|фон|ван|Де|Ди|Ван|Фон)$/.test(w));return (i>0?W.slice(i):W.slice(-1)).join(' ');}
 /* ---------- учёт ступеней ---------- */
 function achCheck89(s){if(!s)return;const first=!s.ach89;
-  if(first){s.ach89={};s.ach89d=s.ach89d||{};const w=s.ach80&&s.ach80.wins;if(w>=0&&w!=null&&lvl89(s,'firm:all')<w-1&&lvl89(s,'me:all')<w-1)s.ach89o=w;/* ступень общего счёта уже выдана — остаётся */}
-  s.ach89d=s.ach89d||{};const up=[];keys89(s).forEach(k=>{const lv=lvl89(s,k),was=s.ach89[k]!=null?s.ach89[k]:-1;if(lv<=was)return;s.ach89[k]=lv;if(first){if(k==='old:all')return;return;}const E=s.ach89d[k]=s.ach89d[k]||{};for(let i=was+1;i<=lv;i++)E[i]=E[i]||{y:s.y,m:s.m};up.push([k,lv]);});
+  if(first){s.ach89={};s.ach89d=s.ach89d||{};const w=s.ach80&&s.ach80.wins;if(w>=0&&w!=null&&achLvl89(s,'firm:all')<w-1&&achLvl89(s,'me:all')<w-1)s.ach89o=w;/* ступень общего счёта уже выдана — остаётся */}
+  s.ach89d=s.ach89d||{};const up=[];keys89(s).forEach(k=>{const lv=achLvl89(s,k),was=s.ach89[k]!=null?s.ach89[k]:-1;if(lv<=was)return;s.ach89[k]=lv;if(first){if(k==='old:all')return;return;}const E=s.ach89d[k]=s.ach89d[k]||{};for(let i=was+1;i<=lv;i++)E[i]=E[i]||{y:s.y,m:s.m};up.push([k,lv]);});
   // титул, выданный по ошибке («Гонщик года» считался чемпионатом), снимается
-  for(const k in s.ach89)if(/:t:|^titles$/.test(k)){const lv=lvl89(s,k);if(lv<s.ach89[k]){if(lv<0)delete s.ach89[k];else s.ach89[k]=lv;}}
+  for(const k in s.ach89)if(/:t:|^titles$/.test(k)){const lv=achLvl89(s,k);if(lv<s.ach89[k]){if(lv<0)delete s.ach89[k];else s.ach89[k]=lv;}}
   if(s.ach80)s.ach80.titles=Math.max(-1,(l=>{let i=-1;ACH80_STEPS.titles.forEach((n,j)=>{if(l>=n)i=j;});return i;})(achVal80(s,'titles')));
   up.sort((a,b)=>RAR89.indexOf(rar89(b[0],b[1]))-RAR89.indexOf(rar89(a[0],a[1])));
   up.forEach(([k,lv])=>{try{const D=def89(k);(s.achShow89=s.achShow89||[]).push([k,lv]);const A0=G;G=s;try{addLog(`Достижение: ${D.n} — ${numT89(k,D.st[lv])}.`,'good');}finally{G=A0;}}catch(e){errQuiet(e);}});if((s.achShow89||[]).length>6)s.achShow89=s.achShow89.slice(0,6);}
@@ -168,9 +168,9 @@ achCheck80=function(s){if(!s)return;if(!s.recSig80&&!s.ach80){s.recSig80={};let 
   const first=!s.ach89;achCheck89(s);s.ach80=s.ach80||{};Object.keys(ACH80_K).forEach(k=>{const lv=achLv80(s,k);if(k==='titles'||first&&s.ach80[k]==null||lv>(s.ach80[k]??-1))s.ach80[k]=lv;});};
 // «Путь гонщика»: прежний учёт там молчал
 {const f0=step;step=function(){const s=G,r=f0.apply(this,arguments);try{if(r!==false&&s&&!arguments.length){wSync89(s);if(s.mode==='racer'&&!s.over)achCheck89(s);}}catch(e){errQuiet(e);}return r;};}
-{const f0=migrate;migrate=function(){const s=f0.apply(this,arguments);try{if(s){if(s.achShow81)delete s.achShow81;if(!s.rb89){s.rb89=1;if((s.raceLog||[]).some(r=>r&&(r.rx||'works' in r))&&s.raceLog.length<300){delete s.rbest81;delete s.rb81seen;}}wSync89(s);if(!s.ach89)achCheck80(s);}}catch(e){console.warn('ach89',e);}return s;};}
+{const f0=migrate;migrate=function(){const s=f0.apply(this,arguments);try{if(s){if(s.achShow81)delete s.achShow81;if(s.rb89!==1){s.rb89=1;if((s.raceLog||[]).some(r=>r&&(r.rx||'works' in r))&&s.raceLog.length<300){delete s.rbest81;delete s.rb81seen;}}wSync89(s);if(!s.ach89)achCheck80(s);}}catch(e){console.warn('ach89',e);}return s;};}
 /* ---------- поздравление ---------- */
-function achShow89(){const s=G;if(!s||!s.achShow89||!s.achShow89.length||s.pending&&s.pending.length)return;try{if(typeof sheet!=='undefined'&&!sheet.hidden)return;if(typeof document!=='undefined'&&document.querySelector('.sh89-o,[role=dialog][aria-modal=true]'))return;}catch(e){return;}
+function achShow89(){const s=G;if(!s||!s.achShow89||!s.achShow89.length||s.pending&&s.pending.length)return;try{if(typeof sheet!=='undefined'&&!sheet.hidden)return;if(typeof document!=='undefined'&&document.querySelector('.sh89-o,.cer89'))return;}catch(e){return;}
   const a=s.achShow89.shift(),sp=achSpec89(s,a[0],a[1]);if(sp)show89(sp);}
 function show89(sp){if(typeof shield89Show==='function')return shield89Show(sp,{then:()=>{try{achShow89();}catch(e){errQuiet(e);}}});openSheet(`<div class="row"><h2>Достижение</h2><button class="btn sm" data-act="close">✕</button></div>${plain89(sp,1)}`);}
 achShow81=function(){achShow89();};
@@ -181,9 +181,9 @@ function small89(sp){let h='';if(typeof shield89HTML==='function')try{h=shield89
 /* ---------- коллекция в «Империи» ---------- */
 function off89(s,k){const D=def89(k),v=Math.round(D.v(s));let sh='';if(typeof shield89HTML==='function')try{sh=shield89HTML(offSpec89(s,k),{small:true,off:true});}catch(e){errQuiet(e);}return `<button class="off89" data-act="ach89" data-k="${esc(k)}">${sh||`<span class="off89-s"><i>${D.ic}</i><b>${esc(numT89(k,D.st[0]))}</b></span>`}<small>${esc(D.n)}</small><small class="muted">у вас ${esc(numT89(k,v))}</small></button>`;}
 function offSpec89(s,k){const D=def89(k),n=D.st[0];return {id:k+'|off',metal:'bronze',rare:'',brand:'',head:D.head,num:fullN89(n),unit:k==='share'?'%':'',lines:['',`у вас — ${numT89(k,Math.round(D.v(s)))}`,''],plate:unit89(k,n),plate2:'',img:'',icon:D.ic,hist:null,mine:{}};}
-function on89(s,k){const lv=lvl89(s,k),D=def89(k),sp=achSpec89(s,k,lv),nx=D.st[lv+1];return `<div class="on89"><button class="on89-b" data-act="ach89s" data-k="${esc(k)}" data-v="${lv}" aria-label="${esc(D.n)}: ${esc(numT89(k,D.st[lv]))}">${small89(sp)}</button><button class="linkbtn small" data-act="ach89" data-k="${esc(k)}">${esc(D.n)}</button><small class="muted">${nx?`${fullN89(D.v(s))} из ${fullN89(nx)}`:'высшая ступень'}</small></div>`;}
-achCardHTML80=function(s){if(!s)return '';if(!s.ach89)achCheck80(s);const K=keys89(s),A=serAct89(s),got=K.filter(k=>lvl89(s,k)>=0),no=K.filter(k=>lvl89(s,k)<0&&!/:all$|^titles$/.test(k)).concat(A.run);
-  const rk=k=>RAR89.indexOf(rar89(k,lvl89(s,k)));got.sort((a,b)=>rk(b)-rk(a));
+function on89(s,k){const lv=achLvl89(s,k),D=def89(k),sp=achSpec89(s,k,lv),nx=D.st[lv+1];return `<div class="on89"><button class="on89-b" data-act="ach89s" data-k="${esc(k)}" data-v="${lv}" aria-label="${esc(D.n)}: ${esc(numT89(k,D.st[lv]))}">${small89(sp)}</button><button class="linkbtn small" data-act="ach89" data-k="${esc(k)}">${esc(D.n)}</button><small class="muted">${nx?`${fullN89(D.v(s))} из ${fullN89(nx)}`:'высшая ступень'}</small></div>`;}
+achCardHTML80=function(s){if(!s)return '';if(!s.ach89)achCheck80(s);const K=keys89(s),A=serAct89(s),got=K.filter(k=>achLvl89(s,k)>=0),no=K.filter(k=>achLvl89(s,k)<0&&!/:all$|^titles$/.test(k)).concat(A.run);
+  const rk=k=>RAR89.indexOf(rar89(k,achLvl89(s,k)));got.sort((a,b)=>rk(b)-rk(a));
   const f=wBy89(s,'firm'),m=wBy89(s,'me'),rx=s.mode==='racer',rest=['aaa','f1','aiacr','euro','nascar','wrc','wsc','etrc'].concat(Object.keys(TT89)).filter((x,i,L)=>L.indexOf(x)===i&&!A.have.concat(A.run).some(k=>k.endsWith(':t:'+x)));
   const line=(n,o)=>`<p class="small" style="margin-top:4px"><b>${n} — ${fullN89(o.all)}</b>${o.all?`: ${lvLine89(o)}`:''}</p>`;
   return `<section class="card" id="fc-ach80"><div class="row"><h2>Достижения</h2><span class="pill ${got.length?'good':'muted'}">${got.length} из ${got.length+no.length}</span></div>
@@ -193,17 +193,17 @@ achCardHTML80=function(s){if(!s)return '';if(!s.ach89)achCheck80(s);const K=keys
     <details class="ser89"><summary class="small">Чемпионаты других серий — ${rest.length}</summary><p class="small muted" style="margin-top:4px">${rest.map(x=>esc(serNm89(x)[1])).join(' · ')}. Первая ступень — один титул, марке и гонщику отдельно.</p></details>
     <p class="small muted" style="margin-top:6px">Победы сравниваются с победами того же уровня. Нажмите на щит — он раскроется, на подпись — вся лестница.</p></section>`;};
 // вся лестница показателя: у каждой ступени — кто вровень; сравнение можно выбрать самому
-function achSheet89(s,k){const D=def89(k);if(!D)return;const lv=lvl89(s,k),v=Math.round(D.v(s));
+function achSheet89(s,k){const D=def89(k);if(!D)return;const lv=achLvl89(s,k),v=Math.round(D.v(s));
   openSheet(`<div class="row"><h2>${D.ic} ${esc(D.n)}</h2><button class="btn sm" data-act="close">✕</button></div><p class="small muted" style="margin-top:4px">У вас — ${esc(numT89(k,v))}${k==='export'||k==='share'?' (лучший год)':''}.${D.lv?` Уровень — ${esc(LV89_N[D.lv][3])}.`:''}</p>
     ${D.tot&&k!=='titles'?`<p class="small" style="margin-top:4px">${esc(lvLine89(wBy89(s,D.who==='all'?'':D.who),1))}</p>`:''}
-    ${D.st.map((n,i)=>{const R=rar89(k,i),ok=i<=lv,h=pick89(s,k,i),L=rows89(s,k,i).filter(o=>!h||o.id!==h.id),sp=ok?achSpec89(s,k,i):null;
+    ${D.st.map((n,i)=>{const R=rar89(k,i),ok=i<=lv,h=pick89(s,k,i),L=achRows89(s,k,i).filter(o=>!h||o.id!==h.id),sp=ok?achSpec89(s,k,i):null;
       return `<div class="card lad89" style="--rc:${R[2]};border-color:${ok?R[2]:'var(--line)'};opacity:${ok?1:.75}"><div class="row"><b>${esc(numT89(k,n))}</b><small style="color:${R[2]}">${ok?'✓ ':''}${R[0]}</small></div>
       ${h?`<p class="small" style="margin-top:4px"><b>${esc(h.who)}</b>${cn89(h.c)?' · '+esc(cn89(h.c)):''}${h.job?` · ${esc(h.job)}`:''}</p><p class="small muted">${esc(histLine89(k,D,h,n))}</p>${h.story?`<p class="small muted" style="margin-top:2px">${esc(h.story)}</p>`:''}${h.end?`<p class="small muted">${esc(h.end)}</p>`:''}${(h.src||[])[0]?`<a class="credit" href="${esc(h.src[0])}" target="_blank" rel="noopener">источник</a>`:''}`:D.tot?'':`<p class="small muted" style="margin-top:4px">${D.ser&&TT89[D.ser]&&!(D.ser==='aaa'&&D.who==='firm')?'Столько титулов в этой серии до 2000 года не было ни у кого.':'Ступень без соперника из истории.'}</p>`}
       ${sp&&sp.mine.full?`<p class="small" style="margin-top:4px">Вы: ${esc(sp.mine.full)}</p>`:''}${sp&&sp.mine.gap?`<p class="small muted">${esc(sp.mine.gap)}</p>`:''}
       <div class="btns" style="margin-top:6px">${ok?`<button class="btn sm" data-act="ach89s" data-k="${esc(k)}" data-v="${i}">Щит</button>`:''}${L.length?`<details class="alt89"><summary class="small">Сравнить с другим — ${L.length}</summary>${L.slice(0,8).map(o=>`<button class="btn sm block" style="margin-top:4px" data-act="ach89c" data-k="${esc(k)}" data-v="${i}" data-id="${esc(o.id)}">${esc(o.who)}${o.y?` · ${o.y}`:''}</button>`).join('')}</details>`:''}</div></div>`;}).join('')}`);}
 function histLine89(k,D,h,n){if(h.cap)return h.cap;if(h.t==='tt')return `${h.Y.length>1?'Титулы':'Титул'}: ${h.Y.join(', ')}${h.car?` · ${h.car}`:''}`;
   if(h.t==='drv')return `${n===1?'Первая':n+'-я'} — ${h.race}, ${date89(h.date)}${h.car?` · ${h.car}`:''}${h.total?`. Всего — ${h.total}`:''}`;
-  return `${h.race?`${n===1?'Первая':n+'-я'} — ${h.race}, ${date89(h.date)}. `:''}${h.total!=null?`Всего — ${numT89(k,h.total)}${h.years?`, ${h.years}`:''}`:h.years||''}${h.car?` · ${h.car}`:''}`;}
+  return `${h.race?`${k==='records'||k==='air'?'':`${n===1?'Первая':n+'-я'} — `}${h.race}, ${date89(h.date)}. `:''}${h.total!=null?`Всего — ${numT89(k,h.total)}${h.years?`, ${h.years}`:''}`:h.years||''}${h.car?` · ${h.car}`:''}`;}
 achSheet80=function(s,k){achSheet89(s,k==='wins'?'firm:all':k);};
 Object.assign(ACT,{ach80:d=>achSheet80(G,d.k),ach89:d=>achSheet89(G,d.k),ach89s:d=>{const sp=achSpec89(G,d.k,+d.v);if(sp)show89(sp);},
   ach89c:d=>{const s=G;(s.ach89c=s.ach89c||{})[d.k+'|'+d.v]=d.id;try{save();}catch(e){errQuiet(e);}achSheet89(s,d.k);}});
@@ -212,8 +212,8 @@ Object.assign(ACT,{ach80:d=>achSheet80(G,d.k),ach89:d=>achSheet89(G,d.k),ach89s:
 /* ---------- «Гонки» в «Империи»: уровень вместо ступеней престижа, победы гонщика до фирмы — отдельной строкой ---------- */
 prestige81=function(id,name){const o=RACES.find(r=>r.id===id);return LV89.indexOf(raceLv89(o?o.key:id,name))+1;};
 Object.assign(PRESTIGE81_NAME,{1:'мировые',2:'значимые',3:'региональные',4:'клубные'});
-{const f0=rb81Id;rb81Id=function(e){return f0.apply(this,arguments)+(e&&(e.rx||'works' in e)?'·rx':'');};}
-{const f0=rb81Rows;rb81Rows=function(s){const L=f0.apply(this,arguments);L.forEach(r=>{const rx=/·rx$/.test(r.id),all=((s.rbest81||{})[r.id]||{}).all||[],y=(all[0]||[])[0];r.tier=LV89.indexOf(raceLv89(r.id.replace(/·(rx|moto)/g,'')+(y?'-'+y:''),r.n))+1;if(rx){r.held=raceYears81(r.id.replace(/·(rx|moto)/g,''));if(s.mode!=='racer')r.n+=' · за рулём до фирмы';}});
+{const f0=rb81Id;rb81Id=function(e){const cl=e&&/^s81_loc_84_/.test(e.key||'');return (cl?'s81_loc_84|'+String(e.name||'').trim():f0.apply(this,arguments))+(e&&(e.rx||'works' in e)?'·rx':'');};}
+{const f0=rb81Rows;rb81Rows=function(s){const L=f0.apply(this,arguments);L.forEach(r=>{const rx=/·rx$/.test(r.id),all=((s.rbest81||{})[r.id]||{}).all||[],y=(all[0]||[])[0];r.tier=/^s81_loc_84/.test(r.id)?4:LV89.indexOf(raceLv89(r.id.replace(/·(rx|moto)/g,'')+(y?'-'+y:''),r.n))+1;if(rx){r.held=raceYears81(r.id.replace(/·(rx|moto)/g,''));if(s.mode!=='racer')r.n+=' · за рулём до фирмы';}});
   return L.sort((a,b)=>a.tier-b.tier||a.best-b.best||b.held-a.held||b.yrs.length-a.yrs.length||a.n.localeCompare(b.n));};}
 /* ---------- лицензия: победы по уровням ---------- */
 {const f0=ownLic88;ownLic88=function(s){const h=f0.apply(this,arguments);try{const o=wBy89(s,'me');return o.all?h.replace(/(<div class="lic81-k"[^>]*>победы — )\d+(<\/div>)/,(m,a,b)=>`${a}${o.all}${b}<div class="lic89">${lvLine89(o,1)}</div>`):h;}catch(e){errQuiet(e);return h;}};}

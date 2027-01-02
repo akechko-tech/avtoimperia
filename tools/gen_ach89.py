@@ -17,7 +17,9 @@ CC={'США':'us','Великобритания':'uk','Франция':'fr','И�
  'CS':'cz','CH':'ch','S':'se','AUS':'au','GB':'uk','F':'fr','I':'it','SU':'ru','RU':'ru','SG':'sg','D':'de','USA':'us'}
 def cc(c):
     c=str(c or '').strip();return CC.get(c,c.lower() if len(c)<=3 else '')
+TRL=dict(zip('абвгдежзийклмнопрстуфхцчшщъыьэюяё',['a','b','v','g','d','e','zh','z','i','y','k','l','m','n','o','p','r','s','t','u','f','kh','ts','ch','sh','sch','','y','','e','yu','ya','e']))
 def slug(t):
+    t=''.join(TRL.get(c,c) for c in str(t or '').lower())
     t=unicodedata.normalize('NFKD',str(t or '')).encode('ascii','ignore').decode().lower()
     return re.sub(r'-+','-',re.sub(r'[^a-z0-9]+','-',t)).strip('-')
 def src(o):
@@ -63,7 +65,7 @@ for LL in(drivers(),rd('amateurs.json',[])):
         fit=ok_total(o)
         if not fit and o['level']!='club':drop.append((o['ru'],o['step'],'итог дотягивает до следующей ступени'));continue
         car=o.get('car') or '';y=int(o['date'][:4])
-        DR.append([o['level'],o['step'],o['name'],o['ru'],cc(o['country']),o['total'],o['race_ru'],o['date'],car,o.get('kind') or 'circuit',o.get('story_ru') or '',src(o),o.get('job_ru') or '',(2 if o['ru'] in LOW else 0)+(0 if fit else 4),'',img(car,y,o['race_ru'],o['ru'],1 if o['level']=='world' or fit else 3),o.get('last') or 0,o.get('series') or ''])
+        DR.append([o['level'],o['step'],o['name'],o['ru'],cc(o['country']),o['total'],o['race_ru'],o['date'],car,o.get('kind') or 'circuit',o.get('story_ru') or '',src(o),o.get('job_ru') or '',(2 if o['ru'] in LOW else 0)+(0 if fit else 4),'',img(car,y,o['race_ru'],o['ru'],3 if not fit else 2 if o.get('kind')=='moto' else 1),o.get('last') or 0,o.get('series') or ''])
 # Дэвенпорт на «100» — слово ТЗ (89.11 п. 8): счёт не побед чемпионата, а «лучшего времени дня»
 b=next((o for o in rd('amateurs.json',[]) if o['ru']=='Бэзил Дэвенпорт' and o['step']==5),None)
 if b:DR.append(['club',100,b['name'],b['ru'],cc(b['country']),161,'','',b['car'],b['kind'],b['story_ru'],src(b),b['job_ru'],0,'лучшее время дня на подъёмах — 161',img(b['car'],int(b['date'][:4]),b['race_ru'],b['ru'],1),0,''])
@@ -71,41 +73,64 @@ if b:DR.append(['club',100,b['name'],b['ru'],cc(b['country']),161,'','',b['car']
 MET={'wins_world':'fw','wins_major':'fm','wins_regional':'fr','world':'fw','major':'fm','regional':'fr','wins-world':'fw','wins-major':'fm','wins-regional':'fr','win_world':'fw','win_major':'fm','win_regional':'fr'}
 NOT=re.compile(r'двигател|мотор |^США|^Германия|^Франция|^Британские|Offenhauser|воздушн',re.I)
 BR=[]
-SEED=[dict(metric='fr',step=1,c='us',who='Duryea',total=1,years='1895–1896',year_best=1895,model='Duryea Motor Wagon',race='Чикаго — Эванстон — Чикаго',date='1895-11-28',drv='Фрэнк Дюрия',story_ru='28 ноября 1895 года Фрэнк Дюрия выиграл гонку газеты Chicago Times-Herald — первую автомобильную гонку Америки.',end_ru='',src=['https://en.wikipedia.org/wiki/Chicago_Times-Herald_race']),
- dict(metric='fr',step=50,c='us',who='Hudson',total=79,years='1951–1955',year_best=1953,model='Hudson Hornet',race='Рочестер',date='1953-07-03',drv='Херб Томас',story_ru='Hudson Hornet с низким полом проходил повороты быстрее машин с моторами V8: 27 побед в NASCAR за один 1952 год.',end_ru='В 1954 году Hudson слилась с Nash в American Motors; последняя победа — 1955 год.',src=['https://en.wikipedia.org/wiki/Hudson_Hornet']),
- dict(metric='fw',step=50,c='uk',who='Lotus',total=79,years='1960–1987',year_best=1973,model='Lotus 72E',race='Гран-при Испании',date='1973-04-29',drv='Эмерсон Фиттипальди',story_ru='Команда Колина Чепмена первой перенесла в «Формулу-1» несущий кузов и прижим под днищем.',end_ru='Последняя победа — Айртон Сенна, Детройт, 1987 год; команда закрылась в 1994 году.',src=['https://en.wikipedia.org/wiki/Team_Lotus'])]
+LSRW='https://en.wikipedia.org/wiki/Land_speed_record'
+# к строкам исследования — гонка, дата и пилот той самой победы (ТЗ 89.9 п. 4); первая гонка Америки в игре региональная (racelv: chicago)
+EXTRA={('fr','Duryea'):dict(race='гонка Chicago Times-Herald',date='1895-11-28',drv='Фрэнк Дюрия'),('fr','Hudson'):dict(race='Рочестер, NASCAR',date='1953-07-03',drv='Херб Томас',model='Hudson Hornet',year_best=1953),
+ ('fw','Lotus'):dict(race='Гран-при Испании',date='1973-04-29',drv='Эмерсон Фиттипальди',year_best=1973)}
+SEED=[dict(metric='fr',step=1,c='us',who='Duryea',total=2,years='1895–1896',year_best=1895,model='Duryea Motor Wagon',story_ru='28 ноября 1895 года в Чикаго Фрэнк Дюрия выиграл первую автогонку Америки.',end_ru='',src=['https://en.wikipedia.org/wiki/Chicago_Times-Herald_race']),
+ dict(metric='fr',step=50,c='us',who='Hudson',total=79,years='1951–1955',model='Hudson Hornet',story_ru='27 побед в NASCAR за один 1952 год.',end_ru='',src=['https://en.wikipedia.org/wiki/Hudson_Hornet']),
+ dict(metric='fw',step=50,c='uk',who='Lotus',total=79,years='1960–1987',model='Lotus 72',story_ru='Пятидесятый Гран-при Lotus выиграл в Испании 29 апреля 1973 года.',end_ru='',src=['https://en.wikipedia.org/wiki/Team_Lotus']),
+ # рекорд скорости на суше: счёт по таблице рекордов; машины, построенные ради одного рекорда, марками не считаются
+ dict(metric='records',step=5,c='uk',who='Sunbeam',total=5,years='1922–1927',year_best=1927,model='Sunbeam 1000 HP',race='Дайтона-Бич, 328 км/ч',date='1927-03-29',drv='Генри Сигрейв',plant='Вулвергемптон, Англия',story_ru='Генри Сигрейв на Sunbeam с двумя авиамоторами первым проехал быстрее 200 миль в час.',end_ru='Следующие рекорды ставили уже машины, построенные только ради скорости.',src=[LSRW]),
+ dict(metric='records',step=1,c='us',who='Stanley',total=1,years='1906',year_best=1906,model='Stanley Rocket',race='Дайтона-Бич, 205 км/ч',date='1906-01-26',drv='Фред Марриотт',plant='Ньютон, Массачусетс, США',story_ru='Паровой Stanley обогнал все машины с бензиновыми моторами своего времени.',end_ru='',src=[LSRW]),
+ dict(metric='records',step=1,c='fr',who='Gobron-Brillié',total=4,years='1903–1904',year_best=1904,model='Gobron-Brillié',race='Остенде, 167 км/ч',date='1904-07-21',drv='Луи Риголли',plant='Булонь-сюр-Сен, Франция',story_ru='Четыре рекорда за два года: первые два поставил Артур Дюре, следующие — Луи Риголли.',end_ru='',nth=4,src=[LSRW]),
+ dict(metric='records',step=1,c='de',who='Benz',total=2,years='1909–1914',year_best=1909,model='Benz 200 HP',race='Бруклендс, 203 км/ч',date='1909-11-08',drv='Виктор Эмери',plant='Мангейм, Германия',story_ru='Гоночный Benz с мотором в двести сил показал в Бруклендсе больше 200 км/ч.',end_ru='',src=[LSRW]),
+ dict(metric='records',step=1,c='it',who='FIAT',total=1,years='1924',year_best=1924,model='FIAT Mephistopheles',race='Арпажон, 235 км/ч',date='1924-07-12',drv='Эрнест Элдридж',plant='Турин, Италия',story_ru='Эрнест Элдридж поставил на старый гоночный FIAT авиационный мотор и взял рекорд в Арпажоне.',end_ru='',src=[LSRW]),
+ dict(metric='air',step=1,c='fr',who='Blériot',total=None,years='',year_best=1909,model='Blériot XI',race='Ла-Манш, 36,5 минуты',date='1909-07-25',drv='Луи Блерио',plant='',story_ru='Луи Блерио первым перелетел Ла-Манш на самолёте и получил приз газеты Daily Mail — 1000 фунтов.',end_ru='После перелёта на Blériot XI пришло много заказов.',src=['https://en.wikipedia.org/wiki/Bl%C3%A9riot_XI'])]
 rows=rd('brands-ladder.json',[]);rows=rows if isinstance(rows,list) else rows.get('rows',[])
-have=set()
+have=set();TST=[]
 for o in rows:
     k=MET.get(o.get('metric'),o.get('metric'))
-    if not src(o) or not o.get('step') or not o.get('who') or NOT.search(o['who']):drop.append((o.get('who'),o.get('step'),k,'не марка или нет источника'));continue
-    have.add((k,o['step'],o['who']));BR.append(dict(o,metric=k))
+    if k=='fm' and o.get('who')=='Duryea':k='fr'
+    if o.get('chk')=='drop':drop.append((o.get('who'),o.get('step'),k,'снято сверкой'));continue
+    if str(k).startswith('titles_'):TST.append(o);continue   # источник — таблица чемпионов серии (TTSRC89)
+    if not(src(o) or str(k).startswith('titles_')) or not o.get('step') or not o.get('who') or NOT.search(o['who']):drop.append((o.get('who'),o.get('step'),k,'не марка или нет источника'));continue
+    have.add((k,o['step'],o['who']));BR.append(dict(o,metric=k,**{}))
 for o in SEED:
     if not any(h[0]==o['metric'] and h[1]==o['step'] and h[2].startswith(o['who']) for h in have):BR.append(o)
+for o in BR:
+    for q,v in EXTRA.get((o['metric'],o['who']),{}).items():o[q]=v
 # прежняя лестница 81.11 — там, где новой строки нет
 L=open(os.path.join(R,'research/0.81/ach/ladder.jsonl'),encoding='utf-8').read().strip().split('\n')
 OLD_BAD={'Kaiser-Frazer (Kaiser, Frazer, Henry J)':'Kaiser-Frazer','Matra (серийные автомобили)':'Matra','Glas (по Goggomobil)':'Glas','Maybach (довоенная фирма)':'Maybach','Bugatti (Molsheim)':'Bugatti','Vincent (Vincent HRD)':'Vincent'}
+NB=len(BR);AUD={(a['k'],a['n'],a['who']) for a in rd('stories-audit.json',[]) if a.get('ok') is False}
 for l in L:
     o=json.loads(l);w=OLD_BAD.get(o['who'],o['who'])
-    if (o['k'],o['n']) and any(h[0]==o['k'] and h[1]==o['n'] and h[2].split(' ')[0]==w.split(' ')[0] for h in have):continue
+    if any(b['metric']==o['k'] and b['step']==o['n'] and b['c']==o['c'] for b in BR if b in BR[:NB]) or (o['k'],o['n'],o['who']) in AUD:continue
     BR.append(dict(metric=o['k'],step=o['n'],c=o['c'],who=w,total=o['total'],years=o['years'],model='',year_best=None,story_ru=o.get('story',''),end_ru=o.get('end',''),src=o['src']))
 BSTEP={}
 for o in BR:BSTEP.setdefault(o['metric'],set()).add(o['step'])
 STP={k:sorted(v) for k,v in BSTEP.items()}
 for k in('fw','fm','fr'):STP[k]=STEPS
 OUT=[];
+def place(o):
+    a=[x.strip() for x in str(o.get('plant') or o.get('place') or '').split(' / ')[0].split(',')];return ', '.join(x for x in a if x and '(' not in x)
 for o in BR:
     S=STP[o['metric']];S=sorted(set(S)|set({'cars':[1000,10000,100000,1000000,10000000],'motos':[1000,100000,1000000,10000000],'records':[1,5,10],'air':[1,5],'export':[10000,100000,1000000],'share':[25,50]}.get(o['metric'],[])));STP[o['metric']]=S
 for o in BR:
     S=STP[o['metric']];i=S.index(o['step']) if o['step'] in S else -1;t=o.get('total')
     try:t=float(t)
     except Exception:t=None
+    if t is None and o['metric']!='air':drop.append((o['who'],o['metric'],o['step'],'нет итога'));continue
     if t is not None and (t<o['step'] or i+1<len(S) and t>=S[i+1]):drop.append((o['who'],o['metric'],o['step'],t,'итог не на этой ступени'));continue
-    m=o.get('model') or '';y=o.get('year_best')
+    m=(o.get('model') or '').split(' / ')[0];y=(o.get('year_best') if o['metric'] not in('cars','motos') else None) or o.get('model_y') or o.get('year_best')
+    if o['metric'] in('fw','fm','fr') and o.get('model_y') and not o.get('race'):y=o['model_y']
     y=int(re.search(r'\d{4}',str(y)).group()) if y and re.search(r'\d{4}',str(y)) else 0
-    car=(m if slug(m).startswith(slug(o['who'].split(' (')[0])) else o['who'].split(' (')[0]+' '+m).strip() if m else ''
+    m=re.sub(r'\s*\([^)]*\)','',m).strip();m=re.sub(r'(?<=\d)…\d+','',m)
+    if m=='Facellia':m='Facel Vega Facellia'
+    car=(m if slug(o['who'].split(' ')[0].split('-')[0]) in slug(m) else o['who'].split(' (')[0]+' '+m).strip() if m else ''
     smp={'Crosley':'1947 Crosley CC - Autoworld.jpg','Sunbeam':'Sunbeam 1000HP.jpg','Blériot':'Bleriot XI Thulin A 1910 a.jpg'}.get(o['who'],'')
-    OUT.append([o['metric'],o['step'],o.get('c') or '',o['who'],int(t) if t is not None and t==int(t) else t,str(o.get('years') or ''),y,car,o.get('story_ru') or '',o.get('end_ru') or '',src(o),o.get('race') or o.get('race_ru') or '',str(o.get('date') or ''),o.get('drv') or o.get('driver_ru') or '',o.get('place') or o.get('place_ru') or '',img(car,y,o.get('place') or o.get('race') or o.get('race_ru') or 'завод марки',o['who'],1,smp)])
+    OUT.append([o['metric'],o['step'],o.get('c') or '',o['who'],int(t) if t is not None and t==int(t) else t,str(o.get('years') or ''),y,car,o.get('story_ru') or '',o.get('end_ru') or '',src(o),o.get('race') or o.get('race_ru') or '',str(o.get('date') or ''),o.get('drv') or o.get('driver_ru') or '',place(o),img(car,y,(o.get('race') or place(o) or 'завод марки'),o['who'],1,smp)])
 # ---- чемпионы серий: [гонщик или марка, годы, машина] — из таблиц настоящих чемпионов (ветка champ, research/0.89/champ)
 C=rd('champ89.json',{})
 # 1979: чемпионатов США было два — CART (Мирс) и USAC (Фойт, его седьмой титул; ТЗ 89.16, champcar_champions.tsv)
@@ -131,11 +156,27 @@ for s,Y in C.items():
     for n in mix:mk.pop(n,None)
     f=lambda M:[[n,sorted({a for a,_ in L}),next((c for _,c in reversed(sorted(L)) if c and '/' not in c),'')] for n,L in sorted(M.items(),key=lambda q:(-len({a for a,_ in q[1]}),q[1][0][0]))]
     TT[sn]={'d':f(dr),'m':f(mk)}
+# грузовики: титулы классов по машинам чемпионов
+with open(os.path.join(R,'research/0.81/series/etrc_champions.tsv'),encoding='utf-8') as fh:
+    TM={}
+    for q in csv.DictReader(fh,delimiter='\t'):
+        n=re.sub(r'^Phoenix ','',q['truck'] or '').split(' ')[0]
+        if n:TM.setdefault(n,[]).append(int(q['year']))
+    if 'etrc' in TT:TT['etrc']['m']=[[n,sorted(Y),''] for n,Y in sorted(TM.items(),key=lambda q:-len(q[1]))]
+TS={}
+for o in TST:
+    s={'titles_f1':'f1','titles_wrc':'wrc','titles_truck':'etrc'}.get(o['metric'])
+    if s:TS[(s,o['who'])]=o
+for s,T in TT.items():
+    for q in T['m']:
+        o=TS.get((s,q[0]))
+        if o and o.get('model') and o['model']!=o['who']:q[2]=o['model'].split(' / ')[0]
 MAIN={'aaa','f1','nascar','wrc'}
 for s,T in TT.items():
     for kk in 'dm':
         for r in T[kk]:
-            n,Y,car=r;c=(car if kk=='d' else (car or n)) or '';r.append(img(c,Y[-1],'',n,2 if s in MAIN and len(Y)>1 else 3) if c else '')
+            n,Y,car=r[:3];o=TS.get((s,n)) if kk=='m' else None;c=(car if kk=='d' else (car or n)) or '';r.append(img(c,int((o or {}).get('model_y') or Y[-1]),place(o) if o else '',n,1 if o else 2 if s in MAIN and len(Y)>1 else 3) if c else '')
+            if o:r.append([o.get('story_ru') or '',o.get('end_ru') or '',(src(o)+[''])[0],int(o.get('model_y') or Y[-1]),place(o),o.get('c') or ''])
 SRC={'aaa':'https://en.wikipedia.org/wiki/List_of_American_open-wheel_racing_national_champions','irl':'https://en.wikipedia.org/wiki/List_of_American_open-wheel_racing_national_champions','f1':'https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions','wsc':'https://en.wikipedia.org/wiki/World_Sportscar_Championship',
  'aiacr':'https://en.wikipedia.org/wiki/AIACR_World_Manufacturers%27_Championship','euro':'https://en.wikipedia.org/wiki/European_Championship_(auto_racing)','nascar':'https://en.wikipedia.org/wiki/List_of_NASCAR_Cup_Series_champions','wrc':'https://en.wikipedia.org/wiki/World_Rally_Championship','etrc':'https://en.wikipedia.org/wiki/European_Truck_Racing_Championship'}
 US={'Trans-Am':'transam','Can-Am':'canam','IMSA GT':'imsa'}
@@ -148,7 +189,7 @@ with open(os.path.join(J,'77g0-ach89-data.js'),'w',encoding='utf-8') as f:
     f.write('/* 0.89 (89.9, 89.11, 89.16): лестницы достижений — гонщики, любители, марки и чемпионы серий. Собран tools/gen_ach89.py из research/0.89/ach — не править руками; у каждой строки ссылка. */\n')
     f.write('// уровень, ступень, имя латиницей, по-русски, страна, всего побед этого уровня, гонка, дата, машина, вид, рассказ, ссылки, кем был, очередь (больше — ниже; 4 — итог выше ступени), подпись вместо гонки, картина, год последней победы, серия\nconst DRV89='+js(DR)+';\n')
     f.write('// показатель, ступень, страна, марка, всего, годы, год машины, машина, рассказ, чем кончила, ссылки, гонка, дата, пилот, место, картина\nconst BRL89='+js(OUT)+';\nconst BSTEP89='+js(STP)+';\n')
-    f.write('// серия → d: гонщики, m: марки — [имя, годы титулов, машина, картина]\nconst TT89='+js(TT)+';\nconst TTSRC89='+js(SRC)+';\n')
+    f.write('// серия → d: гонщики, m: марки — [имя, годы титулов, машина, картина, [рассказ, итог, ссылка, год машины, завод, страна]]\nconst TT89='+js(TT)+';\nconst TTSRC89='+js(SRC)+';\n')
     f.write('const IMG89='+js({k:[o['car'],o['y'],o['place']] for k,o in sorted(IMG.items())})+';\n')
 Q=rd('racelv-rules.json',None)
 if Q:

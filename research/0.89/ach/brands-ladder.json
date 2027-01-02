@@ -1,0 +1,1738 @@
+[
+ {
+  "metric": "cars",
+  "step": 1000,
+  "c": "us",
+  "who": "DeLorean",
+  "total": 9000,
+  "years": "1981–1982",
+  "year_best": null,
+  "model": "DMC-12",
+  "model_y": 1981,
+  "plant": "Данмерри, Белфаст",
+  "story_ru": "Спортивное купе с дверями «крыло чайки» из нержавеющей стали собирали в Северной Ирландии.",
+  "end_ru": "Фирма обанкротилась в 1982 году.",
+  "src": [
+   "https://en.wikipedia.org/wiki/DeLorean_Motor_Company"
+  ],
+  "note": "total приблизительный; завод не в США"
+ },
+ {
+  "metric": "cars",
+  "step": 1000,
+  "c": "uk",
+  "who": "Allard",
+  "total": 1900,
+  "years": "1945–1958",
+  "year_best": null,
+  "model": null,
+  "model_y": null,
+  "plant": "Клэпхэм, Лондон",
+  "story_ru": "Сидней Аллард ставил американские V8 на лёгкие британские шасси.",
+  "end_ru": "Фирма прекратила работу в 1958 году.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Allard_Motor_Company"
+  ],
+  "note": ""
+ },
+ {
+  "metric": "cars",
+  "step": 1000,
+  "c": "fr",
+  "who": "Facel Vega",
+  "total": 2900,
+  "years": "1954–1964",
+  "year_best": null,
+  "model": "Facellia",
+  "model_y": null,
+  "plant": "Коломб, Франция",
+  "story_ru": "Дорогие купе с американскими V8 для состоятельных клиентов.",
+  "end_ru": "Выпуск закрыт в 1964 году после неудачи малой модели Facellia.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Facel_Vega"
+  ],
+  "note": "модель и завод по памяти, сверить"
+ },
+ {
+  "metric": "cars",
+  "step": 1000,
+  "c": "de",
+  "who": "Maybach",
+  "total": 1841,
+  "years": "1921–1941",
+  "year_best": null,
+  "model": "Zeppelin",
+  "model_y": null,
+  "plant": "Фридрихсхафен, Германия",
+  "story_ru": "Очень дорогие легковые машины, самая известная — Zeppelin с V12.",
+  "end_ru": "Легковые перестали делать в 1941 году.",
+  "src": [
+   "https://de.wikipedia.org/wiki/Maybach-Motorenbau"
+  ],
+  "note": ""
+ },
+ {
+  "metric": "cars",
+  "step": 1000,
+  "c": "it",
+  "who": "De Tomaso",
+  "total": 7200,
+  "years": "1959–2004",
+  "year_best": null,
+  "model": "Pantera",
+  "model_y": 1972,
+  "plant": "Модена, Италия",
+  "story_ru": "Алехандро де Томазо делал в Модене спорткары с американскими V8; только Pantera за 1971–1973 годы — 6128 машин.",
+  "end_ru": "Фирма ликвидирована в 2004 году.",
+  "src": [
+   "https://en.wikipedia.org/wiki/De_Tomaso"
+  ],
+  "note": "total — оценка (все Pantera + малые серии); надёжно лишь: >6128 и <10000"
+ },
+ {
+  "metric": "cars",
+  "step": 1000,
+  "c": "cz",
+  "who": "Z (Zbrojovka Brno)",
+  "total": 7500,
+  "years": "1924–1936",
+  "year_best": 1934,
+  "model": "Z 18",
+  "model_y": 1929,
+  "plant": "Брно, Чехословакия",
+  "story_ru": "Оружейный завод в Брно выпускал легковые машины под маркой Z; в 1934 году продал рекордные 953.",
+  "end_ru": "В 1936–1937 годах завод вернулся к оружию.",
+  "src": [
+   "https://cs.wikipedia.org/wiki/Zbrojovka_Brno"
+  ],
+  "note": "model_y приблизительно"
+ },
+ {
+  "metric": "cars",
+  "step": 1000,
+  "c": "kr",
+  "who": "Sibal",
+  "total": 3000,
+  "years": "1955–1963",
+  "year_best": null,
+  "model": "Sibal (внедорожник на основе Jeep)",
+  "model_y": 1957,
+  "plant": "Сеул",
+  "story_ru": "Первый корейский автомобиль: собирали вручную из деталей армейских джипов.",
+  "end_ru": "Производство закрылось в 1963 году.",
+  "src": [
+   "https://www.koreajoongangdaily.com/2009/07/12/etc/Koreas-first-car-drove-off-to-a-new-beginning/2907317.html",
+   "https://en.wikipedia.org/wiki/Sibal_(car)"
+  ],
+  "note": "по другим корейским данным 2235 машин — ступень та же"
+ },
+ {
+  "metric": "cars",
+  "step": 1000,
+  "c": "cn",
+  "who": "Enovate",
+  "total": 7400,
+  "years": "2018–2023",
+  "year_best": 2022,
+  "model": "ME5",
+  "model_y": 2022,
+  "plant": "Чанша и Шаосин, Китай",
+  "story_ru": "Китайская электромарка: внедорожники ME7 и ME5.",
+  "end_ru": "В апреле 2023 года производство остановлено.",
+  "src": [
+   "https://www.topchinacar.com/chinese-car-brands/enovate",
+   "https://m.mp.oeeee.com/a/BAAFRD000020230411782634.html"
+  ],
+  "note": "total — сумма продаж 2020–2023 (97+1778+5321+186)"
+ },
+ {
+  "metric": "cars",
+  "step": 1000,
+  "c": "in",
+  "who": "REVA",
+  "total": 4600,
+  "years": "2001–2016",
+  "year_best": null,
+  "model": "REVAi (G-Wiz)",
+  "model_y": null,
+  "plant": "Бангалор, Индия",
+  "story_ru": "Маленький индийский электромобиль, в Британии продавался как G-Wiz; к марту 2011 года — 4000 штук.",
+  "end_ru": "Фирму купила Mahindra, марка стала Mahindra Electric.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Reva_Electric_Car_Company"
+  ],
+  "note": "total — оценка, подтверждено 4000 к 2011"
+ },
+ {
+  "metric": "cars",
+  "step": 10000,
+  "c": "us",
+  "who": "Crosley",
+  "total": 84000,
+  "years": "1939–1952",
+  "year_best": null,
+  "model": "CC",
+  "model_y": 1948,
+  "plant": "Мэрион, Индиана",
+  "story_ru": "Пауэлл Кросли делал очень маленькие дешёвые машины.",
+  "end_ru": "Завод продан в 1952 году.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Crosley_Motors"
+  ],
+  "note": "model/model_y — по образцу ТЗ"
+ },
+ {
+  "metric": "cars",
+  "step": 10000,
+  "c": "uk",
+  "who": "Alvis",
+  "total": 21263,
+  "years": "1919–1967",
+  "year_best": null,
+  "model": null,
+  "model_y": null,
+  "plant": "Ковентри",
+  "story_ru": "Фирма из Ковентри с техническими новинками: передний привод, синхронизированная коробка.",
+  "end_ru": "Легковые сняты с производства в 1967 году.",
+  "src": [
+   "https://www.alvis.org.au/alvis/alvismarque.htm"
+  ],
+  "note": "число шасси"
+ },
+ {
+  "metric": "cars",
+  "step": 10000,
+  "c": "fr",
+  "who": "Alpine",
+  "total": 57000,
+  "years": "1955–…",
+  "year_best": 2025,
+  "model": "A110 (новая)",
+  "model_y": 2018,
+  "plant": "Дьеп, Франция",
+  "story_ru": "Жан Редле основал марку в 1955 году; 26 666 машин до 1995 года и ещё 28 701 новая A110 с 2017-го.",
+  "end_ru": "Марка работает, делает электромобили.",
+  "src": [
+   "https://journal-du-palais.fr/au-sommaire/automobile/alpine-70-ans-de-passion-francaise",
+   "https://www.renaultgroup.com/en/group/locations/dieppe-plant",
+   "https://media.alpinecars.com/triple-digit-growth-for-alpine-in-2025?lang=eng"
+  ],
+  "note": "total — приблизительная сумма, точно <100000"
+ },
+ {
+  "metric": "cars",
+  "step": 10000,
+  "c": "de",
+  "who": "Messerschmitt",
+  "total": 45000,
+  "years": "1953–1964",
+  "year_best": null,
+  "model": "KR200",
+  "model_y": 1955,
+  "plant": "Регенсбург, Германия",
+  "story_ru": "Трёхколёсные кабинные мотороллеры: только KR200 сделано 30 286.",
+  "end_ru": "Выпуск кабинок свернули в 1964 году.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Messerschmitt_KR200",
+   "https://de.wikipedia.org/wiki/Messerschmitt_Kabinenroller"
+  ],
+  "note": "total — приблизительно (KR175 + KR200)"
+ },
+ {
+  "metric": "cars",
+  "step": 10000,
+  "c": "cz",
+  "who": "Velorex",
+  "total": 16680,
+  "years": "1950–1970-е",
+  "year_best": null,
+  "model": "Velorex 16/350",
+  "model_y": null,
+  "plant": "Сольнице, Чехословакия",
+  "story_ru": "Трёхколёски с кожзаменителем вместо кузова; всего 16 680, из них 15 300 трёхколёсных.",
+  "end_ru": "Четырёхколёсный преемник успеха не имел.",
+  "src": [
+   "https://cs.wikipedia.org/wiki/Velorex"
+  ],
+  "note": "модель и завод по памяти"
+ },
+ {
+  "metric": "cars",
+  "step": 10000,
+  "c": "kr",
+  "who": "Shinjin",
+  "total": 46000,
+  "years": "1965–1972",
+  "year_best": 1969,
+  "model": "Shinjin Corona",
+  "model_y": 1969,
+  "plant": "Пхупхён, Инчхон",
+  "story_ru": "Собирала Toyota из наборов: в 1969 году 19 494 машины, Corona — около 44 тысяч.",
+  "end_ru": "После ухода Toyota стала GM Korea, позже Daewoo.",
+  "src": [
+   "http://encykorea.aks.ac.kr/Article/E0080938",
+   "https://en.wikipedia.org/wiki/Shinjin_Motors",
+   "https://stm.or.kr/stm/exhibition/1f8.html"
+  ],
+  "note": "total — минимум по Corona и Publica, точно <100000"
+ },
+ {
+  "metric": "cars",
+  "step": 10000,
+  "c": "cn",
+  "who": "HiPhi",
+  "total": 17600,
+  "years": "2021–2024",
+  "year_best": 2023,
+  "model": "HiPhi X",
+  "model_y": 2021,
+  "plant": "Яньчэн, Китай",
+  "story_ru": "Дорогие электромобили компании Human Horizons.",
+  "end_ru": "В 2024 году производство остановилось.",
+  "src": [
+   "https://en.wikipedia.org/wiki/HiPhi",
+   "https://autonews.gasgoo.com/articles/ev/70019546"
+  ],
+  "note": "сумма продаж по годам 4237+4394+8681+304"
+ },
+ {
+  "metric": "cars",
+  "step": 100000,
+  "c": "us",
+  "who": "Edsel",
+  "total": 118287,
+  "years": "1957–1959",
+  "year_best": 1958,
+  "model": null,
+  "model_y": null,
+  "plant": "",
+  "story_ru": "Ford задумал Edsel как новую среднюю марку, но покупатели её не приняли.",
+  "end_ru": "Марку закрыли в ноябре 1959 года.",
+  "src": [
+   "https://motorcities.org/story-of-the-week/2024/the-edsel-an-entirely-new-kind-of-car"
+  ],
+  "note": ""
+ },
+ {
+  "metric": "cars",
+  "step": 100000,
+  "c": "uk",
+  "who": "Lotus",
+  "total": 100000,
+  "years": "1948–…",
+  "year_best": null,
+  "model": "Elise",
+  "model_y": 1998,
+  "plant": "Хетел, Норфолк",
+  "story_ru": "Марка Колина Чепмена выпустила стотысячную машину к 70-летию; почти половина — Elise.",
+  "end_ru": "Марка работает в составе Geely.",
+  "src": [
+   "http://zgh.com/media-center/story/lotus-seventy-years-and-beyond?lang=en"
+  ],
+  "note": "total — нижняя граница (100000-я ~2018)",
+  "y": 2018
+ },
+ {
+  "metric": "cars",
+  "step": 100000,
+  "c": "fr",
+  "who": "Aixam",
+  "total": 300000,
+  "years": "1983–…",
+  "year_best": 2021,
+  "model": "Aixam (малолитражка без прав)",
+  "model_y": null,
+  "plant": "Экс-ле-Бен, Франция",
+  "story_ru": "Лидер французских машин без прав: в 2021 году рекордные 16 100.",
+  "end_ru": "Работает, с 2013 года принадлежит Polaris.",
+  "src": [
+   "https://www.aixam.gp/fr/l-esprit-aixam/savoir-faire",
+   "https://www.aixam.com/fr/l-esprit-aixam/histoire/aixam-en-quelques-dates"
+  ],
+  "note": "около 300 000 к 2020; 205 000 к 2010"
+ },
+ {
+  "metric": "cars",
+  "step": 100000,
+  "c": "de",
+  "who": "Glas",
+  "total": 284491,
+  "years": "1955–1969",
+  "year_best": null,
+  "model": "Goggomobil",
+  "model_y": null,
+  "plant": "Дингольфинг, Бавария",
+  "story_ru": "Самый известный немецкий производитель микролитражек.",
+  "end_ru": "Фирму в 1966 году купил BMW.",
+  "src": [
+   "https://de.wikipedia.org/wiki/Goggomobil"
+  ],
+  "note": "только Goggomobil"
+ },
+ {
+  "metric": "cars",
+  "step": 100000,
+  "c": "it",
+  "who": "Innocenti",
+  "total": 950000,
+  "years": "1961–1993",
+  "year_best": 1972,
+  "model": "Innocenti Mini",
+  "model_y": 1972,
+  "plant": "Ламбрате, Милан",
+  "story_ru": "Сначала собирала английские модели по лицензии, потом свою версию Mini; лучший год — 1972, 62 834.",
+  "end_ru": "Сборку прекратили в 1993 году.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Innocenti",
+   "https://www.registroinnocenti.org/storia-della-innocenti-auto"
+  ],
+  "note": "total — оценка: 837161 за 1966–1993 плюс ~110 тыс. 1961–1965; близко к 1 млн"
+ },
+ {
+  "metric": "cars",
+  "step": 100000,
+  "c": "se",
+  "who": "Polestar",
+  "total": 260000,
+  "years": "2017–…",
+  "year_best": 2025,
+  "model": "Polestar 2",
+  "model_y": null,
+  "plant": "Гётеборг (заводы в Китае)",
+  "story_ru": "Шведская электромарка; только Polestar 2 — более 190 тысяч.",
+  "end_ru": "Работает.",
+  "src": [
+   "https://media.polestar.com/global/en/media/pressreleases/673164",
+   "https://investors.polestar.com/static-files/21fe6f80-9328-4d48-a672-29e5a6eaed12"
+  ],
+  "note": "total — оценка (150000 к 08.2023 + поставки 2024–2025)",
+  "y": 2022
+ },
+ {
+  "metric": "cars",
+  "step": 100000,
+  "c": "cz",
+  "who": "Avia",
+  "total": 250000,
+  "years": "1919–…",
+  "year_best": null,
+  "model": "Avia A30 (грузовик)",
+  "model_y": null,
+  "plant": "Летнянь, Прага",
+  "story_ru": "Лёгкие грузовики по французской лицензии; к 2000 году около 250 000 шасси и машин.",
+  "end_ru": "Позже грузовики делали под другими владельцами.",
+  "src": [
+   "https://cs.wikipedia.org/wiki/Avia"
+  ],
+  "note": "грузовики, не легковые; year_best сомнителен (см. источник: ~10000 в 1991)"
+ },
+ {
+  "metric": "cars",
+  "step": 100000,
+  "c": "kr",
+  "who": "Asia Motors",
+  "total": 131000,
+  "years": "1965–1999",
+  "year_best": 1996,
+  "model": "Towner",
+  "model_y": null,
+  "plant": "Кванджу, Корея",
+  "story_ru": "Грузовики, автобусы, армейские вездеходы; в 1996 году завод в Кванджу дал более 131 тысячи машин.",
+  "end_ru": "Влилась в Kia в 1999 году.",
+  "src": [
+   "https://www.cartype.com/p/asia",
+   "https://www.yna.co.kr/view/AKR20230702044700003"
+  ],
+  "note": "total — только нижняя граница (один 1996 год, вкл. Kia Pride по заказу); точный итог не найден"
+ },
+ {
+  "metric": "cars",
+  "step": 100000,
+  "c": "cn",
+  "who": "Qoros",
+  "total": 164600,
+  "years": "2013–2022",
+  "year_best": 2018,
+  "model": "Qoros 3",
+  "model_y": null,
+  "plant": "Чаншу, Китай",
+  "story_ru": "Марка Chery и израильских инвесторов; за 2014–2022 годы продано 164 600.",
+  "end_ru": "Закрыта в 2022 году.",
+  "src": [
+   "https://de.wikipedia.org/wiki/Qoros",
+   "https://en.wikipedia.org/wiki/Qoros"
+  ],
+  "note": ""
+ },
+ {
+  "metric": "cars",
+  "step": 100000,
+  "c": "in",
+  "who": "Hindustan Motors",
+  "total": 450000,
+  "years": "1948–2014",
+  "year_best": null,
+  "model": "Ambassador",
+  "model_y": null,
+  "plant": "Уттарпара, Западная Бенгалия",
+  "story_ru": "Ambassador на основе Morris Oxford десятилетиями был главным такси и служебной машиной Индии.",
+  "end_ru": "Производство остановлено в 2014 году.",
+  "src": [
+   "https://carbasket.in/hindustan-ambassador-1957-history-first-car-india-celebrities-carbasket",
+   "https://en.wikipedia.org/wiki/Hindustan_Ambassador"
+  ],
+  "note": "total по слабому источнику (4–4,5 лакха только Ambassador)"
+ },
+ {
+  "metric": "cars",
+  "step": 100000,
+  "c": "ru",
+  "who": "ЛуАЗ",
+  "total": 182000,
+  "years": "1966–2000-е",
+  "year_best": 1990,
+  "model": "ЛуАЗ-969М",
+  "model_y": 1990,
+  "plant": "Луцк, УССР",
+  "story_ru": "Маленький вездеход; стотысячный собран в сентябре 1982 года.",
+  "end_ru": "Марку сняли в 2009 году.",
+  "src": [
+   "http://www.autoade.ru/?page_id=24794",
+   "https://1cars.org/292-the-history-of-the-lutsk-car-factory.html",
+   "https://en.wikipedia.org/wiki/LuAZ"
+  ],
+  "note": "около 182 тыс. к 1989; завод на Украине",
+  "y": 1982
+ },
+ {
+  "metric": "cars",
+  "step": 1000000,
+  "c": "us",
+  "who": "DeSoto",
+  "total": 2000000,
+  "years": "1928–1961",
+  "year_best": null,
+  "model": null,
+  "model_y": null,
+  "plant": "Детройт",
+  "story_ru": "Средняя марка Chrysler; более двух миллионов легковых и грузовиков.",
+  "end_ru": "Закрыта в 1961 модельном году.",
+  "src": [
+   "https://en.wikipedia.org/wiki/DeSoto_(automobile)"
+  ],
+  "note": ""
+ },
+ {
+  "metric": "cars",
+  "step": 1000000,
+  "c": "uk",
+  "who": "Morris",
+  "total": 3000000,
+  "years": "1913–1984",
+  "year_best": null,
+  "model": "Minor",
+  "model_y": 1960,
+  "plant": "Каули, Оксфорд",
+  "story_ru": "22 мая 1939 года выпущен миллионный Morris — первый миллион среди британских заводов.",
+  "end_ru": "Имя ушло в British Leyland, легковые Morris закончились в 1984 году.",
+  "src": [
+   "https://sandiegobritishcarday.org/statistics/morris-vehicle-production-history-statistics",
+   "https://www.aronline.co.uk/facts-and-figures/in-production/in-production-cowley-timeline"
+  ],
+  "note": "total точный не найден: >1 млн (1939), Minor один 1 583 619; <10 млн; total=3 млн — грубая оценка",
+  "y": 1939
+ },
+ {
+  "metric": "cars",
+  "step": 1000000,
+  "c": "fr",
+  "who": "Simca",
+  "total": 6209938,
+  "years": "1934–1978",
+  "year_best": null,
+  "model": "Aronde",
+  "model_y": null,
+  "plant": "Пуасси, Франция",
+  "story_ru": "Анри Пиголци начал с лицензионных Fiat и дошёл до своих моделей.",
+  "end_ru": "С 1970 года часть Chrysler Europe, марку сняли в конце 1970-х.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Simca"
+  ],
+  "note": "цифра до 1973; модель 1100 могла быть массовее — сверить"
+ },
+ {
+  "metric": "cars",
+  "step": 1000000,
+  "c": "de",
+  "who": "Trabant",
+  "total": 3096999,
+  "years": "1957–1991",
+  "year_best": null,
+  "model": "Trabant 601",
+  "model_y": null,
+  "plant": "Цвиккау, ГДР",
+  "story_ru": "Главная машина ГДР с кузовом из пластика.",
+  "end_ru": "Выпуск закончился в 1991 году.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Trabant"
+  ],
+  "note": ""
+ },
+ {
+  "metric": "cars",
+  "step": 1000000,
+  "c": "it",
+  "who": "Autobianchi",
+  "total": 1760000,
+  "years": "1955–1995",
+  "year_best": null,
+  "model": "A112",
+  "model_y": null,
+  "plant": "Дезио, Италия",
+  "story_ru": "Дочерняя марка Fiat; одних A112 сделано 1 311 322.",
+  "end_ru": "Растворилась в Lancia.",
+  "src": [
+   "https://it.wikipedia.org/wiki/Autobianchi"
+  ],
+  "note": "total — сумма моделей из it-wiki (без Y10)"
+ },
+ {
+  "metric": "cars",
+  "step": 1000000,
+  "c": "jp",
+  "who": "Scion",
+  "total": 1100000,
+  "years": "2003–2016",
+  "year_best": 2006,
+  "model": "tC",
+  "model_y": null,
+  "plant": "Япония (заводы Toyota)",
+  "story_ru": "Молодёжная марка Toyota для США; лучший год 2006 — 173 034.",
+  "end_ru": "Закрыта в 2016 году.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Scion_(automobile)"
+  ],
+  "note": ""
+ },
+ {
+  "metric": "cars",
+  "step": 1000000,
+  "c": "se",
+  "who": "Saab",
+  "total": 4603192,
+  "years": "1947–2014",
+  "year_best": null,
+  "model": "900",
+  "model_y": null,
+  "plant": "Тролльхеттан, Швеция",
+  "story_ru": "Автомобильная часть авиастроительной фирмы; первый миллион — 1976.",
+  "end_ru": "Обанкротилась в 2011 году.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Saab_Automobile"
+  ],
+  "note": "total — сумма годовой таблицы",
+  "y": 1976
+ },
+ {
+  "metric": "cars",
+  "step": 1000000,
+  "c": "kr",
+  "who": "Genesis",
+  "total": 1510368,
+  "years": "2015–…",
+  "year_best": null,
+  "model": "G80",
+  "model_y": null,
+  "plant": "Ульсан, Корея",
+  "story_ru": "Премиум-марка Hyundai: миллион продаж к августу 2023 года, G80 — более 500 тысяч.",
+  "end_ru": "Работает.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Genesis_Motor"
+  ],
+  "note": "продажи на ноябрь 2025",
+  "y": 2023
+ },
+ {
+  "metric": "cars",
+  "step": 1000000,
+  "c": "cn",
+  "who": "Hongqi",
+  "total": 2000000,
+  "years": "1958–…",
+  "year_best": 2025,
+  "model": "H5",
+  "model_y": null,
+  "plant": "Чанчунь, Китай",
+  "story_ru": "«Красное знамя» — марка правительственных лимузинов, ставшая массовой: в 2025 году более 460 тысяч.",
+  "end_ru": "Работает.",
+  "src": [
+   "https://www.topchinacar.com/chinese-car-brands/hongqi",
+   "http://www.reuters.com/world/asia-pacific/hongqi-maos-national-car-rejuvenates-its-brand-takes-aim-overseas-markets-2025-12-11"
+  ],
+  "note": "total ~2 млн (по числу клиентов)"
+ },
+ {
+  "metric": "cars",
+  "step": 1000000,
+  "c": "ru",
+  "who": "Москвич (АЗЛК)",
+  "total": 5000000,
+  "years": "1930–2002",
+  "year_best": null,
+  "model": "Москвич-412",
+  "model_y": null,
+  "plant": "Москва",
+  "story_ru": "Пятимиллионный «Москвич» («Князь Владимир») сошёл с конвейера 2 декабря 1998 года.",
+  "end_ru": "Конвейер остановили в 2002 году; имя вернули в 2022-м.",
+  "src": [
+   "https://modeli-azlk.ru/",
+   "http://www.azlk.ru/history.html"
+  ],
+  "note": "миллионный — 1967",
+  "y": 1967
+ },
+ {
+  "metric": "cars",
+  "step": 10000000,
+  "c": "us",
+  "who": "Ford",
+  "total": 10000000,
+  "years": "1903–…",
+  "year_best": 1923,
+  "model": "Model T",
+  "model_y": 1923,
+  "plant": "Хайленд-Парк, Мичиган",
+  "story_ru": "4 июня 1924 года выпущен десятимиллионный Ford.",
+  "end_ru": "Фирма работает.",
+  "src": [
+   "https://automotivehistory.org/the-ten-millionth-ford"
+  ],
+  "note": "total — нижняя граница; Model T 1923 — лучший год по памяти",
+  "y": 1924
+ },
+ {
+  "metric": "cars",
+  "step": 10000000,
+  "c": "uk",
+  "who": "MINI",
+  "total": 10000000,
+  "years": "1959–…",
+  "year_best": null,
+  "model": "Mini",
+  "model_y": null,
+  "plant": "Оксфорд",
+  "story_ru": "Десятимиллионный Mini вышел 24 июля 2019 года в Оксфорде.",
+  "end_ru": "Марка BMW, работает.",
+  "src": [
+   "https://www.press.bmwgroup.com/united-kingdom/article/detail/T0299824EN_GB/10-millionth-mini-built-as-brand-celebrates-60th-year?language=en_GB"
+  ],
+  "note": "",
+  "y": 2019
+ },
+ {
+  "metric": "cars",
+  "step": 10000000,
+  "c": "fr",
+  "who": "Peugeot",
+  "total": 10000000,
+  "years": "1889–…",
+  "year_best": null,
+  "model": "",
+  "model_y": null,
+  "plant": "Сошо, Франция",
+  "story_ru": "Весной 1978 года с конвейера сошёл десятимиллионный Peugeot.",
+  "end_ru": "Марка работает (Stellantis).",
+  "src": [
+   "https://automobilisto.de/int/archive/peugeot/others/200-years-history-2010-int.pdf",
+   "https://www.autoplus.fr/archives-par-numero/n-1133/peugeot-200-ans-deja"
+  ],
+  "note": "модель не определена (205/206 — проверить)",
+  "y": 1978
+ },
+ {
+  "metric": "cars",
+  "step": 10000000,
+  "c": "de",
+  "who": "Opel",
+  "total": 10000000,
+  "years": "1899–…",
+  "year_best": null,
+  "model": "Kadett",
+  "model_y": null,
+  "plant": "Рюссельсхайм",
+  "story_ru": "Десятимиллионный Opel собран 6 сентября 1971 года.",
+  "end_ru": "Сегодня в Stellantis.",
+  "src": [
+   "https://www.media.stellantis.com/em-en/opel/press/50-years-ago-opel-celebrated-production-of-10-millionth-automobile"
+  ],
+  "note": "model по памяти",
+  "y": 1971
+ },
+ {
+  "metric": "cars",
+  "step": 10000000,
+  "c": "it",
+  "who": "Fiat",
+  "total": 25000000,
+  "years": "1899–…",
+  "year_best": null,
+  "model": "127",
+  "model_y": null,
+  "plant": "Турин, Мирафьори",
+  "story_ru": "Только завод Мирафьори к 1998 году дал 25 миллионов машин; Fiat 127 — почти шесть миллионов.",
+  "end_ru": "Марка работает.",
+  "src": [
+   "https://www.media.stellantis.com/em-en/fiat/press/a-new-record-for-mirafiori-25-million-cars-produced"
+  ],
+  "note": "год 10-миллионной не найден; total — только Мирафьори"
+ },
+ {
+  "metric": "cars",
+  "step": 10000000,
+  "c": "jp",
+  "who": "Toyota",
+  "total": 10000000,
+  "years": "1935–…",
+  "year_best": null,
+  "model": "Corolla",
+  "model_y": null,
+  "plant": "Тоёта, Япония",
+  "story_ru": "Десятимиллионная Toyota выпущена в январе 1972 года.",
+  "end_ru": "Фирма работает.",
+  "src": [
+   "https://global.toyota/en/detail/7585383"
+  ],
+  "note": "model по памяти",
+  "y": 1972
+ },
+ {
+  "metric": "cars",
+  "step": 10000000,
+  "c": "se",
+  "who": "Volvo",
+  "total": 25850000,
+  "years": "1927–…",
+  "year_best": null,
+  "model": "",
+  "model_y": null,
+  "plant": "Гётеборг",
+  "story_ru": "Volvo в 2008 году выпустила 15-миллионный автомобиль.",
+  "end_ru": "Фирма работает (Geely).",
+  "src": [
+   "https://news.cision.com/volvo-car-uk/r/four-million-volvo-cars-built-in-ghent-plant,c4198912",
+   "https://www.volvoclub.org.uk/history"
+  ],
+  "note": "год 10-миллионного не найден; total на конец 2025 по прежнему исследованию"
+ },
+ {
+  "metric": "cars",
+  "step": 10000000,
+  "c": "cz",
+  "who": "Škoda",
+  "total": 10000000,
+  "years": "1905–…",
+  "year_best": null,
+  "model": "Octavia",
+  "model_y": null,
+  "plant": "Млада-Болеслав",
+  "story_ru": "13 июня 2006 года собран десятимиллионный автомобиль — Octavia.",
+  "end_ru": "Фирма работает (Volkswagen).",
+  "src": [
+   "https://www.skoda-media.de/press/detail/376",
+   "https://english.radio.cz/skoda-auto-reaches-ten-million-mark-8489342"
+  ],
+  "note": "",
+  "y": 2006
+ },
+ {
+  "metric": "cars",
+  "step": 10000000,
+  "c": "kr",
+  "who": "Hyundai",
+  "total": 100000000,
+  "years": "1967–…",
+  "year_best": null,
+  "model": "Avante (Elantra)",
+  "model_y": null,
+  "plant": "Ульсан",
+  "story_ru": "Миллион — в 1986 году, десять миллионов — в 1996-м, сто миллионов — в 2024-м.",
+  "end_ru": "Фирма работает.",
+  "src": [
+   "https://www.hyundaimotorgroup.com/story/CONT0000000000168447",
+   "https://www.hyundaimotorgroup.com/ko/news/CONT0000000000161515"
+  ],
+  "note": "",
+  "y": 1996
+ },
+ {
+  "metric": "cars",
+  "step": 10000000,
+  "c": "cn",
+  "who": "BYD",
+  "total": 15000000,
+  "years": "2003–…",
+  "year_best": 2025,
+  "model": "",
+  "model_y": null,
+  "plant": "Шэньчжэнь",
+  "story_ru": "18 ноября 2024 года выпущен десятимиллионный новый энергомобиль, через 13 месяцев — пятнадцатимиллионный.",
+  "end_ru": "Фирма работает.",
+  "src": [
+   "https://www.byd.com/en/news-list/BYD-Marks-30th-Anniversary-with-Roll-off-10-Millionth-NEV",
+   "https://cnevpost.com/2025/12/18/byd-15-millionth-nev-production"
+  ],
+  "note": "счёт только NEV",
+  "y": 2024
+ },
+ {
+  "metric": "cars",
+  "step": 10000000,
+  "c": "in",
+  "who": "Maruti Suzuki",
+  "total": 10000000,
+  "years": "1983–…",
+  "year_best": null,
+  "model": "Maruti 800",
+  "model_y": null,
+  "plant": "Гургаон",
+  "story_ru": "В марте 2011 года выпущена десятимиллионная машина — WagonR.",
+  "end_ru": "Фирма работает.",
+  "src": [
+   "https://www.marutisuzuki.com/corporate/media/press-releases/2011/march/maruti-suzuki-rolls-out-its-1-crore-ten-millionth-car"
+  ],
+  "note": "",
+  "y": 2011
+ },
+ {
+  "metric": "cars",
+  "step": 10000000,
+  "c": "ru",
+  "who": "ВАЗ (Лада)",
+  "total": 30000000,
+  "years": "1970–…",
+  "year_best": null,
+  "model": "ВАЗ-2101…2107",
+  "model_y": null,
+  "plant": "Тольятти",
+  "story_ru": "Десятимиллионный автомобиль АвтоВАЗа собран в 1986 году.",
+  "end_ru": "Завод работает.",
+  "src": [
+   "https://ru.wikipedia.org/wiki/ВАЗ-2108"
+  ],
+  "note": "total ~30 млн по памяти, сверить",
+  "y": 1986
+ },
+ {
+  "metric": "motos",
+  "step": 1000,
+  "c": "uk",
+  "who": "Brough Superior",
+  "total": 3048,
+  "years": "1919–1940",
+  "year_best": null,
+  "model": "SS100",
+  "model_y": null,
+  "plant": "Ноттингем",
+  "story_ru": "Дорогие мотоциклы на заказ; на них ездил Т. Э. Лоуренс.",
+  "end_ru": "Выпуск прекращён в 1940 году, марку возродили в 2013-м.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Brough_Superior"
+  ],
+  "note": ""
+ },
+ {
+  "metric": "motos",
+  "step": 1000,
+  "c": "us",
+  "who": "Excelsior-Henderson",
+  "total": 1950,
+  "years": "1998–2001",
+  "year_best": 1999,
+  "model": "Super X",
+  "model_y": 1999,
+  "plant": "Белл-Плейн, Миннесота",
+  "story_ru": "Попытка возродить старое имя: около 1950 мотоциклов.",
+  "end_ru": "Фирма обанкротилась.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Excelsior-Henderson"
+  ],
+  "note": ""
+ },
+ {
+  "metric": "motos",
+  "step": 1000,
+  "c": "de",
+  "who": "Imme (Riedel)",
+  "total": 12000,
+  "years": "1948–1951",
+  "year_best": 1950,
+  "model": "Imme R100",
+  "model_y": 1950,
+  "plant": "Имменштадт, Алльгой",
+  "story_ru": "Лёгкий мотоцикл Норберта Риделя с мотором в одном узле с маятником; около 12 000.",
+  "end_ru": "Фирма обанкротилась в 1951 году.",
+  "src": [
+   "https://de.wikipedia.org/wiki/Riedel_Imme",
+   "https://bawue.museum-digital.de/object/1280"
+  ],
+  "note": ""
+ },
+ {
+  "metric": "motos",
+  "step": 1000,
+  "c": "jp",
+  "who": "Rikuo",
+  "total": 18000,
+  "years": "1935–1958",
+  "year_best": null,
+  "model": "Type 97",
+  "model_y": null,
+  "plant": "Токио",
+  "story_ru": "Японский наследник Harley-Davidson: около 18 000 машин за 1937–1942 годы, в основном армии и полиции.",
+  "end_ru": "Выпуск закончился в конце 1950-х.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Rikuo_Motorcycle"
+  ],
+  "note": "total — нижняя граница, точно <100000"
+ },
+ {
+  "metric": "motos",
+  "step": 100000,
+  "c": "us",
+  "who": "Buell",
+  "total": 136923,
+  "years": "1983–2009",
+  "year_best": null,
+  "model": null,
+  "model_y": null,
+  "plant": "Ист-Трой, Висконсин",
+  "story_ru": "Спортбайки Эрика Бьюэлла; стотысячный — в 2006 году.",
+  "end_ru": "Harley-Davidson закрыла марку в 2009 году.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Buell_Motorcycle_Company"
+  ],
+  "note": "",
+  "y": 2006
+ },
+ {
+  "metric": "motos",
+  "step": 100000,
+  "c": "fr",
+  "who": "Terrot",
+  "total": 600000,
+  "years": "1902–1961",
+  "year_best": 1930,
+  "model": "Terrot 125 EP",
+  "model_y": null,
+  "plant": "Дижон",
+  "story_ru": "Крупнейший французский мотозавод между войнами: в 1930 году 24 000 мотоциклов.",
+  "end_ru": "Поглощён Peugeot, выпуск прекращён в 1961 году.",
+  "src": [
+   "https://encycloduvelo.fr/terrot",
+   "https://fr.wikipedia.org/wiki/Terrot"
+  ],
+  "note": "600 000 — мотоциклы и мопеды",
+  "y": 1929
+ },
+ {
+  "metric": "motos",
+  "step": 100000,
+  "c": "se",
+  "who": "Husqvarna",
+  "total": 267000,
+  "years": "1908–1987",
+  "year_best": null,
+  "model": null,
+  "model_y": null,
+  "plant": "Хускварна, Швеция",
+  "story_ru": "Оружейный завод построил за 1908–1987 годы 267 тысяч мотоциклов.",
+  "end_ru": "В 1987 году мотоциклетное дело продали Cagiva.",
+  "src": [
+   "https://husqvarnamuseum.se/se/bladdra-i-mc-forsaljningsbroschyrer"
+  ],
+  "note": "итог шведского периода; с позднейшими владельцами, вероятно, всё равно <1 млн"
+ },
+ {
+  "metric": "motos",
+  "step": 1000000,
+  "c": "uk",
+  "who": "Triumph",
+  "total": 1000000,
+  "years": "1902–…",
+  "year_best": null,
+  "model": "Bonneville",
+  "model_y": null,
+  "plant": "Хинкли, Лестершир",
+  "story_ru": "Миллионный мотоцикл возрождённого Triumph показан в 2021 году — за 31 год.",
+  "end_ru": "Фирма работает.",
+  "src": [
+   "https://triumph-mediakits.com/en/news-articles/one-millionth-hinckley-triumph-kicks-of-the-iconic-british-brand%E2%80%99s-120-year-anniversary-plans.html?highlight=Triumph"
+  ],
+  "note": "миллион только Hinckley (без Meriden); model по памяти",
+  "y": 2021
+ },
+ {
+  "metric": "motos",
+  "step": 1000000,
+  "c": "de",
+  "who": "MZ",
+  "total": 2545112,
+  "years": "1950–1990",
+  "year_best": null,
+  "model": "ES 150 / ES 150/1",
+  "model_y": null,
+  "plant": "Цшопау, ГДР",
+  "story_ru": "Миллионный MZ — 21 июня 1970 года, двухмиллионный — 6 июля 1983-го.",
+  "end_ru": "После 1990 года выпуск резко упал.",
+  "src": [
+   "https://de.wikipedia.org/wiki/Motorradbau_in_Zschopau",
+   "https://www.zschopau.de/en/die-motorradstadt/history"
+  ],
+  "note": "",
+  "y": 1970
+ },
+ {
+  "metric": "motos",
+  "step": 1000000,
+  "c": "it",
+  "who": "Lambretta",
+  "total": 4000000,
+  "years": "1947–1971",
+  "year_best": null,
+  "model": "LD 125/150",
+  "model_y": null,
+  "plant": "Ламбрате, Милан",
+  "story_ru": "Скутер Innocenti: миллион к 1957 году, около четырёх миллионов к 1971-му.",
+  "end_ru": "Итальянское производство остановлено в 1971 году.",
+  "src": [
+   "https://rd350.info/blog/post/lambretta-models-specs-prices-1947-2024"
+  ],
+  "note": "",
+  "y": 1957
+ },
+ {
+  "metric": "motos",
+  "step": 1000000,
+  "c": "cz",
+  "who": "Jawa",
+  "total": 3475209,
+  "years": "1929–…",
+  "year_best": null,
+  "model": "Jawa 350",
+  "model_y": null,
+  "plant": "Тынец-над-Сазавой",
+  "story_ru": "Миллионный мотоцикл Jawa выпущен в 1964 году, к концу 2018-го — 3 475 209.",
+  "end_ru": "Марка существует.",
+  "src": [
+   "https://www.jawa.eu/historicke-mezniky"
+  ],
+  "note": "",
+  "y": 1964
+ },
+ {
+  "metric": "motos",
+  "step": 1000000,
+  "c": "ru",
+  "who": "Урал (ИМЗ)",
+  "total": 3000000,
+  "years": "1941–…",
+  "year_best": null,
+  "model": "Урал с коляской",
+  "model_y": null,
+  "plant": "Ирбит",
+  "story_ru": "Тяжёлые мотоциклы с коляской: более трёх миллионов; в лучшие годы около 130 тысяч в год.",
+  "end_ru": "Сборка идёт малыми партиями, теперь в Казахстане.",
+  "src": [
+   "https://www.imz-ural.com/the-company"
+  ],
+  "note": ""
+ },
+ {
+  "metric": "motos",
+  "step": 10000000,
+  "c": "fr",
+  "who": "Motobécane",
+  "total": 14000000,
+  "years": "1923–1983",
+  "year_best": null,
+  "model": "Mobylette",
+  "model_y": null,
+  "plant": "Пантен, Франция",
+  "story_ru": "Мопедов Mobylette, появившихся в 1949 году, сделано 14 миллионов.",
+  "end_ru": "Фирма обанкротилась в 1983 году.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Motob%C3%A9cane"
+  ],
+  "note": "мопеды"
+ },
+ {
+  "metric": "motos",
+  "step": 10000000,
+  "c": "it",
+  "who": "Vespa (Piaggio)",
+  "total": 19000000,
+  "years": "1946–…",
+  "year_best": null,
+  "model": "Vespa",
+  "model_y": null,
+  "plant": "Понтедера",
+  "story_ru": "Десять миллионов Vespa — к 1988 году, 19 миллионов — к 2021-му.",
+  "end_ru": "Производится и сейчас.",
+  "src": [
+   "https://en.ilsole24ore.com/art/vespa-eighty-years-and-counting-AI0O0RDC",
+   "https://www.piaggiogroup.com/en/archive/press-releases/it-celebrates-its-75k-birthday-vespa-surpasses-milestone-19-million-units"
+  ],
+  "note": "",
+  "y": 1988
+ },
+ {
+  "metric": "motos",
+  "step": 10000000,
+  "c": "jp",
+  "who": "Honda",
+  "total": 10000000,
+  "years": "1948–…",
+  "year_best": null,
+  "model": "Super Cub",
+  "model_y": null,
+  "plant": "Хамамацу / Судзука",
+  "story_ru": "К 1968 году Honda выпустила десять миллионов мотоциклов.",
+  "end_ru": "Фирма работает.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Honda"
+  ],
+  "note": "из прежних данных игры, здесь не перепроверено",
+  "y": 1968
+ },
+ {
+  "metric": "motos",
+  "step": 10000000,
+  "c": "ru",
+  "who": "ИЖ",
+  "total": 10770000,
+  "years": "1929–2008",
+  "year_best": null,
+  "model": "ИЖ Планета",
+  "model_y": null,
+  "plant": "Ижевск",
+  "story_ru": "8-миллионный ИЖ — в 1986 году, 10,7-миллионный — в 1999-м; в пик около 300 тысяч в год.",
+  "end_ru": "Выпуск прекращён в 2008 году.",
+  "src": [
+   "https://en.wikipedia.org/wiki/IZh_(motorcycle)",
+   "https://izh-parts.ru/istoriya/"
+  ],
+  "note": "model по памяти; год 10-миллионного ~1990-е"
+ },
+ {
+  "metric": "motos",
+  "step": 10000000,
+  "c": "in",
+  "who": "Hero",
+  "total": 100000000,
+  "years": "1985–…",
+  "year_best": null,
+  "model": "Splendor",
+  "model_y": null,
+  "plant": "Дхарухера / Гургаон",
+  "story_ru": "10 миллионов — в 2004 году, 100 миллионов — в январе 2021-го.",
+  "end_ru": "Крупнейший в мире производитель двухколёсных.",
+  "src": [
+   "https://www.heromotocorp.com/content/dam/hero-aem-website/in/media-center/press-release/20210121092005-pdf-123.pdf"
+  ],
+  "note": "",
+  "y": 2004
+ },
+ {
+  "metric": "wins_major",
+  "step": 1,
+  "c": "us",
+  "who": "Duryea",
+  "total": 2,
+  "years": "1895–1896",
+  "year_best": null,
+  "model": "Duryea Motor Wagon",
+  "model_y": 1895,
+  "plant": "Спрингфилд, США",
+  "story_ru": "28 ноября 1895 года в Чикаго Фрэнк Дюрия выиграл первую автогонку Америки.",
+  "end_ru": "Фирма осталась в истории как одна из первых в США.",
+  "src": [
+   "ТЗ tz-3 п. 89.9",
+   "https://en.wikipedia.org/wiki/Chicago_Times-Herald_race"
+  ],
+  "note": "уровень гонки (major) и total=2 (плюс Cosmopolitan 1896) по памяти",
+  "y": 1895
+ },
+ {
+  "metric": "wins_regional",
+  "step": 50,
+  "c": "us",
+  "who": "Hudson",
+  "total": 79,
+  "years": "1951–1955",
+  "year_best": 1952,
+  "model": "Hudson Hornet",
+  "model_y": 1952,
+  "plant": "Детройт, США",
+  "story_ru": "Пятидесятую победу в NASCAR принёс Херб Томас в Рочестере 3 июля 1953 года.",
+  "end_ru": "Всего 79 побед, последняя в 1955-м.",
+  "src": [
+   "ТЗ tz-3 п. 89.9",
+   "https://en.wikipedia.org/wiki/Hudson_Hornet"
+  ],
+  "note": "числа из ТЗ; в NASCAR 1 сезон за сезоном: 12, 27, 22, 17, 1",
+  "y": 1953
+ },
+ {
+  "metric": "wins_world",
+  "step": 50,
+  "c": "uk",
+  "who": "Lotus",
+  "total": 79,
+  "years": "1958–1994",
+  "year_best": 1978,
+  "model": "Lotus 72",
+  "model_y": 1973,
+  "plant": "Хетел, Англия",
+  "story_ru": "Пятидесятый Гран-при Lotus выиграл в Испании 29 апреля 1973 года.",
+  "end_ru": "Всего 79 побед, последняя — Сенна в Детройте в 1987-м.",
+  "src": [
+   "ТЗ tz-3 п. 89.9",
+   "https://en.wikipedia.org/wiki/Team_Lotus"
+  ],
+  "note": "только Гран-при чемпионата мира; year_best по памяти",
+  "y": 1973
+ },
+ {
+  "metric": "wins_world",
+  "step": 5,
+  "c": "uk",
+  "who": "Vanwall",
+  "total": 9,
+  "years": "1954–1960",
+  "year_best": 1958,
+  "model": "Vanwall VW5",
+  "model_y": 1958,
+  "plant": "Эктон, Лондон",
+  "story_ru": "Зелёные машины Тони Вандервелла первыми из британских стали выигрывать Гран-при сериями.",
+  "end_ru": "Заводская команда сошла после сезона 1958 года.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Vanwall"
+  ],
+  "note": "итог и машина победы по памяти, не перепроверены; plant не указан",
+  "y": 1958
+ },
+ {
+  "metric": "wins_world",
+  "step": 10,
+  "c": "uk",
+  "who": "BRM",
+  "total": 17,
+  "years": "1950–1977",
+  "year_best": 1965,
+  "model": "BRM P261",
+  "model_y": 1965,
+  "plant": "Борн, Англия",
+  "story_ru": "BRM долго шла к первой победе (1959), а в 1962-м взяла оба титула.",
+  "end_ru": "Всего 17 Гран-при, последний — в 1972-м.",
+  "src": [
+   "https://en.wikipedia.org/wiki/British_Racing_Motors"
+  ],
+  "note": "итог и машина победы по памяти, не перепроверены; plant не указан"
+ },
+ {
+  "metric": "wins_world",
+  "step": 25,
+  "c": "uk",
+  "who": "Brabham",
+  "total": 35,
+  "years": "1962–1992",
+  "year_best": 1967,
+  "model": "Brabham BT49",
+  "model_y": 1981,
+  "plant": "Уокинг / Чессингтон, Англия",
+  "story_ru": "Марку основал гонщик Джек Брэбем, ставший чемпионом на собственной машине.",
+  "end_ru": "Всего 35 побед, команда закрылась в 1992-м.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Brabham"
+  ],
+  "note": "итог и машина победы по памяти, не перепроверены; plant не указан"
+ },
+ {
+  "metric": "wins_world",
+  "step": 100,
+  "c": "uk",
+  "who": "McLaren",
+  "total": 130,
+  "years": "1968–…",
+  "year_best": 1988,
+  "model": "McLaren MP4/4",
+  "model_y": 1988,
+  "plant": "Уокинг, Англия",
+  "story_ru": "Сотую победу McLaren одержал в 1993 году.",
+  "end_ru": "К концу 2000 года — 130 Гран-при.",
+  "src": [
+   "https://en.wikipedia.org/wiki/McLaren"
+  ],
+  "note": "итог и машина победы по памяти, не перепроверены; plant не указан; счёт на конец 2000",
+  "y": 1993
+ },
+ {
+  "metric": "wins_world",
+  "step": 100,
+  "c": "it",
+  "who": "Ferrari",
+  "total": 135,
+  "years": "1951–…",
+  "year_best": null,
+  "model": "Ferrari 641",
+  "model_y": 1990,
+  "plant": "Маранелло, Италия",
+  "story_ru": "Сотую победу Ferrari принёс Прост на Гран-при Франции 1990 года.",
+  "end_ru": "К концу 2000 года — 135 Гран-при.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Scuderia_Ferrari"
+  ],
+  "note": "итог и машина победы по памяти, не перепроверены; plant не указан; только чемпионат мира Ф1",
+  "y": 1990
+ },
+ {
+  "metric": "titles_f1",
+  "step": 1,
+  "c": "uk",
+  "who": "Vanwall",
+  "total": 1,
+  "years": "1958",
+  "year_best": null,
+  "model": "Vanwall VW5",
+  "model_y": 1958,
+  "plant": "Эктон, Лондон",
+  "story_ru": "Самый первый Кубок конструкторов достался Vanwall.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions"
+  ],
+  "note": "годы из таблицы ТЗ 89.16; машина и завод по памяти; счёт до 2000",
+  "y": 1958
+ },
+ {
+  "metric": "titles_f1",
+  "step": 1,
+  "c": "fr",
+  "who": "Matra",
+  "total": 1,
+  "years": "1969",
+  "year_best": null,
+  "model": "Matra MS80",
+  "model_y": 1969,
+  "plant": "Велизи, Франция",
+  "story_ru": "На MS80 команды Тиррелла выступали Стюарт и Бельтуаз.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions"
+  ],
+  "note": "годы из таблицы ТЗ 89.16; машина и завод по памяти; счёт до 2000",
+  "y": 1969
+ },
+ {
+  "metric": "titles_f1",
+  "step": 2,
+  "c": "uk",
+  "who": "Cooper",
+  "total": 2,
+  "years": "1959, 1960",
+  "year_best": null,
+  "model": "Cooper T51 / T53",
+  "model_y": 1960,
+  "plant": "Сурбитон, Англия",
+  "story_ru": "Cooper с мотором позади водителя взял два Кубка подряд.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions"
+  ],
+  "note": "годы из таблицы ТЗ 89.16; машина и завод по памяти; счёт до 2000",
+  "y": 1960
+ },
+ {
+  "metric": "titles_f1",
+  "step": 7,
+  "c": "uk",
+  "who": "Lotus",
+  "total": 7,
+  "years": "1963, 1965, 1968, 1970, 1972, 1973, 1978",
+  "year_best": null,
+  "model": "Lotus 79",
+  "model_y": 1978,
+  "plant": "Хетел, Англия",
+  "story_ru": "Семь Кубков конструкторов за шестнадцать сезонов.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions"
+  ],
+  "note": "годы из таблицы ТЗ 89.16; машина и завод по памяти; счёт до 2000",
+  "y": 1978
+ },
+ {
+  "metric": "titles_wrc",
+  "step": 1,
+  "c": "uk",
+  "who": "Talbot",
+  "total": 1,
+  "years": "1981",
+  "year_best": null,
+  "model": "Talbot Sunbeam Lotus",
+  "model_y": 1981,
+  "plant": "Ковентри, Англия",
+  "story_ru": "Talbot стал чемпионом мира по ралли среди марок в 1981 году.",
+  "end_ru": "",
+  "src": [
+   "/home/claude/repo/research/0.81/series/wrc_champions.tsv"
+  ],
+  "note": "годы из таблицы ТЗ 89.16; машина и завод по памяти; счёт до 2000",
+  "y": 1981
+ },
+ {
+  "metric": "titles_wrc",
+  "step": 1,
+  "c": "jp",
+  "who": "Mitsubishi",
+  "total": 1,
+  "years": "1998",
+  "year_best": null,
+  "model": "Mitsubishi Lancer / Carisma GT",
+  "model_y": 1998,
+  "plant": "Япония",
+  "story_ru": "Mitsubishi взяла титул марок в 1998 году.",
+  "end_ru": "",
+  "src": [
+   "/home/claude/repo/research/0.81/series/wrc_champions.tsv"
+  ],
+  "note": "годы из таблицы ТЗ 89.16; машина и завод по памяти; счёт до 2000",
+  "y": 1998
+ },
+ {
+  "metric": "titles_wrc",
+  "step": 2,
+  "c": "de",
+  "who": "Audi",
+  "total": 2,
+  "years": "1982, 1984",
+  "year_best": null,
+  "model": "Audi Quattro",
+  "model_y": 1984,
+  "plant": "Ингольштадт, Германия",
+  "story_ru": "Полный привод принёс Audi два титула марок.",
+  "end_ru": "",
+  "src": [
+   "/home/claude/repo/research/0.81/series/wrc_champions.tsv"
+  ],
+  "note": "годы из таблицы ТЗ 89.16; машина и завод по памяти; счёт до 2000",
+  "y": 1984
+ },
+ {
+  "metric": "titles_wrc",
+  "step": 3,
+  "c": "it",
+  "who": "Fiat",
+  "total": 3,
+  "years": "1977, 1978, 1980",
+  "year_best": null,
+  "model": "Fiat 131 Abarth",
+  "model_y": 1980,
+  "plant": "Турин, Италия",
+  "story_ru": "Fiat 131 Abarth трижды приносил марке титул.",
+  "end_ru": "",
+  "src": [
+   "/home/claude/repo/research/0.81/series/wrc_champions.tsv"
+  ],
+  "note": "годы из таблицы ТЗ 89.16; машина и завод по памяти; счёт до 2000",
+  "y": 1980
+ },
+ {
+  "metric": "titles_wrc",
+  "step": 3,
+  "c": "jp",
+  "who": "Subaru",
+  "total": 3,
+  "years": "1995, 1996, 1997",
+  "year_best": null,
+  "model": "Subaru Impreza",
+  "model_y": 1997,
+  "plant": "Ота, Япония",
+  "story_ru": "Три титула марок подряд.",
+  "end_ru": "",
+  "src": [
+   "/home/claude/repo/research/0.81/series/wrc_champions.tsv"
+  ],
+  "note": "годы из таблицы ТЗ 89.16; машина и завод по памяти; счёт до 2000",
+  "y": 1997
+ },
+ {
+  "metric": "titles_wrc",
+  "step": 10,
+  "c": "it",
+  "who": "Lancia",
+  "total": 10,
+  "years": "1974, 1975, 1976, 1983, 1987, 1988, 1989, 1990, 1991, 1992",
+  "year_best": null,
+  "model": "Lancia Delta Integrale",
+  "model_y": 1992,
+  "plant": "Турин, Италия",
+  "story_ru": "Десять титулов марок — рекорд XX века.",
+  "end_ru": "",
+  "src": [
+   "/home/claude/repo/research/0.81/series/wrc_champions.tsv"
+  ],
+  "note": "годы из таблицы ТЗ 89.16; машина и завод по памяти; счёт до 2000",
+  "y": 1992
+ },
+ {
+  "metric": "titles_truck",
+  "step": 1,
+  "c": "fr",
+  "who": "Renault",
+  "total": 1,
+  "years": "1985",
+  "year_best": null,
+  "model": "Renault",
+  "model_y": 1985,
+  "plant": "Франция",
+  "story_ru": "Машины Renault приносили чемпионские титулы в европейских гонках грузовиков.",
+  "end_ru": "",
+  "src": [
+   "/home/claude/repo/research/0.81/series/etrc_champions.tsv"
+  ],
+  "note": "считаны классные титулы по машинам чемпионов (несколько за сезон), до 2000",
+  "y": 1985
+ },
+ {
+  "metric": "titles_truck",
+  "step": 1,
+  "c": "se",
+  "who": "Scania",
+  "total": 1,
+  "years": "1988",
+  "year_best": null,
+  "model": "Scania T143M",
+  "model_y": 1988,
+  "plant": "Сёдертелье, Швеция",
+  "story_ru": "Машины Scania приносили чемпионские титулы в европейских гонках грузовиков.",
+  "end_ru": "",
+  "src": [
+   "/home/claude/repo/research/0.81/series/etrc_champions.tsv"
+  ],
+  "note": "считаны классные титулы по машинам чемпионов (несколько за сезон), до 2000",
+  "y": 1988
+ },
+ {
+  "metric": "titles_truck",
+  "step": 1,
+  "c": "us",
+  "who": "Caterpillar",
+  "total": 1,
+  "years": "1997",
+  "year_best": null,
+  "model": "Caterpillar TRD",
+  "model_y": 1997,
+  "plant": "США",
+  "story_ru": "Машины Caterpillar приносили чемпионские титулы в европейских гонках грузовиков.",
+  "end_ru": "",
+  "src": [
+   "/home/claude/repo/research/0.81/series/etrc_champions.tsv"
+  ],
+  "note": "считаны классные титулы по машинам чемпионов (несколько за сезон), до 2000",
+  "y": 1997
+ },
+ {
+  "metric": "titles_truck",
+  "step": 2,
+  "c": "de",
+  "who": "MAN",
+  "total": 2,
+  "years": "1991, 1999",
+  "year_best": null,
+  "model": "MAN 18.423 FT",
+  "model_y": 1999,
+  "plant": "Мюнхен, Германия",
+  "story_ru": "Машины MAN приносили чемпионские титулы в европейских гонках грузовиков.",
+  "end_ru": "",
+  "src": [
+   "/home/claude/repo/research/0.81/series/etrc_champions.tsv"
+  ],
+  "note": "считаны классные титулы по машинам чемпионов (несколько за сезон), до 2000",
+  "y": 1999
+ },
+ {
+  "metric": "titles_truck",
+  "step": 2,
+  "c": "uk",
+  "who": "Leyland",
+  "total": 2,
+  "years": "1985, 1986",
+  "year_best": null,
+  "model": "Leyland Roadtrain",
+  "model_y": 1986,
+  "plant": "Лейленд, Англия",
+  "story_ru": "Машины Leyland приносили чемпионские титулы в европейских гонках грузовиков.",
+  "end_ru": "",
+  "src": [
+   "/home/claude/repo/research/0.81/series/etrc_champions.tsv"
+  ],
+  "note": "считаны классные титулы по машинам чемпионов (несколько за сезон), до 2000",
+  "y": 1986
+ },
+ {
+  "metric": "titles_truck",
+  "step": 3,
+  "c": "us",
+  "who": "Ford",
+  "total": 3,
+  "years": "1985, 1987, 1988",
+  "year_best": null,
+  "model": "Ford Cargo",
+  "model_y": 1988,
+  "plant": "Дирборн (марка США)",
+  "story_ru": "Машины Ford приносили чемпионские титулы в европейских гонках грузовиков.",
+  "end_ru": "",
+  "src": [
+   "/home/claude/repo/research/0.81/series/etrc_champions.tsv"
+  ],
+  "note": "считаны классные титулы по машинам чемпионов (несколько за сезон), до 2000",
+  "y": 1988
+ },
+ {
+  "metric": "titles_truck",
+  "step": 10,
+  "c": "de",
+  "who": "Mercedes-Benz",
+  "total": 18,
+  "years": "1985–1999",
+  "year_best": null,
+  "model": "Mercedes-Benz 1834-S",
+  "model_y": 1996,
+  "plant": "Германия",
+  "story_ru": "Больше десяти классных титулов в чемпионате Европы.",
+  "end_ru": "",
+  "src": [
+   "/home/claude/repo/research/0.81/series/etrc_champions.tsv"
+  ],
+  "note": "считаны классные титулы по машинам чемпионов (несколько за сезон), до 2000"
+ },
+ {
+  "metric": "titles_truck",
+  "step": 10,
+  "c": "se",
+  "who": "Volvo",
+  "total": 11,
+  "years": "1985–1999",
+  "year_best": null,
+  "model": "Volvo N12 / White",
+  "model_y": 1990,
+  "plant": "Гётеборг, Швеция",
+  "story_ru": "Больше десяти классных титулов в чемпионате Европы.",
+  "end_ru": "",
+  "src": [
+   "/home/claude/repo/research/0.81/series/etrc_champions.tsv"
+  ],
+  "note": "считаны классные титулы по машинам чемпионов (несколько за сезон), до 2000"
+ }
+]
