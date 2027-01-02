@@ -37,7 +37,7 @@ function mus80Disliked(id){return mus80Marks()[id]==='down';}
 musicLoad=async function(){AU.tracks={};musBuild(true);};
 // ---------- дорожки: указатель + новые записи 0.80, без закрытых, без ждущих прослушивания, без 👎 ----------
 function mus80Track(id,m,own){const M=mus80Meta(id)||{};
-  return {orch:true,own,id,src:own?'music/'+id+'.m4a':MEDIA_REL+'music/'+id+'.m4a',title:m.cap||id,y:m.y||1900,st:m.st||'march',mood:m.mood||'lively',
+  return {orch:true,own,id,src:own?'music/'+id+'.m4a':musicUrl89(id),title:m.cap||id,y:m.y||1900,st:m.st||'march',mood:m.mood||'lively',
     by:M.pf||m.by||'',lic:M.lic||m.lic||'',page:M.src||m.page||'',c:M.c||m.c||MUS_C[id]||'',ry:M.ry||null,kind:M.kind||(own?'own':'rec'),cmp:M.cmp||'',nt:M.nt||''};}
 // новые записи 0.80 лежат в том же релизе, что и указатель: звучат, когда указатель загрузился (сеть есть)
 function mus80All(withHidden){const I=Object.assign({},OWN_MUSIC,ORCH.idx||{},(ORCH.idx&&typeof window!=='undefined'&&window.MUSIC_INDEX&&ORCH.idx===window.MUSIC_INDEX)?(MUS80.add||{}):{}),out=[];

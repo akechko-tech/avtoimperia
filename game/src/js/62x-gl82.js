@@ -17,7 +17,7 @@ function gl82Reset(){PLG.fail=0;STU.fail=0;PLG.busy=false;if(G3.ok===false)G3.ok
 // завод на экране — перерисовать рамку: живая сцена вместо картинки (или плашка вместо живой сцены)
 function gl82Redraw(){try{const w=document.getElementById('plantWrap82');if(!w||!G)return;w.outerHTML=plantHTML(G);if(plgOK())plgMount();}catch(e){errQuiet(e);}}
 // новый холст вместо мёртвого: у старого контекст уже не получить
-function gl82Fresh(){try{const cv=document.getElementById('rgl');if(!cv||!cv.parentNode||(typeof R!=='undefined'&&R&&!R.done&&R.gl)||(typeof FL!=='undefined'&&FL.on))return false;
+function gl82Fresh(force){try{const cv=document.getElementById('rgl');if(!cv||!cv.parentNode||!force&&((typeof R!=='undefined'&&R&&!R.done&&R.gl)||(typeof FL!=='undefined'&&FL.on)))return false;
     const n=cv.cloneNode(false);delete n.dataset.g3;n.removeAttribute('data-g3');cv.parentNode.replaceChild(n,cv);G3.gl=null;G3.cv=null;G3.lost=false;G3.cache={};G3.post=null;GL82.stat.fresh++;return true;}catch(e){errQuiet(e);return false;}}
 function gl82Retry(user){clearTimeout(GL82.tm);if(user)GL82.tries=0;if(G3.lost&&!gl82Fresh()){GL82.tm=setTimeout(()=>gl82Watch(),4000);return;}gl82Reset();gl82Redraw();}
 function gl82Watch(){if(!G3.lost)return;if(document.hidden){GL82.tm=setTimeout(gl82Watch,2000);return;}if(GL82.tries++<3)gl82Retry(false);else gl82Redraw();}

@@ -26,11 +26,11 @@ function tele88Base(){const o={ver:typeof GAME_VER!=='undefined'?GAME_VER:'?',pl
   try{o.scr=innerWidth+'x'+innerHeight;o.dpr=Math.round((devicePixelRatio||1)*10)/10;o.ua=String(navigator.userAgent||'').slice(0,180);}catch(e){errQuiet(e);}
   return o;}
 // партия — только то, что не назовёт человека: без названия фирмы и имени гонщика
-function tele88Game(s){const o={};try{if(!s)return o;o.mode=s.mode==='racer'?'racer':'firm';o.hero=String(s.pioneer||'');o.country=String(s.country||'');o.diff=String(s.diff||'');o.gy=s.y;o.gm=s.m+1;if(s.scen)o.scen=String(s.scen.id||'');if(s.leg)o.leg=String(s.leg.id||s.leg);}catch(e){errQuiet(e);}return o;}
+function tele88Game(s){const o={};try{if(typeof NGR88!=='undefined'&&NGR88.on)return {ng:1};/* 89.5: временная партия праздника — не партия игрока */if(!s)return o;o.mode=s.mode==='racer'?'racer':'firm';o.hero=String(s.pioneer||'');o.country=String(s.country||'');o.diff=String(s.diff||'');o.gy=s.y;o.gm=s.m+1;if(s.scen)o.scen=String(s.scen.id||'');if(s.leg)o.leg=String(s.leg.id||s.leg);}catch(e){errQuiet(e);}return o;}
 function tele88Q(){try{const a=JSON.parse(localStorage.getItem(TELE88.q)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
 function tele88QSave(a){try{localStorage.setItem(TELE88.q,JSON.stringify(a.slice(-TELE88.max)));}catch(e){try{localStorage.removeItem(TELE88.q);}catch(_){errQuiet(_);}}}
 function tele88(ev,props,raw){if(!tele88On())return false;
-  try{const a=tele88Q();a.push({event:raw?ev:'vm_'+ev,properties:Object.assign(tele88Base(),props||{},{distinct_id:tele88Id()}),timestamp:new Date().toISOString()});tele88QSave(a);
+  try{const a=tele88Q();a.push({event:raw?ev:'vm_'+ev,properties:Object.assign(tele88Base(),props||{},{distinct_id:tele88Id(),i:tele88Rnd(4)/* 89.6: свой номер — по нему при разборе убирают повторы */}),timestamp:new Date().toISOString()});tele88QSave(a);
     tele88Plan(a.length>=TELE88.pack?200:tele88Form()&&ev!=='$exception'?TELE88.slow:6000);}catch(e){errQuiet(e);}
   return true;}
 // отправка назначается на ближайший из сроков: новое событие не отодвигает уже назначенную (иначе при частых событиях она бы не наступала)
@@ -62,17 +62,17 @@ function tele88Err(r,e){if(!r||!tele88On())return;const key=r.where+'|'+r.msg;if
     $exception_level:'error',etype:type,msg:String(r.msg).slice(0,400),where:String(r.where).slice(0,120),tab:r.tab||'',stack:String(r.st||'').slice(0,600)},tele88Game(typeof G!=='undefined'?G:null)),true);}
 {const f0=errNote;errNote=function(){const id=f0.apply(this,arguments);try{const r=ERRLOG.list.find(x=>x.id===id);if(r&&(r.n||1)===1)tele88Err(r,arguments[0]);}catch(e){/* сбор не должен ломать журнал */}return id;};}
 /* ---------- ход игры ---------- */
-{const f0=newGame;newGame=function(){const r=f0.apply(this,arguments);try{TELE88.games++;setTimeout(()=>{try{tele88('newgame',tele88Game(G));}catch(e){errQuiet(e);}},0);}catch(e){errQuiet(e);}return r;};}
+{const f0=newGame;newGame=function(){const r=f0.apply(this,arguments);try{if(typeof NGR88!=='undefined'&&NGR88.on)return r;TELE88.games++;setTimeout(()=>{try{tele88('newgame',tele88Game(G));}catch(e){errQuiet(e);}},0);}catch(e){errQuiet(e);}return r;};}
 {const f0=step;step=function(){const was=typeof G!=='undefined'&&G?!!G.over:false;const r=f0.apply(this,arguments);try{const s=G;if(s){TELE88.months++;
       if(s.m===0)tele88('year',Object.assign(tele88Game(s),{cash10:s.cash>0?Math.round(Math.log10(s.cash)*10)/10:0,minus:s.cash<0?1:0,models:(s.models||[]).filter(m=>m.status==='prod').length,rank:typeof rank==='function'&&typeof companyValue==='function'&&s.mode!=='racer'?rank(companyValue(s)):'',played:TELE88.months}));
       if(s.over&&!was)tele88('over',Object.assign(tele88Game(s),{why:s.bust?'bust':s.soldTo?'sold':s.suOver?'fired':s.y>=END_Y?'final':'other',played:TELE88.months}));}}catch(e){errQuiet(e);}return r;};}
-{const f0=finishRace;finishRace=function(quit){let info=null;try{if(R&&!R.done&&!R.demo)info={R0:R,quit:!!quit};}catch(e){errQuiet(e);}const r=f0.apply(this,arguments);
+{const f0=finishRace;finishRace=function(quit){let info=null;try{if(R&&!R.done&&!R.demo)info={R0:R,quit:!!quit,g:tele88Game(G),ng:typeof NGR88!=='undefined'&&NGR88.on?1:0};}catch(e){errQuiet(e);}const r=f0.apply(this,arguments);
   try{if(info){const R0=info.R0,me=R0.cars.find(o=>o.player),fin=R0.cars.filter(o=>o.fin!==null&&!o.dnf).sort((a,b)=>a.fin-b.fin),q=typeof pf83Get==='function'?pf83Get():null;TELE88.races++;
-      tele88('race',Object.assign(tele88Game(G),{race:String((R0.rc&&(R0.rc.key||R0.rc.id))||''),ry:R0.rc&&R0.rc.y,kind:String((R0.rc&&R0.rc.t)||''),live:R0.mode==='sim'?0:1,quit:info.quit?1:0,field:R0.cars.length,
-        place:me&&me.fin!==null&&!me.dnf?fin.indexOf(me)+1:0,dnf:me&&me.dnf?String(me.dnf).slice(0,40):'',secs:Math.round(R0.time||0),fps:q&&R0.mode!=='sim'?q.fps:0,gfx:typeof gfxMode==='function'?gfxMode():'',ng:typeof NGR88!=='undefined'&&NGR88.on?1:0}));}}catch(e){errQuiet(e);}return r;};}
+      tele88('race',Object.assign(info.g,{race:String((R0.rc&&(R0.rc.key||R0.rc.id))||''),ry:R0.rc&&R0.rc.y,kind:String((R0.rc&&R0.rc.t)||''),live:R0.mode==='sim'?0:1,quit:info.quit?1:0,field:R0.cars.length,
+        place:me&&me.fin!==null&&!me.dnf?fin.indexOf(me)+1:0,dnf:me&&me.dnf?String(me.dnf).slice(0,40):'',secs:Math.round(R0.time||0),fps:q&&R0.mode!=='sim'?q.fps:0,gfx:typeof gfxMode==='function'?gfxMode():'',ng:info.ng}));}}catch(e){errQuiet(e);}return r;};}
 {const f0=render;render=function(){try{if(typeof tab!=='undefined'&&tab!==TELE88.tabLast&&typeof MS!=='undefined'&&MS.hidden){TELE88.tabLast=tab;TELE88.tabs[tab]=(TELE88.tabs[tab]||0)+1;}}catch(e){/* счёт вкладок */}return f0.apply(this,arguments);};}
 // итог сеанса: сколько играли и куда заходили; уходит, когда игру сворачивают
-function tele88Bye(){if(!tele88On())return;try{const secs=Math.round((Date.now()-TELE88.t0)/1000);if(secs<20||TELE88.byeAt&&Date.now()-TELE88.byeAt<60000)return;TELE88.byeAt=Date.now();
+function tele88Bye(){if(!tele88On())return;try{if(typeof ngLeave89==='function')ngLeave89();const secs=Math.round((Date.now()-TELE88.t0)/1000);if(secs<20||TELE88.byeAt&&Date.now()-TELE88.byeAt<60000)return;TELE88.byeAt=Date.now();
     const Q=(ERRLOG.quiet||[]).slice().sort((a,b)=>b.n-a.n).slice(0,5).map(q=>`×${q.n} ${String(q.msg).slice(0,120)} @ ${String(q.st).split(' ← ')[0]}`);
     tele88('session',Object.assign(tele88Game(typeof G!=='undefined'?G:null),{secs,months:TELE88.months,races:TELE88.races,games:TELE88.games,errors:TELE88.exc,tabs:JSON.stringify(TELE88.tabs),quiet:Q.join(' | ').slice(0,900),
       in_menu:typeof MS!=='undefined'&&!MS.hidden?1:0,in_race:typeof R!=='undefined'&&R&&!R.done&&!R.demo?1:0,tab:typeof tab!=='undefined'?tab:''}));tele88Flush(true);}catch(e){errQuiet(e);}}
