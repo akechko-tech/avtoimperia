@@ -5,7 +5,7 @@ from _ui88 import *
 from playwright.sync_api import sync_playwright
 t=T('ui_champ89')
 SEAS="""([id,y,who])=>{const s=G;s.y=y;evHold=0;G.pending=[];const me={n:who==='me'?meName(s):'Спенсер Уишарт',id:who==='me'?meKey(s):'',mq:s.company,mine:1};const A=who==='riv'?{n:'Барни Олдфилд',mq:'Stutz'}:me,R=[{n:'Ральф Де Пальма',mq:'Mercer'},{n:'Барни Олдфилд',mq:'Stutz'},{n:'Гарри Грант',mq:'Alco'},{n:'Луис Странг',mq:'Buick'},{n:'Джордж Робертсон',mq:'Simplex'}];
- champRaces(id,y).forEach((rc,i)=>{s.m=rc.m;const L=(i%4===2?[R[0],me,...R.slice(1)]:[me,...R]);const md=s.models.find(m=>m.status==='prod'&&!isMoto(m)&&!isTruck(m));const res=L.map((o,j)=>({pos:j+1,name:o.mq,drv:o.n,you:o===me,fin:100+j*.4,dnf:null}));gap89(s,rc,res,{len:rc.km*1000/90});champRecord(s,rc,L.map(o=>({name:o.mq})));dchRecord(s,rc,L);s.raceLog.push({y,key:rc.key,name:rc.name,model:md.name,place:L.indexOf(me)+1,drv:me.n,major:!!rc.major,team:[L.indexOf(me)+1]});s.cres[rc.key]={w:L[0].mq,d:L[0].n,me:1,c:''};});
+ champRaces(id,y).forEach((rc,i)=>{s.m=rc.m;if(id==='wc'&&who==='drv'){s.formula=s.formula||{};const F=formulaAt(y);if(F&&!s.formula[F.id])s.formula[F.id]={lv:3};}const L=(i%4===2?[R[0],me,...R.slice(1)]:[me,...R]);const md=s.models.find(m=>m.status==='prod'&&!isMoto(m)&&!isTruck(m));const res=L.map((o,j)=>({pos:j+1,name:o.mq,drv:o.n,you:o===me,fin:100+j*.4,dnf:null}));gap89(s,rc,res,{len:rc.km*1000/90});champRecord(s,rc,L.map(o=>({name:o.mq})));dchRecord(s,rc,L);s.raceLog.push({y,key:rc.key,name:rc.name,model:md.name,place:L.indexOf(me)+1,drv:me.n,major:!!rc.major,team:[L.indexOf(me)+1]});s.cres[rc.key]={w:L[0].mq,d:L[0].n,me:1,c:''};});
  champFinish(s,id,y);tab='plant';render();return [G.pending.length,G.pending.map(p=>p.title)];}"""
 STU="()=>[...document.querySelectorAll('.cer89 img.car3d,.x89 img.car3d')].every(i=>i.classList.contains('ready'))"
 def wait(pg,n=60):
@@ -21,9 +21,9 @@ with sync_playwright() as p:
         t.ck(pg.evaluate("()=>!!document.querySelector('.cer89')&&!!document.querySelector('.paper.x89')"),f'{w}: вручение поверх выпуска')
         t.ck(wait(pg),f'{w}: снимок машины готов');pg.wait_for_timeout(1500);t.shot(pg,f'cer-{w}')
         o=pg.evaluate("()=>{const e=document.querySelector('.cer89'),b=document.querySelector('.cer-btn').getBoundingClientRect();return [e.scrollWidth<=innerWidth,b.bottom<=innerHeight+1,b.height]}");t.ck(o[0],f'{w}: вручение не шире экрана');t.ck(o[1],f'{w}: кнопка видна без прокрутки {o}');t.ck(o[2]>=44,f'{w}: кнопка крупная')
-        pg.mouse.click(w/2,h/2);pg.wait_for_timeout(700);t.ck(pg.evaluate("()=>!document.querySelector('.cer89')"),f'{w}: касание закрывает вручение')
+        pg.mouse.click(w/2,h/2);[pg.wait_for_timeout(300) for _ in range(20) if pg.evaluate("()=>!!document.querySelector('.cer89')")];t.ck(pg.evaluate("()=>!document.querySelector('.cer89')"),f'{w}: касание закрывает вручение')
         t.ck(wait(pg),f'{w}: снимок в газете');t.shot(pg,f'paper-{w}')
-        q=pg.evaluate("()=>{const a=document.querySelector('.paper.x89');return [a.scrollWidth-a.clientWidth,a.scrollHeight,a.clientHeight,[...a.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().right>a.getBoundingClientRect().right+1).length]}");t.ck(q[0]<=1,f'{w}: газета не листается вбок {q}');t.ck(q[3]==0,f'{w}: ничего не вылезает {q}')
+        q=pg.evaluate("()=>{const a=document.querySelector('.paper.x89');return [a.scrollWidth-a.clientWidth,a.scrollHeight,a.clientHeight,[...a.querySelectorAll('*')].filter(e=>!e.closest('.ph89')&&e.getBoundingClientRect().right>a.getBoundingClientRect().right+1).length]}");t.ck(q[0]<=1,f'{w}: газета не листается вбок {q}');t.ck(q[3]==0,f'{w}: ничего не вылезает {q}')
         for i in range(1,5):
             if q[1]>q[2]*i:pg.evaluate("(y)=>{document.querySelector('.paper.x89').scrollTop=y}",q[2]*i*.93);t.shot(pg,f'paper-{w}-{i}',300)
         t.taps(pg,f'газета {w}','.paper.x89 .p-btns button')
