@@ -57,7 +57,7 @@ function d89Of(c,rc){const S=c.spec3||{},a=d89Hex(S.color)||d89Hex(c.color)||d89
   return [a,b,k,x];}
 function d89Note(t){const k=t[2],x=t[3];if(k==='h'){const r=d89Rec(x);if(r)return r[4];}if(k==='n'&&D89_NAT[x])return D89_NAT[x];return D89_NOTE[k]||D89_NOTE.x;}
 function d89Tag(t,cls){if(!t)return '';const a=d89Hex(t[0])||'#888888',b=d89Hex(t[1])||a;
-  return `<i class="d89${t[2]==='h'?' hist':''}${cls?' '+cls:''}" data-d89="${esc([a,b,t[2]||'x',t[3]||''].join('~'))}" style="background:linear-gradient(90deg,${a} 60%,${b} 60%)" role="button" aria-label="Цвет машины"></i>`;}
+  return `<i class="d89${t[2]==='h'?' h89':''}${cls?' '+cls:''}" data-d89="${esc([a,b,t[2]||'x',t[3]||''].join('~'))}" style="background:linear-gradient(90deg,${a} 60%,${b} 60%)" role="button" aria-label="Цвет машины"></i>`;}
 // табло гонки: значок прямо из машины заезда
 function d89Car(o){try{if(!o.col89)o.col89=d89Of(o,R&&R.rc);return d89Tag(o.col89,'rb');}catch(e){errQuiet(e);return '<i></i>';}}
 /* ---------- расчёт без заезда: та же машина, что собрал бы startRace ---------- */
@@ -135,8 +135,8 @@ if(typeof document!=='undefined'&&document.addEventListener&&document.head&&docu
     if(r){open(r);return;}
     const p=document.getElementById('pop89');if(p&&!p.hidden&&!near(e,'#pop89'))p.hidden=true;},true);
   const st=document.createElement('style');st.textContent=`.d89{display:inline-block;position:relative;box-sizing:border-box;width:15px;height:11px;margin-right:6px;border:1px solid rgba(255,255,255,.45);border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.45);vertical-align:-1px;cursor:pointer}
-.d89::after{content:'';position:absolute;left:-7px;right:-5px;top:-8px;bottom:-8px}.d89.hist{border-color:#e3bd5e}td>.d89~small{margin-left:21px}tr:has(.d89){cursor:pointer}
+.d89::after{content:'';position:absolute;left:-7px;right:-5px;top:-8px;bottom:-8px}.d89.h89{border-color:#e3bd5e}td>.d89~small{margin-left:21px}tr:has(.d89){cursor:pointer}
 .r-board div{grid-template-columns:13px 9px minmax(0,1fr) 44px}.r-board div>i.d89{display:block;width:9px;height:12px;margin:0;border-radius:2px;pointer-events:auto}
 #pop89{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:60;display:flex;gap:10px;align-items:center;max-width:420px;margin:0 auto;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:#1d1f25;color:#f2efe6;font-size:14px;line-height:1.35;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 #pop89[hidden]{display:none}#pop89 .d89{flex:none;width:34px;height:24px;margin:0;cursor:default}#pop89 b{display:block;color:#e3bd5e;font-size:12px}
-.d89-list{margin-top:10px}.d89-list summary{cursor:pointer;padding:6px 0}.d89-list td small{display:block}`;document.head.appendChild(st);}
+.d89-list{margin-top:10px}.d89-list summary{cursor:pointer;padding:6px 0}.d89-list table.pl td{text-align:left}.d89-list td small{display:block}`;document.head.appendChild(st);}
