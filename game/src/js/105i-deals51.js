@@ -40,7 +40,7 @@ function maDealNotes(s,c,i,d,M,Q){const L=[],h=holdOf(s,c,i),have=h?h.st:0,tot=M
   const O=s.maOffer&&s.maOffer.cred&&s.maOffer.c===c&&s.maOffer.i===i&&s.maOffer.until>mi(s);
   if(O)L.push('<b>Продают кредиторы:</b> цена ниже оценки, но долги марки переходят к покупателю.');
   if(Q&&Q.ser>0)L.push(`Это ваша ${maSerial(s)+1}-я покупка за десять лет — владельцы знают, что вы скупаете марки, и просят на <b>${Math.round(Q.ser*100)}%</b> больше.`);
-  if(Q&&Q.gr>0)L.push(`Здесь помнят обиду${F&&F.grWhy?` (${esc(F.grWhy)})`:''}: просят ещё на ${Math.round(Q.gr*100)}% больше.`);
+  if(Q&&Q.gr>0)L.push(`Здесь помнят обиду (${esc(grudge89(s,c,i))}): просят ещё на ${Math.round(Q.gr*100)}% больше.`);
   if(d.mode==='int'&&tot>=1){const D=maDebtOf(s,c,i,M);L.push(`С маркой переходят её долги — <b>${money(D)}</b> (гасятся два года). Первые два с половиной года её завод работает в убыток: станки, люди и поставщики притираются — около <b>${money(maLossYear1(M))}</b> в первый год.`);}
   else if(tot>=0.5&&have<0.5){if(F&&F.cash<0)L.push(`У марки долг <b>${money(-F.cash)}</b>: с контрольным пакетом вашу часть (${money(Math.round(-F.cash*tot))}) придётся закрыть за два года.`);L.push('Первые два года дочерняя компания перестраивается и платит меньше дивидендов.');}
   return L.length?`<p class="small warn" style="margin-top:6px">${L.join(' ')}</p>`:'';}
