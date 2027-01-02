@@ -186,11 +186,13 @@ function decide89(s,id,y,tb,td){if(champInv(id))return null;const ch=s.season[ch
   if(own)T=td.slice(0,12).map(r=>({n:r.n,v:keys.map((k,i)=>(ch.dr[r.k].q||{})[i]||0)}));else if(tb[0]&&tb[0].you&&id!=='gp')T=tb.slice(0,12).map(r=>({n:r.n,v:keys.map(k=>ch.rows[r.n].r[k]||0)}));if(!T||T.length<2)return null;
   const max=keys.map(k=>{const rc=raceByKey(k);return rc?(own?drvVal89(id,rc,1,false):champValue(id,rc,1,false)):0;}),sum=(v,j)=>v.slice(0,j+1).reduce((a,b)=>a+b,0);let at=N-1;
   for(let j=0;j<N;j++){const me=sum(T[0].v,j),left=max.slice(j+1).reduce((a,b)=>a+b,0);if(T.slice(1).every(o=>me>sum(o.v,j)+left)){at=j;break;}}const rc=raceByKey(keys[at]);return rc?{r:rc.name,i:at+1,n:N,m:rc.m}:null;}
+// в таблицах источников у марки встречается пометка «(per …)» — на экран она не идёт
+function clean89(n){return String(n||'').replace(/\s*\(per [^)]*\)/g,'');}
 // снимок сезона для вручения и газеты: таблицы, путь, машина
 function data89(s,id,y){const C=CHAMPS[id],tb=champTable(s,id,y),td=drvTab89(s,id,y),cut=(T,f,me)=>{const L=T.slice(0,5).map(f);const i=T.findIndex(me);if(i>=5){const r=f(T[i]);r[4]=i+1;L.push(r);}return L;},ch=s.season[champKey(id,y)];
   const R=ch.races.map(k=>{const rc=raceByKey(k),e=(s.raceLog||[]).find(x=>x.key===k&&x.cls!=='moto');return rc&&e?[rc.m,rc.name,e.place||0,line89(s,k,e.place||0)]:null;}).filter(Boolean),wins=R.filter(r=>r[2]===1).length;
   const road=R.length>8?R.slice().sort((a,b)=>(a[2]||99)-(b[2]||99)).slice(0,8).sort((a,b)=>a[0]-b[0]):R;
-  return {id,y,cl:decide89(s,id,y,tb,td),d:[s.y,s.m],ser:C.name(y),by:by89(id,y),tb:cut(tb.filter(r=>r.el||r.you),r=>[r.n,'',r.pts,r.you?1:0],r=>r.you),td:cut(td,r=>[r.n,r.mq===r.n?'':r.mq,r.pts,r.own],r=>r.own),road,more:R.length-road.length,wins,n:R.length,nodr:drvCh89(id,y)?0:1};}
+  return {id,y,cl:decide89(s,id,y,tb,td),d:[s.y,s.m],ser:C.name(y),by:by89(id,y),tb:cut(tb.filter(r=>r.el||r.you),r=>[clean89(r.n),'',r.pts,r.you?1:0],r=>r.you),td:cut(td,r=>[r.n,r.mq===r.n?'':r.mq,r.pts,r.own],r=>r.own),road,more:R.length-road.length,wins,n:R.length,nodr:drvCh89(id,y)?0:1};}
 const cap89=x=>x.charAt(0).toUpperCase()+x.slice(1);
 function headline89(H){const h=hd89(H.id,H.y),d=dhd89(H.id,H.y),co=`«${H.fn}»`,gp=h==='марка сезона';
   if(H.fm&&H.dr)return H.rf.st>=3?`${co} и ${H.dn} — снова ${many89(H.dh===h?h:d)}!`:`Двойной титул: ${co} и ${H.dn} — ${many89(h==='чемпион мира среди марок'?'чемпион мира':h)}!`;
@@ -224,7 +226,7 @@ function finish89(s,id,y,ch,n0,rep0){const C=CHAMPS[id],firm=ch.win===s.company&
   let w=td[0]||null;if(!full){const q=late?null:prov89(s,id,y);if(q){const me=isMe89(s,q.n),d=!me&&drvByName(q.n);w={n:me?meName(s):q.n,id:me?meKey(s):d?d.id:'',mq:s.company,w:q.w,pts:q.p,own:1};td.push(Object.assign({k:'',st:0,mine:1},w));}}
   ch.dw=w?{n:w.n,id:w.id,mq:w.mq,w:w.w,p:w.pts,mine:w.own}:null;let dr='';if(w&&w.own&&!late)dr=w.id&&w.id===meKey(s)||w.id==='me'||s.mode==='racer'?'me':'drv';
   if(!firm&&!dr){if(w&&td.some(r=>r.mine)){const i=td.findIndex(r=>r.own);addLog(`${C.name(y)} ${y}, личный зачёт: чемпион — ${w.n}${w.mq?` (${w.mq})`:''}${i>0?`; ваш лучший гонщик — ${td[i].n}, ${i+1}-е место`:''}.`,'hist');}trim89(ch);return false;}
-  const H=data89(s,id,y);if(!full)H.td=w?[[w.n,'',w.pts,1]]:[];H.fm=firm?1:0;H.fn=firm?s.company:ch.win||'';H.dr=dr;H.dn=dr==='me'?me89(s):w?w.n:'';H.did=w&&w.id!=='me'?w.id:'';H.dw=w?w.w:0;H.dp=w?w.pts:null;H.dh=dhd89(id,y);if(dr==='me'&&H.td[0])H.td[0][0]=H.dn;
+  const H=data89(s,id,y);if(!full)H.td=w?[[w.n,'',w.pts,1]]:[];H.fm=firm?1:0;H.fn=firm?s.company:clean89(ch.win);H.dr=dr;H.dn=dr==='me'?me89(s):w?w.n:'';H.did=w&&w.id!=='me'?w.id:'';H.dw=w?w.w:0;H.dp=w?w.pts:null;H.dh=dhd89(id,y);if(dr==='me'&&H.td[0])H.td[0][0]=H.dn;
   const A=champCar82(s,id,y);if(A){H.car=A.n;if(A.md){H.carId=A.md.id;H.prep=(id==='wc'||id==='euro'||id==='gp')&&typeof formulaCar==='function'&&formulaCar(s,y)?3:A.prep;H.num=A.num;if(H.prep===3&&(id==='wc'||id==='euro'))try{H.car=formulaName(s,formulaAt(y));}catch(e){errQuiet(e);}H.cap=`«${H.car}» — машина чемпионата ${y} года`;}}else if(s.mode==='racer'&&w&&w.mq)H.ct={n:w.mq};
   if(firm){H.rf=repOf89({...s,titles:s.titles.slice(0,-1)},id,y,'firm',s.company);Object.assign(tt,{k89:'firm',ser89:id,n89:s.company},H.carId!=null?{carId:H.carId}:{});}
   if(dr){H.rd=repOf89(s,id,y,dr,H.dn);s.titles.push({y,id:'p89',k89:dr,ser89:id,n89:H.dn,name:`${C.title(y)}, личный зачёт: ${H.dn}`,w:C.w*.5,...(H.carId!=null?{carId:H.carId}:{})});
