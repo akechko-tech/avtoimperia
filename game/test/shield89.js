@@ -28,5 +28,7 @@ try{
  // очередь поздравлений: есть achSpec89 — щит, нет — прежняя карточка
  CK(sh89Spec({t:'x'})===null,'старая запись — прежняя карточка');{const h=shield89HTML(S({brand:'ПРОСТ',lines:['','одна строка','']}));CK(/italic 700/.test(h)&&!/<text[^>]*>\\s*<\\/text>/.test(h),'фамилия прописными, пустых строк нет');}CK(sh89Spec({spec:S()}).num==='10 000','готовый spec принимается');
  CK(shield89HTML(S({icon:'moto'})).includes(SH89_IC.moto.slice(0,40)),'знак мотоцикла');
+ // впереди у автогонщика — автогонщик, у мотогонщика — мотогонщик; нет такого — только число
+ LOAD('duryea-1908-10');{const D=def89('me:world'),i50=D.st.indexOf(50),sp=achSpec89(G,'me:world',i50);CK(/Прост/.test(sp.hist.who)&&sp.lines[2]==='Впереди — 100 побед','Прост: впереди — '+sp.lines[2]);let bad=[];for(const l of LV89)for(const who of ['me','firm']){const k=who+':'+l,st=def89(k).st;for(let i=0;i<st.length-1;i++){G.ach89c={};for(const h of achRows89(G,k,i)){G.ach89c[k+'|'+i]=h.id;const n=next89(G,k,i+1,h);if(h.t==='drv'&&n&&(n.kind==='moto')!==(h.kind==='moto'))bad.push(h.who+' → '+n.who);}}}G.ach89c={};CK(!pick89(G,'me:world',D.st.indexOf(100)),'сто побед автогонщика — без мотогонщика на лице');CK(!bad.length,'мото и авто не смешаны: '+bad.slice(0,3).join('; '));}
 }catch(e){CK(false,'исключение: '+(e&&e.stack||e));}
 END('shield89');}`);

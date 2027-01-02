@@ -41,8 +41,8 @@ for x0, x1 in ((168, 300), (900, 1032)): mini[646:840, x0:x1] = 1
 mini *= 1 - poly([(262, 640), (306, 640), (306, 806), (286, 806)], 0) ; mini *= 1 - poly([(938, 640), (894, 640), (894, 806), (914, 806)], 0)
 L = src.mean(2); LIT = np.clip((L - .24) / .14, 0, 1)                         # белые блики золота: R≈B, но ярко
 gold = np.maximum(np.clip((R - B - .05) / .16, 0, 1), LIT) * mini
-sh = blur(np.roll(gold, 5, 0), 5); inn = navy * (1 - .75 * np.clip(sh * 1.3, 0, 1))[..., None]
-g = np.clip((src - (1 - gold[..., None]) * navy) / np.maximum(gold[..., None], .05), 0, 1); inn = over(inn, g, gold)
+inn = navy.copy()                                                             # 89.19: малые лавры — отдельной картинкой (lv-*.webp): при длинном числе их нет
+g = np.clip((src - (1 - gold[..., None]) * navy) / np.maximum(gold[..., None], .05), 0, 1); laur = np.where(gold[..., None] > 0, g, 0).astype(np.float32)
 # внутренний край: золото образца, заходящее внутрь (листья), остаётся
 PLATE = poly([(246, 1008), (296, 965), (902, 965), (952, 1008), (952, 1076), (902, 1116), (296, 1116), (246, 1076)], .7)
 keep = np.clip(np.maximum(np.clip((R - B - .24) / .14, 0, 1), np.clip((L - .34) / .12, 0, 1)) * (1 - blur(cv2.erode((inner > .5).astype(np.uint8), np.ones((3, 3)), iterations=14).astype(np.float32), 3)), 0, 1) * (yy > 640)
@@ -87,7 +87,7 @@ tag = np.stack([Q @ np.linalg.lstsq(Q[ok], src[:, :, c][ok], rcond=None)[0] for 
 base = over(base, inn, inside)
 
 # ---------- окно картины ----------
-fade = 1 - sm(yy, 556, 640); win = np.clip(inner * (1 - leaf), 0, 1) * fade
+fade = 1 - sm(yy, 520, 584); win = np.clip(inner * (1 - leaf), 0, 1) * fade
 # ---------- край щита снаружи ----------
 outer = poly([(37, 160), (118, 99), (190, 82), (276, 66), (276, 40), (300, 34), (420, 12), (520, 3), (600, 0), (680, 3), (780, 12), (900, 34), (921, 48), (918, 64), (1000, 82), (1078, 101), (1160, 159), (1160, 640), (1130, 760), (1080, 870), (1010, 985), (955, 1000), (955, 1095), (600, 1311), (245, 1095), (245, 1000), (190, 985), (120, 870), (68, 760), (37, 640)], .5)
 hot = np.maximum(warm, np.clip((L - .24) / .14, 0, 1))                        # белые блики — тоже золото
@@ -121,21 +121,27 @@ rw = np.clip(1 - sm(Hh, 11, 19) + sm(Hh, 335, 345), 0, 1) * sm(Ss, .55, .72) * s
 rw = rw * (1 - plz)
 rw = np.maximum(rw, (1 - PLATE) * blur((z > 0).astype(np.float32), .8) * (1 - sm(G - B, .05, .12)) * (yy > 960))                                            # тёмные складки — тоже лента
 gw = sm(Hh, 9, 18) * (1 - sm(Hh, 62, 80)) * sm(Ss, .12, .3) * sm(V, .05, .14) * (1 - plz) * (1 - rw)
-def ramp(st): v = np.clip(lum, 0, 1); return np.stack([np.interp(v, [s[0] for s in st], [s[1][k] / 255 for s in st]) for k in range(3)], -1).astype(np.float32)
+def ramp(st, lum=lum): v = np.clip(lum, 0, 1); return np.stack([np.interp(v, [s[0] for s in st], [s[1][k] / 255 for s in st]) for k in range(3)], -1).astype(np.float32)
 MET = dict(bronze=[(0, (16, 7, 4)), (.12, (62, 28, 15)), (.3, (118, 60, 30)), (.5, (172, 96, 52)), (.72, (216, 144, 92)), (.9, (246, 200, 158)), (1, (255, 238, 220))], plat=[(0, (10, 12, 18)), (.12, (66, 74, 92)), (.3, (138, 150, 172)), (.5, (196, 206, 222)), (.72, (236, 242, 250)), (1, (255, 255, 255))])
 RIB = dict(bronze=(.10, .36, .20), blue=(.09, .22, .54), violet=(.31, .12, .47), plat=(.86, .09, .10))
 os.makedirs(OUT, exist_ok=True)
+# ---------- 89.19: щит выше (1199×1720): прямые борта тянутся вдвое, низ — в 1,2 раза, лента, табличка, ярлык и шестерня — как были ----------
+H2 = 1720; KN = [(0, 0), (190, 190), (500, 816), (960, 1368), (1312, 1720)]; ys = np.interp(np.arange(H2), [k[1] for k in KN], [k[0] for k in KN]).astype(np.float32); ys = cv2.GaussianBlur(ys[:, None], (1, 41), 8)[:, 0]
+def tall(pm): return np.clip(cv2.remap(pm, np.tile(np.arange(W, dtype=np.float32), (H2, 1)), np.tile(ys[:, None], (1, W)), cv2.INTER_CUBIC), 0, 1)
 for kind in ('bronze', 'red', 'blue', 'violet', 'plat'):
     o = rgb.copy()
     if kind in MET: o = over(o, ramp(MET[kind]), gw)
     if kind in RIB:
         c = np.array(RIB[kind], np.float32); r = rgb[:, :, 0:1]; k = .66 if kind in ('blue', 'violet') else .62; cc = np.clip(c / max(c) * (r / .62) * max(c) * (1.15 if kind == 'plat' else 1.05) + np.clip(r - .55, 0, 1) * .8, 0, 1); o = over(o, cc.astype(np.float32), np.clip(rw, 0, 1))
-    im = np.dstack([np.clip(o, 0, 1)[:, :, ::-1], np.clip(A, 0, 1)]); pm = im.copy(); pm[:, :, :3] *= im[:, :, 3:]
-    w2 = 780; h2 = round(H * w2 / W); pm = cv2.resize(pm, (w2, h2), interpolation=cv2.INTER_AREA); a = pm[:, :, 3:]; c = np.clip(pm[:, :, :3] / np.maximum(a, 1e-3), 0, 1)
+    im = np.dstack([np.clip(o, 0, 1)[:, :, ::-1], np.clip(A, 0, 1)]); pm = im.copy(); pm[:, :, :3] *= im[:, :, 3:]; pm = tall(pm.astype(np.float32))
+    w2 = 740; h2 = round(H2 * w2 / W); pm = cv2.resize(pm, (w2, h2), interpolation=cv2.INTER_AREA); a = pm[:, :, 3:]; c = np.clip(pm[:, :, :3] / np.maximum(a, 1e-3), 0, 1)
     s = blur(c, 1.0); c = np.clip(c + (c - s) * .45, 0, 1)
     from PIL import Image
     u = np.dstack([c[:, :, ::-1], a]); u[a[:, :, 0] < .004] = 0; im = Image.fromarray((u * 255 + .5).astype(np.uint8), 'RGBA'); p = os.path.join(OUT, f'fr-{kind}.webp')
     for q in range(86, 50, -4):
-        im.save(p, 'WEBP', quality=q, alpha_quality=90, method=6)
-        if os.path.getsize(p) <= 120 * 1024: break
+        im.save(p, 'WEBP', quality=q, alpha_quality=88, method=6)
+        if os.path.getsize(p) <= 125 * 1024: break
     print(kind, im.size, q, round(os.path.getsize(p) / 1024), 'КБ')
+    # малый лавр у числа: левый; правый — он же в зеркале
+    b = np.s_[640:842, 164:306]; l = laur[b]; al = gold[b]; l = ramp(MET[kind], (l @ np.array([.35, .5, .15], np.float32)).astype(np.float32)) if kind in MET else l
+    Image.fromarray((np.dstack([np.clip(l, 0, 1), np.clip(al, 0, 1)]) * 255 + .5).astype(np.uint8), 'RGBA').save(os.path.join(OUT, f'lv-{kind}.webp'), 'WEBP', quality=82, method=6)
