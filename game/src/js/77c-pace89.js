@@ -2,8 +2,8 @@
    89.7. Автор: «Разница в массе 200 кг, но ТТХ всё равно в пользу более тяжёлой машины — не понимаю».
    1. Число передач — настоящее, по коробке (решение автора): у планетарной и ремённой две, у трёхступенчатой три — во все годы, у игрока и у
       соперников (раньше: до 1905 года три, после — четыре у всех). Мотор тянет в верхней половине оборотов: ниже половины оборотов передачи тяга
-      падает (постоянный момент). У коробок с тремя и более передачами соседние передачи перекрывают этот провал — для них ничего не изменилось,
-      кроме более раннего перехода вниз; у двухскоростной между передачами дыра: с низшей она уходит на 35 % оборотов высшей. Автоматы с
+      падает (постоянный момент). У коробок с тремя и более передачами соседние передачи перекрывают этот провал — для них разгон и наибольшая
+      скорость те же, что с рядом 0.88 (замер test/zamer89-lap.js); у двухскоростной между передачами дыра: с низшей она уходит на 35 % оборотов высшей. Автоматы с
       гидротрансформатором и вариатор провала не имеют. В расчёте без заезда — та же дыра: время разгона 0,3–0,8 наибольшей скорости с коробкой
       против ровной тяги, вес — доля разгона в круге по типу трассы (как у массы, MASS88.w). Мотоциклы — как были.
    2. Предел поправки на массу — плавный (mSoft89 вместо жёсткого 0,87–1,15): две машины разной массы не получают одну и ту же поправку.
@@ -45,11 +45,19 @@ function gearQ89(st,B,v1,v2,mu){if(!B||!B.hole||!st||!(st.vmax>3))return 1;const
 function gearK89(md,prep,y,t){try{const B=gearBox89(md);if(!B||!B.hole||md.g84||md.legRace)return 1;const st=carStats(md,prep,y),vm=st.vmax,q=gearQ89(st,B,GB89.v1*vm,GB89.v2*vm,0),w=MASS88.w[t]!==undefined?MASS88.w[t]:MASS88.w0;return 1/((1-w)+w*q);}catch(e){errQuiet(e);return 1;}}
 {const f0=rankOf;rankOf=function(md,prep,y,t){return f0.apply(this,arguments)*gearK89(md,prep,y,t);};}
 // заезд: коробка у машины, ранний переход вниз и провал тяги ниже половины оборотов передачи
-{const f0=mkRaceCar;mkRaceCar=function(e,y,trk){const c=f0.apply(this,arguments);try{if(c.cls!=='moto'){const B=gearBox89(e.md);if(B&&c.gr&&c.gr.length===B.n)c.gb89=B;}}catch(x){errQuiet(x);}return c;};}
-{const f0=carStep;carStep=function(c,T,h){const B=c.gb89;if(!B||B.tc||B.n<2||c.rev||c.dnf)return f0.apply(this,arguments);const v=c.vx,G0=c.gr;let g=c.gear;
+// У коробок без провала (три передачи и больше, автоматы) темп прежний, как с рядом 0.88: переход вниз и тяга — прежние, а пауза переключения короче
+// во столько раз, во сколько переходов от первой до высшей больше прежних трёх (пять передач — четыре перехода по 3/4 паузы): разгон тот же
+{const f0=mkRaceCar;mkRaceCar=function(e,y,trk){const c=f0.apply(this,arguments);try{if(c.cls!=='moto'){const B=gearBox89(e.md);if(B&&c.gr&&c.gr.length===B.n){c.gb89=B;if(B.n>4)c.shT82=(c.shT82||1)*3/(B.n-1);}}}catch(x){errQuiet(x);}return c;};}
+{const f0=carStep;carStep=function(c,T,h){const B=c.gb89;if(!B||!B.hole||c.rev||c.dnf)return f0.apply(this,arguments);const v=c.vx,G0=c.gr;let g=c.gear;
     if(g>1&&c.shift<=0&&v>.5&&v<GB89.r*G0[g-1]&&v<.8*G0[g-2]){c.gear=--g;c.shift=.2*(c.shT82||1);}
     if(g<2||v>=GB89.r*G0[g-1])return f0.apply(this,arguments);
     const P0=c.P;c.P=P0*Math.max(GB89.min,v/(GB89.r*G0[g-1]));try{return f0.apply(this,arguments);}finally{c.P=P0;}};}
+// малый ход: плохая дорога отнимает сцепление на скорости, а не у машины, которая трогается или ползёт, — до 4 м/с сцепление прежнее, к 10 м/с
+// поправка дороги возвращается целиком. Иначе в яме с грязью (сцепление 0,34, сопротивление всемеро) тяга на колёсах меньше сопротивления:
+// соперник, сбросивший ход в грязи, вставал насовсем («Вандербильт» 1909, дорога ×0,77), машина с проколом у финиша не доезжала (svc.js)
+function paceLow89(c){const k=c.pg89;if(!(k<1))return 1;const v=Math.abs(c.vx);return v>=10?1:1/(k+(1-k)*clamp((v-4)/6,0,1));}
+{const f0=carStep;carStep=function(c){const q=paceLow89(c);if(q===1)return f0.apply(this,arguments);c.grip*=q;try{return f0.apply(this,arguments);}finally{c.grip/=q;}};}
+{const f0=aiControl;aiControl=function(c){const q=paceLow89(c);if(q===1)return f0.apply(this,arguments);c.grip*=q;try{return f0.apply(this,arguments);}finally{c.grip/=q;}};}
 /* ---------- 2. масса: плавный предел поправки ---------- */
 // до ±10 % массы поля (у лёгкой — до −9 %) поправка равна отношению масс; дальше растёт всё медленнее и стремится к +18 % и −15 %, не достигая их
 function mSoft89(K){const d=K-1,a=Math.abs(d),d0=d>0?.10:.09,L=d>0?.18:.15;return !(a>d0)?K:1+(d>0?1:-1)*(d0+(L-d0)*(1-Math.exp(-(a-d0)/(L-d0))));}
@@ -63,8 +71,9 @@ function paceHist89(rc){try{const P=pass80(rc)||{};if(P.avg>5)return P.avg;let s
 function paceOn89(rc){return !!rc&&!PACE89.off&&rc.y>=PACE89.y0&&rc.y<=PACE89.y1&&!rc.match&&!rc.dx&&!rc.rec&&!rc.kind&&['road','circuit','hill','oval','endurance'].includes(rc.t);}
 function paceDef89(rc){const D=PACE89.def;return tab82(rc.t==='hill'?D.hill:rc.t==='oval'?D.oval:D.road,rc.y);}
 // расчётная средняя машины на участке, м/с: профиль скорости автопилота (повороты, разгон, тормоза) и разгон с места
-function paceEst89(c,T){T.eta82={};const tm=etaProf82(c,T),n=T.n;let t;if(T.closed)t=tm[n]*T.raceLen/T.len;else{const a=T.startIdx||0,b=Math.min(n,Math.round(a+T.raceLen/T.step));t=tm[b]-tm[a];}T.eta82={};return T.raceLen/(t*1.03+4);}
-function paceSet89(c,s){c.grip*=s>1?Math.pow(s,1.6):Math.pow(s,PACE89.e);/* быстрее истории машину не разгоняем: прибавка — сцеплением, скорость — не больше 8 % */if(!(c.P>0)||!(c.vtop>3))return;const v0=c.vtop,R0=c.crr*c.m*GRAV;let v=v0*Math.min(s,PACE89.vhi),kd=(c.P-R0*v)/(v*v*v);
+// Состояние дороги — по сухой: на мокром старте расчёт шёл по мокрой дороге, и поправка съедала дождь целиком (дождь — сверху, 77b-tyres89.js)
+function paceEst89(c,T){const w0=R&&R.wetK;if(w0)R.wetK=0;try{T.eta82={};const tm=etaProf82(c,T),n=T.n;let t;if(T.closed)t=tm[n]*T.raceLen/T.len;else{const a=T.startIdx||0,b=Math.min(n,Math.round(a+T.raceLen/T.step));t=tm[b]-tm[a];}T.eta82={};return T.raceLen/(t*1.03+4);}finally{if(w0)R.wetK=w0;}}
+function paceSet89(c,s){const gk=s>1?Math.pow(s,1.6):Math.pow(s,PACE89.e);c.grip*=gk;c.pg89=(c.pg89||1)*gk;/* быстрее истории машину не разгоняем: прибавка — сцеплением, скорость — не больше 8 % */if(!(c.P>0)||!(c.vtop>3))return;const v0=c.vtop,R0=c.crr*c.m*GRAV;let v=v0*Math.min(s,PACE89.vhi),kd=(c.P-R0*v)/(v*v*v);
   if(!(kd>c.kd*.35)){kd=c.kd*.35;v=v0;for(let i=0;i<30;i++){const f=kd*v*v*v+R0*v-c.P,df=3*kd*v*v+R0;v=Math.max(3,v-f/df);}}c.kd=kd;c.gr=c.gr.map(x=>x*v/v0);c.vtop=v;}
 // множитель скорости для поля: лучшая машина соперников — на среднюю из паспорта
 function paceSolve89(rc,T,cars){const h=paceHist89(rc),A=cars.filter(c=>c.cls!=='moto'&&!c.you&&c.vtop>3),L=A.length?A:cars.filter(c=>c.cls!=='moto'&&c.vtop>3);if(!L.length)return 1;if(!(h>5))return paceDef89(rc);

@@ -17,7 +17,7 @@ const lapOf=(me,k,W)=>{R.wetK=W[0];R.rainK=W[1];tySet89(me,k);me.surf='';tyTick8
 for(const [id,y] of [['gpacf',1909],['gpacf',1908],['monaco',1937],['monaco',1965],['monaco',1985],['monaco',1999]]){const rc=RCK(id,y);if(!rc){if(y!==1909)CK(false,'нет гонки '+id+' '+y);continue;}const me=put(rc),g0=me.grip,m0=me.m,w0=me.wearK,T={};
   for(const [n,W] of [['сухая',DRY],['сырая',DAMP],['мокрая',WET]]){T[n]={};for(const k of tyList89(rc))T[n][k]=lapOf(me,k,W);}const D=T['сухая'],S=T['сырая'],M=T['мокрая'],pc=(a,b)=>(a/b-1)*100,f=x=>x.toFixed(1)+' %',nm=rc.key;
   CK(D.soft<D.mid&&D.mid<D.hard&&pc(D.hard,D.soft)>1.5&&pc(D.hard,D.soft)<7,nm+': на сухом мягкие — средние — жёсткие, разница '+f(pc(D.hard,D.soft)));
-  if(y<1920)CK(D.stud>D.mid&&M.stud<M.mid&&pc(M.mid,M.stud)>1.5,nm+': с шипами на сухом хуже на '+f(pc(D.stud,D.mid))+', на мокром лучше на '+f(pc(M.mid,M.stud)));
+  if(y<1920)CK(D.stud>D.mid&&M.stud<M.mid&&pc(M.mid,M.stud)>1,nm+': с шипами на сухом хуже на '+f(pc(D.stud,D.mid))+', на мокром лучше на '+f(pc(M.mid,M.stud)));   // быстрая дорога Дьеппа: на наибольшей скорости — треть круга, в заезде разница 2 %
   if(y===1937)CK(Object.keys(D).length===3&&pc(M.soft,M.mid)<0,nm+': особых шин нет, порядок прежний');
   if(y>=1963)CK(pc(D.rain,D.mid)>=3.5&&pc(D.rain,D.mid)<=6.5,nm+': дождевые на сухом +'+f(pc(D.rain,D.mid)));
   if(y===1965)CK(pc(M.mid,M.rain)>=5.5&&pc(M.mid,M.rain)<=9,nm+': протектор на мокром +'+f(pc(M.mid,M.rain)));
@@ -39,6 +39,18 @@ for(const [id,y] of [['santamonica',1909],['degp',1937],['itgp',1965],['bgp',198
     CK(bst(S)===S.inter&&pc(S.mid,S.inter)>=1.5&&pc(S.mid,S.inter)<=4&&pc(S.rain,S.inter)>=1.2&&pc(S.rain,S.inter)<=3.5,nm+': сырая — промежуточные лучшие, средние '+f(pc(S.mid,S.inter))+', дождевые '+f(pc(S.rain,S.inter)));
     CK(M.rain<M.inter&&M.inter<M.mid&&pc(M.inter,M.rain)>=2&&pc(M.inter,M.rain)<=4.5&&pc(M.mid,M.rain)>=9,nm+': мокрая — дождевые, промежуточные '+f(pc(M.inter,M.rain))+', слик '+f(pc(M.mid,M.rain)));}
   R=null;}
+// ---------- грунт до 1919 года: шины и дождь — ходом (проверка 2 января) ----------
+// «Вандербильт» 1909 и 1906: по расчёту круга машина три четверти пути идёт на наибольшей скорости — вид шин и дождь не меняли круг вовсе (0,0 %)
+for(const key of ['vanderbilt-1909','vanderbilt-1906']){const rc=RACES.find(r=>r.key===key);if(!rc){CK(false,'нет гонки '+key);continue;}const me=put(rc),D={},M={},pc=(a,b)=>(a/b-1)*100,f=x=>x.toFixed(1)+' %';
+  tySet89(me,'mid');R.wetK=0;R.rainK=0;me.surf='';tyTick89();CK(me.pk89===1&&me.pe89===1&&me.vk89===1&&me.rw89===1&&me.tk89===1,key+': на сухом у гладких шин поправок нет — темп сухой гонки прежний');
+  for(const k of tyList89(rc)){D[k]=lapOf(me,k,DRY);M[k]=lapOf(me,k,WET);}
+  CK(pc(D.stud,D.mid)>=1&&pc(D.stud,D.mid)<=1.5,key+': сухой грунт — с шипами +'+f(pc(D.stud,D.mid)));
+  CK(Math.min(...Object.values(M))===M.stud&&pc(M.mid,M.stud)>=1.5&&pc(M.mid,M.stud)<=3,key+': мокрый грунт — шипы лучшие, средние +'+f(pc(M.mid,M.stud)));
+  CK(pc(M.mid,D.mid)>=3&&pc(M.mid,D.mid)<=6,key+': дождь на грунте, средние шины — +'+f(pc(M.mid,D.mid)));
+  CK(pc(M.stud,D.stud)>0&&pc(M.stud,D.stud)<pc(M.mid,D.mid),key+': шипы теряют от дождя меньше — +'+f(pc(M.stud,D.stud)));R=null;}
+// расчёт без заезда — то же правило; после 1919 года — прежний счёт
+{const p=(k,h)=>ty89Pace(k,1909,h,'dirt',false),d=(p('mid',0)/p('stud',0)-1)*100,w=(p('stud',1)/p('mid',1)-1)*100;CK(d>=1&&d<=1.5&&w>=1.5&&w<=3,'расчёт без заезда, грунт 1909 года: на сухом шипы медленнее на '+d.toFixed(1)+' %, на мокром быстрее на '+w.toFixed(1)+' %');
+  CK(ty89Pull('mid',1937,1,'dirt')===1&&ty89Cut(1937,1,'dirt')===1&&ty89Pull('mid',1909,0,'dirt')===1&&ty89Pull('mid',1909,1,'pave')===1&&ty89Cut(1909,1,'pave')===1,'после 1919 года, на сухом и на булыжнике — без поправок');}
 // ---------- умение ехать в дождь в расчёте без заезда (rcWet81): на сухом — ноль, в дождь — разброс в пределах нескольких процентов ----------
 {const dry=RACES.filter(r=>r.y>=1950&&r.t==='circuit'&&!tyWx89(r).h.some(x=>x>.25)),wet=RACES.filter(r=>r.y>=1950&&r.t==='circuit'&&tyWx89(r).h.filter(x=>x>.25).length>=54);
   CK(dry.length>50&&dry.every(r=>rcWet81(r)===0),'сухая гонка: поправки на дождь нет, гонок '+dry.length);CK(wet.length>5&&wet.every(r=>rcWet81(r)>.75&&rcWet81(r)<=.85),'дождь всю гонку: мокрых гонок '+wet.length+', доля '+(wet.length?rcWet81(wet[0]).toFixed(2):'—'));
@@ -55,6 +67,14 @@ const go=(rc,P,sw)=>{scnWxPlan=()=>P;const me=put(rc,'mid');scnWxPlan=plan0;me.f
 {const rc=RCK('monaco',1985),long=[[0,'cloudy',0,0],[.3,'overcast',.9,0]],short=[[0,'cloudy',0,0],[.3,'overcast',.35,0],[.36,'clear',0,0]];
   const a=go(rc,long,0),b=go(rc,long,1);CK(a.t&&b.t&&b.n>=1&&b.t<a.t,'дождь до финиша: со сменой '+(b.t||0).toFixed(1)+' с ('+b.k+'), без смены '+(a.t||0).toFixed(1)+' с');
   const c=go(rc,short,0),d=go(rc,short,1),e=go(rc,short,2);CK(e.n>=1&&e.t>c.t+3,'короткий дождь: поехал за дождевыми — проиграл '+((e.t||0)-(c.t||0)).toFixed(1)+' с');CK(d.n===0,'короткий дождь: в боксы не зовут (смен '+d.n+'), время '+(d.t||0).toFixed(1)+' против '+(c.t||0).toFixed(1));}
+// ---------- грунт до 1919 года в заезде: дождь отнимает 3–6 %, шипы на мокром быстрее средних (было: дождь 15–30 %) ----------
+{const rc=RACES.find(r=>r.key==='vanderbilt-1909'),run=(k,P)=>{scnWxPlan=()=>P;TY89_WX.clear();const me=put(rc,k);scnWxPlan=plan0;me.fuelRate=0;me.plan83=null;me.punctRate=0;me.tyreRate=1e-7;me.wait=0;R.mode='watch';let t0=null;
+    GO83(900,()=>{me.err=0;me.fixNeed=0;me.dmg=0;me.wait=0;if(me.punct){me.tp=[0,0,0,0];twSync(me);me.flat=false;}if(t0===null&&me.vx>.5)t0=R.time;if(me.fin!==null||me.dnf)return false;});const t=me.fin!==null&&!me.dnf?me.fin-(t0||0):0;R=null;return t;};   // время — с места до финиша, без жребия старта
+  const dry=[[0,'clear',0,0]],wet=[[0,'overcast',.9,0]],a=run('mid',dry),b=run('mid',wet),c=run('stud',wet),pc=(x,y)=>(x/y-1)*100;TY89_WX.clear();
+  CK(a>0&&b>0&&c>0&&pc(b,a)>=2.5&&pc(b,a)<=7,'«Вандербильт» 1909, заезд: дождь на средних шинах +'+pc(b,a).toFixed(1)+' % ('+(a||0).toFixed(1)+' → '+(b||0).toFixed(1)+' с)');
+  CK(c<b&&pc(b,c)>=1&&pc(b,c)<=3.5,'заезд в дождь: средние медленнее шин с шипами на '+pc(b,c).toFixed(1)+' %');
+  // соперники и совет: в дождь — с шипами, на сухом — гладкие
+  scnWxPlan=()=>wet;TY89_WX.clear();const w1=tyWxPick89(rc);scnWxPlan=()=>dry;TY89_WX.clear();const w0=tyWxPick89(rc);scnWxPlan=plan0;TY89_WX.clear();CK(w1==='stud'&&w0==='','совет и выбор соперников на «Вандербильте»: в дождь — '+(w1||'обычные')+', на сухом — '+(w0||'обычные'));}
 // ---------- боксы: вид меняют на всех четырёх ----------
 {const me=put(RCK('monaco',1985),'mid');R.wetK=0;me.tw=[5,5,5,5];twSync(me);CK(twPlan(me,true).length===0,'свежие средние менять незачем');me.tyNext89='rain';CK(twPlan(me,true).length===4,'другой вид — все четыре колеса');const S=pitPlan(me,R.trk);CK(S.what.includes('дождевые шины'),'подпись: '+S.what.join(', '));pitDone(me);CK(me.tyreType==='rain'&&me.tyNext89===null&&me.tw.every(x=>x===0),'после остановки — дождевые');
   R.wetK=1;R.rainK=.9;me.tyreType='mid';pitPlan(me,R.trk);CK(me.tyGo89==='rain','ничего не выбрано — ставят то, что отметил инженер');R=null;}

@@ -39,6 +39,7 @@ function ty89Water(wet,rain){return clamp((wet||0)*(.35+.65*clamp(((rain||0)-.2)
 function ty89Slick(rc,moto){return !!rc&&rc.y>=(moto?1974:1971)&&['circuit','oval','endurance'].includes(rc.t);}
 function ty89Groove(rc){return !!rc&&rc.y>=1998&&rc.y<=2008&&(rc.ser81==='f1'||typeof GP_IDS!=='undefined'&&GP_IDS.includes&&GP_IDS.includes(rc.id));}
 function ty89Wet(k,y,h,surf,slick){const L=TY89_LOOSE.test(surf||'');
+  if(ty89Old(y,surf,TY89_EARTH))return k==='stud'?TYMUD89.stud:1;   // грунт до 1919 года: сцепление — поровну, разница — ходом (ty89Pull)
   if(k==='stud'){const f=1+.1*h;return TY89_SLIP.test(surf||'')?Math.max(f,1.14):f;}
   if(k==='inter')return 1-.025*h;
   if(k==='rain')return 1+.16*Math.pow(h,2.2);
@@ -46,8 +47,25 @@ function ty89Wet(k,y,h,surf,slick){const L=TY89_LOOSE.test(surf||'');
   return 1-(d[k]||0)*(slick?Math.pow(h,.75):h)*(L?.35:1);}
 // расход: дождевые и промежуточные на сухом горят, на мокром живут
 function ty89Wear(k,h,surf){if(k!=='inter'&&k!=='rain')return 1;const a=k==='rain'?3:1.8,b=k==='rain'?.85:.9,v=a+(b-a)*Math.min(1,h*1.6);return TY89_LOOSE.test(surf||'')?1+(v-1)*.5:v;}
-const TPACE89=.35;   // время круга ~ сцепление^−0,35 (замер test/tyres89.js)
-function ty89Pace(k,y,h,surf,slick){return Math.pow(tyG89(k)*ty89Wet(k,y,h,surf,slick),TPACE89);}
+const TPACE89=.35,TPULL89=.3;   // время круга ~ сцепление^−0,35 и ~ доля мощности^−0,3 (замер test/tyres89.js)
+function ty89Pace(k,y,h,surf,slick){return Math.pow(tyG89(k)*ty89Wet(k,y,h,surf,slick),TPACE89)*Math.pow(ty89Pull(k,y,h,surf),TPULL89);}
+/* ---------- грунтовая дорога до 1919 года: дождь и шины — ходом, а не сцеплением ---------- */
+// Проверка 2 января, «Вандербильт» 1909 и 1906. После поправки на дорогу (77c-pace89.js) сцепление уже занижено, и мокрый грунт (ещё ×0,74) отнимал
+// в заезде 15–30 % времени круга, шины с шипами давали там 5 %; расчёт круга (etaProf82) при этом не видел ни дождя, ни вида шин вовсе — по нему
+// машина три четверти круга идёт на наибольшей скорости. Цель: мокрый грунт — шипы лучшие, средние +1,5–3 %; сухой — шипы +1–1,5 %; дождь — +3–6 %.
+// Потеря сцепления бьёт по трассам неровно (в 1906 году — втрое сильнее, чем в 1909-м), потеря хода — ровно. Поэтому на грунте тех лет:
+// 1) узкая высокая шина прорезает грязь до твёрдого — мокрая дорога сцепления у неё не отнимает (ty89Cut снимает поправку мокрой дороги);
+//    шина с шипами на грунте держит не хуже гладкой (ty89Wet), хуже — на твёрдом: булыжник, щебень, кирпич;
+// 2) зато колёса вязнут и проскальзывают: до дороги доходит не вся мощность (ty89Pull) — падают наибольшая скорость и разгон. Гладкая шина
+//    теряет больше, с шипами — меньше; на сухой дороге шипы катятся тяжелее гладких. То же — в расчёте круга и в расчёте без заезда.
+const TYMUD89={a:.10,b:.04,c:.035,stud:1.052},TY89_EARTH=/^(dirt|mount)$/,TY89_MUD=/^(dirt|mount|mud)$/;
+function ty89Old(y,surf,re){return y<=1919&&re.test(surf||'');}
+function ty89Cut(y,w,surf){if(!(w>0)||!ty89Old(y,surf,TY89_EARTH))return 1;const S=SURF[surf];return S&&S.wet<1?1/(1+(S.wet-1)*w):1;}
+// доля мощности, которая доходит до дороги
+function ty89Pull(k,y,h,surf){if(!(y<=1919))return 1;const s=surf||'';let q=1;if(h>0&&TY89_MUD.test(s))q-=(k==='stud'?TYMUD89.b:TYMUD89.a)*h;if(k==='stud'&&!TY89_SLIP.test(s))q-=TYMUD89.c*(1-h);return q;}
+// наибольшая скорость в долях прежней: мощности — доля pk, сопротивление качению — в rk раз (мокрый грунт, SURF.wc)
+function ty89Vk(c,pk,rk){if(!(c.P>0)||!(c.vtop>3))return 1;const R0=c.crr*c.m*GRAV*rk,P=c.P*pk;let v=c.vtop;for(let i=0;i<4;i++){const f=c.kd*v*v*v+R0*v-P,df=3*c.kd*v*v+R0;v=Math.max(3,v-f/df);}return Math.min(1,v/c.vtop);}
+{const f0=carStep;carStep=function(c){const q=c.pk89;if(!(q<1))return f0.apply(this,arguments);const P0=c.P;c.P=P0*q;try{return f0.apply(this,arguments);}finally{c.P=P0;}};}
 /* ---------- погода гонки заранее: тот же план, что в заезде, и прогноз — то, что о ней говорят ---------- */
 const TY89_WX=new Map(),TY89_FCE=[[1900,.34],[1949,.3],[1965,.2],[1979,.17],[1985,.1],[2000,.07]];   // доля ошибок прогноза по годам
 function ty89WetRun(P,D){const n=60,dt=D/n,h=[];let i=0,rain=P[0][2],wet=rain>.2?.85:0;for(let k=0;k<n;k++){const p=k/n;while(i+1<P.length&&p>=P[i+1][0])i++;rain+=clamp(P[i][2]-rain,-dt/9,dt/9);wet=rain>.05?Math.min(1,wet+dt*rain/16):Math.max(0,wet-dt/(P[i][1]==='clear'?45:80));h.push(ty89Water(wet,rain));}return h;}
@@ -116,7 +134,8 @@ function tyCalc89(k,rc,md){if(!md||!md.w||k==='auto'||!k)return 1;try{const X=ty
 {const f0=wearSetup;wearSetup=function(c){const r=f0.apply(this,arguments);c.punctRate*=(TY89[c.tyreType]||{}).p||1;return r;};}
 function tySlick89(c){return ty89Slick(R.rc,c.cls==='moto');}
 // каждый такт: вид шин на этой дороге и в эту погоду
-function tyTick89(){const T=R.trk,y=R.rc.y,rain=R.rainK||0;for(const c of R.cars){if(c.dnf||c.fin!==null&&!c.player)continue;const k=c.tyreType,sl=tySlick89(c),h=ty89Water(rainW(T,c.idx),rain),s=c.surf||T.cfg.terr;c.h89=h;c.tk89=ty89Wet(k,y,h,s,sl);c.wd89=ty89Wear(k,h,s);
+function tyTick89(){const T=R.trk,y=R.rc.y,rain=R.rainK||0,terr=T.cfg.terr,wc=y<=1919?((SURF[terr]||{}).wc||1)-1:0;for(const c of R.cars){if(c.dnf||c.fin!==null&&!c.player)continue;const k=c.tyreType,sl=tySlick89(c),w=rainW(T,c.idx),h=ty89Water(w,rain),s=c.surf||terr;c.h89=h;c.rw89=ty89Cut(y,w,s);c.tk89=ty89Wet(k,y,h,s,sl)*c.rw89;c.wd89=ty89Wear(k,h,s);c.pk89=ty89Pull(k,y,h,s);
+    {const pe=ty89Pull(k,y,h,terr),rk=1+wc*w;if(pe!==c.pe89||rk!==c.rk89){c.pe89=pe;c.rk89=rk;c.vk89=pe===1&&rk===1?1:ty89Vk(c,pe,rk);}}   // расчёт круга: доля хода по дороге трассы
     // слик в луже на ходу всплывает: вода не уходит из-под гладкой шины
     if(sl&&s==='puddle'&&!tyWeather89(k)&&c.vx>15){c.tk89*=ty89Groove(R.rc)?.5:.3;if(c.player&&R.mode==='drive'&&!(R.time<c.aq89)){c.aq89=R.time+6;rMsg('АКВАПЛАНИРОВАНИЕ',1.2);}}}}
 // что поставить: вид, выигрыш до финиша и цена лишней остановки, с. Дождь идёт — воды станет больше, кончился — дорога сохнет

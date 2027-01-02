@@ -31,7 +31,7 @@ for(const t of ['road','circuit','hill','rally','sprint','oval','endurance'])CK(
  CK(!raceAdvice(rc,Object.assign({},e,{car:B.id}),B,carStats(B,2,1909),s).tips.some(t=>/две передачи/.test(t)),'у четырёхступенчатой такого совета нет');RS=null;}
 // 5. одиночный заезд: коробка в заезде, лёгкая быстрее, «быстрее всех здесь» — лучшее время
 const solo=(rc,m,sd)=>{SEED(sd);G.y=1909;G.m=rc.m||5;G.raceDone={};startRace({rc:Object.assign({},rc,{y:1909}),mode:'drive',entries:[{drv:'me',car:m.id,md:m,prep:2,tyre:'hard',gear:0}]});const c=R.me,o={n:c.gr.length,riv:R.cars.filter(x=>!x.you&&x.cls!=='moto').map(x=>x.gr.length===gearsOf89(x.md)?4:0),ps:R.ps89,k:c.ps89};
- R.cars=[c];c.fuelRate=0;c.tyreRate=0;c.rel=1;c.relT=0;c.wait=0;R.hz0=0;R.inc82=1;let fr=0,t0=null;while(R&&!R.done&&fr<30*900){fr++;R.time+=1/30;R.t+=1/30;delete R.endT;c.stopT=0;R.wetK=0;playerControl(c,1/30);raceTick(1/30);if(!R)break;if(t0===null&&c.vx>.5)t0=R.time;if(c.fin!==null||c.dnf)break;}
+ R.cars=[c];c.fuelRate=0;c.tyreRate=0;c.punctRate=0;c.rel=1;c.relT=0;c.wait=0;R.hz0=0;R.inc82=1;let fr=0,t0=null;while(R&&!R.done&&fr<30*900){fr++;R.time+=1/30;R.t+=1/30;delete R.endT;c.stopT=0;R.wetK=0;if(c.punct){c.tp=[0,0,0,0];twSync(c);c.flat=false;}/* и без проколов (яма пробивает колесо и без гвоздей): смена колеса — 10 с, втрое больше разницы между машинами */playerControl(c,1/30);raceTick(1/30);if(!R)break;if(t0===null&&c.vx>.5)t0=R.time;if(c.fin!==null||c.dnf)break;}
  o.t=R&&c.fin!==null&&!c.dnf?c.fin-(t0||0):999;R=null;return o;};
 {s.models.push(C);let agree=0,tot=0,g2=0;const TR=['ormond-1909','santamonica-1909','vanderbilt-1908'];
  for(const k of TR){const rc=RACES.find(r=>r.key===k),T={};for(const m of [A,B,C]){let b=null;for(const sd of [7,8]){const o=solo(rc,m,sd);if(!b||o.t<b.t)b=o;}T[m.id]=b;}
@@ -51,5 +51,10 @@ const solo=(rc,m,sd)=>{SEED(sd);G.y=1909;G.m=rc.m||5;G.raceDone={};startRace({rc
   CK(ps>0&&ps<.95&&L.every(c=>c.ps89===ps),k+': поправка одна на всё поле — ×'+(ps||0).toFixed(2));
   let fr=0;while(R&&!R.done&&fr<30*900){fr++;R.time+=1/30;R.t+=1/30;delete R.endT;raceTick(1/30);if(!R)break;if(L.every(c=>c.fin!==null||c.dnf))break;}
   const F=L.filter(c=>c.fin!==null&&!c.dnf).map(c=>Tk.raceLen/Math.max(1,scnElapsed(c,c.fin))*3.6).sort((a,b)=>b-a);R=null;CK(F.length>=2&&F[0]>h*.82&&F[0]<h*1.18,k+': победитель заезда — '+(F[0]||0).toFixed(0)+' км/ч, в истории '+h.toFixed(0));}
- {const rc=RACES.find(r=>r.y===1925&&r.t==='circuit'&&!r.match&&!r.dx);s2.y=1925;s2.m=rc.m;SEED(7);startRace({rc,mode:'watch',entries:[]});CK(R.ps89===undefined&&R.cars.every(c=>!c.ps89),'после 1918 года поправки нет');R=null;}}
+ {const rc=RACES.find(r=>r.y===1925&&r.t==='circuit'&&!r.match&&!r.dx);s2.y=1925;s2.m=rc.m;SEED(7);startRace({rc,mode:'watch',entries:[]});CK(R.ps89===undefined&&R.cars.every(c=>!c.ps89),'после 1918 года поправки нет');R=null;}
+ // малый ход: соперник, вставший в яме с грязью, выезжает сам — плохая дорога не отнимает сцепление у машины, которая трогается
+ {const rc=RACES.find(r=>r.key==='vanderbilt-1909');s2.y=rc.y;s2.m=rc.m;SEED(7);startRace({rc,mode:'watch',entries:[]});const T=R.trk,p=(T.patches||[]).filter(q=>q.kind==='mudhole'&&!q.rain&&q.i1-q.i0>=2&&q.i0>60).sort((a,b)=>(b.i1-b.i0)-(a.i1-a.i0))[0],c=R.cars.find(x=>!x.you&&x.cls!=='moto');
+  CK(!!p&&R.ps89<.95&&c.pg89<.95&&paceLow89(Object.assign({},c,{vx:2}))>1.05&&paceLow89(Object.assign({},c,{vx:12}))===1,'до 4 м/с сцепление прежнее, с 10 м/с — по дороге');
+  if(p){R.cars=[c];R.t=5;c.punctRate=0;c.rel=1;c.wait=0;c.idx=p.i0+1;respawn(c);trackLocal(T,c);c.prog=c.idx*T.step;let out=-1;for(let f=0;f<30*30&&out<0;f++){R.t+=1/30;R.time+=1/30;aiControl(c,T,1/30);carStep(c,T,1/30);trackLocal(T,c);if(f>5&&c.surf!=='mudhole')out=f/30;}
+   CK(out>0&&out<15,'соперник, вставший в яме с грязью ('+((p.i1-p.i0)*T.step)+' м), выехал за '+out.toFixed(1)+' с');}R=null;}}
 END('pace89');}`);
