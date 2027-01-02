@@ -83,7 +83,9 @@ function plMiss89(c,T,s){if(!R)return;const P=T.pl,lat=c.lat*P.sd,me=c.player&&R
 // с линии въезда до линии выезда — предел; до линии рельс тормозит к нему (pitTick81)
 {const f0=pitSpeed83;pitSpeed83=function(c,T,bx){if(!pitLim89(R&&R.rc))return f0.apply(this,arguments);const lim=pitVLim(c),Z=plZone89(T);if(!Z||!c.pitRail||!(c.pS<Z.a-1.5||c.pS>Z.b))return lim;
     const K=pitMan83(c),fast=Math.max(lim,Math.min(R.rc&&R.rc.t==='oval'?PSP83.oval:PSP83.v,(c.vtop||30)*PSP83.k)*K.vk);   // вне черт — ход дорожки, как в годы без предела
-    return c.pS>Z.b?fast:Math.min(fast,Math.sqrt(lim*lim+2*K.dec*0.9*(Z.a-1.5-c.pS)));};}
+    // где дорожка уходит вбок (в Индианаполисе — на десятки метров), быстрее не едут: поперёк машина идёт не быстрее 4 м/с, иначе отстаёт от дорожки и потом ползёт к боксу
+    let sl=0;const P=T.pl;for(let q=c.pS;q<=c.pS+40;q+=8)sl=Math.max(sl,Math.abs(plFast81(P,q+4,T.W)-plFast81(P,q,T.W))/4);const f2=sl>0.02?Math.max(lim,Math.min(fast,4/sl)):fast;
+    return c.pS>Z.b?f2:Math.min(f2,Math.sqrt(lim*lim+2*K.dec*0.9*(Z.a-1.5-c.pS)));};}
 // скорость, с которой приходят на съезд: к черте — уже на пределе, до стенки — успеть перейти на дорожку
 {const f0=pitEntry83;pitEntry83=function(c,T){let v=f0.apply(this,arguments);try{const P=T.pl;if(P){const K=pitMan83(c),lim=pitVLim(c);
       if(pitLim89(R&&R.rc))v=Math.min(v,Math.sqrt(lim*lim+2*K.dec*0.8*Math.max(0,plZone89(T).a-P.s0-6)));
@@ -151,8 +153,10 @@ function fuelGuard89(c,f0,p0){const T=R.trk;if(!T||!T.cfg||!T.cfg.pits||c.noStop
 // прогноз машины игрока: до первых метров — расчётный потолок, дальше — свой расход на боевом ходу
 {const f0=fuelPer83;fuelPer83=function(c){if(!(c&&c.player&&c.cap89>0&&R&&R.mode==='drive'&&R.trk))return f0.apply(this,arguments);
     const D=c.fuD89||0,k=clamp(D/Math.max(200,R.trk.len*0.6),0,1);return c.cap89*(1-k)+(D>1?c.fuF89/D:c.cap89)*k;};}
-// указатель: 'ok' — хватит с запасом 5 %, 'tight' — впритык, 'low' — не хватит, 'bad' — бак почти пуст
-function fuelState89(c,T){if(!c||!c.fuelRate)return '';if(c.fuel<12)return 'bad';const need=fuelNeed(c,T);if(c.fin!==null||need<=1)return 'ok';return c.fuel>=need*PL89.fuOk?'ok':c.fuel>=need?'tight':'low';}
+// указатель: 'ok' — хватит с запасом 5 %, 'tight' — впритык, 'pit' — до плановой заправки хватит, 'low' — не хватит, 'bad' — бак почти пуст
+function fuelState89(c,T){if(!c||!c.fuelRate)return '';if(c.fuel<12)return 'bad';const need=fuelNeed(c,T);if(c.fin!==null||need<=1)return 'ok';if(c.fuel>=need*PL89.fuOk)return 'ok';if(c.fuel>=need)return 'tight';
+  // до финиша не хватит, но впереди боксы и до них бензина хватает — это плановая дозаправка, пугать нечем: «ДО БОКСОВ»
+  try{if(T.pit&&!c.noStop82&&!c.pitRail&&pitOpen(c,T)&&R&&R.rc&&c.fuel>=(apit81Dist(c,T)+60)*fuelPer83(c)*PL89.fuOk)return 'pit';}catch(e){errQuiet(e);}return 'low';}
 {const f0=raceHUD;raceHUD=function(){const r=f0.apply(this,arguments);try{const F=R.follow,fb=document.getElementById('bFuel'),bx=document.getElementById('fuelBox');if(F&&fb&&bx){const s=fuelState89(F,R.trk);
-        if(s==='tight')fb.style.background='#d9d24a';const t=s==='tight'?'ВПРИТЫК':s==='low'?'НЕ ХВАТИТ':'ТОПЛИВО',n=bx.firstChild;if(n&&n.nodeType===3&&n.nodeValue!==t)n.nodeValue=t;
+        if(s==='tight')fb.style.background='#d9d24a';else if(s==='pit')fb.style.background='var(--brass)';const t=s==='tight'?'ВПРИТЫК':s==='low'?'НЕ ХВАТИТ':s==='pit'?'ДО БОКСОВ':'ТОПЛИВО',n=bx.firstChild;if(n&&n.nodeType===3&&n.nodeValue!==t)n.nodeValue=t;
         if(bx.dataset&&bx.dataset.f89!==s){bx.dataset.f89=s;bx.style.color=s==='tight'?'#d9d24a':s==='low'?'#e8894a':'';}}}catch(e){errQuiet(e);}return r;};}

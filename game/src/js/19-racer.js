@@ -138,7 +138,7 @@ function racerRaceSheet(){const s=G,X=s.racer,rc=raceByKey(RRS.key),cfg=trackCfg
       ${X.car?chip('works','',`Своя: ${esc(X.car.name)}`,racerPrivOk(rc)?`частником · состояние ${Math.round(X.car.cond)}%`:'частников сюда не берут',!RRS.works,!racerPrivOk(rc)):''}</div>
     <div class="entry" style="margin-top:10px"><canvas class="rs-car" id="rxCar" width="170" height="148"></canvas><div class="grow"><b>${esc(md.name)}</b>
       <div class="stat-grid"><div><span>Скорость</span><b>${typeof vSurf89==='function'?vSurf89(st,rc):Math.round(st.vmax*3.6)} км/ч</b></div><div><span>Мощность</span><b>${Math.round(st.hp)} л.с. · ${st.kg} кг</b></div>
-      <div><span>Тормоза</span><b>${brakeName(st.brk)}</b></div><div><span>Надёжность</span><b>${Math.round(st.rel*100)}%</b></div></div></div></div>
+      <div><span>Тормоза</span><b>${brakeName(st.brk)}</b></div><div><span>Надёжность</span><b>${Math.round(st.rel*100)}%</b></div></div></div></div>${typeof vNote89==='function'?vNote89(st,rc):''}
     ${!RRS.works&&X.car&&X.car.prod?`<div class="label" style="margin-top:10px">Подготовка</div><div class="chips">${chip('prep',0,'Серийная','как с завода, бесплатно',RRS.prep===0)}${chip('prep',1,'Облегчённая',`без тента и крыльев · ${money(Math.round(racePrizeBase(rc)*0.04/10)*10)}`,RRS.prep===1)}</div>`:''}
     ${tyPickHTML89(rc,RRS.tyre,'data-act="rxSet" data-k="tyre"',md,1)}
     <div class="label" style="margin-top:10px">Передачи</div><div class="chips">${[[-1,'Короткие','разгон, горы'],[0,'Средние','на всё'],[1,'Длинные','прямые, овалы']].map(g=>chip('gear',g[0],g[1],g[2],RRS.gear===g[0])).join('')}</div>
