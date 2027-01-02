@@ -75,24 +75,58 @@ function paceDef89(rc){const D=PACE89.def;return tab82(rc.t==='hill'?D.hill:rc.t
 function paceEst89(c,T){const w0=R&&R.wetK;if(w0)R.wetK=0;try{T.eta82={};const tm=etaProf82(c,T),n=T.n;let t;if(T.closed)t=tm[n]*T.raceLen/T.len;else{const a=T.startIdx||0,b=Math.min(n,Math.round(a+T.raceLen/T.step));t=tm[b]-tm[a];}T.eta82={};return T.raceLen/(t*1.03+4);}finally{if(w0)R.wetK=w0;}}
 function paceSet89(c,s){const gk=s>1?Math.pow(s,1.6):Math.pow(s,PACE89.e);c.grip*=gk;c.pg89=(c.pg89||1)*gk;/* быстрее истории машину не разгоняем: прибавка — сцеплением, скорость — не больше 8 % */if(!(c.P>0)||!(c.vtop>3))return;const v0=c.vtop,R0=c.crr*c.m*GRAV;let v=v0*Math.min(s,PACE89.vhi),kd=(c.P-R0*v)/(v*v*v);
   if(!(kd>c.kd*.35)){kd=c.kd*.35;v=v0;for(let i=0;i<30;i++){const f=kd*v*v*v+R0*v-c.P,df=3*kd*v*v+R0;v=Math.max(3,v-f/df);}}c.kd=kd;c.gr=c.gr.map(x=>x*v/v0);c.vtop=v;}
-// множитель скорости для поля: лучшая машина соперников — на среднюю из паспорта
-function paceSolve89(rc,T,cars){const h=paceHist89(rc),A=cars.filter(c=>c.cls!=='moto'&&!c.you&&c.vtop>3),L=A.length?A:cars.filter(c=>c.cls!=='moto'&&c.vtop>3);if(!L.length)return 1;if(!(h>5))return paceDef89(rc);
-  const tgt=h/3.6*PACE89.c;let best=null,vb=0;for(const c of L){const v=paceEst89(c,T);if(v>vb){vb=v;best=c;}}if(!best)return 1;
-  const f=s=>{const k=Object.assign(Object.create(Object.getPrototypeOf(best)),best);k.gr=best.gr.slice();paceSet89(k,s);return paceEst89(k,T);};
-  let s=clamp(tgt/vb,PACE89.lo,PACE89.hi);for(let i=0;i<7;i++){const v=f(s);if(Math.abs(v/tgt-1)<.004)break;s=clamp(s*Math.pow(tgt/v,.9),PACE89.lo,PACE89.hi);}return Math.abs(s-1)<.02?1:s;}
+// множитель скорости для поля: лучшая машина соперников — на среднюю из паспорта. Счёт — по шагам (step() — один шаг, true — готово, ответ в .s):
+// оценка каждой машины и каждое приближение — отдельный шаг, чтобы заявка могла считать кусками (pacePrev89)
+function paceSolver89(rc,T,cars){const J={s:1,done:0},h=paceHist89(rc),A=cars.filter(c=>c.cls!=='moto'&&!c.you&&c.vtop>3),L=A.length?A:cars.filter(c=>c.cls!=='moto'&&c.vtop>3),tgt=h/3.6*PACE89.c;let i=0,best=null,vb=0,s=0,it=0;
+  const end=v=>{J.s=v;J.done=1;return true;},f=q=>{const k=Object.assign(Object.create(Object.getPrototypeOf(best)),best);k.gr=best.gr.slice();paceSet89(k,q);return paceEst89(k,T);};
+  J.step=()=>{if(J.done)return true;if(!L.length)return end(1);if(!(h>5))return end(paceDef89(rc));
+    if(i<L.length){const c=L[i++],v=paceEst89(c,T);if(v>vb){vb=v;best=c;}if(i<L.length)return false;if(!best)return end(1);s=clamp(tgt/vb,PACE89.lo,PACE89.hi);return false;}
+    const v=f(s);if(Math.abs(v/tgt-1)<.004)return end(Math.abs(s-1)<.02?1:s);s=clamp(s*Math.pow(tgt/v,.9),PACE89.lo,PACE89.hi);return ++it>=7?end(Math.abs(s-1)<.02?1:s):false;};
+  return J;}
+function paceSolve89(rc,T,cars){const J=paceSolver89(rc,T,cars);while(!J.step());return J.s;}
 {const f0=startRace;startRace=function(setup){const r=f0.apply(this,arguments);try{const rc=setup&&setup.rc;if(R&&R.cars&&R.trk&&!R.demo&&paceOn89(rc)&&!R.ps89){const s=paceSolve89(rc,R.trk,R.cars);R.ps89=s;PACE89_S[rc.key]={s,y:G?G.y:0};if(s!==1){R.cars.forEach(c=>{paceSet89(c,s);c.ps89=s;});R.trk.eta82={};}}}catch(e){errQuiet(e);}return r;};}
 const PACE89_S={};
 // расчёт без заезда: время победителя — от средней из паспорта (раньше — 0,55 наибольшей скорости на любой трассе: «Тарга» 1906 — 92 км/ч против 47)
 {const f0=raceCalc;raceCalc=function(setup){const C=f0.apply(this,arguments);try{const rc=setup.rc;if(!paceOn89(rc)||raceHours82(rc))return C;const h=paceHist89(rc),L=C.res.filter(r=>r.fin>0&&!r.dnf&&r.cls!=='moto');if(!(h>5)||!L.length)return C;
     const f1=Math.min(...L.map(r=>r.fin)),k=(C.info.len/(h/3.6*(.985+.03*Math.random())))/f1;C.res.forEach(r=>{if(r.fin>0)r.fin*=k;if(r.gap82!==undefined)r.gap82*=k;});}catch(e){errQuiet(e);}return C;};}
 /* ---------- 4. заявка: скорость на покрытии этой гонки, кнопки машин, сравнение и причина (89.7 п. 1–3) ---------- */
-// множитель скорости гонки до старта: как на старте, по полю соперников и дороге (считается раз на гонку и месяц)
-const PACE89_P={};
-function pacePrev89(rc){if(!paceOn89(rc))return 1;const k=rc.key+'|'+(G?G.y+'|'+G.m+'|'+(G.diff||''):'');if(PACE89_P[k]!==undefined)return PACE89_P[k];let s=paceDef89(rc);const r0=Math.random;
-  try{Math.random=mulberry32(hashStr(rc.key));const ai=raceField(rc,G,1,[]).filter(e=>e&&e.md&&!isMoto(e.md));if(ai.length){const vref=Math.max(...ai.map(e=>carStats(e.md,e.prep,rc.y).vmax)),T=buildTrack(rc,vref);s=paceSolve89(rc,T,ai.map((e,i)=>mkRaceCar(Object.assign({},e,{num:i+10}),rc.y,T)));}}catch(e){errQuiet(e);}finally{Math.random=r0;}
-  return PACE89_P[k]=s;}
+// множитель скорости гонки до старта: как на старте, по полю соперников и дороге. Считается раз на гонку и год партии (от месяца не зависит).
+// Проверка 2 января: первый счёт — 150–310 мс подряд (поле соперников, трасса, гоночная линия, оценка каждой машины), на телефоне — 0,6–1,2 с
+// замирания при открытии заявки. Теперь лист заявки открывается сразу, вместо скорости — «…», а счёт идёт после показа малыми шагами: поле —
+// трасса (та, что уже построена для схемы в заявке) — гоночная линия по одному проходу (lineSteps) — машины — по одной оценке — по одному
+// приближению; между кусками страница живёт. Готово — лист перерисовывается с числом. Попутно: настоящая карта трассы к этому времени
+// загружена (realLoad) — раньше первый счёт мог пройти по условной трассе. Вне листа (расчёт, наборы) — сразу, как было.
+const PACE89_P={},PACE89_J={};let PACE89_UI=0,PACE89_T=null;
+function paceKey89(rc){return rc.key+'|'+(G?G.y+'|'+(G.diff||''):'');}
+// трасса, построенная для схемы в заявке (40e-setupmap.js), — второй раз её не строим
+{const f0=smapBuild;smapBuild=function(s,rc){if(!rc||!paceOn89(rc))return f0.apply(this,arguments);const b0=buildTrack,r0=Math.random;let T=null;buildTrack=function(){return T=b0.apply(this,arguments);};Math.random=mulberry32(hashStr('smap|'+rc.key));/* своё зерно: множитель дороги от запуска к запуску один */
+  try{return f0.apply(this,arguments);}finally{buildTrack=b0;Math.random=r0;if(T)PACE89_T={key:rc.key,T};}};}
+// счёт по шагам: step() — один шаг, true — готово, ответ в .s; n, max, at, mx — шагов, длиннейший шаг (мс), какой и длиннейшие по видам:
+// 0 — поле, 1 — трасса, 2 — гоночная линия, 3 — машины, 4 — оценки и подбор
+function paceJob89(rc){const J={s:paceDef89(rc),done:0,n:0,max:0,at:0,mx:[0,0,0,0,0]},rnd=mulberry32(hashStr(rc.key));let st=0,ai=null,T=null,LS=null,S=null;
+  const one=()=>{if(st===0){ai=raceField(rc,G,1,[]).filter(e=>e&&e.md&&!isMoto(e.md));if(!ai.length)return true;st=1;return false;}
+    if(st===1){const q=PACE89_T;if(J.ui&&q&&q.key===rc.key){T=q.T;PACE89_T=null;}
+      else if(J.ui&&typeof SMAP!=='undefined'&&SMAP&&SMAP.key===rc.key&&SMAP.wait&&(J.w=(J.w||0)+1)<150){J.hold=1;return false;}   // схему трассы ещё строят (грузится карта) — подождём её трассу
+      else T=buildTrack(rc,Math.max(...ai.map(e=>carStats(e.md,e.prep,rc.y).vmax)));st=2;return false;}
+    if(st===2){if(!LS){const k=lineKey(T),c=T.line||k&&LINE_CACHE.get(k);if(c){T.line=c;st=3;return false;}LS=lineSteps(T);}if(LS.next()){linePut(T,LS.line);st=3;}return false;}
+    if(st===3){S=paceSolver89(rc,T,ai.map((e,i)=>mkRaceCar(Object.assign({},e,{num:i+10}),rc.y,T)));st=4;return false;}
+    if(S.step()){J.s=S.s;return true;}return false;};
+  J.step=()=>{if(J.done)return true;const r0=Math.random,t0=performance.now(),q=st;Math.random=rnd;try{if(one())J.done=1;}catch(e){errQuiet(e);J.done=1;}finally{Math.random=r0;}const dt=performance.now()-t0;J.n++;if(dt>J.max){J.max=dt;J.at=q;}if(dt>J.mx[q])J.mx[q]=dt;return !!J.done;};
+  return J;}
+function paceLazy89(){return PACE89_UI>0&&typeof window!=='undefined'&&!!window.setTimeout&&typeof requestAnimationFrame==='function';}
+function pacePend89(rc){return paceLazy89()&&paceOn89(rc)&&PACE89_P[paceKey89(rc)]===undefined;}
+function pacePrev89(rc){if(!paceOn89(rc))return 1;const k=paceKey89(rc);if(PACE89_P[k]!==undefined)return PACE89_P[k];
+  if(paceLazy89()){paceAsync89(rc,k);return paceDef89(rc);}   // лист заявки: пока идёт счёт — среднее по годам; число на листе — «…»
+  const J=paceJob89(rc);while(!J.step());return PACE89_P[k]=J.s;}
+// лист заявки этой гонки ещё на экране? (RS и RRS живут и после закрытия листа)
+function paceShown89(rc){try{if(R||sheet.hidden)return 0;if(typeof RS!=='undefined'&&RS&&RS.key===rc.key&&sb.querySelector('[data-act="rset"],[data-act="rEntry"]'))return 1;if(typeof RRS!=='undefined'&&RRS&&RRS.key===rc.key&&sb.querySelector('[data-act="rxSet"]'))return 2;}catch(e){errQuiet(e);}return 0;}
+function paceAsync89(rc,k){if(PACE89_J[k])return;const J=PACE89_J[k]=paceJob89(rc);J.ui=1;const fin=()=>{delete PACE89_J[k];PACE89_P[k]=J.s;PACE89.job=J;try{const w=paceShown89(rc);if(w===1)renderRaceSetup(true);else if(w===2){const y=sb.scrollTop;racerRaceSheet();sb.scrollTop=y;}}catch(e){errQuiet(e);}},
+    run=()=>{if(R){delete PACE89_J[k];return;}/* гонка началась — на старте множитель посчитают заново */const t0=performance.now();do{if(J.step()){fin();return;}if(J.hold){J.hold=0;window.setTimeout(run,30);return;}}while(performance.now()-t0<40);window.setTimeout(run,0);};   // кусок — до 40 мс
+  window.setTimeout(()=>{try{if(typeof realLoad==='function')realLoad(rc,run);else run();}catch(e){errQuiet(e);run();}},140);}   // после показа листа и после схемы трассы (она строится через 30 мс)
+{const f0=renderRaceSetup;renderRaceSetup=function(){PACE89_UI++;try{return f0.apply(this,arguments);}finally{PACE89_UI--;}};}
+{const f0=racerRaceSheet;racerRaceSheet=function(){PACE89_UI++;try{return f0.apply(this,arguments);}finally{PACE89_UI--;}};}
 // наибольшая скорость машины на покрытии этой гонки, км/ч: сопротивление качению дороги (грунт ×1,5, пляж ×1,6) и состояние дороги до 1919 года
-function vSurf89(st,rc){return Math.round(vSurfF89(st,rc));}
+function vSurf89(st,rc){if(pacePend89(rc)){pacePrev89(rc);return '…';}return Math.round(vSurfF89(st,rc));}   // лист заявки, счёт ещё идёт — «… км/ч»
 function vSurfF89(st,rc){try{if(!st||!rc||!(st.P>0))return (st&&st.vmax||0)*3.6;const terr=TERR[trackCfg(rc).terr]||TERR.dirt,g=9.81,m=st.kg,R0=st.crr*(terr.crr||1)*m*g;let v=st.vmax||20;for(let i=0;i<30;i++){const f=st.kd*v*v*v+R0*v-st.P,df=3*st.kd*v*v+R0;v=Math.max(3,v-f/df);}
     const s=pacePrev89(rc);return v*Math.min(s,PACE89.vhi)*3.6;}catch(e){errQuiet(e);return (st&&st.vmax||0)*3.6;}}
 // почему скорость в заявке меньше паспортной — одной строкой рядом (иначе «98 л. с. — около 100 км/ч» читается как ошибка)
