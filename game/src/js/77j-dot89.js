@@ -6,10 +6,9 @@
 {const V='https://www.vanderbiltcupraces.com/',GB05='https://www.goldenera.fi/gb05.htm',I12=MK88W+'1912_Indianapolis_500',I13=MK88W+'1913_Indianapolis_500',add=a=>MARKS88.push(a);
 [['Darracq',1904,1908,'#2a62b0','Синяя Darracq на Кубке Вандербильта 1906 года.',V+'cars/story/darracq_10_19061'],
  ['De Dietrich',1904,1905,'#74a9d8','Голубая De Dietrich Кубка Гордона Беннетта 1905 года.',GB05],
- ['De Dietrich',1906,1908,'#1f4e9c','На Гран-при 1906 года машины Lorraine-Dietrich были синими.','https://www.goldenera.fi/gp0601.htm'],
- ['Brasier',1904,1905,'#74a9d8','Голубой Richard-Brasier — победитель Кубка Гордона Беннетта.',GB05],
+ ['De Dietrich',1906,1908,'#1f4e9c','На Гран-при Франции 1906 года машины Lorraine-Dietrich были синими.','https://www.goldenera.fi/gp0601.htm'],
+ ['Brasier',1904,1905,'#74a9d8','Голубой Richard-Brasier — победитель Кубка Гордона Беннетта 1904 и 1905 годов.',GB05],
  ['Clément-Bayard',1904,1906,'#24589e','Синий Clément на Кубке Вандербильта 1904 года.','https://motorracinghistory.com/how-the-vanderbilt-cup-race-was-won-the-automobile-15-oct-1904'],
- ['FIAT',1905,1905,'#17181b','В 1905 году FIAT на Кубке Гордона Беннетта был чёрным.',GB05],
  ['Locomobile',1905,1905,'#a8231d','Красный Locomobile Кубка Гордона Беннетта 1905 года.',GB05],
  ['Locomobile',1906,1908,'#9da1a5;line/S .1 .12 #17181b','Серый Locomobile № 16 — победитель Кубка Вандербильта 1908 года.','https://www.thehenryford.org/collections-and-research/digital-collections/artifact/20463'],
  ['ALCO',1909,1911,'#17181b','Угольно-чёрный ALCO по прозвищу «Чёрный зверь».',V+'blog/article/why_the_alco_racer_is_called_the_black_beast'],

@@ -22,7 +22,7 @@ function bp82Key(md,s){return md.id+'|'+mi(s)+'|'+md.price+'|'+PART_KEYS.map(k=>
 function bp82(md,s){const k=bp82Key(md,s);if(BP_CACHE.has(k))return BP_CACHE.get(k);if(BP82.m!==mi(s)){BP82.m=mi(s);BP82.q=[];BP82.hit=0;}if(!BP82.q.includes(md.id))BP82.q.push(md.id);bp82Plan(900);return {gain:0,price:md.price,v:0,wait:1};}
 function bp82Plan(ms){if(BP82.t)return;BP82.t=setTimeout(()=>{BP82.t=0;try{bp82Run();}catch(e){errQuiet(e);BP82.q=[];}},ms);}
 function bp82Free(){return !!G&&!R&&!auto&&!(typeof FL!=='undefined'&&FL.on)&&!(typeof REEL!=='undefined'&&REEL)&&MS.hidden&&!(typeof SAGAP!=='undefined'&&SAGAP);}
-function bp82Run(){const s=G;if(!s||BP82.m!==mi(s)||!BP82.q.length)return;if(!bp82Free()){bp82Plan(2500);return;}
+function bp82Run(){const s=G;if(!s||BP82.m!==mi(s)||!BP82.q.length)return;if(!bp82Free()||typeof sheet!=='undefined'&&!sheet.hidden/* 0.89: открыт лист — подбор ждёт: в большой партии одна модель — до секунды на телефоне */){bp82Plan(2500);return;}
   const md=s.models.find(m=>m.id===BP82.q[0]);BP82.q.shift();if(md&&md.status==='prod'){const b=bestPriceFor(md,s);if(b.gain>0.12&&b.price!==md.price)BP82.hit=1;}
   if(BP82.q.length){bp82Plan(250);return;}
   if(BP82.hit&&tab==='plant'&&sheet.hidden&&PW.hidden&&!s.pending.length&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))){BP82.hit=0;const y=window.scrollY;render();window.scrollTo(0,y);}}

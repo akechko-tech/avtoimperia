@@ -25,7 +25,7 @@ function tutStart80(){tutSet80({on:1,i:0,m0:G?mi(G):0});}
 function tutStop80(done){const o=TUTS80();o.on=0;if(done)o.done=1;tutSet80(o);tutApply80();}
 function tutNext80(){const o=TUTS80();o.i=(o.i||0)+1;o.m0=G?mi(G):0;if(o.i>=TUT80.length){o.on=0;o.done=1;}tutSet80(o);tutApply80();}
 function tutApply80(){if(typeof document==='undefined')return;document.querySelectorAll('.tut80-hl').forEach(e=>e.classList.remove('tut80-hl'));let box=document.getElementById('tut80');
-  if(!G||G.mode==='racer'||!tutOn80()){if(box)box.remove();return;}const o=TUTS80(),S=TUT80[o.i];if(S.wait&&S.wait(G)){tutNext80();return;}
+  if(!G||G.mode==='racer'||!tutOn80()){if(box&&box.remove)box.remove();return;}const o=TUTS80(),S=TUT80[o.i];if(S.wait&&S.wait(G)){tutNext80();return;}
   if(S.tab&&tab!==S.tab&&!S.wait){/* шаг на другой вкладке: подсветим кнопку вкладки */document.querySelectorAll('.tab[data-t='+S.tab+']').forEach(e=>e.classList.add('tut80-hl'));}
   else{const e=document.querySelector(S.sel);if(e)e.classList.add('tut80-hl');}
   if(!box){box=document.createElement('div');box.id='tut80';box.style.cssText='position:fixed;left:8px;right:8px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:8;max-width:540px;margin:0 auto;background:var(--panel);border:2px solid var(--brass);border-radius:12px;padding:10px 12px;box-shadow:0 6px 24px #0008';document.body.appendChild(box);}

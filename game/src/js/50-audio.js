@@ -262,7 +262,7 @@ function auCue(id,vol,fb,prio){let a=CUE[id];if(a&&a.bad){if(fb)fb();return;}
 // «Труба добровольца» Кларка, дуэль — «В атаку!»
 const FANF={win:['fan_win','own_cue_win'],cup:['fan_cup','own_cue_fanfare'],title:['fan_title','fan_cup','own_cue_fanfare'],record:['fan_record','own_cue_fanfare'],
   first:['fan_first','fan_record','own_cue_fanfare'],medal:['fan_medal','own_cue_fanfare'],deal:['fan_deal','own_cue_fanfare'],legacy:['fan_legacy','fan_title','own_cue_fanfare'],duel:['fan_duel','own_cue_win']};
-function auFanfare(kind){if(!AU.ctx&&typeof auInit==='function')try{auInit();}catch(_){errQuiet(_);}const L=FANF[kind]||FANF.cup,I=(ORCH&&ORCH.idx)||{},loc=location.protocol==='file:';
+function auFanfare(kind){if(!AU.ctx&&typeof auInit==='function')try{auInit();}catch(_){errQuiet(_);}const L=FANF[kind]||FANF.cup,I=(ORCH&&ORCH.idx)||{},loc=typeof location!=='undefined'&&location.protocol==='file:';
   const own=(L.find(x=>/^own_/.test(x))||'own_cue_fanfare').slice(8),cue=()=>auCue(own,0.8,()=>{try{auReelFanfare();}catch(_){errQuiet(_);}});
   const id=L.find(x=>/^fan_/.test(x)&&!(CUE[x]&&CUE[x].bad)&&(loc||(I[x]&&remoteOk())));
   if(!id){cue();return;}
