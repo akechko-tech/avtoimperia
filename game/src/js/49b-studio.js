@@ -39,7 +39,7 @@ function stuRender(spec,o){
   // 0.89 (89.19): o.keep — сетка модели остаётся до следующей машины: отражение и контур той же машины не строят её заново
   const lod=b81?(W<=260&&!want?'lo':W>=400?'hd':'hi'):'hi',kk=o.keep?[spec.key,spec.color,lod,crew?1:0].join('|'):'',K0=kk&&STU.kp&&STU.kp.k===kk&&STU.kp.gl===gl?STU.kp:null;if(kk&&!K0)stuKeepFree();
   const M=K0?K0.M:carModel(Object.assign({},spec,{lod,crew:crew?1:0,studio:1})),cock=want&&!!M.eye,op=K0?{bb:K0.bb}:new MB(),gm=new MB();o=Object.assign({},o,{hideCrew:cock||!!o.noCrew,liv88:M.liv88});if(!K0)mbFromMesh(op,M,{lift:0.003,step:0.0012,glass:gm});
-  const mOp=K0?K0.op:g3Mesh(op),mGl=K0?K0.gl2:gm.n?g3Mesh(gm):null;if(!mOp)return null;if(kk&&!K0)STU.kp={k:kk,gl,M,bb:op.bb,op:mOp,gl2:mGl};
+  const mOp=K0?K0.op:g3Mesh(op),mGl=K0?K0.gl2:gm.n?g3Mesh(gm):null;if(!mOp)return null;if(kk&&!K0)STU.kp={k:kk,gl,M,bb:op.bb,op:mOp,gl2:mGl};if(o.warm)return true;/* только подготовить сетку */
   const wc=new Float32Array(24);(M.wheels||[]).slice(0,6).forEach((w,k)=>wc.set(w,k*4));const pivot=M.wheels&&M.wheels[0]?Math.abs(M.wheels[0][3]):0.42;
   const bb=op.bb,ctr=[(bb[0]+bb[3])/2,(bb[1]+bb[4])*0.42,(bb[2]+bb[5])/2],rad=Math.hypot(bb[3]-bb[0],bb[4]-bb[1],bb[5]-bb[2])/2;
   // камера: три четверти спереди, чуть сверху, длиннофокусный объектив — без искажений

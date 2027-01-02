@@ -157,8 +157,9 @@ const sh89Pt=(c,x,z)=>{const m=c.vp,X=m[0]*x+m[8]*z+m[12],Y=m[1]*x+m[9]*z+m[13],
 function sh89Soft(g,S,C,o){const M=carModel(Object.assign({},S,{lod:'hi',crew:0}));M.F=M.F.filter(f=>f.l!==3);const a=sh89Trim(renderModel(M,SC89.soft,.045,o.small?40:150*Math.max(.6,SC89.k),{}).img);if(!a||!a.width)return false;const q=Math.min((o.w||880)/a.width,(o.h||400)/a.height),w=a.width*q,h=a.height*q,x=(o.x===undefined?SC89.CX:o.x)-w/2,y=(o.wy||SC89.WY)+4*(o.small?.3:1)-h;
   if(!o.small){g.save();g.globalAlpha=.22;g.translate(0,(y+h)*2-50);g.scale(1,-1);g.drawImage(a,x,y,w,h);g.restore();g.save();g.fillStyle=sh89Rg(g,0,0,1,[[0,'rgba(4,8,16,.7)'],[1,'rgba(4,8,16,0)']]);g.translate(x+w/2,y+h-12);g.scale(w*.54,26);g.beginPath();g.arc(0,0,1,0,7);g.fill();g.restore();}
   g.save();g.imageSmoothingQuality='high';g.drawImage(a,x,y,w,h);g.restore();SC89.softly=1;return true;}
+const sh89CarW=k=>Math.round(Math.min(860,900*k));
 // машина на место: ширина до 880, высота до 400; отражение — снимок из-под земли
-function sh89PutCar(g,S,C,o){o=o||{};const k=SC89.k,yaw=-.64,pit=.036,D=9,W=o.small?240:Math.round(Math.min(860,900*k)),E=sh89E(),base={w:W,keep:o.small?0:1,yaw,E,hl:S.y>=1905&&!/^gp/.test(S.style||'')?.75:0,exp:.9,noCrew:1,dist:D,crew:0,steer:-.2};const a=stuRender(S,Object.assign({pitch:pit},base));if(!a)return sh89Soft(g,S,C,o);
+function sh89PutCar(g,S,C,o){o=o||{};const k=SC89.k,yaw=-.64,pit=.036,D=9,W=o.small?240:sh89CarW(k),E=sh89E(),base={w:W,keep:o.small?0:1,yaw,E,hl:S.y>=1905&&!/^gp/.test(S.style||'')?.75:0,exp:.9,noCrew:1,dist:D,crew:0,steer:-.2};const a=stuRender(S,Object.assign({pitch:pit},base));if(!a)return sh89Soft(g,S,C,o);
   const bb=a.bb,wh=(a.wh||[]).filter(w=>w&&w[3]),xs=wh.length>1?wh:[[bb[0],0,bb[2],.3],[bb[3],0,bb[5],.3]];
   // рамка самой машины (без длинной тени): проекция углов
   let x0=1e9,x1=-1e9,y0=1e9;for(let i=0;i<8;i++){const m=a.vp,x=bb[i&1?3:0],y=bb[i&2?4:1],z=bb[i&4?5:2],w=m[3]*x+m[7]*y+m[11]*z+m[15],X=((m[0]*x+m[4]*y+m[8]*z+m[12])/w*.5+.5)*a.width,Y=(1-((m[1]*x+m[5]*y+m[9]*z+m[13])/w*.5+.5))*a.height;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);}
@@ -185,21 +186,21 @@ function sh89PutPlane(g,s,C,md0){let md=md0;const y=C.y;if(!md){const role=s.rol
   const t=mkCanvas(a.width,a.height),c=t.getContext('2d');c.drawImage(a,0,0);c.globalCompositeOperation='source-in';c.fillStyle=sh89Lg(c,0,0,a.width,a.height*.3,[[0,'rgba(30,50,96,.30)'],[.55,'rgba(120,90,80,.10)'],[1,'rgba(255,176,92,.34)']]);c.fillRect(0,0,a.width,a.height);g.drawImage(t,x,yb-h,w,h);return true;}
 /* вся сцена; q — масштаб (1 — на весь экран, 0,75 — своя машина на обороте, 0,5 — в коллекции), own — своя машина. Работа разбита на шаги с
    передышкой между ними: экран не замирает */
-const sh89Tick=()=>new Promise(r=>setTimeout(r,0));
+const sh89Tick=()=>new Promise(r=>{const w=()=>{const h=(SH89.hold||0)-Date.now();if(h>0)setTimeout(w,h+10);else r();};setTimeout(w,0);});
 function sh89Scene(s,q,own){if(!own&&!s.hist&&!(s.car&&s.car.style)&&sh89Own(s))own=1;/* соперника из истории нет — на лице своя машина */const md=own?sh89Own(s):null,kind=sh89Kind(s);
   if(own&&!md){const M=s.mine||{};s={id:s.id,who:'me',brand:'',car:M.model,plate:M.model,y:M.y,icon:s.icon,sc:s.sc,hist:{}};own=0;/* победа на чужой машине: «FIAT 1899 года» */}
   const y=own?(s.mine.y||G.y):sh89Year(s),cc=own?G.country:sh89Cc(s),key=[own?'own'+(md&&md.id)+(md&&md.paint):'h',kind,y,cc,s.brand,s.plate,s.no,s.sc,s.paint,s.car?JSON.stringify(s.car):'',q].join('|'),hit=SC89.cache.get(key);if(hit)return Promise.resolve(hit);
   const brand=own?String(G.company||'').replace(/[«»"]/g,''):s.who==='me'?'':String(s.brand||''),sub=own?'':String(sh89Sub(s)[0]||''),sign2=sub&&sub.toLowerCase().startsWith(brand.toLowerCase())?sub.slice(brand.length).trim().toLocaleUpperCase():'';
   const fonts=document.fonts&&document.fonts.load?Promise.race([document.fonts.load("700 20px 'Sh Cond'",'АбвAbc').catch(()=>0),new Promise(r=>setTimeout(r,900))]):Promise.resolve();
   const C={kind,y,cc,brand,sign2,flag:null,flagCol:'#7a2420',seed:hashStr(key.slice(0,40))%9973,brick:['#6e3a2c','#74402e','#643630'][hashStr(brand||'a')%3],gy:0};
-  const T=SC89.T,bg=mkCanvas(1060*q,(596+T)*q),b=bg.getContext('2d'),cv=mkCanvas(SC89.W*q,SC89.H*q),g=cv.getContext('2d');b.setTransform(q,0,0,q,0,T*q);g.scale(q,q);let ok=false;
+  const T=SC89.T,bg=mkCanvas(1060*q,(596+T)*q),b=bg.getContext('2d'),cv=mkCanvas(SC89.W*q,SC89.H*q),g=cv.getContext('2d');b.setTransform(q,0,0,q,0,T*q);g.scale(q,q);let ok=false,S=null,air=false;
   return Promise.all([sh89Flag(cc,y),fonts]).then(([flag])=>{C.flag=flag;SC89.k=q;SC89_P[kind](b,C);return sh89Tick();}).then(()=>{SC89.k=q;if(!C.fly)sh89Ground(b,C,kind);
-    const w=1060*q/SC89.SX;g.imageSmoothingQuality='high';g.drawImage(bg,(bg.width-w)/2,0,w,bg.height,0,0,1060,850);C.gy=((C.gy||SC89.GY)+T)*SC89.SY;return sh89Tick();}).then(()=>{SC89.k=q;
-    SC89.softly=0;const air=md?!!(G.air&&G.air.models||[]).includes(md):sh89Icon(s)==='plane';
-    try{if(air)ok=sh89PutPlane(g,s,C,md);else{const S=md?modelSpec(md,kind==='track'?(isMoto(md)?0:2):0,y,{country:cc,mech:false}):sh89Spec3(s,C);
+    const w=1060*q/SC89.SX;g.imageSmoothingQuality='high';g.drawImage(bg,(bg.width-w)/2,0,w,bg.height,0,0,1060,850);C.gy=((C.gy||SC89.GY)+T)*SC89.SY;return sh89Tick();}).then(()=>{SC89.k=q;air=md?!!(G.air&&G.air.models||[]).includes(md):sh89Icon(s)==='plane';
+    if(!air)try{S=md?modelSpec(md,kind==='track'?(isMoto(md)?0:2):0,y,{country:cc,mech:false}):sh89Spec3(s,C);
       // в стороне — такие же машины других цветов
-      if(kind==='factory'&&q>.6&&S.style!=='moto')['#8fae94','#9c2a24'].forEach((c,i)=>sh89PutCar(g,Object.assign({},S,{color:c,key:S.key+'|r'+i,lg:S.lg}),C,{small:1,w:168-i*14,h:104,x:84+i*140,wy:726-i*4}));
-      ok=sh89PutCar(g,S,C);}}catch(e){errQuiet(e);}
+      if(kind==='factory'&&q>.6&&S.style!=='moto')['#8fae94','#9c2a24'].forEach((c,i)=>sh89PutCar(g,Object.assign({},S,{color:c,key:S.key+'|r'+i,lg:S.lg}),C,{small:1,w:168-i*14,h:104,x:84+i*140,wy:726-i*4}));}catch(e){errQuiet(e);}
+    return sh89Tick();}).then(()=>{if(S)try{stuRender(S,{w:sh89CarW(q),yaw:-.64,keep:1,noCrew:1,warm:1});}catch(e){errQuiet(e);}return sh89Tick();}).then(()=>{SC89.k=q;SC89.softly=0;
+    try{ok=air?sh89PutPlane(g,s,C,md):S?sh89PutCar(g,S,C):false;}catch(e){errQuiet(e);}
     // общий тон: верх темнее — под имя марки, края мягче, низ — в тёмно-синий
     g.fillStyle=sh89Lg(g,0,0,0,330,[[0,'rgba(8,24,48,.74)'],[.55,'rgba(8,24,48,.32)'],[1,'rgba(8,24,48,0)']]);g.fillRect(0,0,1060,330);g.fillStyle=sh89Lg(g,0,770,0,850,[[0,'rgba(7,22,38,0)'],[1,'rgba(7,22,38,.96)']]);g.fillRect(0,770,1060,80);
     g.fillStyle=sh89Rg(g,560,500,860,[[0,'rgba(0,0,0,0)'],[.62,'rgba(0,0,0,0)'],[1,'rgba(4,8,18,.55)']]);g.fillRect(0,0,1060,850);
