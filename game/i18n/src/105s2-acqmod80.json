@@ -1,7 +1,9 @@
-{"file":"105s2-acqmod80","units":5,"words":28,"list":[
+{"file":"105s2-acqmod80","units":7,"words":35,"list":[
 {"id":"jsip5i1vyq","ru":"🏭 Модернизация завода «{1}» ({2}): {3}, два года — к {4} году он выйдет на отдачу ваших цехов: {5} {6} в месяц вместо {7}.","at":"addLog()","h":["h.nm||h.n","COUNTRIES[h.c].name","money(c)","1895+Math.floor((mi(s)+MOD_M80)/12)","fmtN(Math.round(acqOut80(s,{...h,modT80:mi(s)-MOD_M80})))","word82(Math.round(acqOut80(s,{...h,modT80:mi(s)-MOD_M80})),'машин')","fmtN(Math.round(acqOut80(s,{...h,modT80:undefined})))"]},
 {"id":"hw2n0sd849","ru":"заводы +{1} {2} в месяц","at":"was","h":["fmtN(h.capAdd)","word82(h.capAdd,'машин')"]},
-{"id":"qq0ig4g9d7","ru":"её завод — {1} {2} в месяц","at":"t","h":["fmtN(out)","word82(out,'машин')"]},
+{"id":"iuorzfpx7m","ru":"завод +{1} {2} в месяц","at":"replace()","h":["fmtN(add)","word82(add,'машин')"]},
+{"id":"dxi91o1wxz","ru":"завод +{1} {2} в месяц{3}","at":"t","h":["fmtN(add)","word82(add,'машин')","impLv(s,h.c)<4?`, без пошлины в стране — до ${fmtN(out)}`:''"]},
+{"id":"3oqes89n5r","ru":", без пошлины в стране — до {1}","at":"t","h":["fmtN(out)"]},
 {"id":"ftm3fyc6na","ru":"(модернизация: {1} %)","at":"forEach()","h":["Math.round(lv*100)"]},
 {"id":"vn2yaei9p4","ru":"Модернизировать завод · {1} · 2 года → {2} в месяц","at":"кнопка","h":["money(c)","fmtN(full)"]}
 ]}

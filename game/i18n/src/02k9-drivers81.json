@@ -1,4 +1,4 @@
-{"file":"02k9-drivers81","units":160,"words":481,"list":[
+{"file":"02k9-drivers81","units":160,"words":479,"list":[
 {"id":"8aspxmct31","ru":"Оливье Жандебьен","at":"DRV81N"},
 {"id":"pzu9jbn0v0","ru":"Четыре победы в Ле-Мане (1958, 1960–1962)","at":"DRV81N"},
 {"id":"gnlzjonbsu","ru":"Джим Холл","at":"DRV81N"},
@@ -137,7 +137,7 @@
 {"id":"jla2z9om06","ru":"Выиграл ралли Сан-Ремо 1992","at":"DRV81N"},
 {"id":"stfdfzgdm6","ru":"Брюно Саби","at":"DRV81N"},
 {"id":"n9fbyy60ng","ru":"Выиграл ралли Монте-Карло 1988","at":"DRV81N"},
-{"id":"n3ai3qrmi0","ru":"Ричард Петти","at":"DRV81N","n":2},
+{"id":"n3ai3qrmi0","ru":"Ричард Петти","at":"DRV81N","n":2,"en":"Richard Petty"},
 {"id":"qbn20161el","ru":"200 побед и 7 титулов NASCAR, семь побед в «Дейтоне 500»","at":"DRV81N"},
 {"id":"qpyxqvemsa","ru":"Три титула NASCAR подряд (1976–1978)","at":"DRV81N"},
 {"id":"vtzz4n3bp1","ru":"Бобби Эллисон","at":"DRV81N"},
