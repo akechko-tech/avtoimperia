@@ -13,6 +13,7 @@ with sync_playwright() as p:
         r=js("()=>{const g=document.querySelector('.get89').getBoundingClientRect(),b=document.getElementById('sheetBody');return [g.top,g.bottom,innerHeight,b.scrollTop,b.scrollWidth,b.clientWidth]}")
         ck(r[0]>=0 and r[1]<=r[2] and r[3]==0,f'{tg}: «Что вы получите» видно без прокрутки {r}');ck(r[4]<=r[5]+1,f'{tg}: лист без прокрутки вбок {r}')
         t.shot(pg,f'{tg}-1-blok');t.taps(pg,tg,'#sheetBody .btn')
+        pg.wait_for_timeout(1500);ck(js("()=>[...document.querySelectorAll('.pair89 img')].filter(e=>e.src.length>5000).length")==2,f'{tg}: нарисованы обе машины — марки и ваша')
         js("()=>{document.querySelector('.pair89').scrollIntoView();}");t.shot(pg,f'{tg}-2-model')
         js("()=>document.querySelector('#sheetBody [data-k=nd89]').click()");pg.wait_for_timeout(300);n=js("()=>[document.querySelectorAll('#sheetBody .nd83').length,document.getElementById('sheetBody').scrollTop]");ck(n[0]==6 and n[1]>0,f'{tg}: узлы раскрылись, прокрутка на месте {n}');t.shot(pg,f'{tg}-3-uzly')
         js("()=>{const e=[...document.querySelectorAll('#sheetBody .label')].find(x=>/О марке/.test(x.textContent));e.scrollIntoView();}");t.shot(pg,f'{tg}-4-marka')
