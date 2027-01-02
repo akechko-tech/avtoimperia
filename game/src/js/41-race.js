@@ -434,7 +434,7 @@ function mkRaceCar(e,y,trk){
   const m=st.kg,P=st.P*(e.pw||1),kd=st.kd,crr=st.crr*(terr.crr||1);
   let v=20;for(let i=0;i<30;i++){const f=kd*v*v*v+crr*m*GRAV*v-P,df=3*kd*v*v+crr*m*GRAV;v=Math.max(3,v-f/df);}
   const ng=y<1905?3:4,L=st.wb;
-  c.st=st;c.m=m;c.P=P;c.kd=kd;c.crr=crr;c.crr0=st.crr;c.vtop=v;c.gr=(ng===3?[0.42,0.7,1.02]:[0.3,0.52,0.76,1.02]).map(g=>g*v*(1+(e.gear||0)*0.06));
+  c.st=st;c.m=m;c.P=P;c.kd=kd;c.crr=crr;c.crr0=st.crr;c.vtop=v;c.gr=(typeof gearRatios89==='function'&&gearRatios89(e.md)||(ng===3?[0.42,0.7,1.02]:[0.3,0.52,0.76,1.02])).map(g=>g*v*(1+(e.gear||0)*0.06));   // 89.7: число передач — по коробке (77c-pace89.js)
   c.brakeK=st.brk;c.grip=st.grip*(e.tyre==='soft'?1.07:0.96);c.wearK=e.tyre==='soft'?1.25:0.8;c.rel=clamp(st.rel*(e.relK||1),0.3,0.995);
   c.L=L;c.a=L*0.46;c.b=L*0.54;c.h=st.cg;c.Iz=m*(L*L+1.9)/12*1.4;
   // 0.34: какие колёса тормозят: ленточный и барабаны на задних (k1, k2) — только задние; тормоза на четыре колеса — спереди
