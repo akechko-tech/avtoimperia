@@ -1,7 +1,10 @@
-{"file":"63z5-fold83","units":19,"words":63,"list":[
+{"file":"63z5-fold83","units":22,"words":70,"list":[
 {"id":"uc7zz2ytq4","ru":"победа {1} — партия продолжается","at":"поле sec-dom","h":["s.dom.y?s.dom.y+' года':'одержана'"]},
 {"id":"kvnr3dn8o3","ru":"одержана","at":"поле sec-dom"},
 {"id":"17n7x08ml5","ru":"кубки и медали по годам и по видам","at":"поле sec-trophies"},
+{"id":"wfh8solihr","ru":"побед фирмы — {1}","at":"поле fc-ach80","h":["fmtN(f)"]},
+{"id":"q3qz2a5i1a","ru":"за рулём — {1}","at":"поле fc-ach80","h":["fmtN(m)"]},
+{"id":"0f9wtlgjd1","ru":"побед пока нет","at":"поле fc-ach80"},
 {"id":"1lmpm0hgsg","ru":"последние: {1}","at":"поле fc-ach80","h":["b.slice(0,2).join(', ')"]},
 {"id":"mjdtkwlhrz","ru":"кто впереди в этом году: гонки, техника, выпуск","at":"поле sec-titles"},
 {"id":"ykzwiricxp","ru":"есть предложения: пари и цели года","at":"поле sec-board"},

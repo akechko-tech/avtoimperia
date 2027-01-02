@@ -19,8 +19,6 @@
 "df28pobfs4":"buyers will see no difference",
 "4y0t87jun7":{"t":"buyers will rate the car {1}% {2}","h":{"2":{"выше":"higher","ниже":"lower"}}},
 "avf0ua89e2":"; the frame is too weak for this engine",
-"gpm1gt5b1z":"The {1} project now has a new {2}: {3}.",
-"c65txkk2z3":"{1}: {2} — now {3}{4}. Retooling: {5}{6}. Cars in the warehouse keep the old component.",
 "twh47g2fq5":"instead of {1}",
 "5y2zlct3nh":", production stops for {1} {1|week|weeks}",
 "12vosp2br1":"week",
@@ -43,12 +41,9 @@
 "guf4onrr52":"Retooling {1}{2}",
 "12rsdcfj79":"· {1} wk downtime",
 "66exaxyk7k":"The model is still in R&D",
-"7rogz7lq4d":"The component is ready: {1}, {2}. You started it for {3}.\n{4}{5}\nYou can also keep it for a new model: in the designer it stands next to the bought-in ones. To fit it later, use the button on the model’s card.",
-"k4n4przb1q":"Fitting it to {1}: retooling {2}{3}.",
 "pdq7nd6eih":"Fit to {1}{2}",
 "wmt3d0dkfa":"Keep it for a new model",
 "yzjzhd5smj":"Fit the component to a new model — in the designer it stands next to the bought-in ones — or to one in production: the “Fit” button on its card.",
 "dr6wgl4kgr":"{1}: component not fitted — {2}. To fit it later, use the button on the model’s card.",
-"euhl5ti31p":"Your in-house {1} is ready but no model uses it. On {2}: {3}.",
 "tmhez0bx6r":"{1}\nFit the component to a new model — in the designer it stands next to the bought-in ones — or to one in production: the “Fit” button on its card. {2}Rivals will take your car apart and make something similar in a year or two — a patent gives you the right to sue or to license it."
 }

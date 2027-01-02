@@ -1,4 +1,4 @@
-{"file":"43-season","units":157,"words":761,"list":[
+{"file":"43-season","units":155,"words":759,"list":[
 {"id":"x56a62d9ds","ru":"Нет гоночного отдела","at":"поле name"},
 {"id":"8p9999qrnq","ru":"Можно выставить серийную или облегчённую машину.","at":"поле desc"},
 {"id":"a6ibjm1pi1","ru":"Гоночная мастерская","at":"поле name","en":"Racing workshop"},
@@ -100,7 +100,6 @@
 {"id":"q3nwp4aklz","ru":"{1} на «{2}» — {3}","at":"поле deck","h":["drv","row.label","row.km82?`победа в гонке на время: ${row.km82.toLocaleString('ru-RU')} км за ${hoursTxt82(row.hrs82)}`:`пер…"],"n":2},
 {"id":"hx0lte42y7","ru":"победа в гонке на время: {1} км за {2}","at":"поле deck","h":["row.km82.toLocaleString('ru-RU')","hoursTxt82(row.hrs82)"]},
 {"id":"xszueots60","ru":"первым на финише{1}","at":"поле deck","h":["row.fin!=null?` за ${fmtRaceTime(row.fin*k)}${row.ss82?' на спецучастках':''}`:''"]},
-{"id":"3vrt8nm090","ru":"за {1}{2}","at":"поле deck","h":["fmtRaceTime(row.fin*k)","row.ss82?' на спецучастках':''"],"n":2},
 {"id":"tsa7ndylwa","ru":"на спецучастках","at":"поле deck"},
 {"id":"ggc7azwi6d","ru":"Гонка «{1}» ({2} км) завершилась победой машины «{3}». {4}{5}\n{6}\nПобеда в гонке — лучшая реклама: покупатели {7} только о ней и говорят. Спрос на «{8}» вырастет на ближайшие месяцы.","at":"поле text","h":["rc.name","rc.km.toLocaleString('ru-RU')","s.company","second?`Второе место — ${second.you?'тоже у '+coName(s,'gen'):second.name}${second.hrs82?`, отставание ${ga…","awT","hist","rc.major?'по всей стране':'в округе'","row.label"]},
 {"id":"9avt4x49v4","ru":"Второе место — {1}{2}.","at":"поле text","h":["second.you?'тоже у '+coName(s,'gen'):second.name","second.hrs82?`, отставание ${gapTxt82(second,row,k).replace('−','')}`:gap>0?`, отставание ${fmtRaceTime(gap…"],"n":2},
@@ -140,7 +139,6 @@
 {"id":"tjgygawt3m","ru":"выиграна","at":"openSheet()","n":2},
 {"id":"0yx5hkdxk5","ru":"проиграна","at":"openSheet()"},
 {"id":"cruauyijae","ru":"Пари с {1} {2}","at":"openSheet()","h":["esc(L.chal.C.mq)","L.chal.res==='win'?'выиграно':'проиграно'"]},
-{"id":"pnmiqomrp8","ru":"выиграно","at":"openSheet()","n":2},
 {"id":"0exy3mbxbf","ru":"проиграно","at":"openSheet()","n":2},
 {"id":"36b211dqt3","ru":"(их лучшая машина — {1}-я)","at":"openSheet()","h":["L.chal.them"]},
 {"id":"t8lvojmqxl","ru":"{1}: вы — <1>{2}</1>, {3} — <2>{4}</2>{5}","at":"абзац","h":["L.rc.kind==='record'?'Скорость на заезде':'Средняя скорость'","L.vMe?L.vMe+' км/ч':'—'","esc(L.rc.rv.n)","L.vTh?L.vTh+' км/ч':'—'","L.rc.purse&&L.best===1?` · сбор с трибун ${money(L.rc.purse)}`:''"]},

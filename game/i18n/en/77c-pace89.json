@@ -25,5 +25,7 @@
 "fx158jeuag":"fastest of all",
 "sg8t795fcf":"+{1}% time",
 "qpha0ll1bt":"“Overall here” is the same measure as in the race calculation: speed, acceleration, weight and reliability for this type of course.",
-"0yh1x4mpb4":"Gearbox: the {1} has two gears, and the engine loses pull between them. {2} is {3}% faster: fit it to the model in the designer."
+"0yh1x4mpb4":"Gearbox: the {1} has two gears, and the engine loses pull between them. {2} is {3}% faster: fit it to the model in the designer.",
+"14rpo2u3sd":"Speed for this race: {1}, roads of {2}. On smooth tarmac the car does {3:speed}.",
+"xpi8dqjjy9":"Speed on this race’s surface: {1}. On smooth tarmac the car does {2:speed}."
 }

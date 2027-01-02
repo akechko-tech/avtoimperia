@@ -9,13 +9,6 @@
 "1kpo86mpn7":"Replace",
 "g1fsx7hjfn":"Tyres and brakes are changed on the run, from the next car. Changing the engine, frame or gearbox stops the line for weeks. A new body means a new model.",
 "524lnsn7ca":"as now",
-"uptvbrurqb":"Changeover: output stops for <1>{1} {1|week|weeks}</1> — that is about <2>{3}</2> {4}{5}. Cars in the warehouse keep the old component.",
 "ne9h96h4a5":"and {1} of profit",
-"xp28xl52qu":"Changed on the run, from the next car: output does not stop. You pay only for the tooling.",
-"k8rjn9zgyu":"The model is still in R&D: the component changes with no cost and no stoppage.",
-"v45js39cir":"{1}: replacement",
-"m8zaeq1o0f":"{1} — now {2}. {3}",
-"zl4db0jkf9":"buyers’ rating {1} · unit cost {2}{3}",
-"1p4v4h1g7t":"· <1>the frame can’t take this engine</1>",
-"jm108a0658":"There is no other component of this kind to fit the {1} now. Develop a new one in R&D (“In-house component for this model”)."
+"1p4v4h1g7t":"· <1>the frame can’t take this engine</1>"
 }
