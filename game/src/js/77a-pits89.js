@@ -83,7 +83,9 @@ function plMiss89(c,T,s){if(!R)return;const P=T.pl,lat=c.lat*P.sd,me=c.player&&R
 // с линии въезда до линии выезда — предел; до линии рельс тормозит к нему (pitTick81)
 {const f0=pitSpeed83;pitSpeed83=function(c,T,bx){if(!pitLim89(R&&R.rc))return f0.apply(this,arguments);const lim=pitVLim(c),Z=plZone89(T);if(!Z||!c.pitRail||!(c.pS<Z.a-1.5||c.pS>Z.b))return lim;
     const K=pitMan83(c),fast=Math.max(lim,Math.min(R.rc&&R.rc.t==='oval'?PSP83.oval:PSP83.v,(c.vtop||30)*PSP83.k)*K.vk);   // вне черт — ход дорожки, как в годы без предела
-    return c.pS>Z.b?fast:Math.min(fast,Math.sqrt(lim*lim+2*K.dec*0.9*(Z.a-1.5-c.pS)));};}
+    // где дорожка уходит вбок (в Индианаполисе — на десятки метров), быстрее не едут: поперёк машина идёт не быстрее 4 м/с, иначе отстаёт от дорожки и потом ползёт к боксу
+    let sl=0;const P=T.pl;for(let q=c.pS;q<=c.pS+40;q+=8)sl=Math.max(sl,Math.abs(plFast81(P,q+4,T.W)-plFast81(P,q,T.W))/4);const f2=sl>0.02?Math.max(lim,Math.min(fast,4/sl)):fast;
+    return c.pS>Z.b?f2:Math.min(f2,Math.sqrt(lim*lim+2*K.dec*0.9*(Z.a-1.5-c.pS)));};}
 // скорость, с которой приходят на съезд: к черте — уже на пределе, до стенки — успеть перейти на дорожку
 {const f0=pitEntry83;pitEntry83=function(c,T){let v=f0.apply(this,arguments);try{const P=T.pl;if(P){const K=pitMan83(c),lim=pitVLim(c);
       if(pitLim89(R&&R.rc))v=Math.min(v,Math.sqrt(lim*lim+2*K.dec*0.8*Math.max(0,plZone89(T).a-P.s0-6)));
