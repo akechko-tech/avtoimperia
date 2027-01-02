@@ -90,7 +90,8 @@ base = over(base, inn, inside)
 fade = 1 - sm(yy, 556, 640); win = np.clip(inner * (1 - leaf), 0, 1) * fade
 # ---------- край щита снаружи ----------
 outer = poly([(37, 160), (118, 99), (190, 82), (276, 66), (276, 40), (300, 34), (420, 12), (520, 3), (600, 0), (680, 3), (780, 12), (900, 34), (921, 48), (918, 64), (1000, 82), (1078, 101), (1160, 159), (1160, 640), (1130, 760), (1080, 870), (1010, 985), (955, 1000), (955, 1095), (600, 1311), (245, 1095), (245, 1000), (190, 985), (120, 870), (68, 760), (37, 640)], .5)
-solid = (warm > .5).astype(np.uint8); solid = cv2.morphologyEx(solid, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
+hot = np.maximum(warm, np.clip((L - .24) / .14, 0, 1))                        # белые блики — тоже золото
+solid = (hot > .5).astype(np.uint8); solid = cv2.morphologyEx(solid, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
 # складки ленты внизу — почти чёрные: заполнить дыры
 z = np.zeros((H, W), np.uint8); z[958:1232] = solid[958:1232]; z = cv2.morphologyEx(z, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41)))
 cn, _ = cv2.findContours(z, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); z[:] = 0; cv2.drawContours(z, [c for c in cn if cv2.contourArea(c) > 800], -1, 1, -1)
@@ -101,7 +102,7 @@ for c, h in zip(cn, hi[0] if hi is not None else []):
 nb, lab, st, _ = cv2.connectedComponentsWithStats(solid); big = np.isin(lab, [i for i in range(1, nb) if st[i, 4] > 300]).astype(np.uint8)
 core = cv2.erode(outer, np.ones((3, 3)), iterations=3)
 side = np.maximum(sm(yy, 452, 462), poly([(272, 30), (420, 6), (600, -4), (780, 6), (926, 30), (926, 70), (890, 124), (308, 124), (272, 70)], 1))   # выше лавра снаружи — только лента, без сияния углов
-al = np.maximum.reduce([outer * (1 - side), core, side * warm * np.maximum(blur(cv2.dilate(big, np.ones((5, 5))).astype(np.float32), .7), 0), blur(z.astype(np.float32), .8)])
+al = np.maximum.reduce([outer * (1 - side), core, side * hot * np.maximum(blur(cv2.dilate(big, np.ones((5, 5))).astype(np.float32), .7), 0), blur(z.astype(np.float32), .8)])
 al = np.clip(al, 0, 1)
 bg = np.array([.012, .045, .095], np.float32)
 col = np.where((al[..., None] < .98), np.clip((base - (1 - al[..., None]) * bg) / np.maximum(al[..., None], .12), 0, 1), base)
