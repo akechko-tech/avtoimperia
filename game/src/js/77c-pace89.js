@@ -86,6 +86,9 @@ function pacePrev89(rc){if(!paceOn89(rc))return 1;const k=rc.key+'|'+(G?G.y+'|'+
 function vSurf89(st,rc){return Math.round(vSurfF89(st,rc));}
 function vSurfF89(st,rc){try{if(!st||!rc||!(st.P>0))return (st&&st.vmax||0)*3.6;const terr=TERR[trackCfg(rc).terr]||TERR.dirt,g=9.81,m=st.kg,R0=st.crr*(terr.crr||1)*m*g;let v=st.vmax||20;for(let i=0;i<30;i++){const f=st.kd*v*v*v+R0*v-st.P,df=3*st.kd*v*v+R0;v=Math.max(3,v-f/df);}
     const s=pacePrev89(rc);return v*Math.min(s,PACE89.vhi)*3.6;}catch(e){errQuiet(e);return (st&&st.vmax||0)*3.6;}}
+// почему скорость в заявке меньше паспортной — одной строкой рядом (иначе «98 л. с. — около 100 км/ч» читается как ошибка)
+function vNote89(st,rc){try{if(!st||!rc)return '';const va=Math.round(st.vmax*3.6),vs=vSurf89(st,rc);if(!(vs<va-3))return '';const t=terrName(trackCfg(rc)),old=paceOn89(rc)&&pacePrev89(rc)<.98;
+    return `<p class="small muted v89n" style="margin-top:6px">${old?`Скорость — для этой гонки: ${t}, дорога ${rc.y} года. На ровном асфальте машина даёт ${va} км/ч.`:`Скорость — для покрытия этой гонки: ${t}. На ровном асфальте машина даёт ${va} км/ч.`}</p>`;}catch(e){errQuiet(e);return '';}}
 function statsLine89(st,rc){return statsLine(st).replace(/^\d+ км\/ч/,vSurf89(st,rc)+' км/ч');}
 // итог на этой трассе: во сколько раз дольше лучшей из своих (расчёт: время ∝ сила^−0,56)
 function lagPct89(r,best){return r>0&&best>0?(Math.pow(best/r,.56)-1)*100:0;}

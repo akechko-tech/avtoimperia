@@ -95,7 +95,7 @@ function renderRaceSetup(keepScroll){
       <div class="rs-top"><canvas class="rs-car" data-i="${i}" width="170" height="148"></canvas>
         <div class="stat-grid"><div><span>Скорость</span><b>${typeof vSurf89==='function'?vSurf89(st,rc):Math.round(st.vmax*3.6)} км/ч</b></div><div><span>Разгон</span><b>${accText(st)}</b></div>
         <div><span>Мощность</span><b>${Math.round(st.hp)} л.с. · ${st.kg} кг</b></div><div><span>Тормоза</span><b>${brakeName(st.brk)}</b></div>
-        <div><span>Надёжность</span><b>${Math.round(st.rel*100)}% · финиш ≈${Math.round(fc*100)}%</b></div><div><span>Ресурс шин</span><b class="${life<rc.km?'warn':''}">≈${fmtN(life)} км · гонка ${fmtN(rc.km)} км — ${life<rc.km?'не хватит':'хватит'}</b></div></div></div>
+        <div><span>Надёжность</span><b>${Math.round(st.rel*100)}% · финиш ≈${Math.round(fc*100)}%</b></div><div><span>Ресурс шин</span><b class="${life<rc.km?'warn':''}">≈${fmtN(life)} км · гонка ${fmtN(rc.km)} км — ${life<rc.km?'не хватит':'хватит'}</b></div></div></div>${typeof vNote89==='function'?vNote89(st,rc):''}
       ${st.mech?(typeof injOf==='function'&&injOf(s,'mech')?`<p class="small warn" style="margin-top:6px">Механик команды в больнице ${miDateTill(injOf(s,'mech').until)} — едет запасной: читает легенду, но чинит медленнее.</p>`:'<p class="small muted" style="margin-top:6px">В машине едет механик: он читает легенду трассы, чинит поломки и меняет колёса прямо на трассе.</p>'):''}
       ${adviceHTML(rc,e,md,st,s,i)}
       <div class="label" style="margin-top:10px">Пилот</div><div class="chips">
