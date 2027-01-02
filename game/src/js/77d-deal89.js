@@ -118,7 +118,7 @@ function onCopy89(s,fn){const G0=G,T0=pendingToasts,F0=auFanfare,R0=Math.random,
    В первый год завод набирает выпуск не сразу (автоплан — примерно в 1,6 раза в месяц). Расчёт разбит на мелкие части — по одной стране за раз (fcRun89), чтобы экран не замирал. */
 const FY89=[1,3,5],RAMP89=1.6,FC89=new Map(),FCB89={k:'',v:null};let DEFER89=typeof global==='undefined',FJ89=null;
 const fcKeyS89=s=>[mi(s),s.company,(s.hold||[]).map(h=>h.c+h.i+h.mode+h.st).join(),s.models.map(m=>m.id+m.status+m.price+PART_KEYS.map(k=>m[k]).join('')).join(),JSON.stringify(s.dealers),s.cap,s.ad].join('|');
-function fcKey89(s,c,i,light){return [fcKeyS89(s),c,i,light?1:0].join('|');}
+function fcKey89(s,c,i){return [fcKeyS89(s),c,i].join('|');}
 // одна малая часть расчёта: партия подменяется копией и сразу возвращается
 function fcSlice89(J){const G0=G,T0=pendingToasts,F0=auFanfare,R0=Math.random,S0=SEASON.slice();try{pendingToasts=[];auFanfare=()=>{};Math.random=()=>maRnd('fc89|'+(J.r++));SEASON.fill(S0.reduce((a,x)=>a+x,0)/12);if(J.cl){G=J.cl;ownSync(J.cl);}BFC.clear();BP_CACHE.clear();return J.it.next();}
   finally{G=G0;pendingToasts=T0;auFanfare=F0;Math.random=R0;S0.forEach((x,i)=>{SEASON[i]=x;});ownSync(G0);BFC.clear();BP_CACHE.clear();}}
@@ -130,31 +130,36 @@ function* fcMonth89(s,C){const act=s.models.filter(m=>m.status==='prod'||m.statu
   const w=P.map(m=>{let d=0;for(const c in pre)d+=(pre[c].by[m.id]||0)*q[c][isMoto(m)?1:0];return d;}),cx=P.map(m=>complexity(m)*(isMoto(m)?motoCxK(s):1)),cap=capEff(s),need=P.reduce((a,m,i)=>a+w[i]*cx[i],0),k=Math.min(1,cap/Math.max(1,need));
   P.forEach((m,i)=>{m.vol=Math.max(1,w[i]*k);if(C)m.made=(C.md[m.id]||0)+m.vol*Math.min(36,mi(s)-C.t);/* за это время завод набил руку */});
   const f0=mkCountry;let f,A;mkCountry=c=>pre[c]||{by:{},segs:{}};try{f=brandFc(md,s,md.price);A=fcAfter(s,f);}finally{mkCountry=f0;}
-  const mg=P.map(m=>m.price*(1-dMargin(s))-unitCost(m,s));yield;return {pre:A.pre,g:f.brand||0,n:f.cars||0,w,mg,cx,cap};}
+  const mg=P.map(m=>m.price*(1-dMargin(s))-unitCost(m,s));yield;return {pre:A.pre,g:f.brand||0,n:f.cars||0,w,mg,cx,cap,home:pre[s.country]?P.reduce((a,m)=>a+(pre[s.country].by[m.id]||0)*q[s.country][isMoto(m)?1:0],0)*k:0};}
 // копия на середину года y: дата, построенные цеха, цены
 function fcAt89(cl,C,y){const t=Math.round((y-0.5)*12),q=C.t+t;cl.y=1895+Math.floor(q/12);cl.m=q%12;cl.capBuild=C.cb.filter(b=>b.left>t);cl.cap=C.cap+C.cb.filter(b=>b.left<=t).reduce((a,b)=>a+b.units,0);cl.models.forEach(m=>{if(C.p[m.id]!=null)m.price=C.p[m.id];});}
 const fcKeep89=cl=>({t:mi(cl),cap:cl.cap,cb:cl.capBuild||[],p:Object.fromEntries(cl.models.map(m=>[m.id,m.price])),md:Object.fromEntries(cl.models.map(m=>[m.id,m.made||0]))});
 // цены по рынку: общая наценка к обычной цене класса — четыре пробы, потом каждой модели — своя лучшая из проб (в пределах мощности завода)
 const FK89=[1,0.82,0.67,1.22];
-function* fcCare89(cl,C,f,k0){const L=cl.models.filter(m=>m.status==='prod'),rf=L.map(m=>refPrice(m,cl)),pr=(m,i,k)=>k?Math.max(1,Math.round(rf[i]*k)):C.p[m.id]??m.price,set=g=>L.forEach((m,i)=>{m.price=pr(m,i,g(m,i));});let b=f;b.k={};
-  const tr=function*(g){set(g);const r=yield* fcMonth89(cl,C);r.k={};L.forEach((m,i)=>{r.k[m.id]=g(m,i);});if(!b||r.pre>b.pre)b=r;return r;};
-  if(k0){yield* tr(m=>k0[m.id]??1);return b;}
+function* fcCare89(cl,C,f){const L=cl.models.filter(m=>m.status==='prod'),rf=L.map(m=>refPrice(m,cl)),pr=(m,i,k)=>k?Math.max(1,Math.round(rf[i]*k)):C.p[m.id]??m.price,set=g=>L.forEach((m,i)=>{m.price=pr(m,i,g(m,i));});let b=f;
+  const tr=function*(g){set(g);const r=yield* fcMonth89(cl,C);if(!b||r.pre>b.pre)b=r;return r;};
   const T=[[0,f]];for(const k of FK89)T.push([k,yield* tr(()=>k)]);
   const pick=u=>L.map((m,i)=>{let j=0,v=-1e99;T.forEach(([k,r],n)=>{const x=r.w[i]*(r.mg[i]-u*r.cx[i]);if(x>v){v=x;j=n;}});return j;}),load=J=>J.reduce((a,j,i)=>a+T[j][1].w[i]*T[j][1].cx[i],0);
   let J=pick(0);if(load(J)>f.cap){let lo=0,hi=Math.max(...L.map(m=>m.price));for(let n=0;n<24;n++){const u=(lo+hi)/2;if(load(pick(u))>f.cap)lo=u;else hi=u;}J=pick(hi);}
   yield* tr((m,i)=>T[J[i]][0]);return b;}
-function* fcArm89(J,cl,K0,light){const C=fcKeep89(cl),o={fix:[],care:[]};for(let j=0;j<FY89.length;j++){if(light&&j===2)break;fcUse89(J,cl);fcAt89(cl,C,FY89[j]);const f=yield* fcMonth89(cl,C);o.fix.push(f);o.care.push(yield* fcCare89(cl,C,f,light&&K0?K0[j].k:null));}return o;}
-function* fcGen89(J,s,c,i,light){const bk=fcKeyS89(s);if(FCB89.k!==bk){const cl=JSON.parse(JSON.stringify(s));cl.pending=[];yield;fcUse89(J,cl);const v=yield* fcArm89(J,cl);FCB89.k=bk;FCB89.v=v;}const B=FCB89.v;J.half=1;
+// реклама сама («Эффективная», «Максимальная», помощник): из трёх бюджетов — лучший
+function* fcAd89(cl,C,f){if(adPol80(cl)==='own'&&!helperOn(cl))return f;const R=adRef(cl);let b=f,a=cl.ad||0;for(const k of [0.3,1]){const x=Math.round(R*k);cl.ad=x;const r=yield* fcMonth89(cl,C);if(r.g-x>b.g-a){b=r;a=x;}}cl.ad=a;return b;}
+// сеть дома живёт сама: марку, которая хорошо продаётся, просят новые города, плохо — дилеры уходят (dealersMonth и dealersLeave за n месяцев)
+function fcDlr89(cl,d,S,n){const v=dealerLive(cl);if(cl.soviet)return d;const sg=Math.max(10,Math.ceil(S/(2*v))),room=Math.min(sg-d,dealerNeed(cl.country,cl)*1.3-d),keep=Math.max(10,Math.ceil(S/v));return Math.round(room>0?d+room*(1-Math.pow(0.99,n)):d>keep?keep+(d-keep)*Math.pow(0.97,n):d);}
+function* fcArm89(J,cl){const C=fcKeep89(cl),o={fix:[],care:[]},h=cl.country;const d0=dealerCount(cl,h);let df=d0;for(let j=0;j<FY89.length;j++){const n=j?12*(FY89[j]-FY89[j-1]):6;
+    fcUse89(J,cl);fcAt89(cl,C,FY89[j]);cl.dealers[h]=df;const f=yield* fcAd89(cl,C,yield* fcMonth89(cl,C));o.fix.push(f);df=fcDlr89(cl,df,f.home,n+(j?0:12));
+    /* «следить за ценами» — осторожно, с нынешней сетью: с растущей прогноз крупных сделок был выше прогона партии в полтора-два раза */cl.dealers[h]=d0;o.care.push(yield* fcCare89(cl,C,f));}return o;}
+function* fcGen89(J,s,c,i){const bk=fcKeyS89(s);if(FCB89.k!==bk){const cl=JSON.parse(JSON.stringify(s));cl.pending=[];yield;fcUse89(J,cl);const v=yield* fcArm89(J,cl);FCB89.k=bk;FCB89.v=v;}const B=FCB89.v;J.half=1;
   const cl=JSON.parse(JSON.stringify(s));cl.pending=[];yield;fcUse89(J,cl);const M=maStat(cl,c,i);cl.cash+=M.V*9+1e7;const c1=cl.cash,h=maClose(cl,c,i,{st:1,mode:'int',pay:'cash',had:0},M.V);if(!h)return null;cl.cash+=s.cash-c1;yield;
   // с её моделью фирма зарабатывает меньше, чем без неё, — она отбирает покупателей у более выгодных ваших: считаем, что её сразу снимут
   let drop=0;const mm=cl.models.find(m=>m.id===h.model);if(mm){const C=fcKeep89(cl);fcAt89(cl,C,1);const a=yield* fcMonth89(cl,C);if(a.pre<B.fix[0].pre){mm.status='off';const b=yield* fcMonth89(cl,C);if(b.pre>a.pre)drop=1;else mm.status='prod';}fcAt89(cl,C,0.5);cl.cap=C.cap;cl.capBuild=C.cb;}
-  const D=yield* fcArm89(J,cl,B.care,light);return {B,D,drop,m0:(s.last&&s.last.made)||0};}
-function fcJob89(s,c,i,light){const J={r:0,cl:null,k:fcKey89(s,c,i,light),s,n:0};J.it=fcGen89(J,s,c,i,light);return J;}
+  const D=yield* fcArm89(J,cl);return {B,D,drop,m0:(s.last&&s.last.made)||0};}
+function fcJob89(s,c,i){const J={r:0,cl:null,k:fcKey89(s,c,i),s,n:0};J.it=fcGen89(J,s,c,i);return J;}
 function fcDone89(J,r){if(FC89.size>200)FC89.clear();FC89.set(J.k,r.value||{bad:1});return r.value;}
-function fcSync89(s,c,i,light){const k=fcKey89(s,c,i,light);if(FC89.has(k))return FC89.get(k);const J=fcJob89(s,c,i,light);let r;do r=fcSlice89(J);while(!r.done);fcDone89(J,r);return FC89.get(k);}
+function fcSync89(s,c,i){const k=fcKey89(s,c,i);if(FC89.has(k))return FC89.get(k);const J=fcJob89(s,c,i);let r;do r=fcSlice89(J);while(!r.done);fcDone89(J,r);return FC89.get(k);}
 // частями: не дольше ~30 мс подряд (одна страна большой партии на телефоне — до 0,1 с), между частями экран живёт. live — нужен ли ещё ответ
 function fcRun89(J,live,end){FJ89=J;J.live=live;J.end=end;const go=()=>{if(FJ89!==J)return;try{if(G!==J.s||!J.live()){FJ89=null;return;}const t=Date.now();let r;do{r=fcSlice89(J);J.n++;}while(!r.done&&Date.now()-t<30);
-    if(r.done){FJ89=null;fcDone89(J,r);J.end();return;}const e=document.getElementById('fcp89');if(e)e.textContent=' '+'.'.repeat(1+Math.floor(J.n/12)%3);setTimeout(go,12);}catch(e){FJ89=null;errNote(e,'покупка марки: прогноз');FC89.set(J.k,{bad:1});J.end();}};setTimeout(go,40);}
+    if(r.done){FJ89=null;fcDone89(J,r);J.end();return;}const e=document.getElementById('fcp89');if(e)e.textContent=' '+'.'.repeat(1+Math.floor(J.n/12)%3);setTimeout(go,J.gap||12);}catch(e){FJ89=null;errNote(e,'покупка марки: прогноз');FC89.set(J.k,{bad:1});J.end();}};setTimeout(go,40);}
 // лист открыт без прогноза — он считается частями и встаёт на место, когда готов
 function fcWait89(s,c,i,V,live,end){const k=fcKey89(s,c,i);if(FC89.has(k)){V.nofc=1;return;}if(FJ89&&FJ89.k===k){FJ89.live=live;FJ89.end=end;return;}fcRun89(fcJob89(s,c,i),live,end);}
 let PV89={k:'',v:null,s:null};
@@ -163,7 +168,7 @@ function preview89(s,c,i,d,price,how,soon){const F=firmGet(s,c,i),key=[fcKeyS89(
 // сделка на копии партии: что придёт (мощность, дилеры, страны, узлы, модель)
 function pv89(s,c,i,d,price,how,light){const M=maStat(s,c,i);if(!M)return null;const B=carBuild89(s,c,i),int=d.mode==='int'&&d.st>=1,nw=int?newNodes89(s,B):[];
   return onCopy89(s,cl=>{const was=snap89(cl),cr=Math.max(0,price+maIntCost(cl,M))*2+1e6;cl.cash+=cr;const c0=cl.cash,h=maClose(cl,c,i,d,price,how);if(!h)return null;
-    const now=snap89(cl),out={M,B,int,c,i,d:{...d},was,now,nw,h:{capAdd:h.capAdd||0,dlAdd:h.dlAdd||0,dlSold:h.dlSold||0,dlSoldV:h.dlSoldV||0,ab:h.ab89||null,up:h.up89||[],debt:h.debt?h.debt.tot:0,il:h.il?{...h.il}:null,st:h.st},spent:c0-cl.cash,inv:(d.pay==='cash'?0:price)+c0-cl.cash,part:now.part-was.part};now.cash-=cr;
+    const now=snap89(cl),out={M,B,int,c,i,d:{...d},was,now,nw,h:{capAdd:h.capAdd||0,dlAdd:h.dlAdd||0,dlSold:h.dlSold||0,dlSoldV:h.dlSoldV||0,ab:h.ab89||null,up:h.up89||[],debt:h.debt?h.debt.tot:0,il:h.il?{...h.il}:null,st:h.st,duty0:int?Math.round(acqOut80(cl,h)):0},spent:c0-cl.cash,inv:(d.pay==='cash'?0:price)+c0-cl.cash,part:now.part-was.part};now.cash-=cr;
     const md=h.model!=null&&cl.models.find(m=>m.id===h.model);
     if(md&&!light){out.md=md;out.sc=classScore(md,cl,cl.country);out.nodes=PART_KEYS.map(k=>({k,x:parts(md)[k],nw:nw.includes(k)}));const C=classCompare(md,cl,cl.country);out.ref=C.ref&&C.ref.name;if(isOpen('nd89',false)||!DEFER89)nodeLv89(out,md,cl,C);
       out.stat=carStats(md,0,cl.y);out.uc=unitCost(md,cl);out.art=carArt(md,{thumb:1});
@@ -205,7 +210,7 @@ function gets89(s,c,i,d,P){const M=P.M,nm=M.nm,G1=[],N1=[],W=[],h=P.h,cn=a=>COUN
     G1.push(li89(`Завод: <b>${fmtN(P.was.cap)} → ${fmtN(P.now.cap)}</b> ${word82(P.now.cap,'машин')} в месяц`));
     const dh=P.now.dl[c]||0,d0=P.was.dl[c]||0;if(h.dlAdd>0)G1.push(li89(`Дилеры${c===s.country?'':' · '+esc(cn(c))}: <b>${fmtN(d0)} → ${fmtN(dh)}</b>${h.dlSold?`, ещё ${fmtN(h.dlSold)} ${plural(h.dlSold,'салон','салона','салонов')} продадут за ${money(h.dlSoldV)}`:', все в новых городах'}`));
     else N1.push(`новых дилеров нет${h.dlSold?`: ${fmtN(h.dlSold)} ${plural(h.dlSold,'салон','салона','салонов')} продадут за ${money(h.dlSoldV)}`:''}`);
-    const nc=[];if(c!==s.country&&!P.was.local.includes(c))nc.push(`${esc(cn(c))} — ${d0?'местный выпуск, без пошлины':'новая: сеть и продажа без пошлины'}`);for(const a in h.ab||{})nc.push(`${esc(cn(a))} — ${P.was.dl[a]?`дилеров ${fmtN(P.was.dl[a])} → ${fmtN(P.now.dl[a])}`:`новая: ${fmtN(h.ab[a])} ${pluralT(h.ab[a],'дилер','дилера','дилеров')}`}`);
+    const nc=[];if(c!==s.country&&!P.was.local.includes(c))nc.push(`${esc(cn(c))} — ${d0?'местный выпуск':'новая: сеть и местный выпуск'}, без пошлины до ${fmtN(h.duty0)} ${word82(h.duty0,'машин','g')} в месяц`);for(const a in h.ab||{})nc.push(`${esc(cn(a))} — ${P.was.dl[a]?`дилеров ${fmtN(P.was.dl[a])} → ${fmtN(P.now.dl[a])}`:`новая: ${fmtN(h.ab[a])} ${pluralT(h.ab[a],'дилер','дилера','дилеров')}`}`);
     if(nc.length)G1.push(li89('Страны: '+nc.join('; ')));else N1.push('новых стран нет');
     if(P.nw.length)P.nw.forEach(k=>G1.push(li89(nodeNew89(P.B,k))));else N1.push('новых узлов нет');
     if(P.md){const mine=P.mine!=null&&s.models.find(m=>m.id===P.mine),K=KIND_NAME[rivalKind(P.md)];if(mine)N1.push(`класс «${K.toLowerCase()}» у вас уже есть: «${esc(mine.name)}» и «${esc(P.md.name)}» будут делить покупателей`);else G1.push(li89(`Класс: первая ваша модель — ${K.toLowerCase()}`));}
@@ -297,15 +302,15 @@ const RK89=new Map();let RKT89='',RKR89=0;
 function rkKey89(s){const t=mi(s)+'|'+s.company+'|'+(s.hold||[]).length+'|'+s.models.map(m=>m.id+m.status).join();if(RKT89!==t){RK89.clear();RKT89=t;}return t;}
 function rank89(s,c,i){rkKey89(s);return RK89.get(c+'|'+i);}
 function rankPut89(s,c,i,R){rkKey89(s);let r={pay:null,g:0};try{const sub=!!coVeto89(s),d={st:1,mode:sub?'sub':'int',pay:'cash',had:0},Q=maAsk(s,c,i,d),price=Q.R||Math.round(Q.M.V*1.3),P=pv89(s,c,i,d,price,null,1);if(P&&(sub||R&&!R.bad)){fcFin89(s,P,R);r={pay:P.pay,int:P.int,g:P.y3/Math.max(1,P.inv)};}}catch(e){errQuiet(e);}RK89.set(c+'|'+i,r);return r;}
-function rankOne89(s,c,i){return rankPut89(s,c,i,coVeto89(s)?null:fcSync89(s,c,i,1));}
+function rankOne89(s,c,i){return rankPut89(s,c,i,coVeto89(s)?null:fcSync89(s,c,i));}
 function dealsOn89(){return tab==='market'&&(isOpen('deals',false)||typeof subForce==='function'&&subForce('deals'));}
 function rankRun89(s,c,L){if(RKR89)return;RKR89=1;const live=()=>G===s&&dealsOn89()&&!s.pending.length,go=()=>{try{if(!live()){RKR89=0;return;}if(!sheet.hidden||FJ89){setTimeout(go,400);return;}
       const i=L.find(i=>!rank89(s,c,i));if(i==null){RKR89=0;rerender();return;}if(coVeto89(s)){rankPut89(s,c,i);setTimeout(go,30);return;}
-      const k=fcKey89(s,c,i,1),fin=()=>{rankPut89(s,c,i,FC89.get(k));setTimeout(go,30);};if(FC89.has(k)){fin();return;}const J=fcJob89(s,c,i,1);fcRun89(J,()=>live()&&sheet.hidden,fin);
+      const k=fcKey89(s,c,i),fin=()=>{rankPut89(s,c,i,FC89.get(k));setTimeout(go,30);};if(FC89.has(k)){fin();return;}const J=fcJob89(s,c,i);J.gap=45;fcRun89(J,()=>live()&&sheet.hidden,fin);
       const w=()=>{if(FJ89===J)setTimeout(w,300);else if(!FC89.has(k))setTimeout(go,300);};setTimeout(w,300);/* прервали (открыли лист) — продолжим, когда закроют */}catch(e){RKR89=0;errQuiet(e);}};setTimeout(go,120);}
 {const f0=dealsCard;dealsCard=function(s){let h=f0.apply(this,arguments);try{if(s.mode==='racer'||h.indexOf('data-act="dealOpen"')<0)return h;const sel=(s.ui&&s.ui.dealC)||s.country,re=/<div class="deal-row"><div style="flex:1">(?:(?!<div class="deal-row">)[^])*?<button class="btn sm" data-act="dealOpen" data-c="([a-z]+)" data-i="(\d+)">Переговоры<\/button><\/div>/g,L=[];
     let x=h.replace(re,(m,c,i)=>{if(c!==sel)return m;i=+i;const q=quick89(s,c,i);L.push({i,q:q?q.v:0,R:rank89(s,c,i),t:m.replace('</small></div><button',`</small>${tags89(s,c,i)}</div><button`)});return '@@89@@';});
-    if(L.length){const full=L.every(o=>o.R);if(full)L.sort((a,b)=>(a.R.pay??99)-(b.R.pay??99)||b.R.g-a.R.g);else{L.sort((a,b)=>b.q-a.q);if(dealsOn89())rankRun89(s,sel,L.map(o=>o.i));}
+    if(L.length){L.sort((a,b)=>b.q-a.q);const N=s.models.filter(m=>m.status==='prod').length>12?6:99,full=L.every((o,j)=>o.R||j>=N);if(full)L.sort((a,b)=>(b.R?1:0)-(a.R?1:0)||(a.R&&b.R?(a.R.pay??99)-(b.R.pay??99)||b.R.g-a.R.g:b.q-a.q));else if(dealsOn89())rankRun89(s,sel,L.slice(0,N).map(o=>o.i));
       x=x.replace('@@89@@',()=>`<p class="small muted" style="margin:2px 0 4px">${full?'Сверху — выгоднее для вас: '+(coVeto89(s)?'быстрее вернёт деньги дивидендами (поглощать не дают совладельцы).':'быстрее вернёт деньги, если взять под ваш бренд и следить за ценами.'):'Считаем, какая марка вам выгоднее…'}</p>`+L.map(o=>o.t).join('')).replace(/@@89@@/g,'');h=x;}}catch(e){errNote(e,'список марок');}return h;};}
 
 /* ---------- торги и письма ---------- */

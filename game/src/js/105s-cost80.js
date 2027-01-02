@@ -112,11 +112,11 @@ var INT_OFF80=null;
 function intQuota80(s,c){let q=0;for(const h of acqIn(s,c)){if(!(h.capAdd>0))return Infinity;q+=h.capAdd;}let k=1;try{k=capEff(s)/Math.max(1,s.cap);}catch(e){errQuiet(e);}return q*k;}
 function intShort80(s,c){return !!(s&&s.intB80&&s.intB80[c]);}
 {const f0=mkCountry;mkCountry=function(c,s,models,ov,kap){const R=f0.apply(this,arguments);try{
-    if(!INT_OFF80&&R&&R.by&&s&&c!==s.country&&models&&models.length&&!kap&&intIn(s,c)&&impLv(s,c)<4&&!licOn(s,c)){const Q=intQuota80(s,c);
+    if(!INT_OFF80&&R&&R.by&&s&&c!==s.country&&models&&models.length&&!kap&&intIn(s,c)&&(impLv(s,c)<4||acqIn(s,c).every(h=>h.nd89)/* 0.89: и при своём заводе в стране — иначе крошечная марка (Bentley, сто машин в месяц) снимала потолок доверия к чужой марке со всего вашего сбыта; сделки до 0.89 — как были */)&&!licOn(s,c)){const Q=intQuota80(s,c);
       const L=models.filter(md=>md&&md.b&&!md.probe&&!isMoto(md)&&R.by[md.id]>0);let tot=0;L.forEach(md=>tot+=R.by[md.id]);
       if(isFinite(Q)&&tot>Q*1.02){let R2=null;INT_OFF80=c;try{R2=f0.apply(this,arguments);}finally{INT_OFF80=null;}
         const f=Q/tot;let lost=0;L.forEach(md=>{const a=R.by[md.id],v=a*f+((R2&&R2.by[md.id])||0)*(1-f);if(v<a){lost+=a-v;if(isTruck(md)){const cut=truckCut80(R,md,c,s,a-v);if(cut<a-v)R.by[md.id]=Math.max(0,R.by[md.id]-(a-v-cut));}else{R.by[md.id]=v;lostTo80(R,md,c,s,a-v);}}});
-        R.int80={Q,f,tot,lost};if(typeof G!=='undefined'&&s===G)(s.intB80=s.intB80||{})[c]=mi(s);}}}catch(e){INT_OFF80=null;errQuiet(e);}return R;};}
+        R.int80={Q,f,tot,lost};if(typeof G!=='undefined'&&s===G&&impLv(s,c)<4)(s.intB80=s.intB80||{})[c]=mi(s);}}}catch(e){INT_OFF80=null;errQuiet(e);}return R;};}
 // счёт лет продаж — раз в месяц, после хода
 {const f0=step;step=function(){const s=G;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!arguments.length&&s.mode!=='racer')presTick80(s);}catch(e){errQuiet(e);}return r;};}
 // помощник: большая фирма тратит на рекламу меньшую долю выручки (GM в 1960 году — около полупроцента): от 4 % у новичка до 1 % при доле рынка дома от 3,4 %
