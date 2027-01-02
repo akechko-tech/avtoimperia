@@ -20,5 +20,4 @@ globalThis.F89_DONE=(F,CK,END)=>{for(const r of F.rows){const lim=r.lim>0;
       CK(r.badOk===0,r.k+': указатель не обещал «хватит» за круг до пустого бака');CK(r.pitN>=1&&r.fAfter>=99,r.k+': после остановки бак полный — '+(r.fAfter===null?'остановки не было':r.fAfter.toFixed(0)+' %'));}
     CK(r.aiDry===0,r.k+': соперники без топлива не сходят');CK(r.nStops>=3&&r.share<(r.L<=2?0.14:r.L<=4?0.09:0.06),r.k+': остановка — '+(r.share*100).toFixed(1)+' % гонки ('+r.loss.toFixed(1)+' с из '+r.win.toFixed(0)+')');}
   END('pits89');};
-process.argv[2]='bgp-1994,gpacf-1996,jpgp-1999,monaco-1995:5,indy-1995,indy-1968';
-require('./zamer89-fuel.js');
+if(!process.env.P89_MAPS){process.argv[2]='bgp-1994,gpacf-1996,jpgp-1999,monaco-1995:5,indy-1995,indy-1968';require('./zamer89-fuel.js');}   // P89_MAPS=1 — только заезды по картам

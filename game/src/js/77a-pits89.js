@@ -19,7 +19,7 @@
    Стало: расход машины игрока не больше расчётного для этой гонки (fuelGuard89) — стиль меняет запас, но без бензина после
    заправки по плану не оставляет; прогноз — по расходу на боевом ходу (без старта, заезда в боксы и стоянки); «хватит» — только
    с запасом 5 %, иначе «впритык» другим цветом. */
-const PL89={hw:1.0,mar:0.25,      // половина ширины машины и запас до стенки, м
+const PL89={hw:1.0,mar:0.4,      // половина ширины машины и запас до стенки, м
   car:2.4,                        // стенка начинается, где дорожка отошла от края трассы на ширину машины с запасом, м (или на 0,9 своего наибольшего)
   aLat:12,slope:0.22,tLat:1.25,   // поперёк: ускорение не больше 12 м/с², уклон пути не круче 0,22; на переход со края трассы — 1,25 с
   lead:320,                       // м до съезда: соперник и автопилот встают к краю со стороны боксов
@@ -40,7 +40,7 @@ function plEnds89(trk){const P=trk.pl;if(!P)return;P.w0=P.w1=undefined;if(P.form
 function plWallAt89(T,s){const P=T.pl;if(!P||P.w0===undefined||s<P.w0||s>P.w1)return 0;const f=s/T.step,i=Math.floor(f),t=f-i,n=T.n,a=T.plWall[((i%n)+n)%n],b=T.plWall[(((i+1)%n)+n)%n];return a>0&&b>0?a+(b-a)*t:Math.max(a||0,b||0);}
 // наименьшее смещение оси машины от оси трассы, при котором она целиком со стороны пит-лейна (−1e9 — стенки рядом нет)
 function plSafe89(T,c,s){const P=T.pl;if(!P||P.w0===undefined)return -1e9;const h=plLen81(c)/2+0.5;if(s<P.w0-h||s>P.w1+h)return -1e9;
-  return plWallAt89(T,clamp(s,P.w0,P.w1))+0.45+PL89.hw+PL89.mar;}   // машина стоит вдоль дорожки: мерка — стенка против её середины
+  const q=clamp(s,P.w0,P.w1);return plWallAt89(T,q)+0.45+PL89.hw+PL89.mar+plFast81(P,s,T.W)-plFast81(P,q,T.W);}   // машина идёт вдоль дорожки: мерка — от оси полосы, стенка против середины машины
 // рядом со стенкой машина на рельсе — всегда за ней (зовёт pitTick81)
 function plKeep89(c,T){if(!c.pitRail)return;const sf=plSafe89(T,c,c.pS);if(c.pLat<sf){c.pLat=sf;if(c.lv83<0)c.lv83=0;}}
 // мерка — от оси быстрой полосы: дорожка уходит от трассы сама (в Монако — на 0,4 м за метр), машина идёт вдоль неё;
@@ -53,7 +53,9 @@ function plCan89(T,c,s,lat,v){const P=T.pl;if(!P||P.w0===undefined)return true;c
 {const f0=pitSide83;pitSide83=function(c,tgt,v,dt){const T=R&&R.trk,P=T&&T.pl;
     if(P&&P.w0!==undefined&&dt>0){const h=plLen81(c)/2+0.5;if(c.pS<P.w0-h){const W=T.W,fl=plFast81(P,c.pS,W),need=plOff89(T,c)+0.1-(c.pLat-fl);if(need>0){const dR=P.w0-h-1-c.pS,tR=Math.max(dt,dR/Math.max(3,v));
           const base=f0.call(this,c,Math.max(tgt,fl),v,dt),s=Math.max(base,plFast81(P,c.pS+v*dt,W)-fl+Math.min(need,1.6*need/tR*dt));c.lv83=s/dt;return s;}}}
-    return f0.apply(this,arguments);};}
+    // дорожка уходит вбок вместе с трассой — машина идёт вместе с ней, а не догоняет
+    let ff=0;if(P&&P.form==='lane'&&dt>0&&v>0.5&&c.pS>P.sIn-20&&c.pS<P.sOut0)ff=plFast81(P,c.pS+v*dt,T.W)-plFast81(P,c.pS,T.W);
+    return f0.apply(this,arguments)+ff;};}
 // поздний заезд: на рельс машина не берётся
 function plMiss89(c,T,s){if(!R)return;const P=T.pl,lat=c.lat*P.sd,me=c.player&&R.mode==='drive';
   if(me){if(!pitOpen(c,T)||c.wait||c.inWater||c.stopT>0||c.svc===2)return;
@@ -84,7 +86,11 @@ function pitPen89(rc){const q=PEN89[pitSer81(rc)]||PEN89.indy;return {real:q.s,e
 // игрок: автопилот взял машину — передача управления; руль снова у игрока — счёт заново
 {const f0=playerControl;playerControl=function(c,dt){const r=f0.apply(this,arguments);try{if(c&&c.player&&R&&R.trk&&R.trk.pl){if(c.apit){if(!c.ho89)c.ho89=pitLate89(c,R.trk);}else if(!c.pitRail)c.ho89=null;}}catch(e){errQuiet(e);}return r;};}
 // черта: скорость на ней; штраф — только за позднюю передачу управления
-{const f0=pitTick;pitTick=function(c,T,dt){const r=f0.apply(this,arguments);try{const P=T.pl;if(P&&c.pitRail===1&&!c.ln89&&c.pS>=P.sIn){c.ln89=1;c.vLine89=c.vx;
+{const f0=pitTick;pitTick=function(c,T,dt){
+    // управление взято вовремя, а ход всё ещё велик (мокро, стёртые шины) — рельс дотормаживает к черте сам: вёл автопилот, штрафа не бывает
+    try{const P=T.pl;if(P&&c.pitRail===1&&c.pS<P.sIn-1.5&&!(c.ho89&&c.ho89.late)&&pitLim89(R.rc)){const lim=pitVLim(c),d=P.sIn-1.5-c.pS,K=pitMan83(c),v=c.vx,a=(v*v-lim*lim)/(2*Math.max(0.5,d));
+        if(v>lim&&a>K.dec*0.9){const want=Math.sqrt(lim*lim+2*K.dec*0.9*d),base=v>want+6?14:K.dec,ex=Math.min(a,26)-base;if(ex>0)c.vx=Math.max(lim,v-ex*dt);}}}catch(e){errQuiet(e);}
+    const r=f0.apply(this,arguments);try{const P=T.pl;if(P&&c.pitRail===1&&!c.ln89&&c.pS>=P.sIn){c.ln89=1;c.vLine89=c.vx;
         if(pitLim89(R.rc)&&c.ho89&&c.ho89.late&&c.vx>pitVLim(c)+0.56){const q=pitPen89(R.rc);c.pen89=q.t;c.penN89=(c.penN89||0)+1;(R.pen89=R.pen89||[]).push({n:c.drvName||c.label,you:!!c.you,v:c.vx,t:q.t});
           if(c.player&&R.mode==='drive')rMsg('ШТРАФ: ПОЗДНО ТОРМОЗИЛИ ПЕРЕД ПИТ-ЛЕЙНОМ — +'+q.t+' С СТОЯНКИ',3.2);}}
       if(!c.pitRail&&c.ln89){c.ln89=0;if(!(c.player&&R.mode==='drive'))c.ho89=null;}}catch(e){errQuiet(e);}return r;};}
@@ -102,19 +108,19 @@ function pitHudTxt89(){const m=R&&R.me,T=R&&R.trk;if(!m||!T||!T.pl||R.mode!=='dr
 {const f0=pitHUD;pitHUD=function(){const r=f0.apply(this,arguments);try{const t=pitHudTxt89(),el=t&&document.getElementById('rPit');
       if(el&&el.textContent!==t){el.textContent=t;el.hidden=false;el.className='r-pit lane';el.dataset.s='89|'+t;}}catch(e){errQuiet(e);}return r;};}
 // черта и знак в 3D: белая полоса поперёк дорожки на линии въезда и выезда, перед линией въезда — знак с числом
-function pl3Line89(S,lit){const T=R3.T,P=T&&T.pl;if(!P||!R)return;const L=pitLim89(R.rc);if(!L)return;const n=T.n,st=T.step,sd=P.sd,W=T.W,i0=S[0].i,i1=S[S.length-1].i;
+function pl3Line89(S,lit){const T=R3.T,P=T&&T.pl;if(!P)return;const L=pitLim89(T.rc);if(!L)return;const n=T.n,st=T.step,sd=P.sd,W=T.W,i0=S[0].i,i1=S[S.length-1].i;
   const inCh=s=>{const j=((Math.floor(s/st)%n)+n)%n;return j>=i0&&j<i1;};
   const pt=(ss,lat,dy)=>{const f=ss/st,j0=((Math.floor(f)%n)+n)%n,j1=(j0+1)%n,t=f-Math.floor(f),pa=T.pts[j0],pb=T.pts[j1],na=T.N[j0],nb=T.N[j1],o=sd*lat;
     return [pa[0]+(pb[0]-pa[0])*t+(na[0]+(nb[0]-na[0])*t)*o,pl3Y81(j0,o)*(1-t)+pl3Y81(j1,o)*t+dy,pa[2]+(pb[2]-pa[2])*t+(na[1]+(nb[1]-na[1])*t)*o];};
   const lo=s=>P.form==='lane'?Math.max(W/2+0.1,plD81(P,s)-P.lw+0.1):W/2+0.2,hi=s=>P.form==='lane'?plD81(P,s)+P.lw-0.3:W/2+PLN81.road-0.2;
-  for(const s of [P.sIn,P.sOut0]){if(!inCh(s))continue;mbGrid(lit,[[pt(s-0.2,lo(s),0.016),pt(s-0.2,hi(s),0.016)],[pt(s+0.2,lo(s),0.016),pt(s+0.2,hi(s),0.016)]],null,[240,236,226],MID.matte);}
+  for(const s of [P.sIn,P.sOut0]){if(!inCh(s))continue;mbGrid(lit,[[pt(s-0.2,lo(s),0.016),pt(s-0.2,hi(s),0.016)],[pt(s+0.2,lo(s),0.016),pt(s+0.2,hi(s),0.016)]],null,[240,236,226],MID.matte);R3.pl89=(R3.pl89||0)+1;}
   // знак: белый щит с красным кругом и числом, лицом к подъезжающим, за внешним краем дорожки, за 8 м до черты
   const sS=P.sIn-8;if(!inCh(sS)||typeof X3!=='function')return;const j=((Math.floor(sS/st)%n)+n)%n,tt=T.T[j],nn=T.N[j],c=pt(sS,hi(sS)+1.1,0),ry=Math.atan2(tt[0],tt[1]);
   pBox(lit,c[0],c[1]-0.1,c[2],0.05,1.75,0.05,'#6a6e74',MID.matte,0);pBox(lit,c[0],c[1]+1.6,c[2],0.03,1.1,0.55,'#e9e6dc',MID.paint,Math.atan2(nn[0],nn[1]));
   const lab=r3dLabel('pl89|'+L,128,128,(g,w,h)=>{g.fillStyle='#f3f0e6';g.fillRect(0,0,w,h);g.strokeStyle='#c8281e';g.lineWidth=13;g.beginPath();g.arc(w/2,h/2,w/2-12,0,6.2832);g.stroke();
     g.fillStyle='#15161a';let fs=62;const F=()=>{g.font='bold '+fs+'px "Arial Black",Impact,sans-serif';};F();const tx=String(L);while(g.measureText(tx).width>w*0.58&&fs>14){fs-=2;F();}g.textAlign='center';g.textBaseline='middle';g.fillText(tx,w/2,h*0.53);});
   if(!lab)return;let X=null;for(const a of [ry+Math.PI/2,ry-Math.PI/2]){const q=X3(a,1,[c[0],c[1]+1.6,c[2]]),v=r3dXf({r:q.r,s:1,t:[0,0,0]},[1,0,0]);if(v[0]*tt[0]+v[2]*tt[1]<0)X=q;}if(!X)return;
-  r3dSignQuad(lab,r3dXf(X,[0.045,0.02,-0.53]),r3dXf(X,[0.045,0.02,0.53]),r3dXf(X,[0.045,1.08,-0.53]),r3dXf({r:X.r,s:1,t:[0,0,0]},[1,0,0]));}
+  r3dSignQuad(lab,r3dXf(X,[0.045,0.02,-0.53]),r3dXf(X,[0.045,0.02,0.53]),r3dXf(X,[0.045,1.08,-0.53]),r3dXf({r:X.r,s:1,t:[0,0,0]},[1,0,0]));R3.pl89=(R3.pl89||0)+10;}
 if(typeof r3dChunkExtras==='function'){const f0=r3dChunkExtras;r3dChunkExtras=function(S,lit){const r=f0.apply(this,arguments);try{pl3Line89(S,lit);}catch(e){errQuiet(e);}return r;};}
 // ---------- 89.3: бензин ----------
 // расход машины игрока — не больше расчётного для этой гонки: бак считан на одну остановку при любом стиле
