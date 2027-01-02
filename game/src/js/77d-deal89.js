@@ -240,10 +240,10 @@ function rankRun89(s,c,L){if(RKR89)return;RKR89=1;const go=()=>{try{const live=G
 /* ---------- торги и письма ---------- */
 let AU89=0;
 // одной-двумя фразами: что за машина у марки и что в ней нового
-function line89(s,c,i){const q=quick89(s,c,i);if(!q)return '';const B=q.B,t=[`Её машина — ${modelName89(B,compModel(COMPS[c][i],s))}: ${KIND_NAME[B.kind].toLowerCase()}, ${String(B.hp).replace('.',',')} л. с., ${Math.round(q.sc*100)} % соперника.`];
+function dealLine89(s,c,i){const q=quick89(s,c,i);if(!q)return '';const B=q.B,t=[`Её машина — ${modelName89(B,compModel(COMPS[c][i],s))}: ${KIND_NAME[B.kind].toLowerCase()}, ${String(B.hp).replace('.',',')} л. с., ${Math.round(q.sc*100)} % соперника.`];
   t.push(q.nw?newNodes89(s,B).map(k=>NEW89[k](node89(B,k))+'.').join(' '):'Новых узлов для вас нет.');if(q.isNew)t.push('В этом классе у вас моделей ещё нет.');if(q.land)t.push('С маркой откроется новая страна.');return t.join(' ');}
 {const f0=pushEvent;pushEvent=function(e){try{const s=G;if(s&&e&&!e.b89&&s.mode!=='racer'&&e.choices){const k=e.choices.map(x=>String(x[1])).find(k=>/^ma:(talk:|auc$)/.test(k));let c,i;if(k==='ma:auc'&&s.auc){c=s.auc.c;i=s.auc.i;}else if(k){const a=k.split(':')[2].split('|');c=a[0];i=+a[1];}
-      if(c&&(COMPS[c]||[])[i]){const t=line89(s,c,i);if(t)e={...e,b89:1,text:e.text+'\n'+t};}}}catch(x){errQuiet(x);}const a=[].slice.call(arguments);a[0]=e;return f0.apply(this,a);};}
+      if(c&&(COMPS[c]||[])[i]){const t=dealLine89(s,c,i);if(t)e={...e,b89:1,text:e.text+'\n'+t};}}}catch(x){errQuiet(x);}const a=[].slice.call(arguments);a[0]=e;return f0.apply(this,a);};}
 {const f0=openAuction;openAuction=function(){const s=G,A=s&&s.auc;f0.apply(this,arguments);if(!A||!s.auc)return;AU89=1;NEG=null;try{const b=document.getElementById('sheetBody');if(!b||!b.querySelector)return;const d={st:1,mode:(s.ui&&s.ui.aucMode)||'int',pay:'cash'},bid=Math.round(A.V*0.9/1000)*1000,P=preview89(s,A.c,A.i,d,bid,'auction');if(!P)return;
     const at=b.querySelector('.deal-offers'),box=document.createElement('div');box.innerHTML=getsHTML89(s,A.c,A.i,d,P,null)+worthHTML89(s,P,0)+`<p class="small muted">Посчитано при ставке ${money(bid)}.</p>`;const h=b.querySelector('.row');h.after(box);
     const md=document.createElement('div');md.innerHTML=modelHTML89(s,A.c,A.i,P)+where89(s,A.c,A.i,P.M);b.appendChild(md);}catch(e){errNote(e,'торги: что вы получите');}};}
