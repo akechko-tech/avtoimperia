@@ -118,7 +118,7 @@ function d89ListPut(s,rc,setup,at,open){const el=typeof sb!=='undefined'&&sb&&sb
   el.insertAdjacentHTML('afterend',`<details class="d89-list"${open?' open':''}><summary>🏁 Кто на старте: ${L.n} ${plural(L.n,'машина','машины','машин')}</summary><table class="pl" style="margin-top:6px">${L.html}</table></details>`);}
 const d89Open=()=>!!(typeof sb!=='undefined'&&sb&&sb.querySelector('.d89-list[open]'));
 {const f0=renderRaceSetup;renderRaceSetup=function(){const o=d89Open(),r=f0.apply(this,arguments);try{const s=G,rc=raceByKey(RS.key),cars=raceCarsFor(s,rc);
-  const E=RS.entries.filter(e=>e.drv).map(e=>Object.assign({},e,{md:cars.find(m=>m.id===e.car)||cars[0]}));d89ListPut(s,rc,{rc,mode:'sim',entries:E},'.entries',o);}catch(e){errQuiet(e);}return r;};}
+  const E=RS.entries.filter(e=>e.drv).map(e=>Object.assign({},e,{md:cars.find(m=>m.id===e.car)||cars[0]}));d89ListPut(s,rc,{rc,mode:'sim',entries:E},'.entries',o);}catch(e){errQuiet(e);}return r;};renderRaceSetup.orig=f0.orig||f0;}
 {const f0=racerRaceSheet;racerRaceSheet=function(){const o=d89Open(),r=f0.apply(this,arguments);try{const s=G,rc=raceByKey(RRS.key),md=racerRaceMd(s,rc);
   d89ListPut(s,rc,{rc,mode:'sim',racer:1,entries:[{drv:'me',md,prep:RRS.works?aiPrep(rc):RRS.prep,tyre:RRS.tyre,gear:RRS.gear,works:RRS.works}]},'.entry',o);}catch(e){errQuiet(e);}return r;};}
 /* ---------- пояснение по нажатию ---------- */
