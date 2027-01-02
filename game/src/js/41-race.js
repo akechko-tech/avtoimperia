@@ -1200,7 +1200,7 @@ function raceLoop(now){
   if(!R||R.done)return;
   const dt=clamp((now-R.lastT)/1000,0,0.05);R.lastT=now;
   if(R.loading){rRaf=requestAnimationFrame(raceLoop);return;}
-  if(R.hold){renderRace(dt);rRaf=requestAnimationFrame(raceLoop);return;}
+  if(R.hold){renderRace(dt);if(R&&R.replay&&(R.replay.end||!R.gl))replayEnd();/* 0.89: повтор кончился (или 3D пропало) — итог после кадра, а не посреди него */if(R&&!R.done)rRaf=requestAnimationFrame(raceLoop);return;}
   const tPrev=R.t;
   const ff=raceWaitFF();   // 0.61: пока свою машину чинят или поднимают на дорогу, время идёт вчетверо быстрее — ждать незачем
   for(let k=0;k<(R.speed||1)*ff;k++){R.t+=dt;if(R.t>0){R.time+=dt;if(R.me)playerControl(R.me,dt);}raceTick(dt);if(!R||R.done)break;}

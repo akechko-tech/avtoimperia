@@ -59,9 +59,13 @@ function gl89Fly(after){const M=FL.mi,W0=FW;if(!FL.on||!M||!W0||!GL89.args||(M.g
 if(typeof document!=='undefined'&&document.head&&document.head.appendChild){const st=document.createElement('style');st.textContent='#gl89{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:95;pointer-events:none;background:rgba(20,18,16,.82);color:#f1e6c8;font-size:15px;line-height:1.3;padding:12px 18px;border-radius:12px;text-align:center}';document.head.appendChild(st);}
 
 /* ================= 0.89 (89.6, пп. 3, 4): ЧЕМ КОНЧИЛСЯ ПРОШЛЫЙ СЕАНС И ГДЕ ИГРОК БРОСИЛ НАЧИНАТЬ ПАРТИЮ =================
-   prev — событие при запуске: прошлый сеанс закончен штатно (ok 1) или оборван, на каком экране, сколько минут, был ли свёрнут, терялся ли 3D.
+   prev — событие при запуске: прошлый сеанс закончен штатно (ok 1) или оборван и как именно (end), на каком экране, сколько минут, был ли свёрнут, терялся ли 3D.
    ngleave — игрок ушёл, начав собирать партию и не сделав первого хода: на каком шаге и сколько секунд он его видел. */
-function prev89(){const p=SESS82.prev,how=SESS82.how;if(!p)return null;return {ok:how==='closed'||how==='reload'?1:0,how,scene:p.ng?'ng':p.on?(p.scene||'tab:'+(p.tab||'')):'menu',min:Math.round(((p.hb||p.t0)-p.t0)/6000)/10,hid:p.hid?1:0,gl:p.gl||0,pmem:p.mem||0};}
+/* end: reload — страницу обновил игрок; closed — закрыл; tab — закрыл вкладку или приложение, игра открыта в новой; bg — система убрала свёрнутую игру;
+   crash — оборвалась на глазах у игрока; discard — вкладку выгрузил Chrome. gap — секунд от последней записи до этого запуска. iOS после своей
+   перезагрузки тоже говорит «reload», поэтому судим по тому, успела ли страница попрощаться (pagehide → closed). */
+function prev89(){const p=SESS82.prev,how=SESS82.how,c=SESS82.cur;if(!p)return null;const end=how==='discard'?'discard':p.closed?(how==='reload'?'reload':'closed'):how==='closed'?'tab':p.hid?'bg':'crash';
+  return {ok:end==='reload'||end==='closed'||end==='tab'?1:0,end,gap:c&&p.hb?Math.round((c.t0-p.hb)/1000):-1,scene:p.ng?'ng':p.on?(p.scene||'tab:'+(p.tab||'')):'menu',min:Math.round(((p.hb||p.t0)-p.t0)/6000)/10,hid:p.hid?1:0,gl:p.gl||0,pmem:p.mem||0};}
 {const f0=sess82Where;sess82Where=function(){const c=f0.apply(this,arguments);c.ng=NGR88.on?1:0;return c;};}
 {const f0=tele88Hello;tele88Hello=function(){const was=TELE88.hello,r=f0.apply(this,arguments);try{if(!was&&TELE88.hello){const o=prev89();if(o)tele88('prev',o);}}catch(e){errQuiet(e);}return r;};}
 const NGS89={steps:['new','dir','country','hero','start','plant'],cur:'',at:0,sent:''};

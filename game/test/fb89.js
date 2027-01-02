@@ -35,8 +35,10 @@ require('./harness.js')(`{
     for(let i=0;i<5;i++)tele88('p',{k:i});const Q=tele88Q(),I=new Set(Q.map(x=>x.properties.i));CK(Q.length===5&&I.size===5&&![...I].includes(undefined),'у каждого события свой номер');
     const cl=tele88Cell(Q),esc2=x=>'"'+x.replace(/"/g,'""')+'"',Z=__RZ.razbor('Отметка,Сведения\\n1,'+esc2(cl)+'\\n2,'+esc2(cl)+'\\n3,'+esc2(tele88Cell(Q.slice(3)))+'\\n');CK(Z.all===12&&Z.dup===7&&Z.ev.length===5&&!Z.bad,'повторно посланная пачка при разборе считается один раз: '+JSON.stringify([Z.all,Z.dup,Z.ev.length]));
     // прошлый сеанс
-    const P={t0:1e12,hb:1e12+42e4,on:1,tab:'race',scene:'race',hid:1,gl:2,mem:300};SESS82.prev=P;SESS82.how='broken';let o=prev89();CK(o.ok===0&&o.scene==='race'&&o.min===7&&o.hid===1&&o.gl===2,'прошлый сеанс оборван: '+JSON.stringify(o));
-    SESS82.how='closed';CK(prev89().ok===1,'закрыт игроком — штатно');SESS82.prev=Object.assign({},P,{on:0,ng:1});CK(prev89().scene==='ng','обрыв в новогоднем заезде виден');SESS82.prev=null;CK(prev89()===null,'первый запуск — прошлого сеанса нет');
+    const P={t0:1e12,hb:1e12+42e4,on:1,tab:'race',scene:'race',hid:1,gl:2,mem:300},PV=(x,how)=>{SESS82.prev=Object.assign({},P,x);SESS82.how=how;SESS82.cur={t0:1e12+42e4+7000};return prev89();};
+    let o=PV({},sess82How(P,'reload',false));CK(o.ok===0&&o.end==='bg'&&o.gap===7&&o.scene==='race'&&o.min===7&&o.gl===2,'свёрнутую игру убрала система, через 7 с запуск заново: '+JSON.stringify(o));
+    o=PV({closed:1},sess82How({closed:1},'reload',false));CK(o.ok===1&&o.end==='reload','страницу обновил игрок: '+JSON.stringify(o));o=PV({hid:0},'broken');CK(o.ok===0&&o.end==='crash','оборвалась на экране');
+    CK(PV({closed:1},'closed').end==='closed'&&PV({},'closed').end==='tab'&&PV({},'discard').end==='discard','закрыта, новая вкладка, выгружена — различаются');CK(PV({on:0,ng:1,hid:0},'broken').scene==='ng','обрыв в новогоднем заезде виден');SESS82.prev=null;CK(prev89()===null,'первый запуск — прошлого сеанса нет');
     // шаг начала партии
     tele88QSave([]);NGS89.cur='';ngStep89('new');ngStep89('dir');ngStep89('new');CK(NGS89.cur==='dir','перерисовка листа шаг не сбрасывает');ngStep89('hero');ngStep89('country');CK(NGS89.cur==='hero','шаг назад — помним дальний');ngLeave89();ngLeave89();
     let L=tele88Q().filter(x=>x.event==='vm_ngleave');CK(L.length===1&&L[0].properties.step==='hero'&&L[0].properties.stepn===4,'ушёл на выборе героя — одна запись');ngStep89('start');G.pending=[];step();CK(NGS89.cur===''&&ngLeave89()===false,'первый ход сделан — записи нет');

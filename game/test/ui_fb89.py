@@ -35,6 +35,9 @@ with sync_playwright() as p:
         pg.evaluate("""()=>{pic88=()=>'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';ownX88=ownX88;const d=document.createElement('div');openSheet('<div class="chips"><button class="chip on" data-act="rset" data-v="me">Вы за рулём<small>Александр Константинопольский · мастерство 77</small></button><button class="chip" data-act="rset" data-v="me">Вы за рулём<small>Пётр · мастерство 77</small></button></div>');}""")
         r = pg.evaluate("""()=>[...document.querySelectorAll('#sheet .me89')].map(c=>{const i=c.querySelector('img').getBoundingClientRect(),t=c.querySelector('.me89t').getBoundingClientRect(),s=c.querySelector('small'),R=document.createRange(),n=s.firstChild,k=n.data.indexOf('77');R.setStart(n,k);R.setEnd(n,k+2);const q=R.getBoundingClientRect(),C=c.getBoundingClientRect();return [q.left>=i.right,t.left>=i.right,C.right<=innerWidth,q.bottom<=C.bottom];})""")
         CK(len(r) == 2 and all(all(x) for x in r), nm + ': «77» — в своей колонке, не под снимком %s' % r); shot(pg, 'chip-' + nm); pg.evaluate("()=>closeSheet()")
+        # то же — в настоящей заявке
+        r = pg.evaluate("""()=>{const rc=RACES.filter(r=>r.y===G.y&&r.m>=G.m&&!r.moto).concat(RACES.filter(r=>r.y===G.y)).find(r=>{try{openRaceSetup(r.key);}catch(e){return 0;}return document.querySelector('#sheet .chip[data-v=me]');});const c=document.querySelector('#sheet .chip.me89');if(!c)return [!!rc];c.scrollIntoView({block:'center'});const i=c.querySelector('img').getBoundingClientRect(),C=c.getBoundingClientRect(),s=c.querySelector('small'),R=document.createRange();R.selectNodeContents(s);return [/мастерство \\d+/.test(s.textContent),[...R.getClientRects()].every(q=>q.left>=i.right&&q.right<=C.right+1),C.right<=innerWidth,document.documentElement.scrollWidth<=innerWidth];}""")
+        CK(len(r) == 4 and all(r), nm + ': в заявке на гонку мастерство рядом со снимком %s' % r); shot(pg, 'entry-' + nm); pg.evaluate("()=>{closeSheet();RS=null;}")
         # ---------- заезд ----------
         pg.evaluate("""()=>{const rc=RACES.find(r=>r.y===G.y&&!r.moto&&r.km)||RACES.find(r=>r.y===G.y),md=G.models.find(m=>!isMoto(m)&&!isTruck(m)&&m.status==='prod')||G.models[0];G.pending=[];startRace({rc,mode:'drive',entries:[{drv:'me',md,prep:2,tyre:'soft',gear:0}]});}""")
         pg.wait_for_function("()=>R&&!R.loading", timeout=90000); pg.wait_for_timeout(500)
@@ -76,5 +79,10 @@ with sync_playwright() as p:
         CK(not er, nm + ': ошибок страницы нет %s' % er[:2]); pg.context.close()
     # новый игрок: строки нет
     pg, er = page(360, 740, 'duryea-1908-10', {'ver': '0', 'runs': 0}); CK(pg.evaluate("()=>fbSt89().runs===1&&!fbMay89('race')"), 'первый запуск — звёзд нет'); pg.context.close()
+    # 89.6: зеркало записей недоступно — вторая попытка той же фразы идёт в релиз
+    pg, er = page(360, 740, 'duryea-1908-10', READY); U = []
+    def media(r): U.append(r.request.url); r.abort()
+    pg.route('**/*.mp3', media); pg.evaluate("()=>{MEDIA89.voice='https://mirror.example/voice/';VOICE81.retry=200;reelVoiceOn=()=>true;VOICE.idx=Object.assign({},VOICE.idx);VOICE.idx[voiceHash('Проба','aidar')]=1;ttsSay=()=>false;voiceSay('Проба','aidar',null);}"); pg.wait_for_timeout(1800)
+    CK(len(U) >= 2 and U[0].startswith('https://mirror.example/voice/') and '/releases/download/voice-' in U[-1], 'запись: сперва зеркало, потом релиз %s' % U); CK(not er, 'ошибок страницы нет %s' % er[:2]); pg.context.close()
     CK(all(f[0] == FORM for f in FORMS), 'все запросы — только на пробный адрес'); b.close()
 print('ui_fb89: ' + ('ПРОВАЛОВ: %d, ' % bad if bad else '') + 'ok %d' % ok); sys.exit(1 if bad else 0)
