@@ -2,13 +2,13 @@
 // Партия автора duryea-1908-10 («MSM 20» 1272 кг и «MSL 16» 1484 кг). Поправки относительные: у машины со средней массой поля — единица.
 require('./_sv83.js');require('./_race83.js');require('./harness.js')(`{${PRE83}${RPRE83}
 {const f0=carBase;carBase=function(md){const r=f0.apply(this,arguments);if(md&&md.__dk){r.kg+=md.__dk;r.hpKg=r.hp/r.kg*1000;}return r;};}
-playerControl=(c,dt)=>aiControl(c,R.trk,dt);
+playerControl=(c,dt)=>aiControl(c,R.trk,dt);if(typeof PACE89!=='undefined')PACE89.off=1;/* 0.89: физику массы сверяем на дороге без поправки темпа 89.14 */
 const old=(md,p,y)=>{const st=carStats(md,p,y);return st.vmax*(.55+.45*st.rel)/(1+st.acc/60);};
 // --- экран и расчёт: партия автора ---
 {const s=LOAD('duryea-1908-10'),A=s.models.find(m=>m.name==='MSM 20'),B=s.models.find(m=>m.name==='MSL 16'),sa=carStats(A,2,1908),sb=carStats(B,2,1908);
  CK(sa.kg===1272&&sb.kg===1484,'массы: '+sa.kg+' и '+sb.kg+' кг');CK(old(A,2,1908)<old(B,2,1908),'прежняя формула ставила тяжёлую выше: '+old(A,2,1908).toFixed(2)+' против '+old(B,2,1908).toFixed(2));
  const la=statsLine(sa),lb=statsLine(sb);CK(/85 л\\.с\\. на тонну · 60–100 за \\d+,\\d с/.test(la)&&/73 л\\.с\\. на тонну/.test(lb)&&/0–60 за/.test(la),'экран: '+la+' | '+lb);
- CK(acc2Of88(sa).t<acc2Of88(sb).t*.9,'разгон 60–100: '+acc2Of88(sa).t.toFixed(1)+' против '+acc2Of88(sb).t.toFixed(1)+' с — здесь масса видна');
+ CK(acc2Of88(sa).t<acc2Of88(sb).t*.97,/* 0.89 (89.7): у MSM 20 две передачи — разгон хуже прежнего, но лёгкая всё равно быстрее */'разгон 60–100: '+acc2Of88(sa).t.toFixed(1)+' против '+acc2Of88(sb).t.toFixed(1)+' с — здесь масса видна');
  for(const t of ['hill','road','circuit','oval',undefined])CK(rankOf(A,2,1908,t)>rankOf(B,2,1908,t)*1.01,'расчёт, '+(t||'без трассы')+': MSM 20 '+rankOf(A,2,1908,t).toFixed(2)+' сильнее MSL 16 '+rankOf(B,2,1908,t).toFixed(2));
  CK(rankOf(A,2,1908,'hill')/rankOf(B,2,1908,'hill')>rankOf(A,2,1908,'oval')/rankOf(B,2,1908,'oval'),'на подъёме масса важнее, чем на овале');
  const rc=raceByKey('vanderbilt-1908'),e=m=>({drv:'me',car:m.id,prep:2,tyre:'hard',gear:0});CK(mgrPerf(s,rc,e(A),A)>mgrPerf(s,rc,e(B),B),'сила в гонке фирмы (mgrPerf): '+mgrPerf(s,rc,e(A),A).toFixed(3)+' против '+mgrPerf(s,rc,e(B),B).toFixed(3));

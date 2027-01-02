@@ -40,7 +40,7 @@ function massRefFor88(md,prep,y){const s=G;if(s&&s.mode!=='racer'&&md.id&&!md.ai
   return massRef88(y,prep);}
 const FLEET88={k:'',v:0},MK88=new WeakMap();
 // шины и тормоза подбирают под массу машины: лёгкая едет на шинах поуже и с тормозами поменьше — поправка не дальше 15 % массы в обе стороны
-const mClamp88=K=>clamp(K,.87,1.15);
+const mClamp88=K=>typeof mSoft89==='function'?mSoft89(K):clamp(K,.87,1.15);   // 89.7: предел плавный — 77c-pace89.js
 function massK88(st,md,prep,y,t){try{if(!st||!md||!(st.kg>0)||md.g84||md.mr87||md.legRace||isMoto(md))return 1;y=y||(G?G.y:1895);const w=MASS88.w[t]!==undefined?MASS88.w[t]:MASS88.w0;let C=MK88.get(st);if(!C)MK88.set(st,C={});const ck=(prep||0)+'|'+y;let q=C[ck];
   if(q===undefined){const mr=massRefFor88(md,prep||0,y);if(!(mr>0)||Math.abs(st.kg/mr-1)<.003)q=1;else{const m1=mr*mClamp88(st.kg/mr),[v1,v2]=accRange88(st),a=accPow88(st,m1,v1,v2,1),b=accPow88(st,mr,v1,v2,1);q=a<999&&b<999&&b>0?a/b:m1/mr;}C[ck]=q;}
   return 1/((1-w)+w*q);}catch(e){errQuiet(e);return 1;}}

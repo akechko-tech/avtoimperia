@@ -137,7 +137,7 @@ function racerRaceSheet(){const s=G,X=s.racer,rc=raceByKey(RRS.key),cfg=trackCfg
       ${w&&wd?chip('works',w.n,`Заводская машина ${esc(brandShort(w.n))}`,`${wd===X.job?'испытатель: ':''}завод платит взнос и подготовку · вам ${Math.round(wd.sh*100)}% приза${wd.bonus?` + ${money(wd.bonus)} за победу`:''}`,!!RRS.works):''}
       ${X.car?chip('works','',`Своя: ${esc(X.car.name)}`,racerPrivOk(rc)?`частником · состояние ${Math.round(X.car.cond)}%`:'частников сюда не берут',!RRS.works,!racerPrivOk(rc)):''}</div>
     <div class="entry" style="margin-top:10px"><canvas class="rs-car" id="rxCar" width="170" height="148"></canvas><div class="grow"><b>${esc(md.name)}</b>
-      <div class="stat-grid"><div><span>Скорость</span><b>${Math.round(st.vmax*3.6)} км/ч</b></div><div><span>Мощность</span><b>${Math.round(st.hp)} л.с. · ${st.kg} кг</b></div>
+      <div class="stat-grid"><div><span>Скорость</span><b>${typeof vSurf89==='function'?vSurf89(st,rc):Math.round(st.vmax*3.6)} км/ч</b></div><div><span>Мощность</span><b>${Math.round(st.hp)} л.с. · ${st.kg} кг</b></div>
       <div><span>Тормоза</span><b>${brakeName(st.brk)}</b></div><div><span>Надёжность</span><b>${Math.round(st.rel*100)}%</b></div></div></div></div>
     ${!RRS.works&&X.car&&X.car.prod?`<div class="label" style="margin-top:10px">Подготовка</div><div class="chips">${chip('prep',0,'Серийная','как с завода, бесплатно',RRS.prep===0)}${chip('prep',1,'Облегчённая',`без тента и крыльев · ${money(Math.round(racePrizeBase(rc)*0.04/10)*10)}`,RRS.prep===1)}</div>`:''}
     ${tyPickHTML89(rc,RRS.tyre,'data-act="rxSet" data-k="tyre"',md,1)}
