@@ -410,7 +410,7 @@ class RaceCar{constructor(e){
   this.crr0=0;this.surf='';this.surfIn=0;this.surfP=null;this.wetRoad=false;this.tun=0;this.muNow=0;this.flood=0;this.crash=null;this.inWater=0;this.wetT=0;this.waterY=0;this.rescueT=0;this.rescueIdx=0;this.trainHit=0;this.gateWait=0;
   // 0.30: четыре шины (41f-tyres.js): износ, «партия», прокол (1 — спущено, 2 — обод), путь на спущенном, сколько до обода, запаски
   this.tw=[0,0,0,0];this.tq=[1,1,1,1];this.tp=[0,0,0,0];this.tpd=[0,0,0,0];this.tpL=[400,400,400,400];this.spares=2;this.spare0=2;this.punctW=-1;this.punctWhy='';this.rimSaid=0;this.svcL=null;
-  this.tk89=1;this.wd89=1;this.tyNext89=null;this.tyGo89=null;}}   // 0.89 (89.12): сцепление и износ вида шин на этой дороге и погоде; что поставят в боксах
+  this.tk89=1;this.wd89=1;this.tyNext89=null;this.tyGo89=null;this.rw89=1;this.pk89=1;this.pe89=1;this.vk89=1;this.rk89=1;}}   // 0.89 (89.12): сцепление и износ вида шин на этой дороге и погоде; что поставят в боксах; ход по раскисшей дороге — доля мощности в заезде и в расчёте круга, доля наибольшей скорости
 // 0.51: 8,4 вместо 6,2. В 0.48 тормоза стали «по эпохе» в настоящих числах (0,27–0,54 g), а шины остались игровыми (1,0–1,3 g вбок):
 // машина держала поворот как спортивная, а тормозила вдвое дольше прежнего (со 110 км/ч — 88 м вместо 48) — «при торможении не
 // поворачивает, как по рельсам». Теперь тормоза — та же лестница эпохи (лента 0,42, задние барабаны 0,55, четыре колеса 0,72–0,9,
