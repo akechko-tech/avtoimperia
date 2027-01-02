@@ -18,7 +18,7 @@ const SP=DRIVERS.filter(d=>d.from<2000&&!d.tester).slice();
   ok(r2.indexOf('fangio')<=1,'Монако 1957: Фанхио — среди двух сильнейших и с параметрами (место '+(r2.indexOf('fangio')+1)+')');}
 // дождевик в дождь сильнее, чем в сухую
 {const D={id:'t81wet',sk:0.7},rc=RACES.find(r=>r.t==='circuit'&&r.y===1960);DRV81A.t81wet='706070706060709960';ATTR81_C.clear();
-  const dry=effSk81(D,0.7,rc);ATTR81_RW.set(rc.key,0.85);const wet=effSk81(D,0.7,rc);ATTR81_RW.delete(rc.key);delete DRV81A.t81wet;
+  const dry=effSk81(D,0.7,rc);ATTR81_RW.set((rc.key||rc.id)+'|'+rc.y,0.85);const wet=effSk81(D,0.7,rc);ATTR81_RW.delete((rc.key||rc.id)+'|'+rc.y);delete DRV81A.t81wet;
   ok(wet>dry+0.02,'дождевик: в дождь '+wet.toFixed(3)+' против '+dry.toFixed(3)+' в сухую');}
 // ---------- расчёт гонки без заезда: победители — как раньше ----------
 newGame('renault','fr','T','normal');G.cash=1e8;

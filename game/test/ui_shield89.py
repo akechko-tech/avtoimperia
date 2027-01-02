@@ -13,7 +13,7 @@ FIT="""()=>{const r=document.querySelector('.sh89-o .sh89-f').getBoundingClientR
 def main():
     t=T('ui_shield89')
     with sync_playwright() as p:
-        b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=ARGS)
+        b=p.chromium.launch(args=ARGS)
         for w,h in ((360,740),(884,1104)):
             pg=t.page(b,w,'duryea-1908-10',h)
             for nm,s in (('ru',RU),('en',EN),('crosley',CRO),('record',REC)):

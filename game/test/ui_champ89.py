@@ -14,7 +14,7 @@ def wait(pg,n=60):
         pg.wait_for_timeout(300)
     return False
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=ARGS)
+    b=p.chromium.launch(args=ARGS)
     for w,h in ((360,740),(884,1104)):
         pg=t.page(b,w,'duryea-1908-10',h);pg.evaluate("()=>{window.NG88_FORCE=1}")
         r=pg.evaluate(SEAS,['aaa',1909,'me']);t.ck(r[0]==1,f'{w}: одно событие {r}')

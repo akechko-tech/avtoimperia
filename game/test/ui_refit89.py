@@ -12,7 +12,7 @@ STILL="()=>Promise.all([sheet,sb].flatMap(e=>e.getAnimations()).map(a=>a.finishe
 TAP="""q=>{const e=document.querySelector(q),r=e.getBoundingClientRect(),h=document.elementFromPoint((r.left+r.right)/2,(r.top+r.bottom)/2);if(!(h&&(h===e||e.contains(h))))return 'накрыта: '+(h&&(h.id||h.className||h.tagName));e.click();return '';}"""
 def tap(pg,w,q):pg.evaluate(STILL);r=pg.evaluate(TAP,q);t.ck(not r,f'{w}: кнопка {q} {r}')
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=ARGS)
+    b=p.chromium.launch(args=ARGS)
     for w,h in ((360,740),(884,1104)):
         pg=t.page(b,w,'toyoda-1961-06',h)
         mid=pg.evaluate("()=>{G.cash=Math.max(G.cash,1e9);tab='models';const m=G.models.find(x=>x.status==='prod');setOpen('md'+m.id,true);setOpen('cfg83',true);render();return m.id;}");pg.wait_for_timeout(300)

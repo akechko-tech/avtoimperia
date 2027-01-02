@@ -5,7 +5,7 @@ from _ui88 import *
 t=T('ui_deal89');ck=t.ck
 IX="(n)=>COMPS.us.findIndex(x=>x.n===n)"
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=ARGS)
+    b=p.chromium.launch(args=ARGS)
     for w,h in ((360,740),(884,1104)):
         pg=t.page(b,w,'duryea-1908-10',h);js=pg.evaluate;tg=f'{w}'
         js("()=>{G.y=1909;G.m=9;G.pending=[];render();}");i=js(IX,'Pierce-Arrow')

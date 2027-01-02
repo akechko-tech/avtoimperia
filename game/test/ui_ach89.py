@@ -9,7 +9,7 @@ t=T('ui_ach89')
 # картина в щите: сцена нарисована вместе с машиной (sh89Scene ставит cv.ok), а не один фон
 CAR="(q)=>{const L=[...document.querySelectorAll(q+' .sh89-pic')].filter(e=>e.querySelector('canvas,img'));return L.length>1&&[...SC89.cache.values()].length>0&&[...SC89.cache.values()].every(c=>c.ok);}"
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=ARGS)
+    b=p.chromium.launch(args=ARGS)
     for w,h in((360,740),(884,1104)):
         pg=t.page(b,w,'duryea-1908-10',h)
         pg.evaluate("()=>{tab='log';render();const e=document.getElementById('fc-ach80');if(e&&e.classList.contains('folded'))e.querySelector('.f81-h').click();const q=document.getElementById('fc-ach80');q&&scrollTo(0,q.getBoundingClientRect().top+scrollY-80);}");pg.wait_for_timeout(400)

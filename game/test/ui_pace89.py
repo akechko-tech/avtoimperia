@@ -5,7 +5,7 @@ from _ui88 import T,ARGS
 t=T('ui_pace89')
 OPEN="""()=>{G.y=1909;G.m=10;G.pending=[];const rc=RACES.find(r=>r.key==='vanderbilt-1909');G.raceDone={};const A=G.models.find(m=>/MSM 20/.test(m.name));RS={key:rc.key,entries:[{drv:'me',car:A.id,prep:2,tyre:'hard',gear:0}],open:0,mode:'drive',more:false};renderRaceSetup();return document.querySelector('.sheet,#sheet').innerText}"""
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=ARGS)
+    b=p.chromium.launch(args=ARGS)
     for w,h in ((360,740),(884,1104)):
         pg=t.page(b,w,'duryea-1908-10',h);tx=pg.evaluate(OPEN);t.shot(pg,f'{w}-1-zayavka')
         t.ck('быстрее всех здесь' in tx and 'медленнее на' in tx,f'{w}: итог на кнопках машин')

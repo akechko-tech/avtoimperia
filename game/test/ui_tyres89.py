@@ -11,7 +11,7 @@ GEO="""()=>{const r=e=>{const b=e.getBoundingClientRect();return [b.left,b.top,b
   for(const id of ['rMsg','rPit','rSvc','rBoard','rReset','rCap','rNote','rMap','rGrip']){const e=document.getElementById(id);if(id!=='rMap'&&!vis(e)||!e||e.hidden)continue;const a=r(e);if(a[2]-a[0]<2)continue;for(const b of B)if(a[0]<b[2]-1&&b[0]<a[2]-1&&a[1]<b[3]-1&&b[1]<a[3]-1){X.push(id);break;}}
   return {on:!!(q&&!q.hidden),n:B.length,small:B.filter(b=>b[2]-b[0]<43.5||b[3]-b[1]<43.5).length,out:B.filter(b=>b[0]<0||b[2]>innerWidth+.5||b[3]>innerHeight).length,x:X,pit:(document.getElementById('rPit')||{}).textContent,msg:document.getElementById('rMsg').textContent};}"""
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=ARGS)
+    b=p.chromium.launch(args=ARGS)
     for w,h in ((360,740),(884,1104)):
         pg=t.page(b,w,'duryea-1908-10',h);nm=str(w);js=pg.evaluate
         # заявка фирмы: 1908 год
