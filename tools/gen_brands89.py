@@ -13,9 +13,17 @@ OWN=[dict(brand='Pierce-Arrow',country='us',y0=1909,y1=1909,model='Model 36',**{
 DROP={('Mors','Grand Prix 1908'):'гоночная, не серийная'}
 # мощность налоговая (по названию или по формуле RAC/CV), настоящей в источнике нет — считается по классу и году
 TAX={('Rover','8'),('Vauxhall','Prince Henry'),('Singer','Ten')}
+# правка слов: немецкое Limousine, чешское limuzína и итальянское berlina — седан, а не лимузин; «малый легковой» — не кузов
+SEDAN={'de','cz','it'}   # кроме пульман-лимузинов и машин, у которых лимузин назван в английском источнике
+WORDS={('Duryea','Four-wheel phaeton'):dict(frame='дерево, усиленное сталью'),('Nissan','DAT (Kaishinsha)'):dict(body=''),('Thulin','Thulin A'):dict(body='')}
+def words(r):
+    r=dict(r,**WORDS.get((r['brand'],r['model']),{}))
+    if r['country'] in SEDAN and '//en.' not in r['src'][0]:r['body']='/'.join(p if 'пульман' in p else p.replace('лимузин','седан') for p in (r['body'] or '').split('/'))
+    if 'рамный кузов' in (r['frame'] or ''):r['frame']='отдельная рама'
+    return r
 LAND={'США':'us','Великобритания':'uk','Германия':'de','Франция':'fr','Италия':'it','Япония':'jp','СССР':'ru','Россия':'ru','Китай':'cn','Индия':'in'}
 drop=[];tax=[];out=OrderedDict()
-for r in OWN+rows:
+for r in map(words,OWN+rows):
     k=(r['brand'],r['model']);why=DROP.get(k)
     if not why and r['brand']=='Stanley':why='паровая: паровых узлов в игре нет'
     if not why and not r['cyl']:why='число цилиндров неизвестно'
