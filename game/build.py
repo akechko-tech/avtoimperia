@@ -127,6 +127,12 @@ def media_links():
         if not os.path.isdir(src) or os.path.lexists(dst): continue
         try: os.symlink(src, dst)
         except Exception as e: print('link', d, e)
+    # 0.89 (89.18): щиты достижений — только своя папка (docs/img целиком подключать нельзя: проверки из dist рассчитаны на игру без фото)
+    src = os.path.join(ROOT, 'docs', 'img', 'shield'); dst = os.path.join(HERE, 'dist', 'img', 'shield')
+    if os.path.isdir(src) and not os.path.lexists(dst):
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        try: os.symlink(src, dst)
+        except Exception as e: print('link', 'shield', e)
 if __name__ == '__main__':
     # python3 game/build.py                — русская (и английская, если game/i18n/config.json её включает)
     # python3 game/build.py --lang en      — только английская: docs/en.html и assets/en.html; --pseudo — метки вместо перевода; --strict — без перевода не собирать
