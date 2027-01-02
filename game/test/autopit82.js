@@ -14,7 +14,7 @@ for(const rc of L){G.y=rc.y;G.m=rc.m;const a=aiCarMd(rc.y);Object.assign(md,a,{i
     const wet=k%2,worn=(k>>1)%2,dent=(k>>2)%2;if(R.wx)R.wx.rain=wet;R.wetK=wet?0.9:0;if(worn){me.tw=[70,72,80,82];twSync(me);}if(dent){dz81(me).l=45;dmgApply81(me);}
     // старт за полкруга до съезда
     let i=Math.round(T.n*0.45);const p=T.pts[i],t=T.T[i];me.idx=i;me.lap=0;me.x=p[0];me.z=p[2];me.yaw=Math.atan2(t[0],t[1]);me.vx=8;me.vy=me.r=0;me.gear=2;trackLocal(T,me);me.crashN=0;
-    let off=0,cr=0,inn=0;for(let f=0;f<60*240&&R&&!R.done;f++){const dt=1/60;R.t+=dt;R.time+=dt;R.wetK=wet?0.9:0;const d=apit81Dist(me,T);if(!me.autoPit&&!me.pitRail&&!inn){me.autoPit=true;}
+    let off=0,cr=0,inn=0;for(let f=0;f<60*240&&R&&!R.done;f++){const dt=1/60;R.t+=dt;R.time+=dt;R.wetK=wet?0.9:0;const d=apit81Dist(me,T);if(!me.autoPit&&!me.pitRail&&!inn){me.autoPit=true;me.pitCall=true;/* 0.89: как кнопка «В боксы» — заказ и приказ вместе; без приказа водитель к съезду не готовится, и поздний заезд теперь не берётся (89.1) */}
       const far=!me.apit&&!me.pitRail;if(far){me.player=false;aiControl(me,T,dt);me.player=true;}else playerControl(me,dt);
       raceTick(dt);if(!R)break;if(me.pitRail){inn=1;break;}if(!far){if(latOut(me,T)>1.2)off++;}if(me.crashN>cr&&!far)cr=me.crashN;else if(far)cr=me.crashN=0;if(me.lap>0&&me.idx>T.n*0.1)break;if(me.dnf||me.stopT>0)break;}
     n++;if(off>6){out++;o1++;}if(cr){hit++;h1++;}if(!inn){miss++;m1++;}if(__V&&(off>6||cr||!inn))console.log('  '+rc.key+' '+k+(wet?' мокро':' сухо')+(worn?' стёртые':'')+(dent?' помятый бок':'')+': вне дороги '+off+' удар '+cr+' '+(inn?'':'въезд пропущен '+(me.dnf||me.stopWhy||'')+' v '+(me.vx*3.6|0)+' i '+me.idx+'/'+T.n));

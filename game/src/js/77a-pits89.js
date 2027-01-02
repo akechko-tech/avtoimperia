@@ -40,7 +40,8 @@ function plEnds89(trk){const P=trk.pl;if(!P)return;P.w0=P.w1=undefined;if(P.form
 function plWallAt89(T,s){const P=T.pl;if(!P||P.w0===undefined||s<P.w0||s>P.w1)return 0;const f=s/T.step,i=Math.floor(f),t=f-i,n=T.n,a=T.plWall[((i%n)+n)%n],b=T.plWall[(((i+1)%n)+n)%n];return a>0&&b>0?a+(b-a)*t:Math.max(a||0,b||0);}
 // наименьшее смещение оси машины от оси трассы, при котором она целиком со стороны пит-лейна (−1e9 — стенки рядом нет)
 function plSafe89(T,c,s){const P=T.pl;if(!P||P.w0===undefined)return -1e9;const h=plLen81(c)/2+0.5;if(s<P.w0-h||s>P.w1+h)return -1e9;
-  const q=clamp(s,P.w0,P.w1);return plWallAt89(T,q)+0.45+PL89.hw+PL89.mar+plFast81(P,s,T.W)-plFast81(P,q,T.W);}   // машина идёт вдоль дорожки: мерка — от оси полосы, стенка против середины машины
+  // машина идёт вдоль дорожки: мерка — от оси полосы; стенка — против носа, середины и хвоста (где стенка и полоса расходятся, берётся худшее)
+  const f=plFast81(P,s,T.W),add=0.45+PL89.hw+PL89.mar;let m=-1e9;for(const k of [-1,0,1]){const q=clamp(s+k*(h-0.5),P.w0,P.w1),v=plWallAt89(T,q)+add+f-plFast81(P,q,T.W);if(v>m)m=v;}return m;}
 // рядом со стенкой машина на рельсе — всегда за ней (зовёт pitTick81)
 function plKeep89(c,T){if(!c.pitRail)return;const sf=plSafe89(T,c,c.pS);if(c.pLat<sf){c.pLat=sf;if(c.lv83<0)c.lv83=0;}}
 // мерка — от оси быстрой полосы: дорожка уходит от трассы сама (в Монако — на 0,4 м за метр), машина идёт вдоль неё;
