@@ -8,7 +8,7 @@ const ls=(y,o)=>tyList89(Object.assign({y,t:'circuit'},o)).join();
 CK(ls(1904)==='soft,mid,hard'&&ls(1905)==='soft,mid,hard,stud'&&ls(1919)==='soft,mid,hard,stud'&&ls(1920)==='soft,mid,hard'&&ls(1962)==='soft,mid,hard','до 1963 года дождевых нет, с шипами — 1905–1919');
 CK(ls(1963)==='soft,mid,hard,rain'&&ls(1969)==='soft,mid,hard,rain'&&ls(1970)==='soft,mid,hard,inter,rain','дождевые — с 1963, промежуточные — с 1970');
 CK(ls(1985,{t:'oval'})==='soft,mid,hard'&&ls(1985,{cls81:'stock'})==='soft,mid,hard','на овалах и в NASCAR погодных шин нет');
-CK(slick89({y:1971,t:'circuit'})&&!slick89({y:1970,t:'circuit'})&&!slick89({y:1985,t:'rally'}),'слики — на кольцах с 1971 года');
+CK(ty89Slick({y:1971,t:'circuit'})&&!ty89Slick({y:1970,t:'circuit'})&&!ty89Slick({y:1985,t:'rally'}),'слики — на кольцах с 1971 года');
 CK(tyG89('soft')===1.07&&tyG89('mid')===1.015&&tyG89('hard')===.96&&tyW89('soft')===1.25&&tyW89('mid')===1&&tyW89('hard')===.8,'сухие: прежние мягкие и жёсткие, средние между ними');
 CK(Math.abs(tyCap89('soft')-1.03)<.002&&Math.abs(tyCap89('hard')-.98)<.002,'классы с пределом сцепления: мягкие и жёсткие — как были');
 // ---------- таблица п. 3: чистый круг ----------
@@ -25,7 +25,7 @@ for(const [id,y] of [['gpacf',1909],['gpacf',1908],['monaco',1937],['monaco',196
     CK(Math.min(...Object.values(S))===S.inter&&pc(S.mid,S.inter)>=1.5&&pc(S.mid,S.inter)<=4&&pc(S.rain,S.inter)>=1.5&&pc(S.rain,S.inter)<=3.5,nm+': сырая — промежуточные лучшие, сухие +'+f(pc(S.mid,S.inter))+', дождевые +'+f(pc(S.rain,S.inter)));
     CK(Math.min(...Object.values(M))===M.rain&&pc(M.inter,M.rain)>=2.5&&pc(M.inter,M.rain)<=4.5&&pc(M.mid,M.rain)>=12,nm+': мокрая — дождевые лучшие, промежуточные +'+f(pc(M.inter,M.rain))+', слик +'+f(pc(M.mid,M.rain)));}
   tySet89(me,'mid');CK(Math.abs(me.grip/g0-1)<1e-9&&Math.abs(me.m-m0)<1e-6&&Math.abs(me.wearK/w0-1)<1e-9,nm+': сменили и вернули — машина прежняя');
-  CK(wear89('rain',0,'asphalt')===3&&wear89('rain',1,'asphalt')<1,nm+': дождевые на сухом горят втрое быстрее');R=null;}
+  CK(ty89Wear('rain',0,'asphalt')===3&&ty89Wear('rain',1,'asphalt')<1,nm+': дождевые на сухом горят втрое быстрее');R=null;}
 // аквапланирование — только у слика в луже
 {const me=put(RCK('monaco',1985),'mid');R.wetK=1;R.rainK=.9;me.vx=30;me.surf='puddle';tyTick89();const a=me.tk89;me.tyreType='rain';tyTick89();CK(a<.3&&me.tk89>1,'слик в луже всплывает ('+a.toFixed(2)+'), дождевая — нет ('+me.tk89.toFixed(2)+')');R=null;}
 // ---------- пробег ----------
@@ -40,16 +40,16 @@ const go=(rc,P,sw)=>{scnWxPlan=()=>P;const me=put(rc,'mid');scnWxPlan=plan0;me.f
 {const me=put(RCK('monaco',1985),'mid');R.wetK=0;me.tw=[5,5,5,5];twSync(me);CK(twPlan(me,true).length===0,'свежие средние менять незачем');me.tyNext89='rain';CK(twPlan(me,true).length===4,'другой вид — все четыре колеса');const S=pitPlan(me,R.trk);CK(S.what.includes('дождевые шины'),'подпись: '+S.what.join(', '));pitDone(me);CK(me.tyreType==='rain'&&me.tyNext89===null&&me.tw.every(x=>x===0),'после остановки — дождевые');
   R.wetK=1;R.rainK=.9;me.tyreType='mid';pitPlan(me,R.trk);CK(me.tyGo89==='rain','ничего не выбрано — ставят то, что отметил инженер');R=null;}
 // ---------- прогноз ----------
-{const E={a:[0,0],b:[0,0],c:[0,0]};let t1=0;for(const r of RACES){const X=tyWx89(r),F=forecast89(r);if(!/^Сейчас /.test(F.t)||F.lv<0||F.lv>2)t1++;if(X.now||noWet89(r)||X.terr==='snow')continue;const real=X.P.some(p=>p[2]>.2),e=E[r.y<1950?'a':r.y<1980?'b':'c'];e[1]++;if(real&&X.lv===0||!real&&X.lv===2)e[0]++;}
+{const E={a:[0,0],b:[0,0],c:[0,0]};let t1=0;for(const r of RACES){const X=tyWx89(r),F=ty89Forecast(r);if(!/^Сейчас /.test(F.t)||F.lv<0||F.lv>2)t1++;if(X.now||ty89NoWet(r)||X.terr==='snow')continue;const real=X.P.some(p=>p[2]>.2),e=E[r.y<1950?'a':r.y<1980?'b':'c'];e[1]++;if(real&&X.lv===0||!real&&X.lv===2)e[0]++;}
   CK(t1===0,'прогноз есть у каждой гонки');const q=e=>e[0]/Math.max(1,e[1]);CK(E.a[0]>0&&q(E.a)>q(E.c),'ошибается: до 1950 — '+(q(E.a)*100).toFixed(0)+' %, 1950–1979 — '+(q(E.b)*100).toFixed(0)+' %, с 1980 — '+(q(E.c)*100).toFixed(0)+' %');
   // погода заявки — та же, что в заезде
-  let bad=0,n=0;for(const k of ['monaco','begp','degp','itgp','gpacf'])for(const y of [1937,1965,1985]){const rc=RCK(k,y);if(!rc||rc.y!==y)continue;WX89.clear();const P=JSON.stringify(tyWx89(rc).P);put(rc);n++;if(JSON.stringify(R.scn.wxP)!==P)bad++;R=null;}CK(n>=8&&!bad,'план погоды в заявке и в заезде совпал, гонок '+n+', расхождений '+bad);}
+  let bad=0,n=0;for(const k of ['monaco','begp','degp','itgp','gpacf'])for(const y of [1937,1965,1985]){const rc=RCK(k,y);if(!rc||rc.y!==y)continue;TY89_WX.clear();const P=JSON.stringify(tyWx89(rc).P);put(rc);n++;if(JSON.stringify(R.scn.wxP)!==P)bad++;R=null;}CK(n>=8&&!bad,'план погоды в заявке и в заезде совпал, гонок '+n+', расхождений '+bad);}
 // ---------- соперники ----------
 {let old=0,nw=0,n=0,one=0,all=0,wrong=0,wetOk=0,wetN=0;G=null;LOAD('duryea-1908-10');const rf=RACES.filter((r,i)=>i%11===0&&r.y>=1900&&r.y<2000);for(const r of rf){G.y=r.y;let L=[];try{L=raceField(r,G,1,[]);}catch(e){continue;}if(L.length<4)continue;all++;if(new Set(L.map(e=>e.tyre)).size===1)one++;
     L.forEach(e=>{if(!tyList89(r).includes(e.tyre))wrong++;if(tyWxPick89(r,e.cls==='moto')){wetN++;if(tyWeather89(e.tyre))wetOk++;return;}if(tyWeather89(e.tyre)||e.tm84)return;n++;nw+=tyG89(e.tyre)*(e.gk89||1);old+=e.cls==='moto'?1.07:e.priv&&e.spec?.96:1.015;});}
   CK(all>40&&one/all<=.5,'один вид у всего поля — в '+one+' гонках из '+all);CK(!wrong,'чужих своему году шин у соперников нет');CK(Math.abs(nw/old-1)<.006,'сцепление поля на сухом — прежнее: ×'+(nw/old).toFixed(4)+' (машин '+n+')');CK(wetN>10&&wetOk/wetN>.7&&wetOk<wetN,'в дождь на погодных '+wetOk+' из '+wetN+', остальные рискуют');}
 // ---------- расчёт без заезда ----------
-{const rc=Object.assign({},RCK('monaco',1985),{key:'t89-wet'}),p0=scnWxPlan;WX89.clear();scnWxPlan=()=>[[0,'overcast',.9,0]];tyWx89(rc);scnWxPlan=p0;const md=LEAD83(rc),was=CTX81.rc;CTX81.rc=rc;const q=k=>tyCalc89(k,rc,md);CK(q('rain')===1&&q('inter')<1&&q('mid')<.92,'ливень: дождевые ×1, промежуточные ×'+q('inter').toFixed(2)+', средние ×'+q('mid').toFixed(2));CTX81.rc=was;
+{const rc=Object.assign({},RCK('monaco',1985),{key:'t89-wet'}),p0=scnWxPlan;TY89_WX.clear();scnWxPlan=()=>[[0,'overcast',.9,0]];tyWx89(rc);scnWxPlan=p0;const md=LEAD83(rc),was=CTX81.rc;CTX81.rc=rc;const q=k=>tyCalc89(k,rc,md);CK(q('rain')===1&&q('inter')<1&&q('mid')<.92,'ливень: дождевые ×1, промежуточные ×'+q('inter').toFixed(2)+', средние ×'+q('mid').toFixed(2));CTX81.rc=was;
   const pl=k=>{let s=0;for(let i=0;i<60;i++){SEED(100+i);const C=raceCalc({rc,mode:'calc',entries:[{drv:'me',md,prep:3,tyre:k,gear:0}]}),me=C.res.find(r=>r.you);s+=me.pos;}return s/60;};const a=pl('rain'),b=pl('mid');CK(b>a+.3,'среднее место в ливень: на дождевых '+a.toFixed(1)+', на средних '+b.toFixed(1));
   CK(tyCalc89('auto',rc,md)===1,'без выбора (тихий расчёт) — прежняя сила');}
 // ---------- заявка и старые сохранения ----------
