@@ -1,4 +1,4 @@
-{"file":"_common","units":958,"words":1035,"list":[
+{"file":"_common","units":957,"words":1034,"list":[
 {"id":"xi7y161k9s","ru":"Завод","at":"поле plant","n":5,"en":"Factory","f":"00-errlog80"},
 {"id":"r255afgfm4","ru":"Финансы","at":"поле fin","n":6,"en":"Finance","f":"00-errlog80"},
 {"id":"lj43ljyeso","ru":"Модели","at":"поле models","n":3,"en":"Models","f":"00-errlog80"},
@@ -405,7 +405,7 @@
 {"id":"7jvvotvr6w","ru":"Милан","at":"поле city","n":8,"en":"Milan","f":"03b-brands"},
 {"id":"9wpu9jnryl","ru":"Закрыть","at":"кнопка","n":33,"en":"Close","f":"03b-brands"},
 {"id":"ihqjpo2855","ru":"с {1} года","at":"brandHTML()","h":["H.from"],"n":8,"f":"03b-brands"},
-{"id":"a8g27xszfj","ru":"за {1}","at":"brandHTML()","h":["s.y-1"],"n":8,"f":"03b-brands"},
+{"id":"a8g27xszfj","ru":"за {1}","at":"brandHTML()","h":["s.y-1"],"n":9,"f":"03b-brands"},
 {"id":"jvc0frd85x","ru":"с января","at":"brandHTML()","n":3,"f":"03b-brands"},
 {"id":"oxf1cdz53j","ru":"Трицикл De Dion-Bouton","at":"поле models","n":3,"f":"03c-moto"},
 {"id":"fceihabduh","ru":"Ввоз из Европы","at":"поле n","n":3,"f":"03c-moto"},
@@ -890,7 +890,6 @@
 {"id":"x8pxuw2pzm","ru":"{1} · частник","at":"mq","h":["o.name"],"n":3,"f":"42-race-render"},
 {"id":"wt7bb8354d","ru":", призовые {1}","at":"addLog()","h":["money(cw)"],"n":3,"f":"43-season"},
 {"id":"jx5g68x95j","ru":"гонщик","at":"fest()","n":3,"f":"43-season"},
-{"id":"3vrt8nm090","ru":"за {1}{2}","at":"поле deck","h":["fmtRaceTime(row.fin*k)","row.ss82?' на спецучастках':''"],"n":3,"f":"43-season"},
 {"id":"35mbr6lq3f","ru":"Пари","at":"esc()","n":3,"f":"43-season"},
 {"id":"pnmiqomrp8","ru":"выиграно","at":"openSheet()","n":3,"f":"43-season"},
 {"id":"41w5a98jox","ru":"«Формула-1»","at":"поле f1","n":5,"f":"43b8-drv82"},
