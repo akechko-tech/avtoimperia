@@ -204,6 +204,7 @@ function achSheet89(s,k){const D=def89(k);if(!D)return;const lv=achLvl89(s,k),v=
 function histLine89(k,D,h,n){if(h.cap)return h.cap;if(h.t==='tt')return `${h.Y.length>1?'Титулы':'Титул'}: ${h.Y.join(', ')}${h.car?` · ${h.car}`:''}`;
   if(h.t==='drv')return `${n===1?'Первая':n+'-я'} — ${h.race}, ${date89(h.date)}${h.car?` · ${h.car}`:''}${h.total?`. Всего — ${h.total}`:''}`;
   return `${h.race?`${k==='records'||k==='air'?'':`${n===1?'Первая':n+'-я'} — `}${h.race}, ${date89(h.date)}. `:''}${h.total!=null?`Всего — ${numT89(k,h.total)}${h.years?`, ${h.years}`:''}`:h.years||''}${h.car?` · ${h.car}`:''}`;}
+ladder81=function(s,k,n){const D=def89(k),i=D?D.st.indexOf(n):-1,h=i<0?null:pick89(s,k,i);return h?{k,n,c:h.c,who:h.who,total:h.total,years:h.years||h.y,story:h.story,end:h.end||'',src:h.src[0]||''}:null;};
 achSheet80=function(s,k){achSheet89(s,k==='wins'?'firm:all':k);};
 Object.assign(ACT,{ach80:d=>achSheet80(G,d.k),ach89:d=>achSheet89(G,d.k),ach89s:d=>{const sp=achSpec89(G,d.k,+d.v);if(sp)show89(sp);},
   ach89c:d=>{const s=G;(s.ach89c=s.ach89c||{})[d.k+'|'+d.v]=d.id;try{save();}catch(e){errQuiet(e);}achSheet89(s,d.k);}});

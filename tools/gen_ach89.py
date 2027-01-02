@@ -156,13 +156,15 @@ for s,Y in C.items():
     for n in mix:mk.pop(n,None)
     f=lambda M:[[n,sorted({a for a,_ in L}),next((c for _,c in reversed(sorted(L)) if c and '/' not in c),'')] for n,L in sorted(M.items(),key=lambda q:(-len({a for a,_ in q[1]}),q[1][0][0]))]
     TT[sn]={'d':f(dr),'m':f(mk)}
-# грузовики: титулы классов по машинам чемпионов
-with open(os.path.join(R,'research/0.81/series/etrc_champions.tsv'),encoding='utf-8') as fh:
-    TM={}
-    for q in csv.DictReader(fh,delimiter='\t'):
-        n=re.sub(r'^Phoenix ','',q['truck'] or '').split(' ')[0]
-        if n:TM.setdefault(n,[]).append(int(q['year']))
-    if 'etrc' in TT:TT['etrc']['m']=[[n,sorted(Y),''] for n,Y in sorted(TM.items(),key=lambda q:-len(q[1]))]
+# грузовики: в таблице серии марки-чемпиона нет — счёт по исследованию (машины чемпионов)
+if 'etrc' in TT:
+    TT['etrc']['m']=[]
+    for o in TST:
+        if o['metric']!='titles_truck':continue
+        Y=[int(y) for y in re.findall(r'\d{4}',str(o.get('years') or ''))]
+        if len(Y)!=o['total']:Y=[int(y) for y in re.findall(r'\d{4}',str(o.get('note') or '').split(' = ')[0])]
+        if len(Y)==o['total']:TT['etrc']['m'].append([o['who'],sorted(Y),''])
+        else:drop.append((o['who'],o['step'],'titles_truck','годы не перечислены'))
 TS={}
 for o in TST:
     s={'titles_f1':'f1','titles_wrc':'wrc','titles_truck':'etrc'}.get(o['metric'])

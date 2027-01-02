@@ -40,18 +40,21 @@
   "step": 1000,
   "c": "fr",
   "who": "Facel Vega",
-  "total": 2900,
+  "total": 2897,
   "years": "1954–1964",
   "year_best": null,
   "model": "Facellia",
-  "model_y": null,
+  "model_y": 1960,
   "plant": "Коломб, Франция",
   "story_ru": "Дорогие купе с американскими V8 для состоятельных клиентов.",
   "end_ru": "Выпуск закрыт в 1964 году после неудачи малой модели Facellia.",
   "src": [
-   "https://en.wikipedia.org/wiki/Facel_Vega"
+   "https://en.wikipedia.org/wiki/Facel_Vega",
+   "https://www.amicale-facel-vega.fr/production-facel-vega/production",
+   "https://fr.wikipedia.org/wiki/Facel_Vega"
   ],
-  "note": "модель и завод по памяти, сверить"
+  "note": "всего 2897 (клуб марки); самая массовая — Facellia, 1045; завод в Коломбе",
+  "chk": "fixed"
  },
  {
   "metric": "cars",
@@ -76,7 +79,7 @@
   "step": 1000,
   "c": "it",
   "who": "De Tomaso",
-  "total": 7200,
+  "total": 8370,
   "years": "1959–2004",
   "year_best": null,
   "model": "Pantera",
@@ -85,9 +88,12 @@
   "story_ru": "Алехандро де Томазо делал в Модене спорткары с американскими V8; только Pantera за 1971–1973 годы — 6128 машин.",
   "end_ru": "Фирма ликвидирована в 2004 году.",
   "src": [
-   "https://en.wikipedia.org/wiki/De_Tomaso"
+   "https://en.wikipedia.org/wiki/De_Tomaso",
+   "https://skiddmark.com/de-tomaso",
+   "http://www.carsfromitaly.net/others/detomaso.html"
   ],
-  "note": "total — оценка (все Pantera + малые серии); надёжно лишь: >6128 и <10000"
+  "note": "сумма дорожных моделей по заводской сводке 2001: Pantera 7260 + Vallelunga 56 + Mangusta 402 + Deauville 244 + Longchamp 409 ≈ 8370",
+  "chk": "fixed"
  },
  {
   "metric": "cars",
@@ -150,7 +156,7 @@
   "step": 1000,
   "c": "in",
   "who": "REVA",
-  "total": 4600,
+  "total": 4000,
   "years": "2001–2016",
   "year_best": null,
   "model": "REVAi (G-Wiz)",
@@ -161,7 +167,8 @@
   "src": [
    "https://en.wikipedia.org/wiki/Reva_Electric_Car_Company"
   ],
-  "note": "total — оценка, подтверждено 4000 к 2011"
+  "note": "точный итог не найден; оставлено подтверждённое прежде: 4000 к марту 2011 (ступень та же)",
+  "chk": "fixed"
  },
  {
   "metric": "cars",
@@ -252,9 +259,12 @@
   "story_ru": "Трёхколёски с кожзаменителем вместо кузова; всего 16 680, из них 15 300 трёхколёсных.",
   "end_ru": "Четырёхколёсный преемник успеха не имел.",
   "src": [
-   "https://cs.wikipedia.org/wiki/Velorex"
+   "https://cs.wikipedia.org/wiki/Velorex",
+   "https://velorex.com/history/production",
+   "https://velorex.com/faq"
   ],
-  "note": "модель и завод по памяти"
+  "note": "16 680; самая массовая 16/350 — 12 000 (сайт Velorex); Сольнице",
+  "chk": "ok"
  },
  {
   "metric": "cars",
@@ -374,7 +384,7 @@
   "step": 100000,
   "c": "it",
   "who": "Innocenti",
-  "total": 950000,
+  "total": 888661,
   "years": "1961–1993",
   "year_best": 1972,
   "model": "Innocenti Mini",
@@ -386,27 +396,31 @@
    "https://en.wikipedia.org/wiki/Innocenti",
    "https://www.registroinnocenti.org/storia-della-innocenti-auto"
   ],
-  "note": "total — оценка: 837161 за 1966–1993 плюс ~110 тыс. 1961–1965; близко к 1 млн"
+  "note": "888 661 — сумма опубликованных лет (1962, 1963, 1966–1993), без 1961, 1964, 1965; ступень 100 000 верна",
+  "chk": "fixed"
  },
  {
   "metric": "cars",
   "step": 100000,
   "c": "se",
   "who": "Polestar",
-  "total": 260000,
+  "total": 285000,
   "years": "2017–…",
   "year_best": 2025,
   "model": "Polestar 2",
   "model_y": null,
   "plant": "Гётеборг (заводы в Китае)",
-  "story_ru": "Шведская электромарка; только Polestar 2 — более 190 тысяч.",
+  "story_ru": "Шведская электромарка; только Polestar 2 — более 200 тысяч.",
   "end_ru": "Работает.",
   "src": [
    "https://media.polestar.com/global/en/media/pressreleases/673164",
-   "https://investors.polestar.com/static-files/21fe6f80-9328-4d48-a672-29e5a6eaed12"
+   "https://investors.polestar.com/static-files/21fe6f80-9328-4d48-a672-29e5a6eaed12",
+   "https://www.autonext.co/news/polestar-2-production-ends-china",
+   "https://media.polestar.com/releases/1026?lang=ww_WW"
   ],
-  "note": "total — оценка (150000 к 08.2023 + поставки 2024–2025)",
-  "y": 2022
+  "note": "около 285 000 продано за 2021 — сентябрь 2026; Polestar 2 — свыше 200 000",
+  "y": 2022,
+  "chk": "fixed"
  },
  {
   "metric": "cars",
@@ -479,9 +493,11 @@
   "end_ru": "Производство остановлено в 2014 году.",
   "src": [
    "https://carbasket.in/hindustan-ambassador-1957-history-first-car-india-celebrities-carbasket",
-   "https://en.wikipedia.org/wiki/Hindustan_Ambassador"
+   "https://en.wikipedia.org/wiki/Hindustan_Ambassador",
+   "https://www.nzz.ch/mobilitaet/vergessene-automarken-hindustan-unverwuestlicher-ambassador-ld.1692026"
   ],
-  "note": "total по слабому источнику (4–4,5 лакха только Ambassador)"
+  "note": "источники расходятся (0,45–0,9 млн Ambassador); ступень 100 000 в обоих случаях",
+  "chk": "ok"
  },
  {
   "metric": "cars",
@@ -527,7 +543,7 @@
   "step": 1000000,
   "c": "uk",
   "who": "Morris",
-  "total": 3000000,
+  "total": 1000000,
   "years": "1913–1984",
   "year_best": null,
   "model": "Minor",
@@ -539,8 +555,9 @@
    "https://sandiegobritishcarday.org/statistics/morris-vehicle-production-history-statistics",
    "https://www.aronline.co.uk/facts-and-figures/in-production/in-production-cowley-timeline"
   ],
-  "note": "total точный не найден: >1 млн (1939), Minor один 1 583 619; <10 млн; total=3 млн — грубая оценка",
-  "y": 1939
+  "note": "точный итог не найден; total = подтверждённый минимум (миллионный Morris 22.05.1939)",
+  "y": 1939,
+  "chk": "fixed"
  },
  {
   "metric": "cars",
@@ -550,15 +567,18 @@
   "total": 6209938,
   "years": "1934–1978",
   "year_best": null,
-  "model": "Aronde",
-  "model_y": null,
+  "model": "1100",
+  "model_y": 1973,
   "plant": "Пуасси, Франция",
   "story_ru": "Анри Пиголци начал с лицензионных Fiat и дошёл до своих моделей.",
   "end_ru": "С 1970 года часть Chrysler Europe, марку сняли в конце 1970-х.",
   "src": [
-   "https://en.wikipedia.org/wiki/Simca"
+   "https://en.wikipedia.org/wiki/Simca",
+   "https://www.allpar.com/d3/cars/adopted/simca/1204.html",
+   "https://www.simcatalbotclub.org/simca-1100"
   ],
-  "note": "цифра до 1973; модель 1100 могла быть массовее — сверить"
+  "note": "самая массовая — Simca 1100 (около 2,2 млн), а не Aronde; total — по en-wiki до 1973",
+  "chk": "fixed"
  },
  {
   "metric": "cars",
@@ -705,10 +725,13 @@
   "story_ru": "4 июня 1924 года выпущен десятимиллионный Ford.",
   "end_ru": "Фирма работает.",
   "src": [
-   "https://automotivehistory.org/the-ten-millionth-ford"
+   "https://automotivehistory.org/the-ten-millionth-ford",
+   "https://classiccarsarena.com/magazine/features/model-t-production-numbers-by-year",
+   "http://www.mtfca.com/encyclo/fdprod.htm"
   ],
-  "note": "total — нижняя граница; Model T 1923 — лучший год по памяти",
-  "y": 1924
+  "note": "лучший год 1923 — 2 011 125 Model T подтверждён; total — нижняя граница",
+  "y": 1924,
+  "chk": "ok"
  },
  {
   "metric": "cars",
@@ -757,16 +780,19 @@
   "total": 10000000,
   "years": "1899–…",
   "year_best": null,
-  "model": "Kadett",
-  "model_y": null,
+  "model": "Kadett B",
+  "model_y": 1965,
   "plant": "Рюссельсхайм",
   "story_ru": "Десятимиллионный Opel собран 6 сентября 1971 года.",
   "end_ru": "Сегодня в Stellantis.",
   "src": [
-   "https://www.media.stellantis.com/em-en/opel/press/50-years-ago-opel-celebrated-production-of-10-millionth-automobile"
+   "https://www.media.stellantis.com/em-en/opel/press/50-years-ago-opel-celebrated-production-of-10-millionth-automobile",
+   "https://www.media.stellantis.com/em-en/opel/press/opel-kadett-and-astra-85-years-as-defining-force-of-compact-class",
+   "https://www.auto-medienportal.net/artikel/detail/60829"
   ],
-  "note": "model по памяти",
-  "y": 1971
+  "note": "10-миллионный — Rekord C Caravan; Kadett B (2,6 млн, 1965–1973) — самая успешная к тому времени",
+  "y": 1971,
+  "chk": "fixed"
  },
  {
   "metric": "cars",
@@ -800,10 +826,13 @@
   "story_ru": "Десятимиллионная Toyota выпущена в январе 1972 года.",
   "end_ru": "Фирма работает.",
   "src": [
-   "https://global.toyota/en/detail/7585383"
+   "https://global.toyota/en/detail/7585383",
+   "https://global.toyota/en/detail/157284",
+   "https://pressroom.toyota.com/toyota-marks-50-millionth-corolla-sold"
   ],
-  "note": "model по памяти",
-  "y": 1972
+  "note": "10 млн — январь 1972; Corolla — самая массовая модель (50 млн к 2021)",
+  "y": 1972,
+  "chk": "ok"
  },
  {
   "metric": "cars",
@@ -908,7 +937,7 @@
   "step": 10000000,
   "c": "ru",
   "who": "ВАЗ (Лада)",
-  "total": 30000000,
+  "total": 31000000,
   "years": "1970–…",
   "year_best": null,
   "model": "ВАЗ-2101…2107",
@@ -917,10 +946,14 @@
   "story_ru": "Десятимиллионный автомобиль АвтоВАЗа собран в 1986 году.",
   "end_ru": "Завод работает.",
   "src": [
-   "https://ru.wikipedia.org/wiki/ВАЗ-2108"
+   "https://ru.wikipedia.org/wiki/ВАЗ-2108",
+   "https://avtoray.ru/news/lada-est-tridtsat-pervyy-million",
+   "https://autoreview.ru/news/avtovaz-vypustil-30-millionnuyu-ladu",
+   "https://vazbook.libavtograd.ru/vaz-hronika"
   ],
-  "note": "total ~30 млн по памяти, сверить",
-  "y": 1986
+  "note": "31-миллионная — 19.03.2024; 10-миллионный ВАЗ — 9.10.1986",
+  "y": 1986,
+  "chk": "fixed"
  },
  {
   "metric": "motos",
@@ -1068,8 +1101,9 @@
   "src": [
    "https://triumph-mediakits.com/en/news-articles/one-millionth-hinckley-triumph-kicks-of-the-iconic-british-brand%E2%80%99s-120-year-anniversary-plans.html?highlight=Triumph"
   ],
-  "note": "миллион только Hinckley (без Meriden); model по памяти",
-  "y": 2021
+  "note": "миллион только Hinckley; Bonneville — символ марки, «самая массовая» цифрами не подтверждено",
+  "y": 2021,
+  "chk": "ok"
  },
  {
   "metric": "motos",
@@ -1199,10 +1233,12 @@
   "story_ru": "К 1968 году Honda выпустила десять миллионов мотоциклов.",
   "end_ru": "Фирма работает.",
   "src": [
-   "https://en.wikipedia.org/wiki/Honda"
+   "https://en.wikipedia.org/wiki/Honda",
+   "https://global.honda/en/newsroom/news/2025/c250522aeng.html"
   ],
-  "note": "из прежних данных игры, здесь не перепроверено",
-  "y": 1968
+  "note": "10 млн мотоциклов — 1968 (Honda)",
+  "y": 1968,
+  "chk": "ok"
  },
  {
   "metric": "motos",
@@ -1219,9 +1255,11 @@
   "end_ru": "Выпуск прекращён в 2008 году.",
   "src": [
    "https://en.wikipedia.org/wiki/IZh_(motorcycle)",
-   "https://izh-parts.ru/istoriya/"
+   "https://izh-parts.ru/istoriya/",
+   "https://ironhorse.ru/iz/planeta"
   ],
-  "note": "model по памяти; год 10-миллионного ~1990-е"
+  "note": "10,7-миллионный — 1999; год 10-миллионного не найден (между 1986 и 1999); семейство Планета — самое массовое",
+  "chk": "ok"
  },
  {
   "metric": "motos",
@@ -1256,11 +1294,15 @@
   "story_ru": "28 ноября 1895 года в Чикаго Фрэнк Дюрия выиграл первую автогонку Америки.",
   "end_ru": "Фирма осталась в истории как одна из первых в США.",
   "src": [
-   "ТЗ tz-3 п. 89.9",
-   "https://en.wikipedia.org/wiki/Chicago_Times-Herald_race"
+   "https://en.wikipedia.org/wiki/Chicago_Times-Herald_race",
+   "https://hastingshistoricalsociety.org/2009/08/31/cutting-edge-technology-in-hastings-the-automobile",
+   "https://www.goldenera.fi/gpw1.htm",
+   "https://encyclopedia.chicagohistory.org/pages/2380.html"
   ],
-  "note": "уровень гонки (major) и total=2 (плюс Cosmopolitan 1896) по памяти",
-  "y": 1895
+  "note": "подтверждено: Чикаго 28.11.1895 и гонка журнала Cosmopolitan 30.05.1896, обе — Фрэнк Дюрия",
+  "y": 1895,
+  "series": "гонки Америки 1895–1896",
+  "chk": "ok"
  },
  {
   "metric": "wins_regional",
@@ -1276,11 +1318,14 @@
   "story_ru": "Пятидесятую победу в NASCAR принёс Херб Томас в Рочестере 3 июля 1953 года.",
   "end_ru": "Всего 79 побед, последняя в 1955-м.",
   "src": [
-   "ТЗ tz-3 п. 89.9",
-   "https://en.wikipedia.org/wiki/Hudson_Hornet"
+   "https://en.wikipedia.org/wiki/Hudson_Hornet",
+   "https://www.nascarhall.com/blog/fabulous-hudson-hornets",
+   "https://www.jayski.com/race-results/1953-nascar-grand-national-series/100-miles-at-monroe-county-fairgrounds"
   ],
-  "note": "числа из ТЗ; в NASCAR 1 сезон за сезоном: 12, 27, 22, 17, 1",
-  "y": 1953
+  "note": "79 побед: 1951 — 12, 1952 — 27, 1953 — 22, 1954 — 17, 1955 — 1; 50-я по датам — Томас, Рочестер, 3.07.1953",
+  "y": 1953,
+  "series": "NASCAR Grand National",
+  "chk": "ok"
  },
  {
   "metric": "wins_world",
@@ -1296,11 +1341,13 @@
   "story_ru": "Пятидесятый Гран-при Lotus выиграл в Испании 29 апреля 1973 года.",
   "end_ru": "Всего 79 побед, последняя — Сенна в Детройте в 1987-м.",
   "src": [
-   "ТЗ tz-3 п. 89.9",
-   "https://en.wikipedia.org/wiki/Team_Lotus"
+   "https://en.wikipedia.org/wiki/Team_Lotus",
+   "https://en.wikipedia.org/wiki/List_of_F1_Grand_Prix_winners_(constructors)"
   ],
-  "note": "только Гран-при чемпионата мира; year_best по памяти",
-  "y": 1973
+  "note": "только Гран-при чемпионата мира; year_best — 1978 (год последнего Кубка)",
+  "y": 1973,
+  "series": "Гран-при чемпионата мира (Формула-1)",
+  "chk": "ok"
  },
  {
   "metric": "wins_world",
@@ -1314,12 +1361,15 @@
   "model_y": 1958,
   "plant": "Эктон, Лондон",
   "story_ru": "Зелёные машины Тони Вандервелла первыми из британских стали выигрывать Гран-при сериями.",
-  "end_ru": "Заводская команда сошла после сезона 1958 года.",
+  "end_ru": "Вандервелл свернул постоянные выступления после сезона 1958 года.",
   "src": [
-   "https://en.wikipedia.org/wiki/Vanwall"
+   "https://en.wikipedia.org/wiki/Vanwall",
+   "https://en.wikipedia.org/wiki/List_of_F1_Grand_Prix_winners_(constructors)"
   ],
-  "note": "итог и машина победы по памяти, не перепроверены; plant не указан",
-  "y": 1958
+  "note": "итог 9 подтверждён; 5-я — Бельгия 1958, VW5",
+  "y": 1958,
+  "series": "Гран-при чемпионата мира (Формула-1)",
+  "chk": "ok"
  },
  {
   "metric": "wins_world",
@@ -1327,7 +1377,7 @@
   "c": "uk",
   "who": "BRM",
   "total": 17,
-  "years": "1950–1977",
+  "years": "1951–1977",
   "year_best": 1965,
   "model": "BRM P261",
   "model_y": 1965,
@@ -1335,9 +1385,14 @@
   "story_ru": "BRM долго шла к первой победе (1959), а в 1962-м взяла оба титула.",
   "end_ru": "Всего 17 Гран-при, последний — в 1972-м.",
   "src": [
-   "https://en.wikipedia.org/wiki/British_Racing_Motors"
+   "https://en.wikipedia.org/wiki/British_Racing_Motors",
+   "https://en.wikipedia.org/wiki/List_of_F1_Grand_Prix_winners_(constructors)",
+   "https://www.britishracingmotors.co.uk/about-brm"
   ],
-  "note": "итог и машина победы по памяти, не перепроверены; plant не указан"
+  "note": "итог 17 подтверждён; 10-я — Монако 1965, P261",
+  "series": "Гран-при чемпионата мира (Формула-1)",
+  "y": 1965,
+  "chk": "ok"
  },
  {
   "metric": "wins_world",
@@ -1347,15 +1402,19 @@
   "total": 35,
   "years": "1962–1992",
   "year_best": 1967,
-  "model": "Brabham BT49",
+  "model": "Brabham BT49C",
   "model_y": 1981,
-  "plant": "Уокинг / Чессингтон, Англия",
+  "plant": "Чессингтон, Англия",
   "story_ru": "Марку основал гонщик Джек Брэбем, ставший чемпионом на собственной машине.",
   "end_ru": "Всего 35 побед, команда закрылась в 1992-м.",
   "src": [
-   "https://en.wikipedia.org/wiki/Brabham"
+   "https://en.wikipedia.org/wiki/Brabham",
+   "https://en.wikipedia.org/wiki/List_of_F1_Grand_Prix_winners_(constructors)"
   ],
-  "note": "итог и машина победы по памяти, не перепроверены; plant не указан"
+  "note": "итог 35 подтверждён; 25-я — Сан-Марино 1981, Пике, BT49C",
+  "series": "Гран-при чемпионата мира (Формула-1)",
+  "y": 1981,
+  "chk": "fixed"
  },
  {
   "metric": "wins_world",
@@ -1365,16 +1424,20 @@
   "total": 130,
   "years": "1968–…",
   "year_best": 1988,
-  "model": "McLaren MP4/4",
-  "model_y": 1988,
+  "model": "McLaren MP4/8",
+  "model_y": 1993,
   "plant": "Уокинг, Англия",
   "story_ru": "Сотую победу McLaren одержал в 1993 году.",
   "end_ru": "К концу 2000 года — 130 Гран-при.",
   "src": [
-   "https://en.wikipedia.org/wiki/McLaren"
+   "https://en.wikipedia.org/wiki/McLaren",
+   "https://www.mclaren.com/racing/heritage/mclaren-tops-the-post-66-grand-prix-wins-list",
+   "https://www.grandprix.com/races/brazilian-gp-1993.html"
   ],
-  "note": "итог и машина победы по памяти, не перепроверены; plant не указан; счёт на конец 2000",
-  "y": 1993
+  "note": "на конец 2000 — 130; 100-я — Бразилия 1993, Сенна, MP4/8 (было MP4/4)",
+  "y": 1993,
+  "series": "Гран-при чемпионата мира (Формула-1)",
+  "chk": "fixed"
  },
  {
   "metric": "wins_world",
@@ -1390,10 +1453,14 @@
   "story_ru": "Сотую победу Ferrari принёс Прост на Гран-при Франции 1990 года.",
   "end_ru": "К концу 2000 года — 135 Гран-при.",
   "src": [
-   "https://en.wikipedia.org/wiki/Scuderia_Ferrari"
+   "https://en.wikipedia.org/wiki/Scuderia_Ferrari",
+   "https://www.ferrari.com/en-US/formula1/1000-gp-france-1990",
+   "https://www.motorsportweek.com/2023/06/19/where-f1-teams-claimed-their-100th-f1-grand-prix-win"
   ],
-  "note": "итог и машина победы по памяти, не перепроверены; plant не указан; только чемпионат мира Ф1",
-  "y": 1990
+  "note": "100-я — Франция 1990, Прост; 135 — счёт на конец 2000 (125 к 1999 + 10 в 2000); только Гран-при чемпионата мира",
+  "y": 1990,
+  "series": "Гран-при чемпионата мира (Формула-1)",
+  "chk": "ok"
  },
  {
   "metric": "titles_f1",
@@ -1409,10 +1476,14 @@
   "story_ru": "Самый первый Кубок конструкторов достался Vanwall.",
   "end_ru": "",
   "src": [
-   "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions"
+   "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions",
+   "https://www.vanwall1958.com/news/championship-win",
+   "https://pitwall.directory/teams/vanwall"
   ],
-  "note": "годы из таблицы ТЗ 89.16; машина и завод по памяти; счёт до 2000",
-  "y": 1958
+  "note": "подтверждено: первый Кубок конструкторов, 1958",
+  "y": 1958,
+  "series": "Кубок конструкторов Формулы-1",
+  "chk": "ok"
  },
  {
   "metric": "titles_f1",
@@ -1428,10 +1499,14 @@
   "story_ru": "На MS80 команды Тиррелла выступали Стюарт и Бельтуаз.",
   "end_ru": "",
   "src": [
-   "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions"
+   "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions",
+   "https://en.wikipedia.org/wiki/Matra_MS80",
+   "https://www.museematra.com/matra-ms-80-1969-2019"
   ],
-  "note": "годы из таблицы ТЗ 89.16; машина и завод по памяти; счёт до 2000",
-  "y": 1969
+  "note": "подтверждено: 1969, MS80, команда Matra International Тиррелла, Стюарт и Бельтуаз",
+  "y": 1969,
+  "series": "Кубок конструкторов Формулы-1",
+  "chk": "ok"
  },
  {
   "metric": "titles_f1",
@@ -1447,10 +1522,14 @@
   "story_ru": "Cooper с мотором позади водителя взял два Кубка подряд.",
   "end_ru": "",
   "src": [
-   "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions"
+   "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions",
+   "https://www.english-heritage.org.uk/visit/blue-plaques/cooper-car-company",
+   "https://en.wikipedia.org/wiki/List_of_F1_Grand_Prix_winners_(constructors)"
   ],
-  "note": "годы из таблицы ТЗ 89.16; машина и завод по памяти; счёт до 2000",
-  "y": 1960
+  "note": "подтверждено: 1959 и 1960, Сурбитон",
+  "y": 1960,
+  "series": "Кубок конструкторов Формулы-1",
+  "chk": "ok"
  },
  {
   "metric": "titles_f1",
@@ -1466,10 +1545,14 @@
   "story_ru": "Семь Кубков конструкторов за шестнадцать сезонов.",
   "end_ru": "",
   "src": [
-   "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions"
+   "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions",
+   "https://en.wikipedia.org/wiki/List_of_F1_Grand_Prix_winners_(constructors)",
+   "https://pitwall.directory/teams/lotus"
   ],
-  "note": "годы из таблицы ТЗ 89.16; машина и завод по памяти; счёт до 2000",
-  "y": 1978
+  "note": "7 Кубков: 1963, 1965, 1968, 1970, 1972, 1973, 1978",
+  "y": 1978,
+  "series": "Кубок конструкторов Формулы-1",
+  "chk": "ok"
  },
  {
   "metric": "titles_wrc",
@@ -1485,10 +1568,13 @@
   "story_ru": "Talbot стал чемпионом мира по ралли среди марок в 1981 году.",
   "end_ru": "",
   "src": [
-   "/home/claude/repo/research/0.81/series/wrc_champions.tsv"
+   "https://en.wikipedia.org/wiki/List_of_World_Rally_Championship_Constructors'_Champions",
+   "https://www.wrc.com/en/misc/talbot-sunbeam-lotus"
   ],
-  "note": "годы из таблицы ТЗ 89.16; машина и завод по памяти; счёт до 2000",
-  "y": 1981
+  "note": "подтверждено: 1981",
+  "y": 1981,
+  "series": "титул марок чемпионата мира по ралли",
+  "chk": "ok"
  },
  {
   "metric": "titles_wrc",
@@ -1498,16 +1584,19 @@
   "total": 1,
   "years": "1998",
   "year_best": null,
-  "model": "Mitsubishi Lancer / Carisma GT",
+  "model": "Mitsubishi Lancer Evolution",
   "model_y": 1998,
   "plant": "Япония",
   "story_ru": "Mitsubishi взяла титул марок в 1998 году.",
   "end_ru": "",
   "src": [
-   "/home/claude/repo/research/0.81/series/wrc_champions.tsv"
+   "https://en.wikipedia.org/wiki/List_of_World_Rally_Championship_Constructors'_Champions",
+   "https://www.mitsubishi-motors.com/en/brand/motorsports/wrc/1998"
   ],
-  "note": "годы из таблицы ТЗ 89.16; машина и завод по памяти; счёт до 2000",
-  "y": 1998
+  "note": "1998; машины Lancer Evolution IV и V (Carisma GT убрана: в списке чемпионов её нет)",
+  "y": 1998,
+  "series": "титул марок чемпионата мира по ралли",
+  "chk": "fixed"
  },
  {
   "metric": "titles_wrc",
@@ -1523,10 +1612,12 @@
   "story_ru": "Полный привод принёс Audi два титула марок.",
   "end_ru": "",
   "src": [
-   "/home/claude/repo/research/0.81/series/wrc_champions.tsv"
+   "https://en.wikipedia.org/wiki/List_of_World_Rally_Championship_Constructors'_Champions"
   ],
-  "note": "годы из таблицы ТЗ 89.16; машина и завод по памяти; счёт до 2000",
-  "y": 1984
+  "note": "1982, 1984",
+  "y": 1984,
+  "series": "титул марок чемпионата мира по ралли",
+  "chk": "ok"
  },
  {
   "metric": "titles_wrc",
@@ -1542,10 +1633,12 @@
   "story_ru": "Fiat 131 Abarth трижды приносил марке титул.",
   "end_ru": "",
   "src": [
-   "/home/claude/repo/research/0.81/series/wrc_champions.tsv"
+   "https://en.wikipedia.org/wiki/List_of_World_Rally_Championship_Constructors'_Champions"
   ],
-  "note": "годы из таблицы ТЗ 89.16; машина и завод по памяти; счёт до 2000",
-  "y": 1980
+  "note": "1977, 1978, 1980; все — 131 Abarth",
+  "y": 1980,
+  "series": "титул марок чемпионата мира по ралли",
+  "chk": "ok"
  },
  {
   "metric": "titles_wrc",
@@ -1561,10 +1654,13 @@
   "story_ru": "Три титула марок подряд.",
   "end_ru": "",
   "src": [
-   "/home/claude/repo/research/0.81/series/wrc_champions.tsv"
+   "https://en.wikipedia.org/wiki/List_of_World_Rally_Championship_Constructors'_Champions",
+   "https://www.wrc.com/en/misc/subaru-impreza"
   ],
-  "note": "годы из таблицы ТЗ 89.16; машина и завод по памяти; счёт до 2000",
-  "y": 1997
+  "note": "1995–1997",
+  "y": 1997,
+  "series": "титул марок чемпионата мира по ралли",
+  "chk": "ok"
  },
  {
   "metric": "titles_wrc",
@@ -1580,10 +1676,13 @@
   "story_ru": "Десять титулов марок — рекорд XX века.",
   "end_ru": "",
   "src": [
-   "/home/claude/repo/research/0.81/series/wrc_champions.tsv"
+   "https://en.wikipedia.org/wiki/List_of_World_Rally_Championship_Constructors'_Champions",
+   "https://www.classicandsportscar.com/gallery/every-winning-marque-wrc-hits-50"
   ],
-  "note": "годы из таблицы ТЗ 89.16; машина и завод по памяти; счёт до 2000",
-  "y": 1992
+  "note": "10 титулов: 1974–1976, 1983, 1987–1992",
+  "y": 1992,
+  "series": "титул марок чемпионата мира по ралли",
+  "chk": "ok"
  },
  {
   "metric": "titles_truck",
@@ -1599,10 +1698,12 @@
   "story_ru": "Машины Renault приносили чемпионские титулы в европейских гонках грузовиков.",
   "end_ru": "",
   "src": [
-   "/home/claude/repo/research/0.81/series/etrc_champions.tsv"
+   "https://en.wikipedia.org/wiki/European_Truck_Racing_Championship"
   ],
-  "note": "считаны классные титулы по машинам чемпионов (несколько за сезон), до 2000",
-  "y": 1985
+  "note": "старший класс: 1985 (Ив Барра)",
+  "y": 1985,
+  "series": "чемпионат Европы по гонкам грузовиков, только старший класс (Class C до 1993, Super-Race-Trucks с 1994), один титул в год",
+  "chk": "ok"
  },
  {
   "metric": "titles_truck",
@@ -1618,29 +1719,34 @@
   "story_ru": "Машины Scania приносили чемпионские титулы в европейских гонках грузовиков.",
   "end_ru": "",
   "src": [
-   "/home/claude/repo/research/0.81/series/etrc_champions.tsv"
+   "https://en.wikipedia.org/wiki/European_Truck_Racing_Championship"
   ],
-  "note": "считаны классные титулы по машинам чемпионов (несколько за сезон), до 2000",
-  "y": 1988
+  "note": "старший класс: 1988 (Рольф Бьёрк)",
+  "y": 1988,
+  "series": "чемпионат Европы по гонкам грузовиков, только старший класс (Class C до 1993, Super-Race-Trucks с 1994), один титул в год",
+  "chk": "ok"
  },
  {
   "metric": "titles_truck",
-  "step": 1,
+  "step": 2,
   "c": "us",
   "who": "Caterpillar",
-  "total": 1,
-  "years": "1997",
+  "total": 2,
+  "years": "1997, 2000",
   "year_best": null,
   "model": "Caterpillar TRD",
-  "model_y": 1997,
+  "model_y": 2000,
   "plant": "США",
   "story_ru": "Машины Caterpillar приносили чемпионские титулы в европейских гонках грузовиков.",
   "end_ru": "",
   "src": [
-   "/home/claude/repo/research/0.81/series/etrc_champions.tsv"
+   "https://en.wikipedia.org/wiki/European_Truck_Racing_Championship",
+   "https://en.wikipedia.org/wiki/List_of_2000_motorsport_champions"
   ],
-  "note": "считаны классные титулы по машинам чемпионов (несколько за сезон), до 2000",
-  "y": 1997
+  "note": "старший класс: 1997 и 2000 (Луостаринен); было 1 — пропущен 2000-й",
+  "y": 2000,
+  "series": "чемпионат Европы по гонкам грузовиков, только старший класс (Class C до 1993, Super-Race-Trucks с 1994), один титул в год",
+  "chk": "fixed"
  },
  {
   "metric": "titles_truck",
@@ -1656,10 +1762,12 @@
   "story_ru": "Машины MAN приносили чемпионские титулы в европейских гонках грузовиков.",
   "end_ru": "",
   "src": [
-   "/home/claude/repo/research/0.81/series/etrc_champions.tsv"
+   "https://en.wikipedia.org/wiki/European_Truck_Racing_Championship"
   ],
-  "note": "считаны классные титулы по машинам чемпионов (несколько за сезон), до 2000",
-  "y": 1999
+  "note": "старший класс: 1991, 1999",
+  "y": 1999,
+  "series": "чемпионат Европы по гонкам грузовиков, только старший класс (Class C до 1993, Super-Race-Trucks с 1994), один титул в год",
+  "chk": "ok"
  },
  {
   "metric": "titles_truck",
@@ -1675,10 +1783,12 @@
   "story_ru": "Машины Leyland приносили чемпионские титулы в европейских гонках грузовиков.",
   "end_ru": "",
   "src": [
-   "/home/claude/repo/research/0.81/series/etrc_champions.tsv"
+   "https://en.wikipedia.org/wiki/European_Truck_Racing_Championship"
   ],
-  "note": "считаны классные титулы по машинам чемпионов (несколько за сезон), до 2000",
-  "y": 1986
+  "note": "выброшено: все титулы — в младших классах (A, B), в старшем ни одного",
+  "y": 1986,
+  "chk": "drop",
+  "series": "чемпионат Европы по гонкам грузовиков, только старший класс (Class C до 1993, Super-Race-Trucks с 1994), один титул в год"
  },
  {
   "metric": "titles_truck",
@@ -1694,45 +1804,740 @@
   "story_ru": "Машины Ford приносили чемпионские титулы в европейских гонках грузовиков.",
   "end_ru": "",
   "src": [
-   "/home/claude/repo/research/0.81/series/etrc_champions.tsv"
+   "https://en.wikipedia.org/wiki/European_Truck_Racing_Championship"
   ],
-  "note": "считаны классные титулы по машинам чемпионов (несколько за сезон), до 2000",
-  "y": 1988
+  "note": "выброшено: все титулы — в младших классах (A, B), в старшем ни одного",
+  "y": 1988,
+  "chk": "drop",
+  "series": "чемпионат Европы по гонкам грузовиков, только старший класс (Class C до 1993, Super-Race-Trucks с 1994), один титул в год"
  },
  {
   "metric": "titles_truck",
-  "step": 10,
+  "step": 7,
   "c": "de",
   "who": "Mercedes-Benz",
-  "total": 18,
-  "years": "1985–1999",
+  "total": 8,
+  "years": "1989–1998",
   "year_best": null,
-  "model": "Mercedes-Benz 1834-S",
+  "model": "Mercedes-Benz 1834 S",
   "model_y": 1996,
   "plant": "Германия",
-  "story_ru": "Больше десяти классных титулов в чемпионате Европы.",
+  "story_ru": "Семь титулов старшего класса Mercedes-Benz набрал к 1996 году, восьмой — в 1998-м.",
   "end_ru": "",
   "src": [
-   "/home/claude/repo/research/0.81/series/etrc_champions.tsv"
+   "https://en.wikipedia.org/wiki/European_Truck_Racing_Championship",
+   "https://mercedes-benz-publicarchive.com/marsClassic/en/instance/ko/European-Truck-Racing-Championship-1989--2001.xhtml?oid=189944707"
   ],
-  "note": "считаны классные титулы по машинам чемпионов (несколько за сезон), до 2000"
+  "note": "старший класс: 1989, 1990, 1992, 1993, 1994, 1995, 1996, 1998 = 8 (было 18 с младшими классами)",
+  "series": "чемпионат Европы по гонкам грузовиков, только старший класс (Class C до 1993, Super-Race-Trucks с 1994), один титул в год",
+  "y": 1996,
+  "chk": "fixed"
  },
  {
   "metric": "titles_truck",
-  "step": 10,
+  "step": 2,
   "c": "se",
   "who": "Volvo",
-  "total": 11,
-  "years": "1985–1999",
+  "total": 2,
+  "years": "1986, 1987",
   "year_best": null,
-  "model": "Volvo N12 / White",
-  "model_y": 1990,
+  "model": "Volvo White",
+  "model_y": 1987,
   "plant": "Гётеборг, Швеция",
-  "story_ru": "Больше десяти классных титулов в чемпионате Европы.",
+  "story_ru": "Два года подряд старший класс выигрывали на Volvo.",
   "end_ru": "",
   "src": [
-   "/home/claude/repo/research/0.81/series/etrc_champions.tsv"
+   "https://en.wikipedia.org/wiki/European_Truck_Racing_Championship"
   ],
-  "note": "считаны классные титулы по машинам чемпионов (несколько за сезон), до 2000"
+  "note": "старший класс: 1986, 1987 (было 11 с младшими классами)",
+  "chk": "fixed",
+  "y": 1987,
+  "series": "чемпионат Европы по гонкам грузовиков, только старший класс (Class C до 1993, Super-Race-Trucks с 1994), один титул в год"
+ },
+ {
+  "metric": "wins_world",
+  "step": 1,
+  "c": "us",
+  "who": "Marmon",
+  "total": 1,
+  "years": "1911",
+  "year_best": null,
+  "model": "Marmon Wasp",
+  "model_y": 1911,
+  "plant": "Индианаполис",
+  "story_ru": "В 1911 году Рэй Харроун на «Осе» выиграл первые 500 миль Индианаполиса.",
+  "end_ru": "",
+  "src": [
+   "https://www.indianapolismotorspeedway.com/events/indy500/history/historical-stats/race-stats/summaries/indianapolis-500-race-winners",
+   "https://www.vanderbiltcupraces.com/cars/story/marmon_32"
+  ],
+  "note": "добавлено",
+  "series": "мировые гонки: «Инди-500»",
+  "y": 1911,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 1,
+  "c": "us",
+  "who": "Locomobile",
+  "total": 1,
+  "years": "1908",
+  "year_best": null,
+  "model": "Locomobile",
+  "model_y": 1908,
+  "plant": "Бриджпорт, Коннектикут",
+  "story_ru": "Джордж Робертсон на Locomobile выиграл Кубок Вандербильта 1908 года — первым из американцев на американской машине.",
+  "end_ru": "",
+  "src": [
+   "https://www.vanderbiltcupraces.com/drivers/bio/robertson",
+   "https://en.wikipedia.org/wiki/Locomobile_Company_of_America"
+  ],
+  "note": "добавлено",
+  "series": "мировые гонки: Кубок Вандербильта",
+  "y": 1908,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 1,
+  "c": "us",
+  "who": "Eagle",
+  "total": 1,
+  "years": "1967",
+  "year_best": null,
+  "model": "Eagle Mk1",
+  "model_y": 1967,
+  "plant": "Санта-Ана, Калифорния",
+  "story_ru": "Дэн Герни выиграл Гран-при Бельгии 1967 года на машине собственной марки.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_F1_Grand_Prix_winners_(constructors)",
+   "https://en.wikipedia.org/wiki/All_American_Racers"
+  ],
+  "note": "добавлено; модель по названию не сверялась отдельно",
+  "series": "Гран-при чемпионата мира (Формула-1)",
+  "y": 1967,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 1,
+  "c": "uk",
+  "who": "Napier",
+  "total": 1,
+  "years": "1902",
+  "year_best": null,
+  "model": "Napier",
+  "model_y": 1902,
+  "plant": "Лондон",
+  "story_ru": "Селвин Эдж на Napier выиграл Кубок Гордона Беннетта 1902 года.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/Gordon_Bennett_Cup_in_Auto_Racing"
+  ],
+  "note": "добавлено",
+  "series": "мировые гонки: Кубок Гордона Беннетта",
+  "y": 1902,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 1,
+  "c": "uk",
+  "who": "Lagonda",
+  "total": 1,
+  "years": "1935",
+  "year_best": null,
+  "model": "Lagonda M45R",
+  "model_y": 1935,
+  "plant": "Стейнс, Англия",
+  "story_ru": "Lagonda выиграла «24 часа Ле-Мана» 1935 года.",
+  "end_ru": "",
+  "src": [
+   "https://www.lemans.racing/de/museum/siege-nach-hersteller",
+   "https://assets.lemans.org/explorer/pdf/courses/2020/24-heures-du-mans/press-kit/statistiques-historiques-fr.pdf"
+  ],
+  "note": "добавлено; модель по названию не сверялась отдельно",
+  "series": "мировые гонки: Ле-Ман",
+  "y": 1935,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 1,
+  "c": "uk",
+  "who": "Aston Martin",
+  "total": 1,
+  "years": "1959",
+  "year_best": null,
+  "model": "Aston Martin DBR1",
+  "model_y": 1959,
+  "plant": "Фелтем, Англия",
+  "story_ru": "В 1959 году Aston Martin выиграл Ле-Ман.",
+  "end_ru": "",
+  "src": [
+   "https://www.lemans.racing/de/museum/siege-nach-hersteller",
+   "https://assets.lemans.org/explorer/pdf/courses/2020/24-heures-du-mans/press-kit/statistiques-historiques-fr.pdf"
+  ],
+  "note": "добавлено; модель по названию не сверялась отдельно",
+  "series": "мировые гонки: Ле-Ман (счёт до 2000)",
+  "y": 1959,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 1,
+  "c": "uk",
+  "who": "Hesketh",
+  "total": 1,
+  "years": "1975",
+  "year_best": null,
+  "model": "Hesketh 308",
+  "model_y": 1975,
+  "plant": "Таусестер, Англия",
+  "story_ru": "Команда лорда Хескета с Джеймсом Хантом выиграла Гран-при Нидерландов 1975 года.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_F1_Grand_Prix_winners_(constructors)",
+   "https://www.heskethracing.co.uk/history"
+  ],
+  "note": "добавлено",
+  "series": "Гран-при чемпионата мира (Формула-1)",
+  "y": 1975,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 1,
+  "c": "uk",
+  "who": "Shadow",
+  "total": 1,
+  "years": "1977",
+  "year_best": null,
+  "model": "Shadow DN8",
+  "model_y": 1977,
+  "plant": "Нортгемптон, Англия",
+  "story_ru": "Алан Джонс принёс Shadow победу в Гран-при Австрии 1977 года.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_F1_Grand_Prix_winners_(constructors)"
+  ],
+  "note": "добавлено; модель и город не сверялись отдельно; лицензия с 1976 британская (до того американская)",
+  "series": "Гран-при чемпионата мира (Формула-1)",
+  "y": 1977,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 1,
+  "c": "uk",
+  "who": "Stewart",
+  "total": 1,
+  "years": "1999",
+  "year_best": null,
+  "model": "Stewart SF3",
+  "model_y": 1999,
+  "plant": "Милтон-Кинс, Англия",
+  "story_ru": "Единственную победу Stewart принёс Джонни Херберт в 1999 году.",
+  "end_ru": "Ford купил команду и назвал её Jaguar.",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_F1_Grand_Prix_winners_(constructors)",
+   "https://banburyshire.com/discover/culture/birth-of-britains-motorsport-valley"
+  ],
+  "note": "добавлено",
+  "series": "Гран-при чемпионата мира (Формула-1)",
+  "y": 1999,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 1,
+  "c": "fr",
+  "who": "Richard-Brasier",
+  "total": 2,
+  "years": "1904–1905",
+  "year_best": null,
+  "model": "Richard-Brasier",
+  "model_y": 1904,
+  "plant": "Франция",
+  "story_ru": "Леон Тери на Richard-Brasier дважды подряд выиграл Кубок Гордона Беннетта.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/Gordon_Bennett_Cup_in_Auto_Racing",
+   "https://en.wikipedia.org/wiki/1905_Gordon_Bennett_Cup"
+  ],
+  "note": "добавлено",
+  "series": "мировые гонки: Кубок Гордона Беннетта",
+  "y": 1904,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 1,
+  "c": "fr",
+  "who": "Chenard & Walcker",
+  "total": 1,
+  "years": "1923",
+  "year_best": null,
+  "model": "Chenard & Walcker",
+  "model_y": 1923,
+  "plant": "Женвилье, Франция",
+  "story_ru": "Chenard & Walcker выиграла самые первые «24 часа Ле-Мана».",
+  "end_ru": "",
+  "src": [
+   "https://www.lemans.racing/de/museum/siege-nach-hersteller",
+   "https://archives.ville-gennevilliers.fr/histoire-et-patrimoine/le-passe-ouvrier"
+  ],
+  "note": "добавлено",
+  "series": "мировые гонки: Ле-Ман",
+  "y": 1923,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 1,
+  "c": "fr",
+  "who": "Rondeau",
+  "total": 1,
+  "years": "1980",
+  "year_best": null,
+  "model": "Rondeau M379",
+  "model_y": 1980,
+  "plant": "Франция",
+  "story_ru": "Жан Рондо выиграл Ле-Ман 1980 года на машине собственной постройки.",
+  "end_ru": "",
+  "src": [
+   "https://www.lemans.racing/de/museum/siege-nach-hersteller",
+   "https://assets.lemans.org/explorer/pdf/courses/2020/24-heures-du-mans/press-kit/statistiques-historiques-fr.pdf"
+  ],
+  "note": "добавлено; модель по названию не сверялась отдельно",
+  "series": "мировые гонки: Ле-Ман",
+  "y": 1980,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 1,
+  "c": "it",
+  "who": "Isotta Fraschini",
+  "total": 1,
+  "years": "1908",
+  "year_best": null,
+  "model": "Isotta Fraschini",
+  "model_y": 1908,
+  "plant": "Милан, Италия",
+  "story_ru": "Винченцо Трукко на Isotta Fraschini выиграл Тарга Флорио 1908 года.",
+  "end_ru": "",
+  "src": [
+   "https://sportscardigest.com/races/targa-florio",
+   "http://motorsportwinners.com/defunct/targa-florio"
+  ],
+  "note": "добавлено",
+  "series": "мировые гонки: Тарга Флорио",
+  "y": 1908,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 3,
+  "c": "it",
+  "who": "SCAT",
+  "total": 3,
+  "years": "1911–1914",
+  "year_best": null,
+  "model": "SCAT 22/32",
+  "model_y": 1914,
+  "plant": "Турин, Италия",
+  "story_ru": "Туринская SCAT трижды выиграла Тарга Флорио — в 1911, 1912 и 1914 годах.",
+  "end_ru": "",
+  "src": [
+   "https://sportscardigest.com/races/targa-florio",
+   "https://www.latargaflorio.it/?page_id=118"
+  ],
+  "note": "добавлено",
+  "series": "мировые гонки: Тарга Флорио",
+  "y": 1914,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 3,
+  "c": "jp",
+  "who": "Mazda",
+  "total": 4,
+  "years": "1987–1991",
+  "year_best": null,
+  "model": "Mazda 323 4WD",
+  "model_y": 1989,
+  "plant": "Хиросима, Япония",
+  "story_ru": "Три победы в чемпионате мира по ралли, а в 1991 году — Ле-Ман.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_World_Rally_Championship_event_winners",
+   "https://www.lemans.racing/de/museum/siege-nach-hersteller",
+   "https://juwra.com/mazda_statistics.html"
+  ],
+  "note": "добавлено; 3-я по счёту — ралли Новой Зеландии 1989 (по датам; список побед Mazda отдельно не открывался)",
+  "series": "мировые гонки: ралли ЧМ (3) и Ле-Ман (1)",
+  "y": 1989,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 3,
+  "c": "uk",
+  "who": "March",
+  "total": 3,
+  "years": "1970–1976",
+  "year_best": null,
+  "model": "March 761",
+  "model_y": 1976,
+  "plant": "Бистер, Англия",
+  "story_ru": "March строила машины и для себя, и на продажу: три Гран-при, последний — в Италии в 1976-м.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_F1_Grand_Prix_winners_(constructors)",
+   "https://worldmapofbusiness.com/story/regions-uk-motorsport-valley"
+  ],
+  "note": "добавлено; модель по названию не сверялась отдельно",
+  "series": "Гран-при чемпионата мира (Формула-1)",
+  "y": 1976,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 3,
+  "c": "ca",
+  "who": "Wolf",
+  "total": 3,
+  "years": "1977",
+  "year_best": null,
+  "model": "Wolf WR1",
+  "model_y": 1977,
+  "plant": "Рединг, Англия (канадская лицензия)",
+  "story_ru": "Команда Вальтера Вольфа выиграла первый же свой Гран-при и взяла три победы за 1977 год.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_F1_Grand_Prix_winners_(constructors)",
+   "https://en.wikipedia.org/wiki/Walter_Wolf_Racing"
+  ],
+  "note": "добавлено; модель по названию не сверялась отдельно",
+  "series": "Гран-при чемпионата мира (Формула-1)",
+  "y": 1977,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 3,
+  "c": "ie",
+  "who": "Jordan",
+  "total": 3,
+  "years": "1998–1999",
+  "year_best": null,
+  "model": "Jordan 199",
+  "model_y": 1999,
+  "plant": "Сильверстоун, Англия",
+  "story_ru": "Ирландская команда Эдди Джордана: Бельгия 1998, Франция и Италия 1999.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_F1_Grand_Prix_winners_(constructors)",
+   "https://www.statsf1.com/en/jordan/victoire.aspx"
+  ],
+  "note": "добавлено; счёт до 2000 (4-я победа — 2003)",
+  "series": "Гран-при чемпионата мира (Формула-1)",
+  "y": 1999,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 5,
+  "c": "us",
+  "who": "Duesenberg",
+  "total": 5,
+  "years": "1921–1927",
+  "year_best": null,
+  "model": "Duesenberg",
+  "model_y": 1927,
+  "plant": "Индианаполис",
+  "story_ru": "Гран-при Франции 1921 года и четыре победы шасси Duesenberg в Индианаполисе: 1922, 1924, 1925, 1927.",
+  "end_ru": "",
+  "src": [
+   "https://www.jalopnik.com/these-are-the-automakers-that-have-won-the-indy-500-1851449593",
+   "https://www.indianapolismotorspeedway.com/events/indy500/history/historical-stats/race-stats/summaries/indianapolis-500-race-winners",
+   "https://imsmuseum.org/fame_inductee/fred-duesenberg"
+  ],
+  "note": "добавлено; 1922 — шасси Duesenberg с мотором Miller; без неё было бы 4 (ступень 3)",
+  "series": "мировые гонки: Гран-при Франции и «Инди-500»",
+  "y": 1927,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 5,
+  "c": "us",
+  "who": "Kurtis Kraft",
+  "total": 5,
+  "years": "1950–1955",
+  "year_best": null,
+  "model": "Kurtis Kraft 500",
+  "model_y": 1955,
+  "plant": "Глендейл, Калифорния",
+  "story_ru": "Гоночные машины Фрэнка Куртиса пять раз выигрывали «Инди-500», входившую тогда в чемпионат мира.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_F1_Grand_Prix_winners_(constructors)",
+   "https://en.wikipedia.org/wiki/Kurtis_Kraft"
+  ],
+  "note": "добавлено",
+  "series": "«Инди-500» в зачёте чемпионата мира 1950–1960",
+  "y": 1955,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 5,
+  "c": "uk",
+  "who": "Bentley",
+  "total": 5,
+  "years": "1924–1930",
+  "year_best": null,
+  "model": "Bentley Speed Six",
+  "model_y": 1930,
+  "plant": "Криклвуд, Лондон",
+  "story_ru": "Пять побед в Ле-Мане: 1924 и четыре подряд — с 1927 по 1930 год.",
+  "end_ru": "",
+  "src": [
+   "https://www.lemans.racing/de/museum/siege-nach-hersteller",
+   "https://assets.lemans.org/explorer/pdf/courses/2020/24-heures-du-mans/press-kit/statistiques-historiques-fr.pdf"
+  ],
+  "note": "добавлено; 6-я — 2003, вне игры; модель 1930 по названию не сверялась отдельно",
+  "series": "мировые гонки: Ле-Ман (счёт до 2000)",
+  "y": 1930,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 5,
+  "c": "uk",
+  "who": "Jaguar",
+  "total": 7,
+  "years": "1951–1990",
+  "year_best": null,
+  "model": "Jaguar D-Type",
+  "model_y": 1956,
+  "plant": "Ковентри",
+  "story_ru": "Семь побед в Ле-Мане: пять в 1950-х и две — в 1988 и 1990 годах.",
+  "end_ru": "",
+  "src": [
+   "https://www.lemans.racing/de/museum/siege-nach-hersteller",
+   "https://en.wikipedia.org/wiki/List_of_24_Hours_of_Le_Mans_winners"
+  ],
+  "note": "добавлено; с Монте-Карло 1956 было бы 8 (не сверялось), ступень та же",
+  "series": "мировые гонки: Ле-Ман",
+  "y": 1956,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 5,
+  "c": "fr",
+  "who": "Ligier",
+  "total": 9,
+  "years": "1977–1996",
+  "year_best": null,
+  "model": "Ligier JS11/15",
+  "model_y": 1980,
+  "plant": "Виши, Франция",
+  "story_ru": "Марка Ги Лижье: девять Гран-при с 1977 по 1996 год.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_F1_Grand_Prix_winners_(constructors)",
+   "https://www.statsf1.com/en/ligier/victoire.aspx",
+   "https://pitwall.directory/teams/ligier"
+  ],
+  "note": "добавлено; 5-я — Бельгия 1980, Пирони",
+  "series": "Гран-при чемпионата мира (Формула-1)",
+  "y": 1980,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 5,
+  "c": "jp",
+  "who": "Nissan/Datsun",
+  "total": 9,
+  "years": "1973–1988",
+  "year_best": null,
+  "model": "",
+  "model_y": null,
+  "plant": "Япония",
+  "story_ru": "Девять побед в чемпионате мира по ралли, под именами Datsun и Nissan.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_World_Rally_Championship_event_winners",
+   "https://juwra.com/makes_wins.html"
+  ],
+  "note": "добавлено; машина 5-й победы не сверена",
+  "series": "ралли чемпионата мира",
+  "y": null,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 10,
+  "c": "uk",
+  "who": "Cooper",
+  "total": 16,
+  "years": "1958–1967",
+  "year_best": null,
+  "model": "Cooper T53",
+  "model_y": 1960,
+  "plant": "Сурбитон, Англия",
+  "story_ru": "Cooper поставил мотор позади гонщика и перевернул Формулу-1: 16 Гран-при.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_F1_Grand_Prix_winners_(constructors)",
+   "https://www.english-heritage.org.uk/visit/blue-plaques/cooper-car-company"
+  ],
+  "note": "добавлено; 10-я — Бельгия 1960 (по счёту побед за сезоны)",
+  "series": "Гран-при чемпионата мира (Формула-1)",
+  "y": 1960,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 10,
+  "c": "uk",
+  "who": "Tyrrell",
+  "total": 23,
+  "years": "1971–1983",
+  "year_best": null,
+  "model": "Tyrrell 005",
+  "model_y": 1972,
+  "plant": "Окхем, Суррей",
+  "story_ru": "Команду и машины делали в сарае на дровяном складе Кена Тиррелла.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_F1_Grand_Prix_winners_(constructors)",
+   "https://www.autocar.co.uk/car-news/new-cars/saving-most-famous-shed-motorsport-ken-tyrrells-f1-factory"
+  ],
+  "note": "добавлено; 10-я — Канада 1972 (по счёту побед за сезоны); номер шасси не сверялся",
+  "series": "Гран-при чемпионата мира (Формула-1)",
+  "y": 1972,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 10,
+  "c": "fr",
+  "who": "Matra",
+  "total": 12,
+  "years": "1968–1974",
+  "year_best": null,
+  "model": "Matra MS670",
+  "model_y": 1972,
+  "plant": "Велизи, Франция",
+  "story_ru": "Девять Гран-при в 1968–1969 годах и три Ле-Мана подряд в 1972–1974.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_F1_Grand_Prix_winners_(constructors)",
+   "https://www.lemans.racing/de/museum/siege-nach-hersteller",
+   "https://en.wikipedia.org/wiki/Matra_MS80"
+  ],
+  "note": "добавлено; 10-я — Ле-Ман 1972",
+  "series": "мировые гонки: Гран-при ЧМ (9) и Ле-Ман (3)",
+  "y": 1972,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 25,
+  "c": "it",
+  "who": "Benetton",
+  "total": 27,
+  "years": "1986–1997",
+  "year_best": null,
+  "model": "Benetton B195",
+  "model_y": 1995,
+  "plant": "Энстоун, Англия",
+  "story_ru": "Фирма одежды из Италии стала чемпионом Формулы-1.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_F1_Grand_Prix_winners_(constructors)",
+   "https://banburyshire.com/discover/culture/birth-of-britains-motorsport-valley"
+  ],
+  "note": "добавлено; 25-я — Гран-при Тихого океана 1995 (по счёту); лицензия тогда британская, с 1996 итальянская",
+  "series": "Гран-при чемпионата мира (Формула-1)",
+  "y": 1995,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 25,
+  "c": "de",
+  "who": "Porsche",
+  "total": 33,
+  "years": "1956–1998",
+  "year_best": null,
+  "model": "Porsche 956",
+  "model_y": 1983,
+  "plant": "Штутгарт, Германия",
+  "story_ru": "16 Ле-Манов до 2000 года и 11 побед в Тарга Флорио.",
+  "end_ru": "",
+  "src": [
+   "https://www.lemans.racing/de/museum/siege-nach-hersteller",
+   "http://targaflorio-1906-1977.it/paginesommario/Costruttori.htm",
+   "https://en.wikipedia.org/wiki/List_of_F1_Grand_Prix_winners_(constructors)",
+   "https://en.wikipedia.org/wiki/List_of_World_Rally_Championship_event_winners"
+  ],
+  "note": "добавлено; 25-я — Ле-Ман 1983 (по счёту); победы в Монте-Карло 1968–1970 отдельно не сверялись — без них 30, ступень та же",
+  "series": "мировые гонки: Ле-Ман 16, Тарга Флорио 11, Монте-Карло 1968–1970, Гран-при 1, ралли ЧМ 2",
+  "y": 1983,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 25,
+  "c": "jp",
+  "who": "Toyota",
+  "total": 43,
+  "years": "1975–1999",
+  "year_best": null,
+  "model": "Toyota Celica Turbo 4WD",
+  "model_y": 1992,
+  "plant": "Кёльн, Германия (Toyota Team Europe)",
+  "story_ru": "25-ю победу в ралли чемпионата мира принёс Карлос Сайнс в Каталонии в 1992 году.",
+  "end_ru": "",
+  "src": [
+   "https://www.wrc.com/en/news/toyota%E2%80%99s-journey-to-100-wrc-wins",
+   "https://www.motorsportsetc.com/stats/st_wrwin.htm"
+  ],
+  "note": "добавлено; город команды не сверялся",
+  "series": "ралли чемпионата мира (счёт до 2000)",
+  "y": 1992,
+  "chk": "ok"
+ },
+ {
+  "metric": "wins_world",
+  "step": 25,
+  "c": "de",
+  "who": "Audi",
+  "total": 25,
+  "years": "1981–2000",
+  "year_best": null,
+  "model": "Audi R8",
+  "model_y": 2000,
+  "plant": "Ингольштадт, Германия",
+  "story_ru": "24 победы в ралли чемпионата мира и первый Ле-Ман в 2000 году.",
+  "end_ru": "",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_World_Rally_Championship_event_winners",
+   "https://www.lemans.racing/de/museum/siege-nach-hersteller"
+  ],
+  "note": "добавлено; 25-я — Ле-Ман 2000",
+  "series": "мировые гонки: ралли ЧМ (24) и Ле-Ман (1), счёт до 2000",
+  "y": 2000,
+  "chk": "ok"
  }
 ]
