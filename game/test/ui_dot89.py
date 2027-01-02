@@ -27,6 +27,7 @@ with sync_playwright() as p:
         pg.wait_for_timeout(3000);js("()=>{try{if(R.film)filmEnd();}catch(e){}const q=document.getElementById('rTips');if(q)q.hidden=true;R.hold=false;}")
         pg.wait_for_function("()=>document.querySelectorAll('#rBoard .d89').length>0",timeout=120000)
         q=js("()=>{const r=[...document.querySelectorAll('#rBoard>div')].filter(d=>!/sep|foot/.test(d.className));return [r.length,r.filter(d=>d.querySelector('.d89')).length]}");ck(q[0]==q[1] and q[0]>=3,f'{tag}: значок в каждой строке табло {q}')
+        hh=js("()=>[...document.querySelectorAll('#rBoard>div')].filter(d=>!/sep|foot/.test(d.className)).map(d=>Math.round(d.getBoundingClientRect().height))");ck(max(hh)<=22 and js("()=>[...document.querySelectorAll('#rBoard>div')].some(d=>d.querySelector('.tyd89'))"),f'{tag}: строка табло — в одну линию, с точкой шин {hh}')
         wd=js("()=>[...document.querySelectorAll('#rBoard .d89')].map(e=>Math.round(e.getBoundingClientRect().width))");ck(max(wd)<=10,f'{tag}: значки табло одной ширины {wd}')
         bb=pg.locator('#rBoard .d89').first.bounding_box();pg.mouse.click(bb['x']+bb['width']/2,bb['y']+bb['height']/2);pg.wait_for_timeout(200)
         s=js(POP);ck(len(s)>8,f'{tag}: касание значка в табло — фраза «{s}»');ck(js("()=>!document.querySelector('.ord83')"),tag+': касание значка не открывает приказы');t.shot(pg,tag+'-2-tablo',200);js(HIDE)
