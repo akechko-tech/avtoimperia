@@ -130,7 +130,7 @@ for o in BR:
     if m=='Facellia':m='Facel Vega Facellia'
     car=(m if slug(o['who'].split(' ')[0].split('-')[0]) in slug(m) else o['who'].split(' (')[0]+' '+m).strip() if m else ''
     smp={'Crosley':'1947 Crosley CC - Autoworld.jpg','Sunbeam':'Sunbeam 1000HP.jpg','Blériot':'Bleriot XI Thulin A 1910 a.jpg'}.get(o['who'],'')
-    OUT.append([o['metric'],o['step'],o.get('c') or '',o['who'],int(t) if t is not None and t==int(t) else t,str(o.get('years') or ''),y,car,o.get('story_ru') or '',o.get('end_ru') or '',src(o),o.get('race') or o.get('race_ru') or '',str(o.get('date') or ''),o.get('drv') or o.get('driver_ru') or '',place(o),img(car,y,(o.get('race') or place(o) or 'завод марки'),o['who'],1,smp)])
+    OUT.append([o['metric'],o['step'],o.get('c') or '',o['who'],int(t) if t is not None and t==int(t) else t,str(o.get('years') or ''),y,car,o.get('story_ru') or '',o.get('end_ru') or '',src(o),o.get('race') or o.get('race_ru') or '',str(o.get('date') or ''),o.get('drv') or o.get('driver_ru') or '',place(o),img(car,y,(o.get('race') or place(o) or 'завод марки'),o['who'],1,smp),int(o['y']) if re.match(r'^\d{4}$',str(o.get('y') or '')) else 0])
 # ---- чемпионы серий: [гонщик или марка, годы, машина] — из таблиц настоящих чемпионов (ветка champ, research/0.89/champ)
 C=rd('champ89.json',{})
 # 1979: чемпионатов США было два — CART (Мирс) и USAC (Фойт, его седьмой титул; ТЗ 89.16, champcar_champions.tsv)
@@ -190,7 +190,7 @@ js=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':'))
 with open(os.path.join(J,'77g0-ach89-data.js'),'w',encoding='utf-8') as f:
     f.write('/* 0.89 (89.9, 89.11, 89.16): лестницы достижений — гонщики, любители, марки и чемпионы серий. Собран tools/gen_ach89.py из research/0.89/ach — не править руками; у каждой строки ссылка. */\n')
     f.write('// уровень, ступень, имя латиницей, по-русски, страна, всего побед этого уровня, гонка, дата, машина, вид, рассказ, ссылки, кем был, очередь (больше — ниже; 4 — итог выше ступени), подпись вместо гонки, картина, год последней победы, серия\nconst DRV89='+js(DR)+';\n')
-    f.write('// показатель, ступень, страна, марка, всего, годы, год машины, машина, рассказ, чем кончила, ссылки, гонка, дата, пилот, место, картина\nconst BRL89='+js(OUT)+';\nconst BSTEP89='+js(STP)+';\n')
+    f.write('// показатель, ступень, страна, марка, всего, годы, год машины, машина, рассказ, чем кончила, ссылки, гонка, дата, пилот, место, картина, год ступени\nconst BRL89='+js(OUT)+';\nconst BSTEP89='+js(STP)+';\n')
     f.write('// серия → d: гонщики, m: марки — [имя, годы титулов, машина, картина, [рассказ, итог, ссылка, год машины, завод, страна]]\nconst TT89='+js(TT)+';\nconst TTSRC89='+js(SRC)+';\n')
     f.write('const IMG89='+js({k:[o['car'],o['y'],o['place']] for k,o in sorted(IMG.items())})+';\n')
 Q=rd('racelv-rules.json',None)

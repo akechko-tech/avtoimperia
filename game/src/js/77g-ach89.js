@@ -21,7 +21,7 @@ function raceLv89(key,name){const k=String(key||''),ck=k+'~'+(name||'');let v=RL
     for(const i of [id,id.split('-')[0],id.split('|')[0]])if(H(R.ids,i))return R.ids[i];return R.default;})();
   if(RLC89.size>20000)RLC89.clear();RLC89.set(ck,v);return v;}
 function raceLvOf89(rc){return rc?raceLv89(rc.key,rc.name):'regional';}
-function lvTag89(rc){if(!rc)return '';const l=raceLvOf89(rc);return ` <span class="lv89 ${l}" title="${esc(LV89_N[l][3])}">${LV89_N[l][0]}</span>`;}
+function lvTag89(rc){if(!rc)return '';const l=rc.lv89||raceLvOf89(rc);return ` <span class="lv89 ${l}" title="${esc(LV89_N[l][3])}">${LV89_N[l][0]}</span>`;}
 /* ---------- чья победа ---------- */
 function meN89(s){if(s&&s.racer&&s.racer.name)return s.racer.name;try{return typeof me89==='function'?me89(s):meName(s);}catch(e){return '';}}
 function mineRace89(s,r){if(!r)return false;if('works' in r)return true;const n=String(r.drv||'');return !!n&&(n===meN89(s)||n===OWN_NM88||/^Вы(,|$)/.test(n)||(s.racer&&n===s.racer.name));}
@@ -55,15 +55,18 @@ function def89(k){let m=/^(firm|me):(world|major|regional|club)$/.exec(k);
   if(k==='old:all')return {k,who:'all',tot:1,ic:'🏁',n:'Всего побед',head:'Всего побед',w:APL89.win,st:[1,10,50,100],v:s=>wOf89(s,'').length};
   m=/^(firm|me):t:(.+)$/.exec(k);if(m){const N=serNm89(m[2]);return {k,who:m[1],ser:m[2],ic:'🏆',n:`${N[0]} — ${m[1]==='me'?'за рулём':'марка'}`,head:N[0],w:APL89.title,st:TST89,v:s=>titOf89(s,m[1],m[2]).length};}
   if(k==='titles')return {k,who:'firm',tot:1,ic:'🏆',n:'Титулы чемпиона мира',head:'Титулов чемпиона мира',w:APL89.title,st:[1,5,10],v:s=>titL89(s).filter(t=>WORLD89.has(t.ser)).length};
+  if(k==='me:air')return {k,who:'me',ic:'✈',n:'Победы в небе за штурвалом',head:'Победы в небе',w:APL89.win,st:[1,5],v:s=>airMe89(s).length};
   const A={cars:['🚗','Выпущено машин',APL89.car],motos:['🏍','Выпущено мотоциклов',APL89.moto],records:['⏱','Мировые рекорды',APL89.rec],air:['✈','Победы в небе',APL89.win],export:['🚢','Вывоз за год',APL89.cary],share:['📊','Доля рынка дома',APL89.pct]}[k];
   return A?{k,who:'firm',ic:A[0],n:A[1],head:A[1],w:A[2],st:(typeof BSTEP89!=='undefined'&&BSTEP89[k])||ACH80_STEPS[k],v:s=>achVal80(s,k)}:null;}
+// полёты самого игрока, выигранные им: «Путь гонщика» ведёт их отдельно от журнала гонок
+function airMe89(s){const A=s.racer&&s.racer.aev||{};return Object.keys(A).filter(k=>A[k]&&A[k].place===1).map(k=>({k,y:A[k].y||0,m:A[k].m==null?null:A[k].m})).sort((a,b)=>a.y-b.y||(a.m||0)-(b.m||0));}
 // серии, где у игрока есть титул или идёт борьба
 function serAct89(s){const T=new Set(),F=new Set();titL89(s).forEach(t=>{if(t.ser&&t.ser!=='gp')T.add((t.kind==='firm'?'firm':t.kind==='me'?'me':'')+':t:'+t.ser);});
   try{const C=s.company,y=s.y;Object.keys(s.season||{}).forEach(q=>{const ch=s.season[q];if(!ch||ch.y!==y||!ch.rows||!CHAMPS[ch.id]||/^(gp|loc_84)$/.test(ch.id))return;const id=ch.id==='champ'?'aaa':ch.id==='wc'?'f1':ch.id;if(ch.rows[C]&&s.mode!=='racer')F.add('firm:t:'+id);if(ch.dr)for(const d in ch.dr)if(ch.dr[d].mine&&(ch.dr[d].n===meN89(s)||d===meKey(s)))F.add('me:t:'+id);});
     if(s.mode==='racer'&&s.racer&&s.racer.team&&s.racer.team.ser)F.add('me:t:'+(s.racer.team.ser==='champ'?'aaa':s.racer.team.ser));}catch(e){errQuiet(e);}
   T.forEach(k=>{if(k[0]===':')T.delete(k);});F.forEach(k=>{if(T.has(k))F.delete(k);});return {have:[...T],run:[...F]};}
 function keys89(s){const rx=s.mode==='racer',K=[];const drv=!!s.racer||wOf89(s,'me').length>0;
-  if(!rx)LV89.forEach(l=>{if(l!=='club'||wOf89(s,'firm',l).length)K.push('firm:'+l);});if(drv)LV89.forEach(l=>K.push('me:'+l));
+  if(!rx)LV89.forEach(l=>{if(l!=='club'||wOf89(s,'firm',l).length)K.push('firm:'+l);});if(drv)LV89.forEach(l=>K.push('me:'+l));if(airMe89(s).length||s.racer&&s.racer.disc==='air')K.push('me:air');
   const A=serAct89(s);K.push(...A.have);if(!rx)K.push('cars','motos','records','air','export','share');
   if(!rx)K.push('firm:all');if(drv)K.push('me:all');if(titL89(s).some(t=>WORLD89.has(t.ser)))K.push('titles');if(s.ach89o)K.push('old:all');return K;}
 function achLvl89(s,k){const D=def89(k);if(!D)return -1;const v=D.v(s);let i=-1;D.st.forEach((n,j)=>{if(v>=n)i=j;});if(k==='old:all')i=Math.max(i,s.ach89o||0);return i;}
@@ -88,17 +91,17 @@ function yGap89(my,his,who){if(!my||!his)return '';const d=his-my;return d===0?`
 const KIND89={circuit:'circuit',road:'circuit',endurance:'circuit',oval:'oval',sprint:'oval',rally:'rally',hill:'hillclimb'};
 const REGX89=c=>({us:'am',ca:'am',mx:'am',br:'am',ar:'am',jp:'as',kr:'as',cn:'as',in:'as',sg:'as',au:'oc',nz:'oc',za:'af'}[c]||'eu');
 function at89(s,k,lv){const D=def89(k),n=D.st[lv];if(D.lv){const W=wOf89(s,D.who,D.lv);return W[n-1]||null;}if(D.tot&&k!=='titles'){const W=wOf89(s,D.who==='all'?'':D.who);return W[n-1]||null;}return null;}
-function y89(s,k,lv){const D=def89(k),a=at89(s,k,lv);if(a)return a[1];if(D.ser){const t=titOf89(s,D.who,D.ser)[D.st[lv]-1];if(t)return t.y;}const d=s.ach89d&&s.ach89d[k]&&s.ach89d[k][lv]||s.ach81d&&s.ach81d[k]&&s.ach81d[k][lv];return d?d.y:0;}
+function y89(s,k,lv){const D=def89(k),a=at89(s,k,lv);if(a)return a[1];if(k==='me:air'){const q=airMe89(s)[D.st[lv]-1];if(q)return q.y;}if(D.ser){const t=titOf89(s,D.who,D.ser)[D.st[lv]-1];if(t)return t.y;}const d=s.ach89d&&s.ach89d[k]&&s.ach89d[k][lv]||s.ach81d&&s.ach81d[k]&&s.ach81d[k][lv];return d?d.y:0;}
 // строка истории → общий вид
 const drvRow89=r=>({t:'drv',id:r[2]+'|'+r[1],lat:r[2],who:r[3],c:r[4],total:r[5],race:r[6],date:r[7],y:+String(r[7]).slice(0,4)||0,car:r[8],kind:r[9],story:r[10],src:r[11],job:r[12],q:r[13],cap:r[14],img:r[15],last:r[16],ser:r[17],n:r[1],lv:r[0]});
-const brRow89=r=>({t:'br',id:r[3]+'|'+r[1],who:r[3],c:r[2],total:r[4],years:r[5],y:+String(r[12]).slice(0,4)||r[6]||0,ym:r[6],car:r[7],story:r[8],end:r[9],src:r[10],race:r[11],date:r[12],drv:r[13],place:r[14],img:r[15],n:r[1],q:0});
-function achRows89(s,k,lv){const D=def89(k),n=D.st[lv],nx=D.st[lv+1]||Infinity;if(!D||D.tot)return [];
+const brRow89=r=>({t:'br',id:r[3]+'|'+r[1],who:r[3],c:r[2],total:r[4],years:r[5],y:+String(r[12]).slice(0,4)||r[16]||0,ym:r[6],car:r[7],story:r[8],end:r[9],src:r[10],race:r[11],date:r[12],drv:r[13],place:r[14],img:r[15],n:r[1],q:0});
+function achRows89(s,k,lv){const D=def89(k),n=D.st[lv],nx=D.st[lv+1]||Infinity;if(!D||D.tot)return [];if(k==='records'){const q=rec89(s);if(q&&q.k!=='lsr')return [];}/* суточный рекорд и рекорд мотоцикла — не то же, что рекорд скорости на суше */
   if(D.lv&&D.who==='me')return DRV89.filter(r=>r[0]===D.lv&&r[1]===n).map(drvRow89);
   if(D.ser){const T=TT89[D.ser];if(!T)return [];return T[D.who==='me'?'d':'m'].filter(r=>r[1].length>=n&&r[1].length<nx).map(r=>{const nm=typeof ruName82==='function'?ruName82(r[0]):r[0],y=r[1][r[1].length-1],E=r[4]||[];return {t:'tt',id:r[0]+'|'+n,who:nm,lat:r[0],c:E[5]||'',total:r[1].length,Y:r[1],y:r[1][n-1]||y,ym:E[3]||0,car:r[2],img:r[3],story:E[0]||'',place:E[4]||'',src:[E[2]||D.who==='firm'&&TTSRC89[D.ser+'m']||TTSRC89[D.ser]||TTSRC89.nat].filter(Boolean),n,q:(r[1].length===n?0:1)+(D.ser==='aaa'&&y<1916?2:0)};});}
-  const mk=D.lv?{world:'fw',major:'fm',regional:'fr'}[D.lv]:k;return BRL89.filter(r=>r[0]===mk&&r[1]===n).map(brRow89);}
+  const mk=D.lv?{world:'fw',major:'fm',regional:'fr'}[D.lv]:k==='me:air'?'air':k;return BRL89.filter(r=>r[0]===mk&&r[1]===n).map(brRow89);}
 function pick89(s,k,lv){const L=achRows89(s,k,lv);if(!L.length)return null;const ch=s.ach89c&&s.ach89c[k+'|'+lv];if(ch){const r=L.find(o=>o.id===ch);if(r)return r;}
   const D=def89(k),a=at89(s,k,lv),rc=a&&raceByKey(a[0]),kd=a?(a[2]&4?'moto':KIND89[rc&&rc.t]||'circuit'):'',y=y89(s,k,lv)||s.y,C=s.racer&&D.who==='me'?s.racer.nat||s.country:s.country,own=o=>o.t==='br'&&String(o.who).split(' ')[0].toLowerCase()===String(s.company||'').split(' ')[0].toLowerCase();
-  const sc=o=>{const near=-Math.abs((o.y||y)-y),cty=o.c===C?1:0,reg=o.c&&REGX89(o.c)===REGX89(C)?1:0;
+  const sc=o=>{const near=-Math.abs((o.y||o.ym||y)-y),cty=o.c===C?1:0,reg=o.c&&REGX89(o.c)===REGX89(C)?1:0;
     if(o.t==='drv')return -(o.q||0)*1e4+(o.kind===kd?1e3:0)+near*2+cty*1.5+reg*.5;if(o.t==='tt')return -(o.q||0)*1e4+near;
     return (own(o)?1e5:0)+(D.lv?near+cty*40+reg*15:cty*1e4+reg*1e3+near);};
   return L.map(o=>[sc(o),o]).sort((p,q)=>q[0]-p[0])[0][1];}
@@ -109,6 +112,7 @@ function mine89(s,k,lv){const D=def89(k),n=D.st[lv],a=at89(s,k,lv),h=pick89(s,k,
   if(a){const rc=raceByKey(a[0]),md=md89(s,a);M.carId=md?md.id:null;M.y=a[1];M.m=rc&&rc.m!=null?rc.m:null;M.race=a[4];M.drv=a[5];M.model=a[3];
     M.full=`${D.tot||n>1?`${fullN89(n)}-я победа`:'Первая победа'}: ${a[4]}, ${M.m!=null?MONTHS_N[M.m]+' ':''}${a[1]}${M.m!=null?' года':' год'}${a[3]?` · ${a[3]}`:''}${D.who!=='me'&&a[5]?` · ${a[5]}`:''}`;
     M.text=`${D.tot||n>1?`Ваша ${fullN89(n)}-я победа`:'Ваша первая победа'}${M.carId==null&&a[3]?`, машина — ${a[3]}`:''}${D.who!=='me'&&a[5]?`, за рулём — ${a[5]}`:''}.`;}
+  else if(k==='me:air'){const q=airMe89(s)[n-1];if(q){let nm='';try{const ev=(typeof AIR_EV!=='undefined'?AIR_EV:[]).find(x=>x.key===q.k);nm=ev&&ev.name||'';}catch(e){errQuiet(e);}M.y=q.y;M.m=q.m;M.race=nm;M.text=`${n>1?`Ваша ${n}-я победа`:'Ваша первая победа'} в небе${nm?`: ${nm}`:''}.`;}}
   else if(D.ser){const T=titOf89(s,D.who,D.ser),t=T[n-1]||T[T.length-1];if(t){M.carId=t.carId==null?null:t.carId;M.y=t.y;M.race=serNm89(D.ser)[1];M.text=`${plural(T.length,'Титул','Титулы','Титулы')}: ${T.map(x=>x.y).join(', ')}`;}}
   else{const d=s.ach89d&&s.ach89d[k]&&s.ach89d[k][lv]||s.ach81d&&s.ach81d[k]&&s.ach81d[k][lv];if(d){M.y=d.y;M.m=d.m;}const md=topMd89(s,k==='motos');M.carId=md?md.id:null;if(md)M.model=md.name;
     if(k==='records'){const R=rec89(s);M.text=R?`${REC_CLS[R.k].n}: ${String(R.v).replace('.',',')} ${REC_CLS[R.k].un}, ${R.who}`:'';if(R&&R.md!=null)M.carId=R.md;if(R&&!M.y){M.y=R.y;M.m=R.m;}}
@@ -144,7 +148,7 @@ function achSpec89(s,k,lv){const D=def89(k);if(!D||lv<0||!D.st[lv])return null;c
       sp.plate=[h.car||(D.who==='firm'?h.who:''),h.car||D.who==='firm'?h.ym||h.y:''].filter(Boolean).join(' · ')||h.who.toUpperCase();sp.plate2=h.car||D.who==='firm'?'Машина чемпиона':'';
       sp.hist={who:h.who,story:(h.story?h.story+' ':'')+`${h.who} — ${byCar?'машина чемпионов':'чемпион'} в серии «${serNm89(D.ser)[1].replace(/[«»]/g,'')}»: ${Y.join(', ')}.${D.ser==='aaa'&&Y.some(y=>y>1905&&y<1916)?' Титулы 1909–1915 годов присвоены задним числом.':''}`,end:`Всего титулов до 2000 года — ${Y.length}.`,src:(h.src||[])[0]||'',credit:'',car:h.car};}
     else{sp.sub=h.place?h.place.split(/,\s*(?=[^,]*$)/).filter(Boolean):cn89(h.c);const tt=h.total==null?'':`${k==='share'||k==='export'?'лучший год — ':'всего '}${numT89(k,h.total)}`;
-      const od=k==='records'||k==='air'?'':`${n===1?'первая':n+'-я'} — `;L.push(h.race?fit89([`${od}${h.race}, ${date89(h.date)}`,`${od}${h.race}, ${h.y} год`]):fit89([`${tt}${h.years?` за ${h.years}`:''}`,tt]));L.push(next);
+      const od=k==='records'||/air$/.test(k)?'':`${n===1?'первая':n+'-я'} — `;L.push(h.race?fit89([`${od}${h.race}, ${date89(h.date)}`,`${od}${h.race}, ${h.y} год`]):fit89([`${tt}${h.years?` за ${h.years}`:''}`,tt]));L.push(next);
       sp.plate=[h.car||h.who,h.car?h.ym||h.y:''].filter(Boolean).join(' · ');sp.plate2=/^(cars|motos)$/.test(k)&&h.car?'Самая массовая модель':h.race&&h.drv?h.drv:'';
       sp.hist={who:h.who,story:h.story,end:[(D.lv||k==='records')&&h.total!=null&&!/^Всего/.test(h.end)?`Всего — ${numT89(k,h.total)}${h.years?`, ${h.years}`:''}.`:'',h.end].filter(Boolean).join(' '),src:(h.src||[])[0]||'',credit:'',race:h.race,date:date89(h.date),car:h.car};}
   }else{const md=M.carId!=null&&(s.models||[]).find(m=>m.id===M.carId);sp.brand=D.who==='me'?meN89(s):String(s.company||'');sp.sub=D.tot?D.n:D.who==='me'?'за рулём':'';
@@ -199,11 +203,11 @@ function achSheet89(s,k){const D=def89(k);if(!D)return;const lv=achLvl89(s,k),v=
     ${D.st.map((n,i)=>{const R=rar89(k,i),ok=i<=lv,h=pick89(s,k,i),L=achRows89(s,k,i).filter(o=>!h||o.id!==h.id),sp=ok?achSpec89(s,k,i):null;
       return `<div class="card lad89" style="--rc:${R[2]};border-color:${ok?R[2]:'var(--line)'};opacity:${ok?1:.75}"><div class="row"><b>${esc(numT89(k,n))}</b><small style="color:${R[2]}">${ok?'✓ ':''}${R[0]}</small></div>
       ${h?`<p class="small" style="margin-top:4px"><b>${esc(h.who)}</b>${cn89(h.c)?' · '+esc(cn89(h.c)):''}${h.job?` · ${esc(h.job)}`:''}</p><p class="small muted">${esc(histLine89(k,D,h,n))}</p>${h.story?`<p class="small muted" style="margin-top:2px">${esc(h.story)}</p>`:''}${h.end?`<p class="small muted">${esc(h.end)}</p>`:''}${(h.src||[])[0]?`<a class="credit" href="${esc(h.src[0])}" target="_blank" rel="noopener">источник</a>`:''}`:D.tot?'':`<p class="small muted" style="margin-top:4px">${D.ser&&TT89[D.ser]&&!(D.ser==='aaa'&&D.who==='firm')?'Столько титулов в этой серии до 2000 года не было ни у кого.':'Ступень без соперника из истории.'}</p>`}
-      ${sp&&sp.mine.full?`<p class="small" style="margin-top:4px">Вы: ${esc(sp.mine.full)}</p>`:''}${sp&&sp.mine.gap?`<p class="small muted">${esc(sp.mine.gap)}</p>`:''}
+      ${sp&&sp.mine.full?`<p class="small" style="margin-top:4px">${/^У вас/.test(sp.mine.full)?'':'Вы: '}${esc(sp.mine.full)}</p>`:''}${sp&&sp.mine.gap?`<p class="small muted">${esc(sp.mine.gap)}</p>`:''}
       <div class="btns" style="margin-top:6px">${ok?`<button class="btn sm" data-act="ach89s" data-k="${esc(k)}" data-v="${i}">Щит</button>`:''}${L.length?`<details class="alt89"><summary class="small">Сравнить с другим — ${L.length}</summary>${L.slice(0,8).map(o=>`<button class="btn sm block" style="margin-top:4px" data-act="ach89c" data-k="${esc(k)}" data-v="${i}" data-id="${esc(o.id)}">${esc(o.who)}${o.y?` · ${o.y}`:''}</button>`).join('')}</details>`:''}</div></div>`;}).join('')}`);}
 function histLine89(k,D,h,n){if(h.cap)return h.cap;if(h.t==='tt')return `${h.Y.length>1?'Титулы':'Титул'}: ${h.Y.join(', ')}${h.car?` · ${h.car}`:''}`;
   if(h.t==='drv')return `${n===1?'Первая':n+'-я'} — ${h.race}, ${date89(h.date)}${h.car?` · ${h.car}`:''}${h.total?`. Всего — ${h.total}`:''}`;
-  return `${h.race?`${k==='records'||k==='air'?'':`${n===1?'Первая':n+'-я'} — `}${h.race}, ${date89(h.date)}. `:''}${h.total!=null?`Всего — ${numT89(k,h.total)}${h.years?`, ${h.years}`:''}`:h.years||''}${h.car?` · ${h.car}`:''}`;}
+  return `${h.race?`${k==='records'||/air$/.test(k)?'':`${n===1?'Первая':n+'-я'} — `}${h.race}, ${date89(h.date)}. `:''}${h.total!=null?`Всего — ${numT89(k,h.total)}${h.years?`, ${h.years}`:''}`:h.years||''}${h.car?` · ${h.car}`:''}`;}
 ladder81=function(s,k,n){const D=def89(k),i=D?D.st.indexOf(n):-1,h=i<0?null:pick89(s,k,i);return h?{k,n,c:h.c,who:h.who,total:h.total,years:h.years||h.y,story:h.story,end:h.end||'',src:h.src[0]||''}:null;};
 achSheet80=function(s,k){achSheet89(s,k==='wins'?'firm:all':k);};
 Object.assign(ACT,{ach80:d=>achSheet80(G,d.k),ach89:d=>achSheet89(G,d.k),ach89s:d=>{const sp=achSpec89(G,d.k,+d.v);if(sp)show89(sp);},
@@ -225,7 +229,7 @@ function licBy89(d){const o={world:0,major:0,regional:0,club:0,all:0};if(d.id===
 /* ---------- прочие отметки: «10 побед» — у фирмы или у гонщика, а не вместе ---------- */
 {const A=ACH.find(a=>a.id==='legend');if(A)A.test=s=>Math.max(wOf89(s,'firm').length,wOf89(s,'me').length)>=10;}
 try{if(typeof document!=='undefined'&&document.head&&!document.getElementById('ach89css')){const st=document.createElement('style');st.id='ach89css';st.textContent=`
-.lv89{display:inline-block;font:600 10px/1.5 var(--body,inherit);letter-spacing:.03em;padding:0 6px;border-radius:8px;vertical-align:middle;border:1px solid currentColor;white-space:nowrap}
+.lv89{display:inline-block;font-size:10px;font-weight:600;line-height:1.5;font-family:var(--sans,system-ui,sans-serif);text-transform:none;letter-spacing:.03em;padding:0 6px;border-radius:8px;vertical-align:middle;border:1px solid currentColor;white-space:nowrap}
 .lv89.world{color:#e8b923}.lv89.major{color:#7ea6ff}.lv89.regional{color:var(--muted)}.lv89.club{color:#7cb98b}
 .ach89s{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;margin-top:10px}@media(min-width:760px){.ach89s{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .on89{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:0}.on89-b{display:block;width:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer}.on89 .linkbtn{min-height:44px;padding:2px 4px;line-height:1.25}
