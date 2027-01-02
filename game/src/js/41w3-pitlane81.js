@@ -59,6 +59,7 @@ function plBuild81(trk){trk.pl=null;if(!trk.pit||!trk.closed)return;const W=trk.
   if(P.form==='lane'){P.sB0=P.sIn+12;P.sB1=P.sOut0-12;}else{P.sB0=P.sIn+6;P.sB1=P.sOut0-6;}
   if(P.sB1-P.sB0<20){const m=(P.sB0+P.sB1)/2;P.sB0=m-10;P.sB1=m+10;}
   P.slot=plSlotLen81(rc);
+  P.sW0=typeof plWall89==='function'&&P.form==='lane'?plWall89(P,trk):P.sIn+4;   // 0.89 (89.1): стенка начинается, где дорожка уже отошла от трассы (77a-pits89.js)
   // постоянные PITL — по схеме (съезд, середина, выезд): их читают сигнал «в боксы», ИИ и канистра
   PITL.sA=s0;PITL.sIn=P.sIn;PITL.sOut0=P.sOut0;PITL.sOut1=s1;PITL.sBox=(P.sB0+P.sB1)/2;
   trk.pit.sd=sd;
@@ -68,7 +69,7 @@ function plBuild81(trk){trk.pl=null;if(!trk.pit||!trk.closed)return;const W=trk.
   for(let k=k0;k<=k1;k++){const s=k*st,j=((k%n)+n)%n;if(s<s0-st||s>s1+st)continue;const o=out(clamp(s,s0,s1));
     Fl[j]=Math.max(0,o+1.5-W/2);
     if(P.form==='road'){const f=s<P.sIn?clamp((s-s0)/Math.max(1,P.sIn-s0),0,1):s>P.sOut0?clamp((s1-s)/Math.max(1,s1-P.sOut0),0,1):1;X[j]=PLN81.road*f;}
-    else if(s<P.sIn+4||s>P.sOut0-4){X[j]=Math.max(0,Math.min(o-W/2,18));}
+    else if(s<P.sW0||s>P.sOut0-4){X[j]=Math.max(0,Math.min(o-W/2,18));}
     else{const wo=Math.max(W/2+0.6,plD81(P,s)-P.lw-0.45);Wl[j]=wo;const b=trk.bar[j]||{},key=sd>0?'L':'R';if(!(b[key]<wo)){trk.bar[j]=Object.assign({},b,{[key]:wo});}}}
   trk.pitX=X;trk.pitFlat=Fl;trk.plWall=Wl;trk.pit.w=Math.min(30,out(PITL.sBox)-W/2)+0.4;trk.pit.k0=k0;trk.pit.k1=k1;
   // полоса и боксы свободны: деревья, столбы, знаки и зрители убраны; прежние здания боксов — тоже (ставятся рядом с боксами)
@@ -126,7 +127,7 @@ function pitTick81(c,T,dt){if(!c.pitRail&&!pitTryEnter(c,T))return false;
     let qn=0;for(const o of R.cars)if(o!==c&&(o.pitRail===1||o.pitRail===2)&&!o.dnf&&Math.abs(plBox81(o,T).s-bx.s)<0.1&&(o.pitRail===2||o.pS>c.pS+0.01||Math.abs(o.pS-c.pS)<=0.01&&(o.num||0)<(c.num||0)))qn++;
     const sStop=bx.s-qn*(plLen81(c)+1.4),dS=sStop-c.pS;
     // скорость: съезд — с трассы до ограничения к началу пит-лейна, дальше ограничение; к боксу — плавно
-    want=Math.min(dS>0?Math.sqrt(2*K8.dec*0.72*dS)+0.4:0,c.pS>=P.sIn?vl:Math.sqrt(vl*vl+2*K8.dec*Math.max(0,P.sIn-c.pS)));
+    want=Math.min(dS>0?Math.sqrt(2*K8.dec*0.72*dS)+0.4:0,c.pS>=P.sIn-1.5?vl:Math.sqrt(vl*vl+2*K8.dec*0.9*Math.max(0,P.sIn-1.5-c.pS)));/* 0.89 (89.2): к черте — уже на пределе */
     tgt=dS<Math.max(16,v*1.5)?plWork81(P,c.pS,W):plFast81(P,c.pS,W);
     if(!qn&&dS<1.2&&v<1.2&&Math.abs(c.pLat-plWork81(P,c.pS,W))<0.9){v=0;c.pitRail=2;c.pl81='svc';const S=pitPlan(c,T);c.pitT=S.t+pitMiss83(c);pitLog83(c,'box');c.pitWhat=S.what.join(', ');if(c.player)rMsg('БОКСЫ: '+(c.pitWhat||'осмотр'),1.5);}
     else if(qn&&c.player&&R.mode!=='sim'&&dS<40){R.msg='ОЧЕРЕДЬ: '+qn+' '+plural(qn,'МАШИНА','МАШИНЫ','МАШИН');R.msgT=0.3;}
@@ -143,6 +144,7 @@ function pitTick81(c,T,dt){if(!c.pitRail&&!pitTryEnter(c,T))return false;
     const nl=c.pLat+pitSide83(c,tgt,v,dt);if(Math.abs(nl-c.pLat)<1e-5||plSideFree81(c,nl))c.pLat=nl;else c.lv83=0;
     let ns=c.pS+mv;if(c.pitRail===3&&c.pl81mf===false&&ns>P.s1-3)ns=Math.max(c.pS,P.s1-3);   // на выезде ждём у линии
     v=dt>0?(ns-c.pS)/dt:0;c.pS=ns;}
+  if(typeof plKeep89==='function')plKeep89(c,T);   // 0.89 (89.1): рядом со стенкой — целиком со стороны пит-лейна
   // положение по (pS, pLat)
   const f=c.pS/st,i0=Math.floor(f),t=f-i0,j0=((i0%n)+n)%n,j1=(j0+1)%n,a=T.pts[j0],b=T.pts[j1],na=T.N[j0],nb=T.N[j1],ta=T.T[j0],tb=T.T[j1];
   const nx=na[0]+(nb[0]-na[0])*t,nz=na[1]+(nb[1]-na[1])*t,tx=ta[0]+(tb[0]-ta[0])*t,tz=ta[1]+(tb[1]-ta[1])*t,o=c.pLat*P.sd;
