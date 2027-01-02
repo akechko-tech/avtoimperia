@@ -134,7 +134,7 @@ function pl3Line89(S,lit){const T=R3.T,P=T&&T.pl;if(!P)return;const L=pitLim89(T
   const lo=s=>P.form==='lane'?Math.max(W/2+0.1,plD81(P,s)-P.lw+0.1):W/2+0.2,hi=s=>P.form==='lane'?plD81(P,s)+P.lw-0.3:W/2+PLN81.road-0.2;
   const Z=plZone89(T);for(const s of [Z.a,Z.b]){if(!inCh(s))continue;mbGrid(lit,[[pt(s-0.2,lo(s),0.016),pt(s-0.2,hi(s),0.016)],[pt(s+0.2,lo(s),0.016),pt(s+0.2,hi(s),0.016)]],null,[240,236,226],MID.matte);R3.pl89=(R3.pl89||0)+1;}
   // знак: белый щит с красным кругом и числом, лицом к подъезжающим, за внешним краем дорожки, за 8 м до черты
-  const sS=Z.a-8;if(!inCh(sS)||typeof X3!=='function')return;const j=((Math.floor(sS/st)%n)+n)%n,tt=T.T[j],nn=T.N[j],c=pt(sS,hi(sS)+1.1,0),ry=Math.atan2(tt[0],tt[1]);
+  const sS=Z.a-8;if(!inCh(sS)||typeof X3!=='function')return;const j=((Math.floor(sS/st)%n)+n)%n,tt=T.T[j],nn=T.N[j],c=pt(sS,hi(sS)+.5,0)/* дальше уже стена гаражей */,ry=Math.atan2(tt[0],tt[1]);
   pBox(lit,c[0],c[1]-0.1,c[2],0.05,1.75,0.05,'#6a6e74',MID.matte,0);pBox(lit,c[0],c[1]+1.6,c[2],0.03,1.1,0.55,'#e9e6dc',MID.paint,Math.atan2(nn[0],nn[1]));
   const lab=r3dLabel('pl89|'+L,128,128,(g,w,h)=>{g.fillStyle='#f3f0e6';g.fillRect(0,0,w,h);g.strokeStyle='#c8281e';g.lineWidth=13;g.beginPath();g.arc(w/2,h/2,w/2-12,0,6.2832);g.stroke();
     g.fillStyle='#15161a';let fs=62;const F=()=>{g.font='bold '+fs+'px "Arial Black",Impact,sans-serif';};F();const tx=String(L);while(g.measureText(tx).width>w*0.58&&fs>14){fs-=2;F();}g.textAlign='center';g.textBaseline='middle';g.fillText(tx,w/2,h*0.53);});

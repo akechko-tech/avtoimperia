@@ -85,7 +85,7 @@ function renderRaceSetup(keepScroll){
   const entryHTML=(e,i)=>{
     const md=cars.find(m=>m.id===e.car),st=carStats(md,e.prep,rc.y),d=drvObj(e.drv),c=entryCost(rc,e,s);
     const who=e.drv==='me'?'Вы — '+meName(s):d?d.n:'пилот не выбран';
-    if(RS.open!==i)return `<div class="entry"><canvas class="rs-car" data-i="${i}" width="132" height="116"></canvas><div class="grow"><b>№${i+1} · ${esc(who)}</b><small>«${esc(e.prep===3&&typeof entryLabel==='function'?entryLabel(s,rc,e,md):md.name)}» · ${prepOf(md,e.prep).name.toLowerCase()} · ${tyName89(e.tyre)} шины</small><small>${typeof statsLine89==='function'?statsLine89(st,rc):statsLine(st)}</small></div><div class="col"><button class="btn sm" data-act="rEntry" data-i="${i}">Изменить</button>${n>1?`<button class="btn sm" data-act="rDel" data-i="${i}">Убрать</button>`:''}</div></div>`;
+    if(RS.open!==i)return `<div class="entry"><canvas class="rs-car" data-i="${i}" width="132" height="116"></canvas><div class="grow"><b>№${i+1} · ${esc(who)}</b><small>«${esc(e.prep===3&&typeof entryLabel==='function'?entryLabel(s,rc,e,md):md.name)}» · ${prepOf(md,e.prep).name.toLowerCase()} · ${tyPhr89(e.tyre)}</small><small>${typeof statsLine89==='function'?statsLine89(st,rc):statsLine(st)}</small></div><div class="col"><button class="btn sm" data-act="rEntry" data-i="${i}">Изменить</button>${n>1?`<button class="btn sm" data-act="rDel" data-i="${i}">Убрать</button>`:''}</div></div>`;
     const taken=RS.entries.filter((x,j)=>j!==i).map(x=>x.drv),life=tyreLife(md,rc,e),fc=finishChance(st,rc,s);
     const own=(s.drivers||[]).filter(id=>!taken.includes(id)).map(id=>DRIVERS.find(x=>x.id===id)).filter(Boolean);
     const pool=availDrivers(s).filter(x=>!taken.includes(x.id)).sort((a,b)=>b.sk-a.sk);

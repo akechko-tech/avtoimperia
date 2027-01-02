@@ -1,4 +1,4 @@
-{"file":"40-race-setup","units":183,"words":848,"list":[
+{"file":"40-race-setup","units":182,"words":847,"list":[
 {"id":"ucx6ki93rq","ru":"Один на один: одна машина.","at":"поле txt"},
 {"id":"5bv7v3vs6j","ru":"Кубок наций: до трёх машин от страны (правило V Кубка Гордона Беннетта).","at":"поле txt"},
 {"id":"4bjdyn6k5l","ru":"Гонка городов: ограничений по маркам не было — на Париж — Мадрид Panhard заявил 16 машин, Mors — 14. В игре — до шести машин{1}","at":"поле txt","h":["mo?' и четырёх мотоциклов.':'.'"]},
@@ -34,7 +34,6 @@
 {"id":"v2bes25uoh","ru":"мотоциклов {1} из {2}","at":"teamHd","h":["TC.m","RR.motos"]},
 {"id":"83ljoxt7ro","ru":"Вы — {1}","at":"who","h":["meName(s)"],"n":2},
 {"id":"fxqu8sxbx7","ru":"пилот не выбран","at":"who"},
-{"id":"324l2t0bn6","ru":"«{1}» · {2} · {3} шины","at":"мелкая строка","h":["esc(e.prep===3&&typeof entryLabel==='function'?entryLabel(s,rc,e,md):md.name)","prepOf(md,e.prep).name.toLowerCase()","tyName89(e.tyre)"]},
 {"id":"rhykgvmqfg","ru":"Убрать","at":"кнопка","n":2},
 {"id":"pyd7b2kspt","ru":"Экипаж №{1}","at":"жирное","h":["i+1"]},
 {"id":"jssnlu0vpe","ru":"Разгон","at":"блок","n":2},

@@ -22,6 +22,7 @@ const TY89={
 const TY89_K=Object.keys(TY89),TY89_DRY=['soft','mid','hard'];
 function tyG89(k){return (TY89[k]||TY89.hard).g;}
 function tyW89(k){return (TY89[k]||TY89.hard).w;}
+function tyPhr89(k){return k==='stud'?'шины с шипами':`${tyName89(k)} шины`;}
 function tyName89(k){return (TY89[k]||TY89.hard).m;}
 function tyWeather89(k){return !!TY89[k]&&!TY89_DRY.includes(k);}
 // классы с пределом сцепления (серийные, туринги, GT): разница видов вдвое меньше — как было (мягкие 1,03, жёсткие 0,98); у погодных — полная
@@ -129,14 +130,14 @@ function tyCan89(c,T){return !!(T&&T.pit&&!c.dnf&&c.fin===null&&!c.pitRail&&pitO
 // соперники и свои пилоты: раз за круг, перед съездом, — стоит ли заехать ради шин
 function tyPlan89(){const T=R.trk;if(!T.pit||!(R.t>3))return;for(const c of R.cars){if(c.player&&R.mode==='drive'||c.ty89l===c.lap||!tyCan89(c,T)||c.pitCall)continue;const d=apit81Dist(c,T);if(!(d>40&&d<Math.max(420,c.vx*9)))continue;c.ty89l=c.lap;if(c.noPit83===c.lap)continue;
     const w=tyWant89(c);if(w.t===c.tyreType)continue;const q=clamp(.75+.6*mulberry32(hashStr((c.drvName||c.label||'')+c.lap+R.rc.key))()+.1*((c.sty81&&c.sty81.agg)||0),.6,1.7);/* осторожный заезжает раньше, смелый рискует остаться */if(w.gain<w.cost*q)continue;
-    if(c.you&&G&&G.tm&&G.tm.pit83==='hand'){rMsgT(`${c.drvName||c.label}: нужны ${tyName89(w.t)} шины — зовите в боксы`,2.4);continue;}
+    if(c.you&&G&&G.tm&&G.tm.pit83==='hand'){rMsgT(`${c.drvName||c.label}: нужны ${tyPhr89(w.t)} — зовите в боксы`,2.4);continue;}
     if(!c.tyNext89)c.tyNext89=w.t;c.pitCall=true;if(c.you)rMsgT(`${c.drvName||c.label}: в боксы, поставит ${tyName89(c.tyNext89)}`,2);}}
 {const f0=raceTick;raceTick=function(dt){try{if(R&&!R.done&&R.trk){tyTick89();if((R.ty89t=(R.ty89t||0)+dt)>.2){R.ty89t=0;tyPlan89();}}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
 // машина стала на другой вид: сцепление и расход — отношением двух одинаковых машин, остальное не трогается
 function tySet89(c,k){if(!c||k===c.tyreType||!TY89[k])return;const T=R.trk,y=R.rc.y,E=t=>mkRaceCar({you:c.you,name:c.name,label:c.label,drvName:c.drvName,drvId:c.drvId,sk:c.sk,md:c.md,prep:c.prep,tyre:t,gear:c.gearSet,pw:c.pw,relK:c.relK,tc:c.tc,priv:c.priv,pmy:c.pmy,spec:c.spec,works:c.works},y,T);
   const a=E(c.tyreType),b=E(k);c.grip*=clamp(b.grip/a.grip,.7,1.4);c.m+=b.m-a.m;c.wearK*=b.wearK/a.wearK;c.punctRate*=(TY89[k].p||1)/((TY89[c.tyreType]||{}).p||1);c.tyreType=k;c.tyN89=(c.tyN89||0)+1;tyLook89(c);}
 {const f0=twPlan;twPlan=function(c,pit){const n=c.tyGo89||c.tyNext89;if(pit&&n&&n!==c.tyreType)return [0,1,2,3];return f0.apply(this,arguments);};}
-{const f0=pitPlan;pitPlan=function(c){let go=c.tyreType;try{go=c.tyNext89||tyAuto89(c);}catch(e){errQuiet(e);}c.tyGo89=go;const S=f0.apply(this,arguments);if(go!==c.tyreType)S.what=S.what.map(w=>w===twWhat([0,1,2,3])?`${tyName89(go)} шины`:w);return S;};}
+{const f0=pitPlan;pitPlan=function(c){let go=c.tyreType;try{go=c.tyNext89||tyAuto89(c);}catch(e){errQuiet(e);}c.tyGo89=go;const S=f0.apply(this,arguments);if(go!==c.tyreType)S.what=S.what.map(w=>w===twWhat([0,1,2,3])?tyPhr89(go):w);return S;};}
 {const f0=pitDone;pitDone=function(c){const go=c.tyGo89,r=f0.apply(this,arguments);try{if(go)tySet89(c,go);}catch(e){errQuiet(e);}c.tyGo89=null;c.tyNext89=null;return r;};}
 /* ---------- облик колеса: протектор, шипы, слик ---------- */
 function tyLook89(c){const S=c&&c.spec3;if(!S||!R&&!c.tyreType)return;const k=c.tyreType,rc=R&&R.trk?R.rc:null,v=tyWeather89(k)?k:rc&&ty89Slick(rc,c.cls==='moto')?(ty89Groove(rc)?'groove':'slick'):'';if((S.ty89||'')===v)return;c.spec3=Object.assign({},S,{key:String(S.key||'').replace(/\|ty89\w*$/,'')+(v?'|ty89'+v:''),ty89:v});}
