@@ -62,6 +62,13 @@ with sync_playwright() as p:
     CK(pg.evaluate("()=>{const a=document.querySelector('#menuScreen .upd88');return !!a&&/№999/.test(a.textContent)&&/avtoimperia-proba\\.apk$/.test(a.href);}"), 'в меню — «Вышла новая сборка №999» со ссылкой')
     if out: pg.screenshot(path=out + '/tele88-upd.png')
     pg.evaluate("()=>{upd88Mine=()=>0;showMainMenu();}"); pg.wait_for_timeout(500); CK(pg.evaluate("()=>!document.querySelector('#menuScreen .upd88')"), 'у веб-версии строки нет'); CK(not er, 'ошибок страницы нет %s' % er[:2])
+    # 7а. 0.89 (89.20): в веб-версии — «Скачать для Android»; в приложении строки нет
+    AP = "()=>{const a=document.querySelector('#menuScreen .apk89');return a?[a.href,a.className,a.innerText,a.getBoundingClientRect().height,document.documentElement.scrollWidth<=innerWidth&&a.scrollWidth<=a.clientWidth+1]:null;}"
+    pg, er, posts = page("window.APK89_FORCE=1;"); pg.evaluate("()=>{apk89Os=()=>'android';showMainMenu();}"); pg.wait_for_timeout(900); r = pg.evaluate(AP)
+    CK(r and r[0].startswith('https://github.com/akechko-tech/avtoimperia/releases/download/proba/') and 'gold' in r[1] and 'Скачать для Android' in r[2] and r[3] >= 44 and r[4], 'веб: «Скачать для Android» %s' % r)
+    if out: pg.screenshot(path=out + '/apk89.png')
+    pg.evaluate("()=>{apk89Os=()=>'ios';showMainMenu();}"); pg.wait_for_timeout(300); r = pg.evaluate(AP); CK(r and 'mini' in r[1], 'iPhone: мелкая ссылка %s' % r)
+    pg.evaluate("()=>{tele88Plat=()=>'apk';showMainMenu();}"); pg.wait_for_timeout(300); CK(pg.evaluate(AP) is None, 'в приложении строки нет'); CK(not er, 'ошибок страницы нет %s' % er[:2]); pg.context.close()
     # 8. свой сборщик: настоящий браузер шлёт пачку в форму Google (адрес перехвачен), ответ прочесть нельзя — очередь всё равно очищается
     FORM = 'https://docs.google.com/forms/d/e/1FAIpQLtest_-x/formResponse'
     pg, er, posts = page("window.TELE88_FORCE=1;"); pg.evaluate("(f)=>{TELE88.key='';TELE88.form=f;TELE88.ent='entry.12345';showMainMenu();}", FORM); pg.wait_for_timeout(2600)
