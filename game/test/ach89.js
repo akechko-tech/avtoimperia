@@ -42,6 +42,7 @@ try{
   q.titles.push({y:1950,id:'wc',name:'Чемпион мира 1950',w:1});achCheck80(q);CK(q.ach89['firm:t:aaa']===0&&q.ach89['firm:t:f1']===0&&achVal80(q,'titles')===1,'титулы двух серий не складываются; «чемпион мира» — только мировой');
   for(let y=1951;y<1960;y++)q.titles.push({y,id:'wc',name:'x',w:1});const sp=achSpec89(q,'firm:t:f1',achLvl89(q,'firm:t:f1'));CK(sp.n===10&&/не было ни у кого/.test(sp.lines.join(' ')),'10 титулов Ф-1 у марки — такого не было: '+sp.lines.join(' | '));
   const s3=achSpec89(q,'firm:t:f1',5);CK(s3.n===7&&s3.brand==='Lotus','7 титулов Ф-1 у марки — Lotus: '+s3.brand);}
+ {const q=LOAD('duryea-1908-10');for(let y=1904;y<1908;y++)q.titles.push({y,id:'gp',name:'Марка сезона '+y+' по версии прессы',w:.5});achCheck80(q);CK(!keys89(q).some(k=>/:t:|^titles$/.test(k))&&!titOf89(q,'firm','gp').length,'«Марка сезона» от прессы — не чемпионат: карточки нет');}
  // 89.18: рассказ и сравнение — об одной марке, числа полностью, у каждой ступени есть картина или своя машина
  {const bad=[];let n=0;const q=LOAD('duryea-1908-10'),K=['cars','motos','records','air','export','share'].concat(...['firm','me'].map(w=>LV.map(l=>w+':'+l)),['me:t:aaa','me:t:f1','firm:t:f1','firm:t:wrc','me:t:nascar','me:all','firm:all']);
   for(const c of ['us','uk','fr','de','it','se','cz','ru','jp','kr','cn','in']){q.country=c;q.racer.nat=c;q.rec={lsr:{v:210.5,who:'MS',y:1908,m:3,t:1908.3,md:null}};K.forEach(k=>def89(k).st.forEach((x,i)=>{n++;const h=pick89(q,k,i),sp=achSpec89(q,k,i);if(!sp){bad.push(k+i+' пусто');return;}
