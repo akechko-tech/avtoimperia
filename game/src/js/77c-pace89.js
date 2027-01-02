@@ -123,7 +123,7 @@ function paceShown89(rc){try{if(R||sheet.hidden)return 0;if(typeof RS!=='undefin
 function paceAsync89(rc,k){if(PACE89_J[k])return;const J=PACE89_J[k]=paceJob89(rc);J.ui=1;const fin=()=>{delete PACE89_J[k];PACE89_P[k]=J.s;PACE89.job=J;try{const w=paceShown89(rc);if(w===1)renderRaceSetup(true);else if(w===2){const y=sb.scrollTop;racerRaceSheet();sb.scrollTop=y;}}catch(e){errQuiet(e);}},
     run=()=>{if(R){delete PACE89_J[k];return;}/* гонка началась — на старте множитель посчитают заново */const t0=performance.now();do{if(J.step()){fin();return;}if(J.hold){J.hold=0;window.setTimeout(run,30);return;}}while(performance.now()-t0<40);window.setTimeout(run,0);};   // кусок — до 40 мс
   window.setTimeout(()=>{try{if(typeof realLoad==='function')realLoad(rc,run);else run();}catch(e){errQuiet(e);run();}},140);}   // после показа листа и после схемы трассы (она строится через 30 мс)
-{const f0=renderRaceSetup;renderRaceSetup=function(){PACE89_UI++;try{return f0.apply(this,arguments);}finally{PACE89_UI--;}};}
+{const f0=renderRaceSetup;renderRaceSetup=function(){PACE89_UI++;try{return f0.apply(this,arguments);}finally{PACE89_UI--;}};renderRaceSetup.orig=f0.orig||f0;}
 {const f0=racerRaceSheet;racerRaceSheet=function(){PACE89_UI++;try{return f0.apply(this,arguments);}finally{PACE89_UI--;}};}
 // наибольшая скорость машины на покрытии этой гонки, км/ч: сопротивление качению дороги (грунт ×1,5, пляж ×1,6) и состояние дороги до 1919 года
 function vSurf89(st,rc){if(pacePend89(rc)){pacePrev89(rc);return '…';}return Math.round(vSurfF89(st,rc));}   // лист заявки, счёт ещё идёт — «… км/ч»
