@@ -15,7 +15,7 @@ function twQ(){return 0.88+Math.random()*0.24;}
 function twInit(c,y){c.tw=[0,0,0,0];c.tq=[twQ(),twQ(),twQ(),twQ()];c.tp=[0,0,0,0];c.tpd=[0,0,0,0];c.tpL=[400,400,400,400];c.spare0=c.spares=y<1906?1:2;c.punctW=-1;twSync(c);}
 function twSync(c){const w=c.tw,p=c.tp;c.tyre=Math.max(w[0],w[1],w[2],w[3]);c.punct=!!(p[0]||p[1]||p[2]||p[3]);}
 // сцепление колеса: стёртость по фазам (tyreGripK); спущенное — 0,6, на ободе — 0,4
-function twK(c,k){return tyreGripK(c.tw[k]/100)*(c.tp[k]===2?0.4:c.tp[k]===1?0.6:1);}
+function twK(c,k){return c.tk89*tyreGripK(c.tw[k]/100)*(c.tp[k]===2?0.4:c.tp[k]===1?0.6:1);}
 function twAxle(c,a,b){return (twK(c,a)+twK(c,b))/2;}
 function twAll(c){return (twK(c,0)+twK(c,1)+twK(c,2)+twK(c,3))/4;}
 // сопротивление качению: спущенное колесо +45 %, обод +80 % (на каждое)

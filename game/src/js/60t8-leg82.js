@@ -96,7 +96,7 @@ let LEG82_REF=0;
     // программа выпускает следующую машину (Mk II, Mk IV — 60t8-scencars82.js): едет лучшая из них
     const md=mgrCarsFor(s,rc).filter(m=>m.legRace&&m.status==='prod').sort((a,b)=>raceRank(b,rc)-raceRank(a,rc))[0];if(!md)return M;
     const n=Math.min(raceRule(rc).cars||3,4),P=(s.drivers||[]).filter(id=>!drvOut(s,id)).concat(availDrivers(s).sort((a,b)=>b.sk-a.sk).slice(0,6).map(d=>d.id)).filter((x,i,a)=>a.indexOf(x)===i).map(id=>({id,sk:mgrDrv(s,id).sk})).sort((a,b)=>b.sk-a.sk);
-    let best=null;for(let k=Math.min(n,P.length);k>=1&&!best;k--)for(const prep of [1,2]){if(!prepAllowed(prep,s,rc,md))continue;const entries=P.slice(0,k).map(p=>({drv:p.id,car:md.id,prep,tyre:'hard',gear:0})),cost=entries.reduce((a,e)=>a+entryCost(rc,e,s).total,0);if(cost>s.cash)continue;
+    let best=null;for(let k=Math.min(n,P.length);k>=1&&!best;k--)for(const prep of [1,2]){if(!prepAllowed(prep,s,rc,md))continue;const entries=P.slice(0,k).map(p=>({drv:p.id,car:md.id,prep,tyre:'auto',gear:0})),cost=entries.reduce((a,e)=>a+entryCost(rc,e,s).total,0);if(cost>s.cash)continue;
       const O=mgrOdds(s,rc,entries,260);if(!best||O.win>best.O.win)best={entries,cost,ev:O.win,O};}
     return best||M;}catch(e){errQuiet(e);return M;}};managerPlan.c=f0.c;}
 /* ===== Лицо сценария и газета первого дня (замечания основной сессии по BrowserStack к пробам 0.81) =====

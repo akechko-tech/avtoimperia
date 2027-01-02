@@ -49,14 +49,14 @@ function defaultEntry(s,rc,taken,kind){
   // свободных своих пилотов нет — предложить лучшего свободного гонщика на одну гонку
   // 0.22: хозяин сам не гонщик (Бенц, Пежо, Форд) — сначала пилот команды или приглашённый, «сам» — в последнюю очередь
   {const d=availDrivers(s).filter(x=>!taken.includes(x.id)).sort((a,b)=>b.sk-a.sk)[0];if(d&&(!free.length||!racer&&free[0]==='me'&&d.sk>pioSk(s)+0.1&&s.cash>driverRaceFee(d,s)*4))free.unshift(d.id);}
-  return {drv:free[0]||null,car:cars[0]?cars[0].id:null,prep:kind!=='moto'&&cars[0]&&typeof formulaOk==='function'&&formulaOk(s,rc,cars[0])?3:(s.rdept||0)>=1&&!['rally','endurance'].includes(rc.t)?2:1,tyre:rc.km>600&&!cfg.pits?'hard':'soft',gear:['oval','sprint'].includes(rc.t)?1:rc.t==='hill'?-1:0};
+  return {drv:free[0]||null,car:cars[0]?cars[0].id:null,prep:kind!=='moto'&&cars[0]&&typeof formulaOk==='function'&&formulaOk(s,rc,cars[0])?3:(s.rdept||0)>=1&&!['rally','endurance'].includes(rc.t)?2:1,tyre:'mid',gear:['oval','sprint'].includes(rc.t)?1:rc.t==='hill'?-1:0};
 }
 function drvObj(id){return id&&id!=='me'?DRIVERS.find(d=>d.id===id):null;}
 function entryCost(rc,e,s){const d=drvObj(e.drv),hire=d&&!(s.drivers||[]).includes(d.id)?driverRaceFee(d,s):0,fee=raceFee(rc),md=(s.models||[]).find(m=>m.id===e.car),prep=prepCost(rc,e.prep,s,md);return {fee,prep,hire,total:fee+prep+hire};}
 function setupTotal(rc,s){return RS.entries.reduce((a,e)=>{const c=entryCost(rc,e,s);a.fee+=c.fee;a.prep+=c.prep;a.hire+=c.hire;a.total+=c.total;return a;},{fee:0,prep:0,hire:0,total:0});}
 // Оценка шанса доехать до финиша: та же модель отказов, что и в гонке
 function finishChance(st,rc,s){const dnf=dnfTarget(rc.y,rc.t)*(rc.dnfK||1),rel=clamp(st.rel*(RDEPT[s.rdept||0].rel||1)*kitK(s,'trel'),0.3,0.995);return clamp(Math.pow(1-dnf,Math.pow((1-rel)/fieldRelRef(rc,s),1.6)*1.1),0.05,0.99);}
-function tyreLife(md,rc,e){const p=parts(md),cfg=trackCfg(rc),tr=TERR[cfg.terr]||TERR.dirt;return Math.round(p.w.life*(tr.tyre||1)*(1+0.1*upgOf(md,p.w.id))/(e.tyre==='soft'?1.25:0.8));}
+function tyreLife(md,rc,e){const p=parts(md),cfg=trackCfg(rc),tr=TERR[cfg.terr]||TERR.dirt;return Math.round(p.w.life*(tr.tyre||1)*(1+0.1*upgOf(md,p.w.id))/tyW89(e.tyre));}
 function brakeName(b){return b<0.5?'ленточные, слабые':b<0.6?'барабаны на задних колёсах':b<0.8?'на все четыре колеса':'гидравлика или сервоусилитель';}
 function openRaceSetup(key){
   const s=G,rc=raceByKey(key);if(!rc||R)return;
@@ -69,7 +69,7 @@ function openRaceSetup(key){
 }
 function renderRaceSetup(keepScroll){
   const s=G,rc=raceByKey(RS.key),cfg=trackCfg(rc),cars=raceCarsFor(s,rc),top=keepScroll?sb.scrollTop:0;
-  RS.entries.forEach(e=>{if(!cars.some(m=>m.id===e.car))e.car=cars[0].id;if(!prepAllowed(e.prep,s,rc,cars.find(m=>m.id===e.car)))e.prep=1;});
+  RS.entries.forEach(e=>{if(!cars.some(m=>m.id===e.car))e.car=cars[0].id;if(!prepAllowed(e.prep,s,rc,cars.find(m=>m.id===e.car)))e.prep=1;e.tyre=tyNorm89(e.tyre,rc,cars.find(m=>m.id===e.car));});
   // 0.34: регламент — лишние машины или мотоциклы сверх предела гонки снимаются с заявки
   {const R0=raceRule(rc);let c=0,m=0;RS.entries=RS.entries.filter(e=>entryIsMoto(s,e)?++m<=R0.motos:++c<=R0.cars);if(!RS.entries.length)RS.entries=[defaultEntry(s,rc,[])];RS.open=Math.min(RS.open,RS.entries.length-1);}
   // хозяин в больнице: пилотов команды не трогаем, а «Еду сам» — ведёте машину №1 вместо её пилота
@@ -85,7 +85,7 @@ function renderRaceSetup(keepScroll){
   const entryHTML=(e,i)=>{
     const md=cars.find(m=>m.id===e.car),st=carStats(md,e.prep,rc.y),d=drvObj(e.drv),c=entryCost(rc,e,s);
     const who=e.drv==='me'?'Вы — '+meName(s):d?d.n:'пилот не выбран';
-    if(RS.open!==i)return `<div class="entry"><canvas class="rs-car" data-i="${i}" width="132" height="116"></canvas><div class="grow"><b>№${i+1} · ${esc(who)}</b><small>«${esc(e.prep===3&&typeof entryLabel==='function'?entryLabel(s,rc,e,md):md.name)}» · ${prepOf(md,e.prep).name.toLowerCase()} · ${e.tyre==='soft'?'мягкие':'жёсткие'} шины</small><small>${statsLine(st)}</small></div><div class="col"><button class="btn sm" data-act="rEntry" data-i="${i}">Изменить</button>${n>1?`<button class="btn sm" data-act="rDel" data-i="${i}">Убрать</button>`:''}</div></div>`;
+    if(RS.open!==i)return `<div class="entry"><canvas class="rs-car" data-i="${i}" width="132" height="116"></canvas><div class="grow"><b>№${i+1} · ${esc(who)}</b><small>«${esc(e.prep===3&&typeof entryLabel==='function'?entryLabel(s,rc,e,md):md.name)}» · ${prepOf(md,e.prep).name.toLowerCase()} · ${tyName89(e.tyre)} шины</small><small>${statsLine(st)}</small></div><div class="col"><button class="btn sm" data-act="rEntry" data-i="${i}">Изменить</button>${n>1?`<button class="btn sm" data-act="rDel" data-i="${i}">Убрать</button>`:''}</div></div>`;
     const taken=RS.entries.filter((x,j)=>j!==i).map(x=>x.drv),life=tyreLife(md,rc,e),fc=finishChance(st,rc,s);
     const own=(s.drivers||[]).filter(id=>!taken.includes(id)).map(id=>DRIVERS.find(x=>x.id===id)).filter(Boolean);
     const pool=availDrivers(s).filter(x=>!taken.includes(x.id)).sort((a,b)=>b.sk-a.sk);
@@ -115,7 +115,7 @@ function renderRaceSetup(keepScroll){
       ${e.prep===3&&typeof formulaCar==='function'&&formulaCar(s,rc.y)?`<div class="carbox" style="margin-top:10px">${carArt(md,{prep:3,y:rc.y,num:i+1})}</div><p class="small" style="margin-top:4px">🏎 В заявке — формульная машина <b>${esc(formulaName(s,formulaAt(rc.y)))}</b>: одноместная, открытые колёса${formulaLv(s,rc.y)?`, доводок ${formulaLv(s,rc.y)}`:''}. Мотор — ${esc((((st.fb83||{}).n)||'свой').replace(/^Свой/,'свой'))}; сменить — «Гонки» → «Формульная машина».</p>`:''}
       ${e.prep===3&&!isMoto(md)&&typeof fbRace83==='function'&&fbRace83(s,rc)&&!cars.some(isMoto)?'':`<div class="label" style="margin-top:10px">${canMoto&&canCar?'Машина или мотоцикл':isMoto(md)?'Мотоцикл':'Машина'}</div><div class="chips">${cars.map(m=>{const x=carStats(m,e.prep,rc.y);return `<button class="chip ${m.id===md.id?'on':''}" data-act="rset" data-i="${i}" data-k="car" data-v="${m.id}">${esc(m.name)}<small>${Math.round(x.hp)} л.с. · ${Math.round(x.vmax*3.6)} км/ч</small></button>`;}).join('')}</div>`}
       <div class="label" style="margin-top:10px">Подготовка</div><div class="chips">${PREP.map(p=>{const ok=prepAllowed(p.id,s,rc,md),q=prepOf(md,p.id);return `<button class="chip ${e.prep===p.id?'on':''}" data-act="rset" data-i="${i}" data-k="prep" data-v="${p.id}" ${ok?'':'disabled'}>${q.name}<small>${ok?(p.cost?money(prepCost(rc,p.id,s,md)):'бесплатно'):p.id<3&&!isMoto(md)&&typeof formulaMust==='function'&&formulaMust(rc,md)?'в эту гонку — только формульная машина':isTruck(md)&&p.id===2?'грузовику гоночный кузов не поставить':p.id===3?(typeof formulaRace==='function'&&formulaRace(rc)?(formulaCar(s,rc.y)?'нужна легковая модель и гоночная мастерская':'машины под эту формулу нет — «Гонки» → «Формульная машина»'):'только для Гран-при'):'нужна гоночная мастерская'} · ${p.id===1&&cfg.night?'без тента и крыльев; фары остаются — в гонке ночь':q.desc}</small></button>`;}).join('')}</div>
-      <div class="label" style="margin-top:10px">Шины</div><div class="chips"><button class="chip ${e.tyre==='soft'?'on':''}" data-act="rset" data-i="${i}" data-k="tyre" data-v="soft">Мягкие<small>цепко держат, быстро стираются</small></button><button class="chip ${e.tyre==='hard'?'on':''}" data-act="rset" data-i="${i}" data-k="tyre" data-v="hard">Жёсткие<small>живут дольше, чаще скользят</small></button></div>
+      ${tyPickHTML89(rc,e.tyre,`data-act="rset" data-i="${i}" data-k="tyre"`,md)}
       <div class="label" style="margin-top:10px">Передачи</div><div class="chips">${[[-1,'Короткие','разгон, повороты и горы'],[0,'Средние','на всё'],[1,'Длинные','прямые, овалы, спринт']].map(g=>`<button class="chip ${e.gear===g[0]?'on':''}" data-act="rset" data-i="${i}" data-k="gear" data-v="${g[0]}">${g[1]}<small>${g[2]}</small></button>`).join('')}</div>
       <p class="small muted" style="margin-top:8px">Экипаж: взнос ${money(c.fee)}${c.prep?` · подготовка ${money(c.prep)}`:''}${c.hire?` · пилот ${money(c.hire)}`:''}</p>
     </div>`;};
@@ -141,10 +141,7 @@ function renderRaceSetup(keepScroll){
 // Глава гоночной команды: оценка заявки — шины против дистанции, передачи под трассу, подготовка, надёжность, машина и пилот
 function raceAdvice(rc,e,md,st,s){
   const cfg=trackCfg(rc),tips=[],rec={tyre:e.tyre,gear:e.gear,prep:e.prep},km=rc.km;
-  const lifeS=tyreLife(md,rc,Object.assign({},e,{tyre:'soft'})),lifeH=tyreLife(md,rc,Object.assign({},e,{tyre:'hard'}));
-  if(lifeS>=km*1.25){rec.tyre='soft';tips.push(`Дистанция ${fmtN(km)} км, мягкие шины проживут ≈${fmtN(lifeS)} км — берите мягкие: в поворотах держат цепче.`);}
-  else if(lifeH>=km){rec.tyre='hard';tips.push(`Мягкие сотрутся к ≈${fmtN(lifeS)} км из ${fmtN(km)}. Жёсткие доедут без смены колёс (≈${fmtN(lifeH)} км).`);}
-  else{rec.tyre=cfg.pits?'soft':'hard';const n=Math.max(1,Math.ceil(km/(rec.tyre==='soft'?lifeS:lifeH))-1);tips.push(cfg.pits?`Шины не выдержат всю гонку, колёса поменяют в боксах — мягкие дадут скорость на каждом отрезке.`:`Шины не выдержат всю гонку: ждите ${n>1?n+' смены':'смену'} колёс на обочине. Жёсткие живут дольше (≈${fmtN(lifeH)} км против ${fmtN(lifeS)}).`);}
+  {const A=tyAdvice89(rc,md);rec.tyre=A.tyre;tips.push(A.tip);}   // 0.89 (89.12): погода, дистанция и боксы — 77b-tyres89.js
   const g=['oval','sprint'].includes(rc.t)||cfg.banked?1:rc.t==='hill'||cfg.curvy>=0.9?-1:0;rec.gear=g;
   if(e.gear!==g)tips.push(g===1?'Передачи: здесь длинные прямые — длинные передачи дадут максимальную скорость.':g===-1?'Передачи: крутые повороты и подъёмы — короткие передачи помогут разгоняться из каждого поворота.':'Передачи: трасса смешанная — средние передачи.');
   const long=['endurance','rally'].includes(rc.t)||km>=1000,ok2=prepAllowed(2,s,rc,md);

@@ -409,7 +409,8 @@ class RaceCar{constructor(e){
   this.inj=null;this.mInj=null;this.fallen=0;this.rescueWhy='';this.svc=0;this.svcT=0;this.svcWhat='';this.svc1T=0;this.svcNo=0;this.goodProg=-1e9;this.goodIdx=-1;this.goodLap=0;this.npP=-1e9;this.npT=0;this.offIdx=-1;this.offProg=0;this.offDist=0;this.offLap=0;this.grade=0;
   this.crr0=0;this.surf='';this.surfIn=0;this.surfP=null;this.wetRoad=false;this.tun=0;this.muNow=0;this.flood=0;this.crash=null;this.inWater=0;this.wetT=0;this.waterY=0;this.rescueT=0;this.rescueIdx=0;this.trainHit=0;this.gateWait=0;
   // 0.30: четыре шины (41f-tyres.js): износ, «партия», прокол (1 — спущено, 2 — обод), путь на спущенном, сколько до обода, запаски
-  this.tw=[0,0,0,0];this.tq=[1,1,1,1];this.tp=[0,0,0,0];this.tpd=[0,0,0,0];this.tpL=[400,400,400,400];this.spares=2;this.spare0=2;this.punctW=-1;this.punctWhy='';this.rimSaid=0;this.svcL=null;}}
+  this.tw=[0,0,0,0];this.tq=[1,1,1,1];this.tp=[0,0,0,0];this.tpd=[0,0,0,0];this.tpL=[400,400,400,400];this.spares=2;this.spare0=2;this.punctW=-1;this.punctWhy='';this.rimSaid=0;this.svcL=null;
+  this.tk89=1;this.wd89=1;this.tyNext89=null;this.tyGo89=null;}}   // 0.89 (89.12): сцепление и износ вида шин на этой дороге и погоде; что поставят в боксах
 // 0.51: 8,4 вместо 6,2. В 0.48 тормоза стали «по эпохе» в настоящих числах (0,27–0,54 g), а шины остались игровыми (1,0–1,3 g вбок):
 // машина держала поворот как спортивная, а тормозила вдвое дольше прежнего (со 110 км/ч — 88 м вместо 48) — «при торможении не
 // поворачивает, как по рельсам». Теперь тормоза — та же лестница эпохи (лента 0,42, задние барабаны 0,55, четыре колеса 0,72–0,9,
@@ -435,7 +436,7 @@ function mkRaceCar(e,y,trk){
   let v=20;for(let i=0;i<30;i++){const f=kd*v*v*v+crr*m*GRAV*v-P,df=3*kd*v*v+crr*m*GRAV;v=Math.max(3,v-f/df);}
   const ng=y<1905?3:4,L=st.wb;
   c.st=st;c.m=m;c.P=P;c.kd=kd;c.crr=crr;c.crr0=st.crr;c.vtop=v;c.gr=(ng===3?[0.42,0.7,1.02]:[0.3,0.52,0.76,1.02]).map(g=>g*v*(1+(e.gear||0)*0.06));
-  c.brakeK=st.brk;c.grip=st.grip*(e.tyre==='soft'?1.07:0.96);c.wearK=e.tyre==='soft'?1.25:0.8;c.rel=clamp(st.rel*(e.relK||1),0.3,0.995);
+  c.brakeK=st.brk;c.grip=st.grip*tyG89(e.tyre);c.wearK=tyW89(e.tyre);/* 0.89 (89.12): пять видов шин — 77b-tyres89.js */c.rel=clamp(st.rel*(e.relK||1),0.3,0.995);
   c.L=L;c.a=L*0.46;c.b=L*0.54;c.h=st.cg;c.Iz=m*(L*L+1.9)/12*1.4;
   // 0.34: какие колёса тормозят: ленточный и барабаны на задних (k1, k2) — только задние; тормоза на четыре колеса — спереди
   // больше половины. Раньше в расчёте весь тормоз ложился на заднюю ось — и машина с четырьмя тормозами вела себя при
@@ -612,7 +613,7 @@ function carStep(c,trk,dt){
   // 0.29: протектор съедают нагрузка на шину (поворот на пределе, резкое торможение, разгон), пробуксовка, юз с заблокированными колёсами и покрытие
   // 0.30: по колёсам — задние от тяги и пробуксовки, передние от руля и юза, внешние в повороте сильнее (41f-tyres.js)
   {const use=c.gu||0,lock=brk>0.6&&use>0.95&&sp>5?1:0,surfW=(TYRE_SURF[su.k]||1)/(c.tyreSurf0||1);
-    const inc0=dist*c.tyreRate*(0.75+0.25*Math.min(2,sp/25))*1.45*surfW*c.wearK;c.wInc88=inc0;   // 88.3: «положенный» износ чистой езды — тот же счёт без приказа и почерка пилота (72b-tyres88.js)
+    const inc0=dist*c.tyreRate*(0.75+0.25*Math.min(2,sp/25))*1.45*surfW*c.wearK*c.wd89;c.wInc88=inc0;   // 88.3: «положенный» износ чистой езды — тот же счёт без приказа и почерка пилота (72b-tyres88.js)
     twWear(c,inc0*ord*clamp(1-PIL.wear*pq,0.75,1.3),use,spin,lock,v*c.r);}
   // прокол: свежая шина держит, стёртая лопается чаще; на первых километрах у города дорога хорошая
   twPunctCheck(c,trk,dist);if(c.punct)twFlatStep(c,dist,dt);

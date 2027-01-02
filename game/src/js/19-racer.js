@@ -120,13 +120,13 @@ let RRS=null;   // заявка гонщика: {key, works, prep, tyre, gear, m
 function racerOpenRace(key){const s=G,rc=raceByKey(key);if(!rc||R)return;const st=racerStatus(rc,s);if(!st[2]){toast(st[0]);return;}
   try{texPrefetch();}catch(_){errQuiet(_);}
   const w=racerWorksIn(rc,s),car=s.racer.car;
-  if(!RRS||RRS.key!==key){const cfg=trackCfg(rc);RRS={key,works:w?w.n:'',prep:w?aiPrep(rc):car&&car.prod?1:2,tyre:rc.km>600&&!cfg.pits?'hard':'soft',gear:['oval','sprint'].includes(rc.t)?1:rc.t==='hill'?-1:0,mode:'drive'};}
+  if(!RRS||RRS.key!==key){const cfg=trackCfg(rc);RRS={key,works:w?w.n:'',prep:w?aiPrep(rc):car&&car.prod?1:2,tyre:'mid',gear:['oval','sprint'].includes(rc.t)?1:rc.t==='hill'?-1:0,mode:'drive'};}
   if(RRS.works&&!w)RRS.works='';if(!RRS.works&&!car){if(w)RRS.works=w.n;else{toast('Нужна своя машина');return;}}
   racerRaceSheet();}
 function racerRaceMd(s,rc){const X=s.racer;if(RRS&&RRS.works){const t=racerTeamByName(RRS.works,rc.y);return {...aiCarMd(rc.y,t?t.n:''),name:`${brandShort(t?t.n:'')} ${rc.y}`,paint:t&&rc.y>=1903&&COUNTRIES[t.c]?COUNTRIES[t.c].race:'#2b2320'};}
   return {...X.car.md,name:X.car.name};}
 function racerCosts(rc,s){if(RRS&&RRS.works)return {fee:0,prep:0,total:0};const fee=racerFee(rc),prep=s.racer.car&&s.racer.car.prod&&RRS&&RRS.prep>=1?Math.round(racePrizeBase(rc)*0.04/10)*10:0;return {fee,prep,total:fee+prep};}
-function racerRaceSheet(){const s=G,X=s.racer,rc=raceByKey(RRS.key),cfg=trackCfg(rc),w=racerWorksIn(rc,s),md=racerRaceMd(s,rc),st=carStats(md,RRS.prep,rc.y),cs=racerCosts(rc,s),sm=racerStartMoney(rc,s);
+function racerRaceSheet(){const s=G,X=s.racer,rc=raceByKey(RRS.key),cfg=trackCfg(rc),w=racerWorksIn(rc,s),md=racerRaceMd(s,rc),st=(RRS.tyre=tyNorm89(RRS.tyre,rc,md),carStats(md,RRS.prep,rc.y)),cs=racerCosts(rc,s),sm=racerStartMoney(rc,s);
   const prize=racePrize(rc),wd=w?racerDeal(s,w.n):null,deal=RRS.works?racerDeal(s,RRS.works):null,share=deal?deal.sh:1;
   const chip=(k,v,label,sub,on,dis)=>`<button class="chip ${on?'on':''}" data-act="rxSet" data-k="${k}" data-v="${v}" ${dis?'disabled':''}>${label}<small>${sub}</small></button>`;
   openSheet(`<div class="row"><div><span class="label">${raceWhen80(rc)} · ${hostName(rc.c)}</span><h2 style="margin-top:2px">${esc(rc.name)}</h2></div>${RX_CLOSE}</div>
@@ -140,7 +140,7 @@ function racerRaceSheet(){const s=G,X=s.racer,rc=raceByKey(RRS.key),cfg=trackCfg
       <div class="stat-grid"><div><span>Скорость</span><b>${Math.round(st.vmax*3.6)} км/ч</b></div><div><span>Мощность</span><b>${Math.round(st.hp)} л.с. · ${st.kg} кг</b></div>
       <div><span>Тормоза</span><b>${brakeName(st.brk)}</b></div><div><span>Надёжность</span><b>${Math.round(st.rel*100)}%</b></div></div></div></div>
     ${!RRS.works&&X.car&&X.car.prod?`<div class="label" style="margin-top:10px">Подготовка</div><div class="chips">${chip('prep',0,'Серийная','как с завода, бесплатно',RRS.prep===0)}${chip('prep',1,'Облегчённая',`без тента и крыльев · ${money(Math.round(racePrizeBase(rc)*0.04/10)*10)}`,RRS.prep===1)}</div>`:''}
-    <div class="label" style="margin-top:10px">Шины</div><div class="chips">${chip('tyre','soft','Мягкие','цепко держат, быстро стираются',RRS.tyre==='soft')}${chip('tyre','hard','Жёсткие','живут дольше, чаще скользят',RRS.tyre==='hard')}</div>
+    ${tyPickHTML89(rc,RRS.tyre,'data-act="rxSet" data-k="tyre"',md,1)}
     <div class="label" style="margin-top:10px">Передачи</div><div class="chips">${[[-1,'Короткие','разгон, горы'],[0,'Средние','на всё'],[1,'Длинные','прямые, овалы']].map(g=>chip('gear',g[0],g[1],g[2],RRS.gear===g[0])).join('')}</div>
     <div class="label" style="margin-top:14px">Как проведёте гонку</div><div class="chips">${chip('mode','drive','Еду сам','вы за рулём',RRS.mode==='drive')}${chip('mode','sim','Быстрый итог','результат сразу',RRS.mode==='sim')}</div>
     <p class="small muted" style="margin-top:10px">${cs.total?`Взнос ${money(cs.fee)}${cs.prep?` · подготовка ${money(cs.prep)}`:''}.`:'Взнос и подготовку оплачивает завод.'} Призы: 1-е место — ${money(prize)}, 2-е — ${money(racerPrizeAt(rc,2))}, 3-е — ${money(racerPrizeAt(rc,3))}, 4–6-е — от ${money(racerPrizeAt(rc,6))} до ${money(racerPrizeAt(rc,4))}${share<1?` (вам — ${Math.round(share*100)}%)`:''}.${sm?` Организаторы платят вам стартовые: ${money(sm)}.`:''}</p>

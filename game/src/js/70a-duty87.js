@@ -39,7 +39,7 @@ function dutyAsk87(s,rc){const c=s.racer.team,B=breach87(s,rc),w=leaveWhy87(s,rc
   if(m[1]==='go')s.racer.dq87=null;return false;};}
 /* ---------- расчёт без заезда до 1950 года: гонка команды — на машине команды ---------- */
 {const f0=run84;run84=function(s,rc,quiet){if(!s.racer||e84(s)||deal84(s,rc)||pilot85(s)||dutyOff87(s,rc))return f0.apply(this,arguments);const w=racerStatus(rc,s)[2]&&racerWorksIn(rc,s);if(!w)return f0.apply(this,arguments);
-  const X=s.racer,h=RRS,e0=evHold,q=Q84;RACE84=rc;RRS={key:rc.key,works:w.n,prep:aiPrep(rc),tyre:'soft',gear:0,mode:'calc'};const md=racerRaceMd(s,rc),setup={rc,mode:'calc',racer:1,entries:[{drv:'me',md,prep:RRS.prep,tyre:'soft',gear:0,works:w.n}]};
+  const X=s.racer,h=RRS,e0=evHold,q=Q84;RACE84=rc;RRS={key:rc.key,works:w.n,prep:aiPrep(rc),tyre:'auto',gear:0,mode:'calc'};const md=racerRaceMd(s,rc),setup={rc,mode:'calc',racer:1,entries:[{drv:'me',md,prep:RRS.prep,tyre:'auto',gear:0,works:w.n}]};
   const sm=racerStartMoney(rc,s);if(sm){s.cash+=sm;X.earn+=sm;}RRS=h;if(quiet)Q84=1;try{startRace(setup);}finally{Q84=q;if(quiet)evHold=e0;}return true;};}
 /* ---------- заявка: что обещано, что выгоднее, обе машины рядом ---------- */
 function carCmp87(s,rc){const X=s.racer,w=racerWorksIn(rc,s);if(!w||!X.car)return '';const h=RRS,L=[];try{RRS=Object.assign({},h,{works:w.n});L.push([`Заводская ${brandShort(w.n)}`,carStats(racerRaceMd(s,rc),aiPrep(rc),rc.y)]);RRS=Object.assign({},h,{works:''});L.push([X.car.name,carStats(racerRaceMd(s,rc),X.car.prod?(h.works?1:h.prep):2,rc.y)]);}catch(e){errQuiet(e);RRS=h;return '';}RRS=h;

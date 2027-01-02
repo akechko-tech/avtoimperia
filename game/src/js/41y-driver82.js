@@ -123,8 +123,8 @@ function aiTraffic(T){const W2=T.W/2-1.2,L=R.cars,n=T.n;
 /* ---------- сколько ехать машине до финиша по этой дороге ----------
    Заезд кончается, когда кончил игрок (финиш или сход). Остальных досчитывали по 0,6 наибольшей скорости: сошёл игрок на первом километре «Тарги» 1970
    года — «победитель» проезжал её в среднем на 333 км/ч, Монако 1984 — на 249. Теперь — профиль скорости по поворотам, разгону и тормозам машины. */
-function etaProf82(c,T){const w=R&&R.wetK||0,k='e'+c.num+'|'+Math.round(c.grip*50)+'|'+Math.round((c.P||0)/3000)+'|'+Math.round(w*4);const C=T.eta82||(T.eta82={});if(C[k])return C[k];
-  const n=T.n,st=T.step,P=pathOf82(T,linePrec(c)),RD=road82(T),V=new Float32Array(n),tm=new Float32Array(n+1),q=clamp(DRV82.q0+DRV82.q1*aiSkill(c),0.45,0.97)*pace82(c,T),gr=c.grip*Math.max(0.85,twAll(c)),lim=c.vtop||40,cl=!!T.closed;
+function etaProf82(c,T){const w=R&&R.wetK||0,k='e'+c.num+'|'+Math.round(c.grip*c.tk89*50)+'|'+Math.round((c.P||0)/3000)+'|'+Math.round(w*4);const C=T.eta82||(T.eta82={});if(C[k])return C[k];
+  const n=T.n,st=T.step,P=pathOf82(T,linePrec(c)),RD=road82(T),V=new Float32Array(n),tm=new Float32Array(n+1),q=clamp(DRV82.q0+DRV82.q1*aiSkill(c),0.45,0.97)*pace82(c,T),gr=c.grip*c.tk89*Math.max(0.85,twAll(c)/c.tk89)/* 0.89 (89.12): стёртость — с прежним полом, вид шин на мокром — целиком */,lim=c.vtop||40,cl=!!T.closed;
   for(let i=0;i<n;i++){const mg=q*(RD.dry[i]+(RD.wet[i]-RD.dry[i])*w)*gr*GRAV,kq=P.A[i]+1e-4-mg*(c.aK82||0)*0.8;V[i]=kq>1e-6?Math.min(lim,Math.sqrt(mg/kq)):lim;}
   const b=(()=>{const f=c.aF82;c.aF82=1;const r=brakeReal(c,RD.dry[0]*gr,0.86)*0.8;c.aF82=f;return r;})();for(let r=0;r<(cl?2:1);r++){for(let i=n-1;i>=0;i--){const j=i+1<n?i+1:cl?0:i;V[i]=Math.min(V[i],Math.sqrt(V[j]*V[j]+2*Math.max(0.6,b*aeroF82(c,V[j])+GRAV*RD.G[i])*st));}
     for(let i=0;i<n;i++){const j=i?i-1:cl?n-1:0,v=Math.max(3,V[j]),a=Math.min(RD.dry[i]*gr*GRAV*0.5*aeroF82(c,v),(c.P||4e4)*0.9/((c.m||900)*v))-(c.kd||0.4)*v*v/(c.m||900)-0.15-GRAV*RD.G[i];V[i]=Math.min(V[i],Math.sqrt(Math.max(9,v*v+2*a*st)));}}
