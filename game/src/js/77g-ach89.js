@@ -107,7 +107,11 @@ function pick89(s,k,lv){const L=achRows89(s,k,lv);if(!L.length)return null;const
   const sc=o=>{const near=-Math.abs((o.y||o.ym||y)-y),cty=o.c===C?1:0,reg=o.c&&REGX89(o.c)===REGX89(C)?1:0;
     if(o.t==='drv')return -(o.q||0)*1e4+(o.kind===kd?1e3:0)+near*2+cty*1.5+reg*.5;if(o.t==='tt')return -(o.q||0)*1e4+near;
     return (own(o)?1e5:0)+(D.lv?near+cty*40+reg*15:cty*1e4+reg*1e3+near);};
-  return L.map(o=>[sc(o),o]).sort((p,q)=>q[0]-p[0])[0][1];}
+  // автогонщика с мотогонщиком не сравниваем: сто мировых побед на машинах не одержал никто — карточка со своей машиной
+  const Q=kd&&kd!=='moto'?L.filter(o=>o.t!=='drv'||o.kind!=='moto'):L;if(!Q.length)return null;
+  return Q.map(o=>[sc(o),o]).sort((p,q)=>q[0]-p[0])[0][1];}
+// кто впереди: у автогонщика — автогонщик, у мотогонщика — мотогонщик; нет такого — только число (было: Прост, «впереди — Агостини»)
+function next89(s,k,lv,h){const x=pick89(s,k,lv);if(!x||x.t!=='drv')return x;const m=h&&h.t==='drv'?h.kind==='moto':(D=>{const W=wOf89(s,D.who,D.lv),w=W[W.length-1];return !!w&&!!(w[2]&4);})(def89(k)),same=o=>(o.kind==='moto')===m;return same(x)?x:achRows89(s,k,lv).filter(same).sort((a,b)=>(a.q||0)-(b.q||0))[0]||null;}
 /* ---------- своё: машина, дата, слова ---------- */
 function md89(s,a){if(!a)return null;const e={model:a[3],key:a[0]};if(a[6]||!(a[2]&1))return null;try{return a[2]&4?(s.models||[]).find(m=>m.name===a[3])||null:raceLogMd82(s,e);}catch(x){errQuiet(x);return null;}}
 function topMd89(s,moto){const L=(s.models||[]).filter(m=>!!isMoto(m)===!!moto&&m.status!=='dev');return L.sort((a,b)=>(b.totalSold||0)-(a.totalSold||0))[0]||null;}
@@ -137,7 +141,7 @@ const brp89=w=>/[А-Яа-яЁё]/.test(w)?`марки «${brn89(w)}»`:brn89(w);
 const fit89=L=>L.find(x=>x.length<=46)||L[L.length-1];
 /* ---------- содержание щита ---------- */
 function achSpec89(s,k,lv){const D=def89(k);if(!D||lv<0||!D.st[lv])return null;const n=D.st[lv],nx=D.st[lv+1],R=rar89(k,lv),h=pick89(s,k,lv),M=mine89(s,k,lv),L=[];let num=fullN89(n),unit=k==='share'?'%':'',head=head89(s,k);
-  const nh=nx?pick89(s,k,lv+1):null,next=nx?(nh?`Впереди — ${nh.t==='drv'||D.who==='me'?nh.who:brn89(nh.who)}: ${numT89(k,nx)}`:`Впереди — ${numT89(k,nx)}`):'Выше ступеней нет';
+  const nh=nx?next89(s,k,lv+1,h):null,next=nx?(nh?`Впереди — ${nh.t==='drv'||D.who==='me'?nh.who:brn89(nh.who)}: ${numT89(k,nx)}`:`Впереди — ${numT89(k,nx)}`):'Выше ступеней нет';
   const rc=k==='records'&&rec89(s);if(rc){head=rc.k==='h24'?'Суточный рекорд':rc.k==='mlsr'?'Рекорд скорости, мото':'Рекорд скорости';num=String(rc.v).replace('.',',');unit='км/ч';}
   const sp={id:k+'|'+lv,k,lv,n,metal:R[1],rare:R[0],brand:'',sub:'',head,num,unit,lines:L,plate:'',plate2:'',img:'',icon:{'📊':'town','🚢':'ship'}[D.ic]||D.ic,who:D.who,c:s.country,y:M.y||s.y,hist:null,mine:M};
   if(h){sp.img=h.img||'';sp.c=h.c||sp.c;sp.y=h.ym||h.y||(/^\d{4}/.test(h.years||'')?+h.years.slice(0,4)+10:0)||sp.y;sp.car=h.car||'';const hw=h.t==='drv'||h.t==='tt'&&D.who==='me';sp.brand=hw?surn89(h.who).toUpperCase():h.who.replace(/\s*\(.*$/,'');
