@@ -50,6 +50,12 @@ function gearK89(md,prep,y,t){try{const B=gearBox89(md);if(!B||!B.hole||md.g84||
     if(g>1&&c.shift<=0&&v>.5&&v<GB89.r*G0[g-1]&&v<.8*G0[g-2]){c.gear=--g;c.shift=.2*(c.shT82||1);}
     if(g<2||v>=GB89.r*G0[g-1])return f0.apply(this,arguments);
     const P0=c.P;c.P=P0*Math.max(GB89.min,v/(GB89.r*G0[g-1]));try{return f0.apply(this,arguments);}finally{c.P=P0;}};}
+// малый ход: плохая дорога отнимает сцепление на скорости, а не у машины, которая трогается или ползёт, — до 4 м/с сцепление прежнее, к 10 м/с
+// поправка дороги возвращается целиком. Иначе в яме с грязью (сцепление 0,34, сопротивление всемеро) тяга на колёсах меньше сопротивления:
+// соперник, сбросивший ход в грязи, вставал насовсем («Вандербильт» 1909, дорога ×0,77), машина с проколом у финиша не доезжала (svc.js)
+function paceLow89(c){const k=c.pg89;if(!(k<1))return 1;const v=Math.abs(c.vx);return v>=10?1:1/(k+(1-k)*clamp((v-4)/6,0,1));}
+{const f0=carStep;carStep=function(c){const q=paceLow89(c);if(q===1)return f0.apply(this,arguments);c.grip*=q;try{return f0.apply(this,arguments);}finally{c.grip/=q;}};}
+{const f0=aiControl;aiControl=function(c){const q=paceLow89(c);if(q===1)return f0.apply(this,arguments);c.grip*=q;try{return f0.apply(this,arguments);}finally{c.grip/=q;}};}
 /* ---------- 2. масса: плавный предел поправки ---------- */
 // до ±10 % массы поля (у лёгкой — до −9 %) поправка равна отношению масс; дальше растёт всё медленнее и стремится к +18 % и −15 %, не достигая их
 function mSoft89(K){const d=K-1,a=Math.abs(d),d0=d>0?.10:.09,L=d>0?.18:.15;return !(a>d0)?K:1+(d>0?1:-1)*(d0+(L-d0)*(1-Math.exp(-(a-d0)/(L-d0))));}
@@ -64,7 +70,7 @@ function paceOn89(rc){return !!rc&&!PACE89.off&&rc.y>=PACE89.y0&&rc.y<=PACE89.y1
 function paceDef89(rc){const D=PACE89.def;return tab82(rc.t==='hill'?D.hill:rc.t==='oval'?D.oval:D.road,rc.y);}
 // расчётная средняя машины на участке, м/с: профиль скорости автопилота (повороты, разгон, тормоза) и разгон с места
 function paceEst89(c,T){T.eta82={};const tm=etaProf82(c,T),n=T.n;let t;if(T.closed)t=tm[n]*T.raceLen/T.len;else{const a=T.startIdx||0,b=Math.min(n,Math.round(a+T.raceLen/T.step));t=tm[b]-tm[a];}T.eta82={};return T.raceLen/(t*1.03+4);}
-function paceSet89(c,s){c.grip*=s>1?Math.pow(s,1.6):Math.pow(s,PACE89.e);/* быстрее истории машину не разгоняем: прибавка — сцеплением, скорость — не больше 8 % */if(!(c.P>0)||!(c.vtop>3))return;const v0=c.vtop,R0=c.crr*c.m*GRAV;let v=v0*Math.min(s,PACE89.vhi),kd=(c.P-R0*v)/(v*v*v);
+function paceSet89(c,s){const gk=s>1?Math.pow(s,1.6):Math.pow(s,PACE89.e);c.grip*=gk;c.pg89=(c.pg89||1)*gk;/* быстрее истории машину не разгоняем: прибавка — сцеплением, скорость — не больше 8 % */if(!(c.P>0)||!(c.vtop>3))return;const v0=c.vtop,R0=c.crr*c.m*GRAV;let v=v0*Math.min(s,PACE89.vhi),kd=(c.P-R0*v)/(v*v*v);
   if(!(kd>c.kd*.35)){kd=c.kd*.35;v=v0;for(let i=0;i<30;i++){const f=kd*v*v*v+R0*v-c.P,df=3*kd*v*v+R0;v=Math.max(3,v-f/df);}}c.kd=kd;c.gr=c.gr.map(x=>x*v/v0);c.vtop=v;}
 // множитель скорости для поля: лучшая машина соперников — на среднюю из паспорта
 function paceSolve89(rc,T,cars){const h=paceHist89(rc),A=cars.filter(c=>c.cls!=='moto'&&!c.you&&c.vtop>3),L=A.length?A:cars.filter(c=>c.cls!=='moto'&&c.vtop>3);if(!L.length)return 1;if(!(h>5))return paceDef89(rc);
