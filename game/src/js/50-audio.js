@@ -276,7 +276,7 @@ function auAward(a,place){if(!AU.ctx&&typeof auInit==='function')try{auInit();}c
   // синтезатор из нарезок — только если записи нет
   if(place===1&&m.tune&&TUNES[m.tune]){const rid='own_'+m.tune;if(!(CUE[rid]&&CUE[rid].bad)){auCueSrc(rid,'music/'+rid+'.m4a',0.85,()=>{if(!auTuneCue(m.tune))auFanfare('cup');},22,3);return 'hymn';}
     if(auTuneCue(m.tune))return 'tune';}
-  if(rec&&remoteOk()){auCueSrc(rec,MEDIA_REL+'music/'+rec+'.m4a',place===1?0.85:0.7,()=>auFanfare(place===1?'cup':'medal'),place===1?16:9,3);return 'rec';}
+  if(rec&&remoteOk()){auCueSrc(rec,musicUrl89(rec),place===1?0.85:0.7,()=>auFanfare(place===1?'cup':'medal'),place===1?16:9,3);return 'rec';}
   auFanfare(place===1?'cup':'medal');return 'fanfare';}
 function auCueSrc(id,src,vol,fb,maxSec,prio){let a=CUE[id];if(a&&a.bad){if(fb)fb();return;}
   try{if(!a){a=CUE[id]=new Audio(src);a.preload='auto';a.addEventListener('error',()=>{a.bad=1;});}

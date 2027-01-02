@@ -25,7 +25,7 @@ voiceSay=function(text,spk,onEnd){voiceStop();const t=String(text||'').trim();if
     if(!VOICE81.live&&why!=='block'&&ttsSay(t,()=>fin()))return;   // записей в этой партии ещё не было — читает телефон, как раньше
     voiceFail80(t,spk,why);clearTimeout(VOICE81.rt);VOICE81.rt=setTimeout(fin,d*1000);};   // текст без голоса — кадр стоит своё время
   const start=()=>{const att=++VOICE81.att;a.onended=fin;a.onerror=()=>fail('load',att);
-    try{a.src=voiceUrl(t,spk);if(tries&&a.load)a.load();}catch(e){errQuiet(e);}a.volume=1;VOICE.cb=fin;VOICE.t=performance.now();
+    try{a.src=voiceUrl(t,spk,tries>0)/* 89.6: вторая попытка — мимо зеркала, в релиз */;if(tries&&a.load)a.load();}catch(e){errQuiet(e);}a.volume=1;VOICE.cb=fin;VOICE.t=performance.now();
     let p;try{p=a.play();}catch(e){fail('load',att);return;}
     if(p&&p.then)p.then(()=>{VOICE81.live=1;}).catch(e=>{if(e&&e.name==='AbortError')return;fail(e&&e.name==='NotAllowedError'?'block':'load',att);});else VOICE81.live=1;};
   start();return d;};

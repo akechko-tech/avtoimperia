@@ -138,7 +138,7 @@ function replayStart(){const me=R&&R.me;if(!R||!R.gl||!me||!R.rpl||R.rpl.n<RPL_H
   document.getElementById('raceScreen').classList.add('filming');document.getElementById('rfSkip').onclick=replayEnd;return true;}
 function replayCam(dt,W,H){const Rp=R.replay;if(!Rp){R3.camHook=null;return;}const me=R.me;
   // у линии финиша — замедление
-  const slow=Math.abs(Rp.t-Rp.fin)<1.2?0.35:1;Rp.t+=dt*slow;if(Rp.t>=Rp.t1){replayEnd();return;}
+  const slow=Math.abs(Rp.t-Rp.fin)<1.2?0.35:1;Rp.t=Math.min(Rp.t1,Rp.t+dt*slow);if(Rp.t>=Rp.t1)Rp.end=1;   // 0.89 (89.6, п. 7): конец повтора — только отметка; заезд закрывает raceLoop, когда кадр дорисован
   replayApply(Rp.t);
   // смена камеры по времени: 0 — у дороги впереди, 1 — низко спереди, 2 — у финишной линии
   const left=Rp.fin-Rp.t,cut=left>5.5?0:left>2.2?1:2;
