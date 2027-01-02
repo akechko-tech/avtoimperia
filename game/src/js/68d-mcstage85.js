@@ -36,7 +36,7 @@ function mc85Rest(rc){const Z=MC85,L=mc85List(rc),rr=mulberry32(hashStr('mc85|'+
 function mc85Time(t){const m=Math.floor(t/60),c=t-m*60;return `${m}:${(c<10?'0':'')+c.toFixed(1).replace('.',',')}`;}
 function mc85Ask(rc){const Z=MC85,L=mc85List(rc),nx=L[Z.i],F=Z.acc.filter(r=>!r.dnf&&r.fin!=null),me=F.find(r=>r.you),b=F[0].fin,rows=F.slice(0,5);if(me&&!rows.includes(me))rows.push(me);
   draft={lock:true};openSheet(`<div class="label">Ралли Монте-Карло ${rc.y}</div><h2>После ${Z.i===0?'первого':'второго'} участка — ${me?me.pos+'-е место':'сход'}</h2>
-   <table class="pl"><tr><th></th><th>Экипаж</th><th>Время</th></tr>${rows.map(r=>`<tr${r.you?' class="you"':''}><td>${r.pos}</td><td>${esc(r.drv||r.name)}<small class="muted" style="display:block">${esc(r.name)}</small></td><td>${r===F[0]?mc85Time(r.fin):'+'+mc85Time(r.gap82>0?r.gap82:r.fin-b)}</td></tr>`).join('')}</table>
+   <table class="pl"><tr><th></th><th>Экипаж</th><th>Время</th></tr>${rows.map(r=>`<tr${r.you?' class="you"':''}><td>${r.pos}</td><td>${d89Row(r)}${esc(r.drv||r.name)}<small class="muted" style="display:block">${esc(r.name)}</small></td><td>${r===F[0]?mc85Time(r.fin):'+'+mc85Time(r.gap82>0?r.gap82:r.fin-b)}</td></tr>`).join('')}</table>
    <p style="margin-top:10px">Дальше — <b>${MC85_N[nx]||nx}</b>, ${fmtN(mc85Km(nx))} км${Z.i<L.length-1?`, затем ${MC85_N[L[Z.i+1]]||''}`:''}. Места — по сумме времён.</p>
    <div class="btns" style="margin-top:10px"><button class="btn primary block" data-act="mc85Go">Ехать</button><button class="btn block" data-act="mc85Calc">Посчитать без меня</button></div>`);}
 function mc85Do(live){const Z=MC85;if(!Z)return;const rc=Z.setup.rc;closeSheet();

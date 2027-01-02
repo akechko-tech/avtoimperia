@@ -33,7 +33,7 @@ function ngRaceFail88(x){errNote(x,'новогодний заезд');try{if(R){
 function ngRaceSheet88(q){const me=q.res.find(r=>r.player)||q.res.find(r=>r.you);if(!me||q.info&&q.info.quit)return;const L=q.res.filter(r=>r.cls===me.cls),won=me.pos===1&&!me.dnf,rows=L.slice(0,Math.max(3,Math.min(L.length,6)));if(!rows.includes(me))rows.push(me);
   openSheet(`<div class="row"><h2>${won?'Победа!':'Новогодний заезд'}</h2><button class="iconbtn" data-act="close" aria-label="Закрыть">×</button></div>
     <p style="margin-top:8px">${me.dnf?'Машина до финиша не доехала. Это только праздник — попробуйте ещё раз.':won?'Вы приехали первым. Год начинается с победы!':`Ваше место — ${me.pos} из ${L.length}.`}</p>
-    <table class="pl ctab" style="margin-top:10px">${rows.map(r=>`<tr class="${r===me?'you':''}"><td class="n">${r.dnf?'—':r.pos}</td><td style="padding-left:6px">${r===me?'Вы':esc(r.drv||r.name)}</td><td>${esc(r.label||r.name)}</td></tr>`).join('')}</table>
+    <table class="pl ctab" style="margin-top:10px">${rows.map(r=>`<tr class="${r===me?'you':''}"><td class="n">${r.dnf?'—':r.pos}</td><td style="padding-left:6px">${d89Row(r)}${r===me?'Вы':esc(r.drv||r.name)}</td><td>${esc(r.label||r.name)}</td></tr>`).join('')}</table>
     <p class="small muted" style="margin-top:8px">На партию этот заезд не влияет.</p>
     <div class="btns" style="margin-top:12px"><button class="btn primary" data-act="ngRace88">Ещё раз</button><button class="btn" data-act="close">В меню</button></div>`);
   if(won&&!NG88_SAL.el)ngSalute88(6);}
