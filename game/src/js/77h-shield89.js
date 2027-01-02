@@ -23,17 +23,17 @@ const SH89_IC={car:'<path d="M-42 6 Q-42 -4 -30 -5 L-24 -6 Q-15 -18 -4 -18 H8 Q1
   moto:'<path fill-rule="evenodd" d="M-24 -2 a12 12 0 1 1 -.1 0 Z m0 5 a7 7 0 1 0 .1 0 Z M24 -2 a12 12 0 1 1 -.1 0 Z m0 5 a7 7 0 1 0 .1 0 Z"/><path d="M-20 -8 H-2 L4 -13 H14 L10 -20 H18 V-16 L27 8 L23 10 L16 -7 L8 9 H-10 L-14 -3 H-20 Z"/>',
   ship:'<path d="M-38 4 H38 L30 18 H-30 Z M-22 -8 H20 V2 H-22 Z M-10 -20 H-2 V-10 H-10 Z M4 -20 H12 V-10 H4 Z"/>',
   town:'<path d="M-34 18 V-6 H-18 V-18 H0 V-2 H14 V-12 H34 V18 Z"/>',factory:'<path d="M-34 18 V-2 L-18 -12 V-2 L-2 -12 V-2 L14 -12 V-20 H22 V18 Z"/>',star:'<path d="M0 -22 L6 -7 L22 -6 L10 4 L14 20 L0 11 L-14 20 L-10 4 L-22 -6 L-6 -7 Z"/>'};
-const SH89_ICA={cars:'car',wins:'flag',titles:'cup',aaa:'cup',f:'flag',records:'gauge',air:'plane',motos:'moto',export:'ship',dealers:'town',share:'town',trophy:'cup',globe:'ship','🚗':'car','🏁':'flag','🏆':'cup','⏱':'gauge','✈':'plane','🏍':'moto','🌍':'ship','🏭':'factory'};
-const sh89Icon=s=>{const k=s.icon;return SH89_IC[k]?k:SH89_ICA[k]||SH89_ICA[String(s.id||'').replace(/[^a-z].*$/,'')]||'star';};
+const SH89_ICA={cars:'car',wins:'flag',titles:'cup',aaa:'cup',f:'flag',records:'gauge',air:'plane',motos:'moto',export:'ship',dealers:'town',share:'town',trophy:'cup',globe:'ship','🚗':'car','🏁':'flag','🏆':'cup','⏱':'gauge','✈':'plane','🏍':'moto','🌍':'ship','🏭':'factory','🚢':'ship','📊':'town','⚔':'plane','🛩':'plane','🥇':'cup'};
+const sh89Icon=s=>{const k=String(s.icon||'').replace(/\uFE0F/g,'');return SH89_IC[k]?k:SH89_ICA[k]||SH89_ICA[String(s.id||'').replace(/[^a-z].*$/,'')]||'star';};
 /* ---------- живой текст ---------- */
 // строка: fs — желаемый размер, max — место по ширине; настоящая ширина меряется после вставки (sh89Fit), до неё — оценка по числу букв
 function sh89T(x,y,txt,fs,max,font,extra,o){o=o||{};const t=String(txt==null?'':txt);if(!t)return '';const k=o.k||.56,ls=o.ls||0,w=t.length*(fs*k+ls),q=w>max?fs*max/w:fs;
   return `<text x="${x}" y="${y}" text-anchor="middle" data-m="${max}" data-f="${fs}" data-l="${ls}" style="font:${font.replace('$',q.toFixed(1)+'px')};letter-spacing:${(ls*q/fs).toFixed(2)}px${o.up?';text-transform:uppercase':''}${o.num?";font-feature-settings:'lnum';word-spacing:-.13em":''}" ${extra||''}>${esc(t)}</text>`;}
 const SH89_F={b:"700 $ 'Sh Serif','Old Standard TT',Georgia,serif",i:"italic 400 $ 'Sh Serif','Old Standard TT',Georgia,serif",n:"900 $ 'Sh Num','Playfair Display',Georgia,serif",s:"400 $ 'Sh Script','Playfair Display',Georgia,cursive",o:"700 $ 'Sh Cond','Big Shoulders Display',Arial Narrow,sans-serif"};
 const sh89Sub=s=>(Array.isArray(s.sub)?s.sub:String(s.sub||'').split(/\n|\s*\|\s*/)).map(x=>String(x||'').trim()).filter(Boolean).slice(0,2);
-function sh89Svg(s,small,off,u){const g=SH89_MET[sh89Met(s.metal)],cr=off?'#8d99ab':s.metal==='plat'?'#f1f4fa':'#f8ecd2',F=SH89_F,sub=small?[]:sh89Sub(s),I=sh89Icon(s),L=(off?[].concat(s.cond||[]):s.lines||[]).slice(0,3),num=String(s.num==null?'':s.num).replace(/\s/g,' '),
+function sh89Svg(s,small,off,u){const g=SH89_MET[sh89Met(s.metal)],cr=off?'#8d99ab':s.metal==='plat'?'#f1f4fa':'#f8ecd2',F=SH89_F,sub=small?[]:sh89Sub(s),I=sh89Icon(s),L=[].concat(off&&s.cond||s.lines||[]).map(x=>String(x==null?'':x).trim()).filter(Boolean).slice(0,3),num=String(s.num==null?'':s.num).replace(/\s/g,' '),
     uw=s.unit?Math.min(200,String(s.unit).length*40+24):0,sh=small?'':`filter="url(#${u}s)"`,dk=off?'#96a2b3':'#15171b';
-  const br=String(s.brand||''),cyr=/[А-Яа-яЁё]/.test(br),brandY=!sub.length?204:cyr||br.length>14?194:170;
+  const br=String(s.brand||''),caps=br.length>3&&br===br.toUpperCase()&&/[A-ZА-ЯЁ]/.test(br),/* фамилия гонщика прописными — прямым узким шрифтом, рукописный для прописных не годится */cyr=/[А-Яа-яЁё]/.test(br),brandY=!sub.length?204:cyr||caps||br.length>14?196:170;
   let h=`<defs><linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${g[0]}"/><stop offset=".2" stop-color="${g[1]}"/><stop offset=".52" stop-color="${g[2]}"/><stop offset=".64" stop-color="${g[3]}"/><stop offset=".82" stop-color="${g[4]}"/><stop offset="1" stop-color="${g[2]}"/></linearGradient>
 <linearGradient id="${u}e" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${g[0]}"/><stop offset=".5" stop-color="${g[1]}"/><stop offset="1" stop-color="${g[3]}"/></linearGradient><path id="${u}r" d="M330 88 Q600 30 870 88"/>${small?'':`
 <filter id="${u}x" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .25 0 0 0 0 .12 0 0 0 0 0 0 0 0 1.6 -.66" result="d"/><feComposite in="d" in2="SourceAlpha" operator="in" result="q"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="q"/></feMerge></filter>
@@ -42,8 +42,8 @@ function sh89Svg(s,small,off,u){const g=SH89_MET[sh89Met(s.metal)],cr=off?'#8d99
   const rb='ДОСТИЖЕНИЕ',rt=(c,dy,o)=>`<text dy="${dy}" text-anchor="middle" data-m="404" data-f="60" data-l="1" style="font:${F.b.replace('$','54px')}" fill="${c}"${o?` opacity="${o}"`:''}><textPath href="#${u}r" startOffset="50%">${esc(rb)}</textPath></text>`;
   h+=rt('#fff3c8',0,.7)+rt(off?'#1d2530':'#1c130a',-2);
   // имя марки или гонщика, под ним — завод и город
-  if(br&&!off){const red=!cyr&&br.length<=14&&sub.length>0,fs=br.length>12?104:132;
-    h+=`<g transform="rotate(${red?-5:0} 600 ${brandY})" ${small?'':`filter="url(#${u}d)"`}>${sh89T(600,brandY,br,fs,sub.length?470:520,F.s,`fill="#fbefd4" stroke="#0a1626" stroke-width="6" paint-order="stroke"`,{k:.45})}</g>`;
+  if(br&&!off){const red=!cyr&&!caps&&br.length<=14&&sub.length>0,fs=caps?104:br.length>12?104:132;
+    h+=`<g transform="rotate(${red?-5:0} 600 ${brandY})" ${small?'':`filter="url(#${u}d)"`}>${sh89T(600,brandY,br,fs,sub.length?470:520,caps?'italic '+F.o:F.s,`fill="#fbefd4" stroke="#0a1626" stroke-width="6" paint-order="stroke"`,{k:caps?.56:.45,ls:caps?4:0})}</g>`;
     if(red)h+=`<path d="M450 222 Q438 222 447 212 Q560 186 812 172 Q640 196 468 224 Z" fill="${s.metal==='bronze'?'#2f8a4c':s.metal==='blue'?'#2f62c8':s.metal==='violet'?'#8a45c4':'#d8232a'}" ${sh}/>`;
     sub.forEach((t,i)=>{h+=sh89T(600,i?275:249,t,i?20:28,i?300:340,F.o,`fill="#f3e9d2" class="sh89-ln" ${sh}`,{ls:i?3:4,k:.52,up:1});});}
   // заголовок и число — полностью, «10 000», не «10 тыс.»
@@ -54,8 +54,8 @@ function sh89Svg(s,small,off,u){const g=SH89_MET[sh89Met(s.metal)],cr=off?'#8d99
   if(s.unit)h+=`<text class="sh89-u" x="${600+nm/2}" y="${ny}" text-anchor="middle" style="font:${F.b.replace('$','66px')}" fill="${off?'#75839a':g[1]}" ${sh}>${esc(s.unit)}</text>`;
   h+=`<g${small?' transform="translate(0 72)"':''}><g fill="${off?'#4f5b6b':g[1]}" ${sh}><path d="M318 820 H532 V823.4 H336 Z M352 828.4 H532 V830.6 H368 Z M882 820 H668 V823.4 H864 Z M848 828.4 H668 V830.6 H832 Z"/></g><g transform="translate(600,826)" fill="${off?'#5d6a7b':g[1]}" ${sh}>${SH89_IC[I]}</g></g>`;
   // три строки, табличка, ярлык; в коллекции строки не прочесть — их нет, зато цифра крупнее
-  if(!small)L.forEach((t,i)=>{h+=sh89T(600,876+i*38.5,t,39,[770,740,680][i],F.i,`fill="${cr}" ${sh}`,{k:.5});});
-  const p2=small||off?'':String(s.plate2||''),pf=small?72:58,pl=off?'':s.plate,py=p2?1040:1056;
+  if(!small)L.forEach((t,i)=>{h+=sh89T(600,876+(i+(3-L.length)/2)*38.5,t,39,[770,740,680][i],F.i,`fill="${cr}" ${sh}`,{k:.5});});
+  const p2=small||off?'':String(s.plate2||''),pf=small?72:58,pl=s.plate,py=p2?1040:1056;
   h+=(off?'':sh89T(600,py+2.5,pl,pf,570,F.b,'fill="#fff" opacity=".6"',{k:.6}))+sh89T(600,py,pl,pf,570,F.b,`fill="${dk}"`,{k:.6});
   if(p2)h+=sh89T(600,1079,p2,27,400,F.o,`fill="${dk}" class="sh89-p2" data-c="${off?'#4a5666':{bronze:'#1f7a3d',blue:'#1f4db0',violet:'#6a2fa8'}[s.metal]||'#b3161d'}"`,{ls:3,k:.52,up:1});
   h+=sh89T(600,1138,off?'Не взято':s.rare,small?44:34,small?226:206,F.b,`fill="${cr}" ${sh}`,{ls:5,k:.72,up:1});
@@ -118,8 +118,9 @@ function shield89Show(s,o){o=o||{};if(typeof document==='undefined'||!document.b
   document.body.appendChild(el);SH89.open=el;SH89.then=o.then||null;const r=el.querySelector('.sh89'),gl=el.querySelector('.sh89-gl');if(gl)gl.style.setProperty('--fr',`url(${new URL(SH89.dir+'fr-'+sh89Met(s.metal)+'.webp',location.href).href})`);
   document.addEventListener('keydown',sh89Key,true);try{el.querySelector('.go').focus({preventScroll:true});}catch(e){errQuiet(e);}if(!o.quiet)sh89Sound(s);sh89Run();return r;}
 if(typeof window!=='undefined'&&window.androidBack){const f0=window.androidBack;window.androidBack=function(){if(sh89Close())return true;return f0.apply(this,arguments);};}
-// новое достижение: есть achSpec89 (раздел «Достижения») — щит, нет — прежняя карточка
-function sh89Spec(a){if(a&&a.spec)return a.spec;if(typeof achSpec89!=='function')return null;try{const s=achSpec89(a);return s&&s.head!=null?s:null;}catch(e){errQuiet(e);return null;}}
+// новое достижение: поздравляет раздел «Достижения» (77g-ach89.js: achShow89 → shield89Show); запись со своим spec или с ключом ступени — тоже щит,
+// остальное — прежняя карточка
+function sh89Spec(a){if(a&&a.spec)return a.spec;if(!a||!a.k||typeof achSpec89!=='function')return null;try{return achSpec89(G,a.k,+a.lv)||null;}catch(e){errQuiet(e);return null;}}
 {const f0=achShow81;achShow81=function(){const s=G;if(SH89.open)return;if(s&&s.achShow81&&s.achShow81.length&&!(s.pending&&s.pending.length)&&typeof document!=='undefined'&&document.body&&typeof document.body.appendChild==='function'){let busy=true;try{busy=typeof sheet!=='undefined'&&!sheet.hidden||typeof R!=='undefined'&&!!R||typeof FL!=='undefined'&&!!FL.on;}catch(e){busy=true;}if(busy)return;
     const S=sh89Spec(s.achShow81[0]);if(S){s.achShow81.shift();shield89Show(S);return;}}return f0.apply(this,arguments);};}
 /* ---------- картины: очередь, файл по ключу или сцена игры ---------- */
