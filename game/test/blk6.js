@@ -94,9 +94,9 @@ require('./harness.js')(`{
    s.over=true;s.fameSaved=0;const n0=s.pending.length;finalResults(s);const P=s.pending[n0];CK(P&&/Два места/.test(P.text)&&/среди ваших партий/.test(P.text),'итоги партии — два места');
    const L=fameList();CK(L.some(e=>e.name==='Алексей'),'имя игрока — в «Зале славы»');}
   // ================= 8.9. Лестница достижений =================
-  {const s=load('ford-1957-06');const h=achCardHTML80(s);CK((h.match(/data-act="ach80"/g)||[]).length===8,'8.9: восемь карточек — одна на показатель');
+  {const s=load('ford-1957-06');const h=achCardHTML80(s);CK(keys89(s).every(k=>h.includes('data-k="'+k+'"')),'8.9, 89.9: в коллекции — каждый показатель, взятый и не взятый');
    CK(achLv80(s,'cars')>=3&&/Ford/.test(achCmp80(s,'cars',ACH80_STEPS.cars[achLv80(s,'cars')])),'Форд: машины — ступень '+achLv80(s,'cars')+', сравнение — '+achCmp80(s,'cars',ACH80_STEPS.cars[achLv80(s,'cars')]));
-   const n0=s.pending.length;s.raceLog=(s.raceLog||[]).filter(r=>r.place!==1);delete s.ach80;achCheck80(s);s.raceLog.push({place:1,y:s.y});achCheck80(s);CK(s.pending.length>n0||(s.achShow81||[]).length>0,'новая ступень — поздравление карточкой (81.11; было — газета)');
+   const n0=s.pending.length;s.raceLog=(s.raceLog||[]).filter(r=>r.place!==1);delete s.ach80;delete s.ach89;s.wa89=[];achCheck80(s);s.raceLog.push({place:1,y:s.y});achCheck80(s);CK(s.pending.length===n0&&(s.achShow89||[]).length>0,'новая ступень — поздравление карточкой (81.11; было — газета)');
    CK(/Прочие отметки/.test(vLog())&&/id="fc-ach80"/.test(vLog()),'в «Империи» — «Достижения» и свёрнутые «Прочие отметки»');}
   // ================= 8.28. Кабинет трофеев =================
   {const s=load('honda-1971-04');s.trophies=(s.trophies||[]).concat([{kind:'medal',title:'Конвейер',key:'ach|conv',y:1950,m:1}]);const h=trophyCabinetCard(s);
