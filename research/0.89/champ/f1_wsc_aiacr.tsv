@@ -1,0 +1,101 @@
+series	year	driver	driver_car	make	source_url
+wc	1950	Giuseppe Farina	Alfa Romeo		https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1951	Juan Manuel Fangio	Alfa Romeo		https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1952	Alberto Ascari	Ferrari		https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1953	Alberto Ascari	Ferrari		https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1954	Juan Manuel Fangio	Maserati/Mercedes-Benz		https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1955	Juan Manuel Fangio	Mercedes-Benz		https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1956	Juan Manuel Fangio	Ferrari		https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1957	Juan Manuel Fangio	Maserati		https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1958	Mike Hawthorn	Ferrari	Vanwall	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1959	Jack Brabham	Cooper	Cooper	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1960	Jack Brabham	Cooper	Cooper	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1961	Phil Hill	Ferrari	Ferrari	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1962	Graham Hill	BRM	BRM	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1963	Jim Clark	Lotus	Lotus	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1964	John Surtees	Ferrari	Ferrari	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1965	Jim Clark	Lotus	Lotus	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1966	Jack Brabham	Brabham	Brabham	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1967	Denny Hulme	Brabham	Brabham	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1968	Graham Hill	Lotus	Lotus	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1969	Jackie Stewart	Matra	Matra	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1970	Jochen Rindt	Lotus	Lotus	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1971	Jackie Stewart	Tyrrell	Tyrrell	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1972	Emerson Fittipaldi	Lotus	Lotus	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1973	Jackie Stewart	Tyrrell	Lotus	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1974	Emerson Fittipaldi	McLaren	McLaren	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1975	Niki Lauda	Ferrari	Ferrari	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1976	James Hunt	McLaren	Ferrari	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1977	Niki Lauda	Ferrari	Ferrari	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1978	Mario Andretti	Lotus	Lotus	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1979	Jody Scheckter	Ferrari	Ferrari	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1980	Alan Jones	Williams	Williams	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1981	Nelson Piquet	Brabham	Williams	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1982	Keke Rosberg	Williams	Ferrari	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1983	Nelson Piquet	Brabham	Ferrari	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1984	Niki Lauda	McLaren	McLaren	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1985	Alain Prost	McLaren	McLaren	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1986	Alain Prost	McLaren	Williams	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1987	Nelson Piquet	Williams	Williams	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1988	Ayrton Senna	McLaren	McLaren	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1989	Alain Prost	McLaren	McLaren	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1990	Ayrton Senna	McLaren	McLaren	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1991	Ayrton Senna	McLaren	McLaren	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1992	Nigel Mansell	Williams	Williams	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1993	Alain Prost	Williams	Williams	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1994	Michael Schumacher	Benetton	Williams	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1995	Michael Schumacher	Benetton	Benetton	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1996	Damon Hill	Williams	Williams	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1997	Jacques Villeneuve	Williams	Williams	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1998	Mika Häkkinen	McLaren	McLaren	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wc	1999	Mika Häkkinen	McLaren	Ferrari	https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions ; https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions
+wsc	1953			Ferrari	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1954			Ferrari	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1955			Mercedes-Benz	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1956			Ferrari	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1957			Ferrari	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1958			Ferrari	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1959			Aston Martin	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1960			Ferrari	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1961			Ferrari	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1962			Ferrari	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1963			Ferrari	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1964			Ferrari (GT), Porsche (прототипы)	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1965			Shelby (GT), Ferrari (прототипы)	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1966			Ford	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1967			Ferrari (прототипы), Ford (спорткары)	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1968			Ford (прототипы), Porsche (GT)	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1969			Porsche	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1970			Porsche	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1971			Porsche	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1972			Ferrari	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1973			Matra	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1974			Matra	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1975			Alfa Romeo	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1976			Porsche	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1977			Porsche (группа 5), Alfa Romeo (прототипы)	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1978			Porsche	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1979			Porsche	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1980			Lancia	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1981	Bob Garretson		Lancia	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1982	Jacky Ickx		Porsche	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1983	Jacky Ickx		Porsche	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1984	Stefan Bellof		Porsche	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1985	Derek Bell, Hans-Joachim Stuck		Porsche	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1986	Derek Bell		Brun Motorsport	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1987	Raul Boesel		Jaguar	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1988	Martin Brundle		Jaguar	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1989	Jean-Louis Schlesser		Sauber Mercedes	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1990	Jean-Louis Schlesser, Mauro Baldi		Sauber Mercedes	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1991	Teo Fabi		Jaguar	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+wsc	1992	Derek Warwick, Yannick Dalmas		Peugeot	https://en.wikipedia.org/wiki/World_Sportscar_Championship
+euro	1931	Ferdinando Minoia	Alfa Romeo		https://en.wikipedia.org/wiki/European_Drivers%27_Championship
+euro	1932	Tazio Nuvolari	Alfa Romeo		https://en.wikipedia.org/wiki/European_Drivers%27_Championship
+euro	1935	Rudolf Caracciola	Mercedes-Benz		https://en.wikipedia.org/wiki/European_Drivers%27_Championship
+euro	1936	Bernd Rosemeyer	Auto Union		https://en.wikipedia.org/wiki/European_Drivers%27_Championship
+euro	1937	Rudolf Caracciola	Mercedes-Benz		https://en.wikipedia.org/wiki/European_Drivers%27_Championship
+euro	1938	Rudolf Caracciola	Mercedes-Benz		https://en.wikipedia.org/wiki/European_Drivers%27_Championship
+euro	1939	-			https://en.wikipedia.org/wiki/European_Drivers%27_Championship
+aiacr	1925			Alfa Romeo	https://en.wikipedia.org/wiki/World_Manufacturers%27_Championship
+aiacr	1926			Bugatti	https://en.wikipedia.org/wiki/World_Manufacturers%27_Championship
+aiacr	1927			Delage	https://en.wikipedia.org/wiki/World_Manufacturers%27_Championship
