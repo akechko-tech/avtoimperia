@@ -26,7 +26,7 @@ try{
  const sp=(o,kind,y)=>sh89Spec3(S(o),{kind,y,cc:'us'});CK(sp({icon:'cup'},'track',1915).style==='gp1912'&&sp({icon:'flag'},'track',1993).style==='gp1925'&&sp({icon:'moto'},'factory',1938).style==='moto','машина по типу и году');
  const t=sp({brand:'Ford',plate:'MODEL T · 1914'},'factory',1914);CK(t.y>=1908&&t.y<=1916&&(t.lg==='ford_t'||t.b==='b3'),'Ford 1914 года — «Модель T»: '+t.key);CK(sp({num:1},'track',1909).mech===0,'без людей');
  // очередь поздравлений: есть achSpec89 — щит, нет — прежняя карточка
- CK(sh89Spec({t:'x'})===null,'старая запись — прежняя карточка');{const h=shield89HTML(S({brand:'ПРОСТ',lines:['','одна строка','']}));CK(/italic 700/.test(h)&&!/>\\s*<\\/text>/.test(h),'фамилия прописными, пустых строк нет');}CK(sh89Spec({spec:S()}).num==='10 000','готовый spec принимается');
+ CK(sh89Spec({t:'x'})===null,'старая запись — прежняя карточка');{const h=shield89HTML(S({brand:'ПРОСТ',lines:['','одна строка','']}));CK(/italic 700/.test(h)&&!/<text[^>]*>\\s*<\\/text>/.test(h),'фамилия прописными, пустых строк нет');}CK(sh89Spec({spec:S()}).num==='10 000','готовый spec принимается');
  CK(shield89HTML(S({icon:'moto'})).includes(SH89_IC.moto.slice(0,40)),'знак мотоцикла');
 }catch(e){CK(false,'исключение: '+(e&&e.stack||e));}
 END('shield89');}`);
