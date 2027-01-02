@@ -2,12 +2,12 @@
 // наибольшая скорость у коробок с тремя и более передачами прежние). Лучшая машина года (LEAD83), автопилот, без износа, бензина и поломок:
 // два круга с места (или вся гонка, если она короче) и лучший круг с хода. В конце — строка JSON со временем по годам.
 //   node test/zamer89-lap.js            · прежний код: SRC=<папка src/js версии 0.88> node test/zamer89-lap.js
-//   Y=1955,1968 — только эти годы · TY=soft — шины (по умолчанию жёсткие: в 0.88 средних нет) · OLD=1 — ряд передач 0.88 и без провала тяги (поиск причины)
+//   Y=1955,1968 — только эти годы · K=indy — гонка с этим ключом (indy-1985) · TY=soft — шины (по умолчанию жёсткие: в 0.88 средних нет) · OLD=1 — ряд передач 0.88 и без провала тяги (поиск причины)
 const T=__dirname+'/';
 require(T+'_sv83.js');require(T+'_race83.js');global.__E=process.env;
 require(T+'harness.js')(`{${PRE83}${RPRE83}
 playerControl=(c,dt)=>aiControl(c,R.trk,dt);const E=__E,TY=E.TY||'hard',YS=(E.Y||'1922,1937,1950,1955,1962,1968,1976,1988,1996').split(',').map(Number),out={};
-for(const y of YS){const rc=(y===1968&&RACES.find(r=>r.id==='itgp'&&r.y===y))||RACES.find(r=>r.y===y&&r.t==='circuit'&&!r.match&&!r.dx&&!r.ser81)||RACES.find(r=>r.y===y&&r.t==='circuit'&&!r.match&&!r.dx);if(!rc){console.log(y,'нет гонки');continue;}
+for(const y of YS){const rc=(E.K&&RACES.find(r=>r.key===E.K+'-'+y))||(y===1968&&RACES.find(r=>r.id==='itgp'&&r.y===y))||RACES.find(r=>r.y===y&&r.t==='circuit'&&!r.match&&!r.dx&&!r.ser81)||RACES.find(r=>r.y===y&&r.t==='circuit'&&!r.match&&!r.dx);if(!rc){console.log(y,'нет гонки');continue;}
  try{SEED(7);const md=LEAD83(rc);SEED(7);startRace({rc:Object.assign({},rc,{key:rc.key||rc.id+'-'+rc.y}),mode:'drive',entries:[{drv:'me',md,prep:formulaMust(rc,md)?3:2,tyre:TY,gear:0}]});
   const c=R.me,Tk=R.trk;R.cars=[c];c.fuelRate=0;c.tyreRate=0;c.punctRate=0;c.rel=1;c.relT=0;c.wait=0;R.hz0=0;R.inc82=1;
   if(E.OLD){const ng=y<1905?3:4;c.gr=(ng===3?[0.42,0.7,1.02]:[0.3,0.52,0.76,1.02]).map(g=>g*c.vtop);c.gb89=null;}
