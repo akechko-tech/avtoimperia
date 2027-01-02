@@ -71,7 +71,8 @@ function paceHist89(rc){try{const P=pass80(rc)||{};if(P.avg>5)return P.avg;let s
 function paceOn89(rc){return !!rc&&!PACE89.off&&rc.y>=PACE89.y0&&rc.y<=PACE89.y1&&!rc.match&&!rc.dx&&!rc.rec&&!rc.kind&&['road','circuit','hill','oval','endurance'].includes(rc.t);}
 function paceDef89(rc){const D=PACE89.def;return tab82(rc.t==='hill'?D.hill:rc.t==='oval'?D.oval:D.road,rc.y);}
 // расчётная средняя машины на участке, м/с: профиль скорости автопилота (повороты, разгон, тормоза) и разгон с места
-function paceEst89(c,T){T.eta82={};const tm=etaProf82(c,T),n=T.n;let t;if(T.closed)t=tm[n]*T.raceLen/T.len;else{const a=T.startIdx||0,b=Math.min(n,Math.round(a+T.raceLen/T.step));t=tm[b]-tm[a];}T.eta82={};return T.raceLen/(t*1.03+4);}
+// Состояние дороги — по сухой: на мокром старте расчёт шёл по мокрой дороге, и поправка съедала дождь целиком (дождь — сверху, 77b-tyres89.js)
+function paceEst89(c,T){const w0=R&&R.wetK;if(w0)R.wetK=0;try{T.eta82={};const tm=etaProf82(c,T),n=T.n;let t;if(T.closed)t=tm[n]*T.raceLen/T.len;else{const a=T.startIdx||0,b=Math.min(n,Math.round(a+T.raceLen/T.step));t=tm[b]-tm[a];}T.eta82={};return T.raceLen/(t*1.03+4);}finally{if(w0)R.wetK=w0;}}
 function paceSet89(c,s){const gk=s>1?Math.pow(s,1.6):Math.pow(s,PACE89.e);c.grip*=gk;c.pg89=(c.pg89||1)*gk;/* быстрее истории машину не разгоняем: прибавка — сцеплением, скорость — не больше 8 % */if(!(c.P>0)||!(c.vtop>3))return;const v0=c.vtop,R0=c.crr*c.m*GRAV;let v=v0*Math.min(s,PACE89.vhi),kd=(c.P-R0*v)/(v*v*v);
   if(!(kd>c.kd*.35)){kd=c.kd*.35;v=v0;for(let i=0;i<30;i++){const f=kd*v*v*v+R0*v-c.P,df=3*kd*v*v+R0;v=Math.max(3,v-f/df);}}c.kd=kd;c.gr=c.gr.map(x=>x*v/v0);c.vtop=v;}
 // множитель скорости для поля: лучшая машина соперников — на среднюю из паспорта
