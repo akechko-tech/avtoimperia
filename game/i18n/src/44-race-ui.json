@@ -9,7 +9,7 @@
 {"id":"vkrkil9u7y","ru":"Зачёт прессы","at":"champBlock()"},
 {"id":"mvbeit8z0h","ru":"Завершён","at":"champBlock()"},
 {"id":"1hpk81so6k","ru":"этап {1} из {2}","at":"champBlock()","h":["Math.min(done+1,races.length)","races.length"]},
-{"id":"8y69ux0096","ru":"Штраф","at":"champBlock()"},
+{"id":"8y69ux0096","ru":"Штраф","at":"champBlock()","n":2},
 {"id":"86uujzbpnl","ru":"побед: {1}","at":"мелкая строка","h":["r.wins"]},
 {"id":"askwoetv6j","ru":"Очков пока нет: сезон впереди.","at":"абзац","n":2},
 {"id":"05rpbblg12","ru":"Чемпион: <1>{1}</1>","at":"абзац","h":["esc(ch.win||'не определён')"]},

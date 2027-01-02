@@ -877,6 +877,23 @@ V-твин	V-twin	узел
 облётан	test-flown	авиация	
 эталон	benchmark	КБ	с чем сравнивают модель или аэроплан
 Переналадка	Changeover	КБ	остановка линии при замене узла
+Гонщики эпохи	Drivers of the era	экран	рейтинг прессы
+Доска вызовов	Challenge board	экран	
+Кабинет трофеев	Trophy room	экран	
+Кубок наций	Nations Cup	гонки	
+Линия Доджа	Dodge Line	сценарии	Япония, 1949
+Противостояние	Rivalry	экран	легендарные сценарии: Ford v Sloan; канат — tug-of-war
+зачёт команд	team standings	гонки	
+испытатель	test driver	гонки	заводской; у самолёта — test pilot
+конкурс элегантности	concours d’élégance	гонка	
+матч-гонка	match race	гонка	один на один
+напарник	teammate	гонки	
+оценка пилота	driver rating	гонки	лётчика — pilot rating
+пробег на надёжность	reliability run	гонка	
+рекордный образец	record car	гонка	
+спор о скорости	speed contest	гонка	
+стартовые	starting money	гонки	плата организаторов за участие
+условный календарь	notional calendar	гонки
 # раздел: люди — исходное написание из данных игры
 Ёдзиро Тэрада	Yojiro Terada	человек	
 Ёсими Катаяма	Yoshimi Katayama	человек	
@@ -915,6 +932,7 @@ V-твин	V-twin	узел
 Аймо Маджи	Aymo Maggi	человек	
 Айра Вейл	Ira Vail	человек	
 Айра Янг	Ira Young	человек	
+Айртон Сенна	Ayrton Senna	человек	
 Акилле Альбарелли	Achille Albarelli	человек	
 Акилле Варци	Achille Varzi	человек	
 Акилле Марци	Achille Marzi	человек	
@@ -924,6 +942,7 @@ V-твин	V-twin	узел
 Аксель Хегман	Axel Hegmann	человек	
 Алан Джонсон	Alan Johnson	человек	
 Алан Кобэм	Alan Cobham	человек	
+Алан Кулвики	Alan Kulwicki	человек	
 Алан Кулвицки	Alan Kulwicki	человек	
 Алан Миллер	Alan Miller	человек	
 Алан Стейси	Alan Stacey	человек	
@@ -954,6 +973,7 @@ V-твин	V-twin	узел
 Ален Маэ	Alain Mahé	человек	
 Ален Мену	Alain Menu	человек	
 Ален Орей	Alain Oreille	человек	
+Ален Прост	Alain Prost	человек	
 Ален Серпаджи	Alain Serpaggi	человек	
 Ален Ферте	Alain Ferté	человек	
 Ален де Каденет	Alain de Cadenet	человек	
@@ -1089,6 +1109,7 @@ V-твин	V-twin	узел
 Антонио ди Сальво	Antonio di Salvo	человек	
 Антс Сейлер	Ants Seiler	человек	
 Анхель Ло Вальво	Ángel Lo Valvo	человек	
+Анхель Ньето	Ángel Nieto	человек	
 Ара Дюбе	Ara Dube	человек	
 Ари Луйендейк	Arie Luyendyk	человек	
 Арканджело Перичоли	Arcangelo Periccioli	человек	
@@ -1248,6 +1269,7 @@ V-твин	V-twin	узел
 Боб Лейтцингер	Bob Leitzinger	человек	
 Боб Лобенберг	Bob Lobenberg	человек	
 Боб Макдонах	Bob McDonogh	человек	
+Боб Макинтайр	Bob McIntyre	человек	
 Боб Митчелл	Bob Mitchell	человек	
 Боб Моррис	Bob Morris	человек	
 Боб Окер	Bob Oker	человек	
@@ -1268,6 +1290,7 @@ V-твин	V-twin	узел
 Боб Эрл	Bob Earl	человек	
 Боб де Йонг	Bob de Jong	человек	
 Бобби Айзек	Bobby Isaac	человек	
+Бобби Анзер	Bobby Unser	человек	
 Бобби Болл	Bobby Ball	человек	
 Бобби Бёрнс	Bobby Burns	человек	
 Бобби Гамильтон	Bobby Hamilton	человек	
@@ -1298,6 +1321,7 @@ V-твин	V-twin	узел
 Бруно Берглунд	Bruno Berglund	человек	
 Бруно Венециан	Bruno Venezian	человек	
 Бруно Дерсерти	Bruno Derserti	человек	
+Бруно Руффо	Bruno Ruffo	человек	
 Бруно Сотти	Bruno Sotty	человек	
 Брэд Букер	Brad Booker	человек	
 Брэд Фрисселл	Brad Frisselle	человек	
@@ -1314,6 +1338,7 @@ V-твин	V-twin	узел
 Бьорн Седерберг	Bjorn Cederberg	человек	
 Бьёрн Вальдегорд	Bjorn Waldegard	человек	
 Бэзил Джонсон	Basil Johnson	человек	
+Бэзил Дэвенпорт	Basil Davenport	человек	
 В. Барч	W. Bartsch	человек	
 В. Кришнамурти	V. Krishnamurthy	человек	
 В. Уильямс	W. Williams	человек	
@@ -1653,6 +1678,7 @@ V-твин	V-twin	узел
 Дж. Хэдли	J. Hadley	человек	
 Дж. Э. Хаттон	J. E. Hutton	человек	
 Джад Ларсон	Jud Larson	человек	
+Джакомо Агостини	Giacomo Agostini	человек	
 Джакомо Ачербо	Giacomo Acerbo	человек	
 Джакомо Визмара	Giacomo Vismara	человек	
 Джакомо Руссо	Giacomo Russo	человек	
@@ -1702,6 +1728,7 @@ V-твин	V-twin	узел
 Джек Данэм	Jack Dunham	человек	
 Джек К. Ридли	Jack C. Ridley	человек	
 Джек Макграт	Jack McGrath	человек	
+Джек Мидделбург	Jack Middelburg	человек	
 Джек Мьюир	Jack Muir	человек	
 Джек Нетеркатт	Jack Nethercutt	человек	
 Джек Ньюсум	Jack Newsum	человек	
@@ -1713,6 +1740,7 @@ V-твин	V-twin	узел
 Джек Смит	Jack Smith	человек	
 Джек Тордофф	Jack Tordoff	человек	
 Джек Уайт	Jack White	человек	
+Джек Финдли	Jack Findlay	человек	
 Джек Флеминг	Jack Fleming	человек	
 Джек Фэйрман	Jack Fairman	человек	
 Джеки Оливер	Jackie Oliver	человек	
@@ -1752,6 +1780,7 @@ V-твин	V-twin	узел
 Джим Бизби	Jim Busby	человек	
 Джим Гатри	Jim Guthrie	человек	
 Джим Даунинг	Jim Downing	человек	
+Джим Кларк	Jim Clark	человек	
 Джим Кроуфорд	Jim Crawford	человек	
 Джим Кук	Jim Cook	человек	
 Джим Лок	Jim Locke	человек	
@@ -1779,6 +1808,7 @@ V-твин	V-twin	узел
 Джимми Дэвис	Jimmy Davies	человек	
 Джимми Дэйуолт	Jimmy Daywalt	человек	
 Джимми Макрей	Jimmy McRae	человек	
+Джимми Мерфи	Jimmy Murphy	человек	
 Джимми Мёрфи	Jimmy Murphy	человек	
 Джимми Пардью	Jimmy Pardue	человек	
 Джимми Снайдер	Jimmy Snyder	человек	
@@ -1900,6 +1930,7 @@ V-твин	V-twin	узел
 Джон Рулон Миллер	John Rulon Miller	человек	
 Джон Соарес	John Soares	человек	
 Джон Спринцел	John Sprintzel	человек	
+Джон Сёртис	John Surtees	человек	
 Джон Трамблей	John Tremblay	человек	
 Джон Тёрнер	John Turner	человек	
 Джон Уиллис	John Willys	человек	
@@ -2023,6 +2054,7 @@ V-твин	V-twin	узел
 Дик Линдер	Dick Linder	человек	
 Дик Пассуотер	Dick Passwater	человек	
 Дик Ратманн	Dick Rathmann	человек	
+Дик Рэтман	Dick Rathmann	человек	
 Дик Томпсон	Dick Thompson	человек	
 Дик Хатчерсон	Dick Hutcherson	человек	
 Дино Фаджи	Dino Faggi	человек	
@@ -2148,6 +2180,7 @@ V-твин	V-twin	узел
 Жак Шнейдер	Jacques Schneider	человек	
 Жак де Валанс	Jacques de Valence	человек	
 Жаки Аран	Jacky Haran	человек	
+Жаки Икс	Jacky Ickx	человек	
 Жаки Равнель	Jacky Ravenel	человек	
 Жан Алези	Jean Alesi	человек	
 Жан Бертсон	Jean Baertsoen	человек	
@@ -2245,6 +2278,7 @@ V-твин	V-twin	узел
 Жерар ди Никола	Gérard Di Nicola	человек	
 Жермен Руо	Germaine Rouault	человек	
 Жил де Ферран	Gil de Ferran	человек	
+Жиль Вильнёв	Gilles Villeneuve	человек	
 Жиль Лале	Gilles Lalay	человек	
 Жиль Пикар	Gilles Picard	человек	
 Жиниель де Вильерс	Giniel de Villiers	человек	
@@ -2340,6 +2374,7 @@ V-твин	V-twin	узел
 Йозеф Хайдер	Josef Haider	человек	
 Йозеф Эшей	Josef Eschey	человек	
 Йокке Каллио	Jokke Kallio	человек	
+Йон Исберг	John Isberg	человек	
 Йорг Мюллер	Jorg Muller	человек	
 Йорг Обермозер	Jörg Obermoser	человек	
 Йорг ван Оммен	Jörg van Ommen	человек	
@@ -2396,6 +2431,7 @@ V-твин	V-twin	узел
 Карло Онгаро	Carlo Ongaro	человек	
 Карло Пезенти	Carlo Pesenti	человек	
 Карло Саламано	Carlo Salamano	человек	
+Карло Уббиали	Carlo Ubbiali	человек	
 Карло Фачетти	Carlo Facetti	человек	
 Карло Феличе Тросси	Carlo Felice Trossi	человек	
 Карлос Гон	Carlos Ghosn	человек	
@@ -2414,7 +2450,9 @@ V-твин	V-twin	узел
 Кацухико Кавасоэ	Katsuhiko Kawasoe	человек	
 Кевин Бартлетт	Kevin Bartlett	человек	
 Кевин Коган	Kevin Cogan	человек	
+Кевин Шванц	Kevin Schwantz	человек	
 Кей Дон	Kaye Don	человек	
+Кейл Ярборо	Cale Yarborough	человек	
 Келвин Бёрт	Kelvin Burt	человек	
 Келли Коллинз	Kelly Collins	человек	
 Келли Марш	Kelly Marsh	человек	
@@ -2583,6 +2621,7 @@ V-твин	V-twin	узел
 Леонард Лорд	Leonard Lord	человек	
 Леонардо Рамирес	Leonardo Ramirez	человек	
 Леопольдо Вентури	Leopoldo Venturi	человек	
+Лесли Грэм	Leslie Graham	человек	
 Лесли Джонсон	Leslie Johnson	человек	
 Лесли Каллингем	Leslie Callingham	человек	
 Ли Линч	Leigh Lynch	человек	
@@ -2724,6 +2763,7 @@ V-твин	V-twin	узел
 Майк Салмон	Mike Salmon	человек	
 Майк Смит	Mike Smith	человек	
 Майк Тэкуэлл	Mike Thackwell	человек	
+Майк Хейлвуд	Mike Hailwood	человек	
 Майк Хейуорд	Mike Hayward	человек	
 Майк Хибберт	Mike Hibbert	человек	
 Майк Хисс	Mike Hiss	человек	
@@ -2759,6 +2799,7 @@ V-твин	V-twin	узел
 Марино Марини	Marino Marini	человек	
 Марио Авалле	Mario Avalle	человек	
 Марио Андреини	Mario Andreini	человек	
+Марио Андретти	Mario Andretti	человек	
 Марио Бароне	Mario Barone	человек	
 Марио Борниджа	Mario Bornigia	человек	
 Марио Брайда	Mario Braida	человек	
@@ -2859,6 +2900,7 @@ V-твин	V-twin	узел
 Меннато Боффа	Mennato Boffa	человек	
 Мео Костантини	Meo Constantini	человек	
 Мерсер Рейсабаут	Mercer Raceabout	человек	
+Мик Дуэн	Mick Doohan	человек	
 Мика Сало	Mika Salo	человек	
 Микаэль Дальгрен	Mikael Dahlgren	человек	
 Микаэль Сундстрём	Mikael Sundstrom	человек	
@@ -2876,6 +2918,7 @@ V-твин	V-twin	узел
 Мишель Дегумуа	Michel Degoumois	человек	
 Мишель Доре	Michel Doré	человек	
 Мишель Кивьер	Michel Quvière	человек	
+Мишель Мутон	Michèle Mouton	человек	
 Мишель Нойгартен	Michel Neugarten	человек	
 Мишель Перен	Michel Périn	человек	
 Мишель Пиньяр	Michel Pignard	человек	
@@ -2923,11 +2966,13 @@ V-твин	V-twin	узел
 Невилл Чемберлен	Neville Chamberlain	человек	
 Невол Куэрчи	Nevol Querci	человек	
 Нед Джарретт	Ned Jarrett	человек	
+Нелло Пагани	Nello Pagani	человек	
 Нельсон Стейси	Nelson Stacy	человек	
 Нестор Гарсия-Вейга	Nestor Garcia-Veiga	человек	
 Ник Уайтинг	Nick Whiting	человек	
 Ник Шили	Nick Scheele	человек	
 Ники Бич	Nicky Beech	человек	
+Ники Лауда	Niki Lauda	человек	
 Никола Ромео	Nicola Romeo	человек	
 Николас Дрейстадт	Nicholas Dreystadt	человек	
 Николь Анжельвен	Nicole Angelvin	человек	
@@ -2997,6 +3042,7 @@ V-твин	V-twin	узел
 П. Дж. Вудрофф	P.J. Woodroffe	человек	
 П. К. Киднер	P.C. Kidner	человек	
 П. Моалли	P. Moalli	человек	
+П. Н. Беляев	P. N. Belyaev	человек	
 П. Сартори	P. Sartori	человек	
 П. Ферраро	P. Ferraro	человек	
 Пабло Гулье	Pablo Gulle	человек	
@@ -3200,6 +3246,7 @@ V-твин	V-twin	узел
 Пэт О’Коннор	Pat O'Connor	человек	
 Пэт Фергюсон	Pat Ferguson	человек	
 Пэт Флэрти	Pat Flaherty	человек	
+Пэт Хеннен	Pat Hennen	человек	
 Пётр Нестеров	Pyotr Nesterov	человек	
 Р. Б. Хауи	R. B. Howey	человек	
 Р. Буэно	R. Bueno	человек	
@@ -3225,6 +3272,7 @@ V-твин	V-twin	узел
 Райнхольд Йёст	Reinhold Joest	человек	
 Ральф Б. Роджерс	Ralph B. Rogers	человек	
 Ральф Де Пальма	Ralph DePalma	человек	
+Ральф Депальма	Ralph DePalma	человек	
 Ральф Дербин	Ralph Durbin	человек	
 Ральф Келленерс	Ralf Kelleners	человек	
 Ральф Малфорд	Ralph Mulford	человек	
@@ -3254,6 +3302,7 @@ V-твин	V-twin	узел
 Рег Макбрайд	Reg McBride	человек	
 Ред Байрон	Red Byron	человек	
 Реджинальд Парнелл	Reginald Parnell	человек	
+Режи Лакони	Régis Laconi	человек	
 Реймонд Мейс	Raymond Mays	человек	
 Рейне Висселл	Reine Wisell	человек	
 Рекс Мейс	Rex Mays	человек	
@@ -3284,6 +3333,7 @@ V-твин	V-twin	узел
 Ренцо Руспа	Renzo Ruspa	человек	
 Рефи Фрессине	Réfis Fraissinet	человек	
 Рик Миасковски	Rick Miaskiewicz	человек	
+Рик Мирс	Rick Mears	человек	
 Рик Нуп	Rick Knoop	человек	
 Рикард Рюдель	Rickard Rydell	человек	
 Рикардо Рисатти 1-й	Ricardo Risatti I	человек	
@@ -3304,6 +3354,7 @@ V-твин	V-twin	узел
 Ричард Лонгман	Richard Longman	человек	
 Ричард Найт	Richard Knight	человек	
 Ричард Пайпер	Richard Piper	человек	
+Ричард Петти	Richard Petty	человек	
 Ричард Скотт	Richard H. Scott	человек	
 Ричард Спенар	Richard Spenard	человек	
 Ричард Стооп	Richard Stoop	человек	
@@ -3455,6 +3506,7 @@ V-твин	V-twin	узел
 Рэй Мамери	Ray Mummery	человек	
 Рэй Питерс	Ray Peters	человек	
 Рэй Харроун	Ray Harroun	человек	
+Рэй Харрун	Ray Harroun	человек	
 Рэй Элдер	Ray Elder	человек	
 Рэй Эллиотт	Ray Elliott	человек	
 Рэймонд Кроуфорд	Raymond Crawford	человек	
@@ -3553,6 +3605,7 @@ V-твин	V-twin	узел
 Стивен Ричардс	Steven Richards	человек	
 Стивен Сплитер	Stephen Spliter	человек	
 Стивен Финлей	Stephen Finlay	человек	
+Стирлинг Мосс	Stirling Moss	человек	
 Стэн Джонс	Stan Jones	человек	
 Стэнли Диккенс	Stanley Dickens	человек	
 Стю Хейнер	Stu Hayner	человек	
@@ -3669,6 +3722,7 @@ V-твин	V-twin	узел
 Томми Хиннерштиц	Tommy Hinnershitz	человек	
 Тони Адамович	Tony Adamowicz	человек	
 Тони Беттенхаузен	Tony Bettenhausen	человек	
+Тони Брукс	Tony Brooks	человек	
 Тони Вандервелл	Tony Vandervell	человек	
 Тони Гарсия	Tony Garcia	человек	
 Тони Гудвин	Tony Goodwin	человек	
@@ -3763,6 +3817,7 @@ V-твин	V-twin	узел
 Уэйд Морхаус	Wade Morehouse	человек	
 Уэйн Бейкер	Wayne Baker	человек	
 Уэйн Гарднер	Wayne Gardner	человек	
+Уэйн Рейни	Wayne Rainey	человек	
 Уэйн Тейлор	Wayne Taylor	человек	
 Уэнделл Скотт	Wendell Scott	человек	
 Уэс Вандервурт	Wes Vandervoort	человек	
@@ -3792,6 +3847,8 @@ V-твин	V-twin	узел
 Феликс Скривен	Felix Scriven	человек	
 Феличе Бонетто	Felice Bonetto	человек	
 Феличе Надзаро	Felice Nazzaro	человек	
+Феличе Наццаро	Felice Nazzaro	человек	
+Фергюс Андерсон	Fergus Anderson	человек	
 Фергюс Сэйджер	Fergus Sager	человек	
 Фердинанд Ланнер	Ferdinand Lanner	человек	
 Фердинанд Порше	Ferdinand Porsche	человек	
@@ -3838,6 +3895,7 @@ V-твин	V-twin	узел
 Флойд Дэвис	Floyd Davis	человек	
 Флойд Клаймер	Floyd Clymer	человек	
 Флойд Робертс	Floyd Roberts	человек	
+Фольке Ельм	Folke Hjelm	человек	
 Фолькер Вайдлер	Volker Weidler	человек	
 Фолькер Штрицек	Volker Strycek	человек	
 Фолькерт Мерль	Volkert Merl	человек	
@@ -3904,6 +3962,7 @@ V-твин	V-twin	узел
 Фред Фрейм	Fred Frame	человек	
 Фред ван Бюрен	Fred Van Beuren	человек	
 Фредди Коттулински	Freddy Kottulinsky	человек	
+Фредди Фрит	Freddie Frith	человек	
 Фредди Шарлье	Freddy Charlier	человек	
 Фредерик Смит	Frederic L. Smith	человек	
 Фредерик Телюссон	Frédéric Théllusson	человек	
@@ -3929,6 +3988,7 @@ V-твин	V-twin	узел
 Фрэнк Дирборн	Frank Dearborn	человек	
 Фрэнк Йеллинек	Frank Jellinek	человек	
 Фрэнк Карни	Frank Carney	человек	
+Фрэнк Клейниг	Frank Kleinig	человек	
 Фрэнк Клемент	Frank Clement	человек	
 Фрэнк Куртис	Frank Kurtis	человек	
 Фрэнк Ланчестер	Frank Lanchester	человек	
@@ -3975,6 +4035,7 @@ V-твин	V-twin	узел
 Ханс Торселиус	Hans Thorszelius	человек	
 Ханс Херрманн	Hans Herrmann	человек	
 Ханс Цирайс	Hans Ziereis	человек	
+Ханс Штубер	Hans Stuber	человек	
 Ханс Штук	Hans Stuck	человек	
 Ханс-Иоахим Вальтер	Hans-Joachim Walter	человек	
 Ханс-Иоахим Штук	Hans Joachim Stuck	человек	
@@ -3985,6 +4046,7 @@ V-твин	V-twin	узел
 Харви Херрик	Harvey Herrick	человек	
 Харлан Фенглер	Harlan Fengler	человек	
 Харлоу Куртис	Harlow Curtice	человек	
+Харольд Дэниелл	Harold Daniell	человек	
 Харри Кальстрём	Harry Källström	человек	
 Харри Луостаринен	Harri Luostarinen	человек	
 Харри Рованпера	Harri Rovanpera	человек	
@@ -3996,6 +4058,7 @@ V-твин	V-twin	узел
 Хельга Лундберг	Helga Lundberg	человек	
 Хельга Орберг	Helga Åhrberg	человек	
 Хельм Глёклер	Helm Glöckler	человек	
+Хельмер Карлссон	Helmer Carlsson	человек	
 Хельмут Келленерс	Helmut Kelleners	человек	
 Хельмут Кёйниг	Helmuth Koinigg	человек	
 Хельмут Реттер	Helmut Retter	человек	
@@ -4027,6 +4090,7 @@ V-твин	V-twin	узел
 Хосе Васкес	José Vázquez	человек	
 Хосе Эрарте Ариано	José Herrarte Ariano	человек	
 Хоселе Гарса	Josele Garza	человек	
+Хоуп Бартлетт	Hope Bartlett	человек	
 Хуан Гальвес	Juan Gálvez	человек	
 Хуан Игнасио Вильясьерос	Juan Ignacio Villacieros	человек	
 Хуан Исквердо	Juan Izquierdo	человек	
@@ -4041,6 +4105,7 @@ V-твин	V-twin	узел
 Хулио Девото	Julio Devoto	человек	
 Хулио Кастеллани	Julio Castellani	человек	
 Хулио Куинлин	Julio Quinlin	человек	
+Хульдрайх Хойссер	Huldreich Heusser	человек	
 Хушке фон Ханштайн	Huschke von Hanstein	человек	
 Хью Андерсон	Hugh Anderson	человек	
 Хью Брейтуэйт	Hugh Braithwaite	человек	
@@ -4094,6 +4159,7 @@ V-твин	V-twin	узел
 Чезаре Пердиза	Cesare Perdisa	человек	
 Чезаре Ромити	Cesare Romiti	человек	
 Чезаре ди Бельмонте	Cesare di Belmonte	человек	
+Ченек Юнек	Čeněk Junek	человек	
 Чжу Яньфэн	Zhu Yanfeng	человек	
 Чип Робинсон	Chip Robinson	человек	
 Чиро Базадонна	Ciro Basadonna	человек	
@@ -4179,6 +4245,8 @@ V-твин	V-twin	узел
 Эктор Градасси	Héctor Gradassi	человек	
 Эктор Пти	Hector Petit	человек	
 Эктор Ребак	Héctor Rebaque	человек	
+Эктор Ребаке	Héctor Rebaque	человек	
+Эл Анзер	Al Unser	человек	
 Эл Бэкон	Al Bacon	человек	
 Эл Келлер	Al Keller	человек	
 Эл Ливингстон	Al Livingstone	человек	
@@ -4192,6 +4260,7 @@ V-твин	V-twin	узел
 Элисабет Нюстрём	Elisabeth Nyström	человек	
 Элисео Салазар	Eliseo Salazar	человек	
 Элишка Юнекова	Eliška Junková	человек	
+Элишка Юнкова	Eliška Junková	человек	
 Элле Нис	Hellé Nice	человек	
 Эллен Лор	Ellen Lohr	человек	
 Эллиот Форбс-Робинсон	Elliott Forbes-Robinson	человек	
@@ -4203,6 +4272,7 @@ V-твин	V-twin	узел
 Эмануэль Зервакис	Emanuel Zervakis	человек	
 Эмануэль Чедрино	Emanuel Cedrino	человек	
 Эмануэль де Граффенрид	Emmanuel de Graffenried	человек	
+Эмерсон Фиттипальди	Emerson Fittipaldi	человек	
 Эмилио Бонамико	Emilio Bonamico	человек	
 Эмилио Данси	Emilio Dansi	человек	
 Эмилио Джилетти	Emilio Giletti	человек	
@@ -4306,6 +4376,7 @@ V-твин	V-twin	узел
 Юрий Андреев	Yuri Andreev	человек	
 Юрий Бугров	Yuri Bugrov	человек	
 Ютака Катаяма	Yutaka Katayama	человек	
+Юха Канккунен	Juha Kankkunen	человек	
 Юха Пийронен	Juha Piironen	человек	
 Юха Репо	Juha Repo	человек	
 Якоб Дитрих	Jakob Dietrich	человек	

@@ -4,7 +4,7 @@
 {"id":"afutfhnxe3","ru":"спортивное","at":"поле t3"},
 {"id":"r2kd13wx3p","ru":"малолитражное","at":"поле t4"},
 {"id":"6gtl3rcoh0","ru":"Масса с полгрузом","at":"xRow()"},
-{"id":"3mtbwpa5vb","ru":"Масса","at":"xRow()"},
+{"id":"3mtbwpa5vb","ru":"Масса","at":"xRow()","n":2},
 {"id":"p29fyd00nv","ru":"{1} цил.{2}","at":"cy","h":["e.cyl||1","e.sleeve?', гильзы':''"]},
 {"id":"t566xr05h7","ru":", гильзы","at":"cy"},
 {"id":"fdelidmhtn","ru":"Рама и рессоры","at":"xRow()"},

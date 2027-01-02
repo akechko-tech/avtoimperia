@@ -1,6 +1,5 @@
-{"file":"63z8-class83","units":11,"words":47,"list":[
+{"file":"63z8-class83","units":10,"words":46,"list":[
 {"id":"cpoj8gsqik","ru":"прототипы","at":"поле P"},
-{"id":"b8kqz68ruk","ru":"туринг","at":"поле T"},
 {"id":"ojucd9flz7","ru":"«{1}»: победа в классе «{2}» — {3}, «{4}», {5}-е место в общем зачёте. Приз класса {6}.","at":"addLog()","h":["rc.name","CLN83[z.c]","z.row.drv||'пилот'","z.row.label","abs","money(z.prize)"]},
 {"id":"oqhw17amd4","ru":"Зачёт классов","at":"подпись"},
 {"id":"eywygtw6qf","ru":"<1>{1}-е место из {2}</1> — «{3}»{4}","at":"map()","h":["z.p","z.n","esc(z.row.label)","z.prize?`, приз класса <b class=\"good\">${money(z.prize)}</b>`:''"]},

@@ -1,4 +1,4 @@
-{"file":"17i-age82","units":18,"words":105,"list":[
+{"file":"17i-age82","units":19,"words":108,"list":[
 {"id":"1pi1hi8y2h","ru":"0.82: модели стареют — {1} давно без обновления, за два года спрос на них сойдёт. Помогут рестайлинг, новый кузов или новая модель.","at":"поле text","h":["L.map(m=>'«'+m.name+'»').join(', ')"]},
 {"id":"p8bdo5xav2","ru":"Суперкар не редкость: ваших — {1} в год при мировом рынке около {2}","at":"поле txt","h":["fmtN(Math.round(s.img82.exoV))","fmtN(Math.round(tabAt(EXO_W81,yf(s))/1000)*1000)"]},
 {"id":"hmkaylx9xw","ru":"Модель не обновлялась: в глазах покупателя ей {1} {2} — {3}","at":"поле txt","h":["Math.round(lifeAge82(md,s,g))","plural(Math.round(lifeAge82(md,s,g)),'год','года','лет')","dear82(g)?'дорогую машину берут новой':'берут новее'"]},
@@ -9,6 +9,7 @@
 {"id":"39o6isk9uu","ru":"модель не в выпуске","at":"restyleWhy82()"},
 {"id":"yfydeh01bg","ru":"рестайлинг — у легковых","at":"restyleWhy82()"},
 {"id":"4kxuo6c8na","ru":"рестайлинг ещё не в ходу","at":"restyleWhy82()"},
+{"id":"9xbmkxxxet","ru":"переналадка уже идёт","at":"restyleWhy82()"},
 {"id":"tcawu3np3a","ru":"облик свежий — рестайлинг через {1} мес.","at":"restyleWhy82()","h":["AGE82.rest.gap-a"]},
 {"id":"htyxkqkwgp","ru":"«{1}»: рестайлинг — {2}, {3} недели простоя. Облик моложе{4}.","at":"addLog()","h":["md.name","money(c)","AGE82.rest.weeks","u/Math.exp(lifeU82(md,s))>1.05?`, спрос ×${(u/Math.exp(lifeU82(md,s))).toFixed(1).replace('.',',')}`:''"]},
 {"id":"w9vyiu8lbf","ru":", спрос ×{1}","at":"addLog()","h":["(u/Math.exp(lifeU82(md,s))).toFixed(1).replace('.',',')"]},

@@ -1,4 +1,4 @@
-{"file":"73b-liv88","units":20,"words":30,"list":[
+{"file":"73b-liv88","units":19,"words":29,"list":[
 {"id":"txsl382lvh","ru":"Пояс","at":"поле band","n":2},
 {"id":"ybsrt2lssz","ru":"Косая полоса","at":"поле diag"},
 {"id":"d0kmfrdm22","ru":"Клетка","at":"поле chk","n":2},
@@ -15,7 +15,6 @@
 {"id":"d33ryqwz6a","ru":"Кольцо","at":"поле ring"},
 {"id":"t13vts8u6n","ru":"Звезда","at":"поле star","n":2},
 {"id":"uu2iyyvuc0","ru":"Стрела","at":"поле arrow","n":2},
-{"id":"ljihs2egxe","ru":"Щит","at":"поле shield","n":2},
 {"id":"criyjo0ya5","ru":"Пламя","at":"поле flame"},
 {"id":"02o09wlh6j","ru":"Ромб","at":"поле diam","n":2},
 {"id":"c54z8kujvz","ru":"Угол","at":"поле tri"}
