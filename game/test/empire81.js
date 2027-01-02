@@ -21,6 +21,6 @@ require('./harness.js')(`{
   rb81Sync(s);const n0=Object.keys(s.rbest81).length;rb81Sync(s);CK(Object.keys(s.rbest81).length===n0&&s.rbest81.lemans.all.length===5,'повторный проход журнала не задваивает результаты');
   tab='log';const h=vLog(),pos=id=>h.indexOf('id="'+id+'"');
   CK(pos('sec-dom')>=0&&pos('sec-dom')<pos('sec-board')&&pos('sec-board')<pos('fc-ach80')&&pos('fc-ach80')<pos('fc-rbest81')&&pos('fc-rbest81')<pos('sec-titles'),'порядок «Империи»: где мы сейчас → вызовы → достижения → гонки → остальное');
-  CK(/class="ach81/.test(h)&&/из \\d+<\\/span>/.test(h),'достижения — карточками с редкостью и счётчиком «N из M»');
+  CK(/class="(?:ach81|sh89)/.test(h)&&/из \\d+<\\/span>/.test(h),'достижения — карточками с редкостью и счётчиком «N из M»');
   console.log(bad?'ОШИБОК: '+bad:'всё в порядке ('+ok+')');
 }`);

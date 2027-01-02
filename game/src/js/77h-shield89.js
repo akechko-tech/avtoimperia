@@ -74,7 +74,7 @@ function shield89HTML(s,o){o=o||{};const u='sh'+(++SH89.n),m=sh89Met(s.metal),of
 function sh89Back(s,u){const H=s.hist||{},M=s.mine||{},md=sh89Own(s),dt=M.y?`${M.m!=null&&typeof MONTHS!=='undefined'&&MONTHS[M.m]?MONTHS[M.m]+' ':''}${M.y}`:'';
   const src=H.src?(/^https?:/.test(H.src)?`<a class="sh89-src" href="${esc(H.src)}" target="_blank" rel="noopener">источник</a>`:`<span>${esc(H.src)}</span>`):'';
   const mine=[md?`«${md.name}»`:'',M.race,dt].filter(Boolean).map(esc).join(' · ');
-  return `<div class="sh89-b"><div class="sh89-bi"><div class="sh89-bt"><small>В вашей партии</small><div><b>${esc(s.num==null?'':s.num)}${s.unit?' '+esc(s.unit):''}</b><span>${esc(String(s.head||'').replace(/:\s*$/,''))}</span></div></div>
+  return `<div class="sh89-b"><div class="sh89-bi"><div class="sh89-bt"><small>В вашей партии</small><div><span>${esc(String(s.head||'').replace(/:?\s*$/,':'))}</span><b>${esc(s.num==null?'':s.num)}${s.unit?' '+esc(s.unit):''}</b></div></div>
    ${md?`<div class="sh89-own" data-sh="${u}" data-own="1" data-q="2"></div>`:''}${mine?`<p class="sh89-me"><b>${mine}</b></p>`:''}${M.text?`<p>${esc(M.text)}</p>`:''}
    ${H.who||H.story||H.end?`<h4>${esc(H.who||'Как это было')}</h4>${H.story?`<p>${esc(H.story)}</p>`:''}${H.end?`<p>${esc(H.end)}</p>`:''}`:''}${M.ahead?`<p><b>Впереди:</b> ${esc(M.ahead)}</p>`:''}${src||H.credit?`<p class="sh89-cr">${src}${H.credit?`<span>${esc(H.credit)}</span>`:''}</p>`:''}</div></div>`;}
 function sh89Own(s){const M=s&&s.mine;if(!M||M.carId==null||typeof G==='undefined'||!G)return null;return (G.models||[]).find(x=>x.id===M.carId)||(G.air&&G.air.models||[]).find(x=>x.id===M.carId)||null;}

@@ -57,6 +57,7 @@ def drivers():
     return L
 JJ={'Greenville-Pickens Speedway':'Гринвилл, Южная Каролина','Wilson Speedway':'Уилсон, Северная Каролина','Hickory Speedway':'Хикори, Северная Каролина','Richmond':'Ричмонд','Atlantic Rural Fairgrounds':'Ричмонд, Виргиния'}
 LOW={'Хоуп Бартлетт','Джованни Бракко'}
+lit=lambda c:re.sub(r'(\d)\.(\d)-liter',r'\1,\2 л',c)   # «4.5-liter» из таблиц результатов — «4,5 л»; ключ картины прежний
 NO_STEP={'Фреди Амвег':{25,50,100},'Джованни Бракко':{25,50,100}}
 for LL in(drivers(),rd('amateurs.json',[])):
     for o in LL:
@@ -65,24 +66,24 @@ for LL in(drivers(),rd('amateurs.json',[])):
         fit=ok_total(o)
         if not fit and o['level']!='club':drop.append((o['ru'],o['step'],'итог дотягивает до следующей ступени'));continue
         car=o.get('car') or '';y=int(o['date'][:4])
-        DR.append([o['level'],o['step'],o['name'],o['ru'],cc(o['country']),o['total'],o['race_ru'],o['date'],car,o.get('kind') or 'circuit',o.get('story_ru') or '',src(o),o.get('job_ru') or '',(2 if o['ru'] in LOW else 0)+(0 if fit else 4),'',img(car,y,o['race_ru'],o['ru'],3 if not fit else 2 if o.get('kind')=='moto' else 1),o.get('last') or 0,o.get('series') or ''])
-# Дэвенпорт на «100» — слово ТЗ (89.11 п. 8): счёт не побед чемпионата, а «лучшего времени дня»
+        DR.append([o['level'],o['step'],o['name'],o['ru'],cc(o['country']),o['total'],o['race_ru'],o['date'],lit(car),o.get('kind') or 'circuit',o.get('story_ru') or '',src(o),o.get('job_ru') or '',(2 if o['ru'] in LOW else 0)+(0 if fit else 4),'',img(car,y,o['race_ru'],o['ru'],3 if not fit else 2 if o.get('kind')=='moto' else 1),o.get('last') or 0,o.get('series') or ''])
+# Дэвенпорт на «100» — слово ТЗ (89.11 п. 8): счёт не протоколов чемпионата, а всех подъёмов и спринтов (сверка: Motor Sport, март 2015)
 b=next((o for o in rd('amateurs.json',[]) if o['ru']=='Бэзил Дэвенпорт' and o['step']==5),None)
-if b:DR.append(['club',100,b['name'],b['ru'],cc(b['country']),161,'','',b['car'],b['kind'],b['story_ru'],src(b),b['job_ru'],0,'лучшее время дня на подъёмах — 161',img(b['car'],int(b['date'][:4]),b['race_ru'],b['ru'],1),0,''])
+if b:DR.append(['club',100,b['name'],b['ru'],cc(b['country']),161,'','',lit(b['car']),b['kind'],b['story_ru'],['https://www.motorsportmagazine.com/archive/article/march-2015/84/amazing-adventures-spider-man'],b['job_ru'],0,'161 победа в подъёмах и спринтах, 1922–1931',img(b['car'],int(b['date'][:4]),b['race_ru'],b['ru'],1),0,''])
 # ---- марки: показатель, ступень, [страна, марка, всего, годы, лучший год, модель, рассказ, чем кончила, ссылки]
 MET={'wins_world':'fw','wins_major':'fm','wins_regional':'fr','world':'fw','major':'fm','regional':'fr','wins-world':'fw','wins-major':'fm','wins-regional':'fr','win_world':'fw','win_major':'fm','win_regional':'fr'}
 NOT=re.compile(r'двигател|мотор |^США|^Германия|^Франция|^Британские|Offenhauser|воздушн',re.I)
 BR=[]
 LSRW='https://en.wikipedia.org/wiki/Land_speed_record'
 # к строкам исследования — гонка, дата и пилот той самой победы (ТЗ 89.9 п. 4); первая гонка Америки в игре региональная (racelv: chicago)
-EXTRA={('fr','Duryea'):dict(race='гонка Chicago Times-Herald',date='1895-11-28',drv='Фрэнк Дюрия'),('fr','Hudson'):dict(race='Рочестер, NASCAR',date='1953-07-03',drv='Херб Томас',model='Hudson Hornet',year_best=1953),
+EXTRA={('fr','Duryea'):dict(race='гонка газеты «Чикаго таймс-геральд»',date='1895-11-28',drv='Фрэнк Дюрия'),('fr','Hudson'):dict(race='Рочестер, NASCAR',date='1953-07-03',drv='Херб Томас',model='Hudson Hornet',year_best=1953),
  ('fw','Lotus'):dict(race='Гран-при Испании',date='1973-04-29',drv='Эмерсон Фиттипальди',year_best=1973)}
 SEED=[dict(metric='fr',step=1,c='us',who='Duryea',total=2,years='1895–1896',year_best=1895,model='Duryea Motor Wagon',story_ru='28 ноября 1895 года в Чикаго Фрэнк Дюрия выиграл первую автогонку Америки.',end_ru='',src=['https://en.wikipedia.org/wiki/Chicago_Times-Herald_race']),
  dict(metric='fr',step=50,c='us',who='Hudson',total=79,years='1951–1955',model='Hudson Hornet',story_ru='27 побед в NASCAR за один 1952 год.',end_ru='',src=['https://en.wikipedia.org/wiki/Hudson_Hornet']),
  dict(metric='fw',step=50,c='uk',who='Lotus',total=79,years='1960–1987',model='Lotus 72',story_ru='Пятидесятый Гран-при Lotus выиграл в Испании 29 апреля 1973 года.',end_ru='',src=['https://en.wikipedia.org/wiki/Team_Lotus']),
  # рекорд скорости на суше: счёт по таблице рекордов; машины, построенные ради одного рекорда, марками не считаются
  dict(metric='records',step=5,c='uk',who='Sunbeam',total=5,years='1922–1927',year_best=1927,model='Sunbeam 1000 HP',race='Дайтона-Бич, 328 км/ч',date='1927-03-29',drv='Генри Сигрейв',plant='Вулвергемптон, Англия',story_ru='Генри Сигрейв на Sunbeam с двумя авиамоторами первым проехал быстрее 200 миль в час.',end_ru='Следующие рекорды ставили уже машины, построенные только ради скорости.',src=[LSRW]),
- dict(metric='records',step=1,c='us',who='Stanley',total=1,years='1906',year_best=1906,model='Stanley Rocket',race='Дайтона-Бич, 205 км/ч',date='1906-01-26',drv='Фред Марриотт',plant='Ньютон, Массачусетс, США',story_ru='Паровой Stanley обогнал все машины с бензиновыми моторами своего времени.',end_ru='',src=[LSRW]),
+ dict(metric='records',step=1,c='us',who='Stanley',total=1,years='1906',year_best=1906,model='Stanley Rocket',race='Ормонд-Бич, 205 км/ч',date='1906-01-26',drv='Фред Марриотт',plant='Уотертаун, Массачусетс, США',story_ru='Паровой Stanley обогнал все машины с бензиновыми моторами своего времени.',end_ru='',src=[LSRW]),
  dict(metric='records',step=1,c='fr',who='Gobron-Brillié',total=4,years='1903–1904',year_best=1904,model='Gobron-Brillié',race='Остенде, 167 км/ч',date='1904-07-21',drv='Луи Риголли',plant='Булонь-сюр-Сен, Франция',story_ru='Четыре рекорда за два года: первые два поставил Артур Дюре, следующие — Луи Риголли.',end_ru='',nth=4,src=[LSRW]),
  dict(metric='records',step=1,c='de',who='Benz',total=2,years='1909–1914',year_best=1909,model='Benz 200 HP',race='Бруклендс, 203 км/ч',date='1909-11-08',drv='Виктор Эмери',plant='Мангейм, Германия',story_ru='Гоночный Benz с мотором в двести сил показал в Бруклендсе больше 200 км/ч.',end_ru='',src=[LSRW]),
  dict(metric='records',step=1,c='it',who='FIAT',total=1,years='1924',year_best=1924,model='FIAT Mephistopheles',race='Арпажон, 235 км/ч',date='1924-07-12',drv='Эрнест Элдридж',plant='Турин, Италия',story_ru='Эрнест Элдридж поставил на старый гоночный FIAT авиационный мотор и взял рекорд в Арпажоне.',end_ru='',src=[LSRW]),
@@ -186,7 +187,12 @@ with open(os.path.join(R,'research/0.81/series/usroad_champions.tsv'),encoding='
     for r in csv.DictReader(f,delimiter='\t'):SRC.setdefault(US.get(r['series'],''),r['source_url'].split(' ; ')[0])
 SRC['f1m']='https://en.wikipedia.org/wiki/List_of_Formula_One_World_Constructors%27_Champions'
 SRC.pop('',None)
-js=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':'))
+# имена — как в остальной игре (names82, DRIVERS)
+NMG=[('Мерфи','Мёрфи'),('Депальм','Де Пальм'),('Мейс','Мэйс'),('Анзер','Ансер'),('Наццаро','Надзаро'),('Кулвики','Кулвицки'),('Tourist Trophy','Туристский трофей')]
+def nmg(t):
+    for x,y in NMG:t=re.sub(x+(r'\b' if x=='Мейс' else ''),y,t)
+    return t
+js=lambda o:nmg(json.dumps(o,ensure_ascii=False,separators=(',',':')))
 with open(os.path.join(J,'77g0-ach89-data.js'),'w',encoding='utf-8') as f:
     f.write('/* 0.89 (89.9, 89.11, 89.16): лестницы достижений — гонщики, любители, марки и чемпионы серий. Собран tools/gen_ach89.py из research/0.89/ach — не править руками; у каждой строки ссылка. */\n')
     f.write('// уровень, ступень, имя латиницей, по-русски, страна, всего побед этого уровня, гонка, дата, машина, вид, рассказ, ссылки, кем был, очередь (больше — ниже; 4 — итог выше ступени), подпись вместо гонки, картина, год последней победы, серия\nconst DRV89='+js(DR)+';\n')
