@@ -11,7 +11,7 @@ require('./harness.js')(`{
   s.titles.push({y:1931,id:'f1',name:'Чемпион 1931',w:1});CK(champ.test(s)&&achVal80(s,'titles')===1,'титул чемпионата — «Чемпион» и первая ступень титулов');
   const t=achCmp80(s,'cars',1000),o=ladder81(s,'cars',1000);CK(o&&o.total>=1000&&o.total<10000&&/вы повторили путь/.test(t),'«1 000 машин» — марка не крупнее этой ступени: '+t);
   CK(!o||o.c==='se'||REG81[o.c]===REG81.se,'сначала своя страна, потом свой регион: '+(o&&o.c));
-  let bad2=[];for(const r of ACH81_LADDER){const S2=ACH80_STEPS[r.k],i=S2.indexOf(r.n),nx=S2[i+1];if(i<0||r.total<r.n||(nx&&r.total>=nx)||!r.src)bad2.push(r.who);}
+  let bad2=[];for(const r of BRL89){const S2=BSTEP89[r[0]],i=S2.indexOf(r[1]),nx=S2[i+1];if(i<0||r[4]!=null&&(r[4]<r[1]||nx&&r[4]>=nx)||!r[10].length)bad2.push(r[3]);}
   CK(!bad2.length,'в данных лестницы каждая марка — между своей ступенью и следующей, с источником: '+bad2.join(', '));
   s.achShow81=[];pushEvent({own:1,kicker:'Достижение · редкая',title:'🚗 Выпущено машин: 10 000',deck:'x',text:'y'});CK(s.achShow81.length===1,'новое достижение — в очередь крупной карточки, а не газетой');
   console.log(bad?'ОШИБОК: '+bad:'всё в порядке ('+ok+')');

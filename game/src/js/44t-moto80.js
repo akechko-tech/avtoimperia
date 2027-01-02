@@ -54,7 +54,7 @@ function motoRaceCard80(s){if(!s||s.mode==='racer'||!motoVis(s))return '';const 
   const row=r=>{const past=mrT80(r)<now,E=s.mr80&&s.mr80[r.k],cls=r.cl.map(q=>q[1]||q[0]+(/^[0-9]+$/.test(q[0])?' см³':'')).join(', ');
     const can=!past&&mrT80(r)-now<=2&&!E&&B.some(m=>mrClassFor80(r,m));
     const hist=past?`<p class="small muted" style="margin-top:2px">В истории: ${r.cl.slice(0,3).map(q=>`${esc(q[0])} — ${esc(q[4])}${q[5]?` (${esc(q[5])})`:''}`).join('; ')}</p>`:'';
-    return `<div class="race-item"><div class="row"><div><span class="mo">${mrDay80(r)} · ${esc(r.v||'')}${r.r?` · этап ${esc(r.r)} чемпионата мира`:''}</span><h3 style="margin-top:2px">${esc(r.n)}</h3><p class="small muted">Классы: ${esc(cls)}</p>${hist}
+    return `<div class="race-item"><div class="row"><div><span class="mo">${mrDay80(r)} · ${esc(r.v||'')}${r.r?` · этап ${esc(r.r)} чемпионата мира`:''}</span><h3 style="margin-top:2px">${esc(r.n)}${lvTag89({key:'mr|'+r.k,name:r.n})}</h3><p class="small muted">Классы: ${esc(cls)}</p>${hist}
       ${E?`<p class="small ${E.done?(E.pos===1?'good':''):'warn'}">${E.done?(E.pos?`«${esc((s.models.find(m=>m.id===E.md)||{}).name||'')}» — ${E.pos}-е место`:'сход'):`Заявлен «${esc((s.models.find(m=>m.id===E.md)||{}).name||'')}», класс ${esc(E.cls)}`}</p>`:''}</div>
       ${can?`<div class="btns">${B.filter(m=>mrClassFor80(r,m)).slice(0,2).map(m=>`<button class="btn sm primary" data-act="mr80" data-k="${esc(r.k)}" data-v="${m.id}">«${esc(m.name)}» · ${esc(mrClassFor80(r,m))}</button>`).join('')}</div>`:''}</div></div>`;};
   const ch=MOTO_CH80&&MOTO_CH80[y-1],pts=s.mrPts80?Object.entries(s.mrPts80).filter(([k])=>k.startsWith(y+'|')):[];

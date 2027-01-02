@@ -7,6 +7,8 @@ const I18N_VOICE=0;
   if(typeof shortRace==='function'){const f0=shortRace;shortRace=function(r){const x=f0.apply(this,arguments);try{const n=String(r&&r.name||'');if(x&&x!==n){let e=en(n.split(/[(:—]/)[0].trim()).replace(/\bGrand Prix\b/,'GP');if(e.length>24)e=e.slice(0,25).replace(/\s+\S*$/,'').slice(0,24);if(!/[А-Яа-яЁё]/.test(e))reg(x,e);}}catch(e){errQuiet(e);}return x;};}
   // гравировка на призе: обрезаем уже английское название, а не русское
   if(typeof engr82==='function'){const f0=engr82;engr82=function(n,k){const x=f0.apply(this,arguments);try{if(/[А-Яа-яЁё]/.test(x)){const e=en(String(n||'').replace(/^.*?выигрывает\s+/,'')).replace(/^.*?\bwins\s+(?:the\s+)?/i,'').replace(/[“”"!]/g,'');if(!/[А-Яа-яЁё]/.test(e))reg(x,f0(e,k));}}catch(e){errQuiet(e);}return x;};}
+  // «Вы повторили путь Алена Проста» — имя в родительном падеже (77g-ach89.js)
+  if(typeof gen89==='function'){const f0=gen89;gen89=function(n){const x=f0.apply(this,arguments);try{if(x!==n)reg(x,en(n));}catch(e){errQuiet(e);}return x;};}
   // «первыми в мире: мотор бесклапанный 6 цил. 40 л.с.» — имя детали без марки (botFirst, 17b)
   try{const K={e:['мотор','engine'],g:['коробка передач','gearbox'],c:['шасси','chassis'],k:['тормоза','brakes'],b:['кузов','body'],w:['колёса и шины','wheels and tyres']},L=[];
     (typeof ALL_PARTS==='function'?ALL_PARTS():[]).forEach(q=>{const k=K[String(q.id)[0]]||['узел','component'],n=String(q.name||''),e=en(n);if(/[А-Яа-яЁё]/.test(e))return;const w=e.toLowerCase().indexOf(k[1])<0?' '+k[1]:'';
