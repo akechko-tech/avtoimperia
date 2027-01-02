@@ -58,9 +58,14 @@ const ATTR81_W={circuit:{spd:.24,start:.1,ovt:.14,def:.1,brk:.16,tyr:.1,exp:.1,e
   oval:{spd:.26,start:.1,ovt:.18,def:.14,brk:.04,tyr:.14,exp:.1,end:.04},road:{spd:.18,start:.04,ovt:.08,def:.04,brk:.12,tyr:.18,exp:.16,end:.2},
   endurance:{spd:.16,ovt:.08,def:.04,brk:.1,tyr:.22,exp:.14,end:.26},rally:{spd:.2,brk:.16,tyr:.16,exp:.2,end:.14,wet:.14},hill:{spd:.42,start:.08,brk:.26,exp:.16,wet:.08}};
 const ATTR81_RW=new Map();
-// погода гонки — та же, что в заезде (r3dWeather по ключу гонки): дождь — 0,85; снег, грязь, гравий — 0,6
-function rcWet81(rc){if(!rc)return 0;const k=rc.key||rc.id;if(ATTR81_RW.has(k))return ATTR81_RW.get(k);let w=0;
-  try{const cfg=trackCfg(rc),W=r3dWeather({rc,cfg});w=W&&W.rain?0.85:['snow','mud','gravel','ice'].includes(cfg.terr)?0.6:0;}catch(e){w=0;}
+// погода гонки — та же, что в заезде: дождь всю гонку — 0,85; снег, грязь, гравий — 0,6
+/* 0.89 (89.12 п. 7): было — всегда 0: r3dWeather без трассы (T.T) падал, ошибка гасилась, и умение ехать в дождь в расчёте не работало.
+   Стало: по плану погоды гонки (tyWx89 — тот же, что в заезде и в выборе шин): 0,85 × доля гонки на мокрой дороге. */
+function rcWet81(rc){if(!rc)return 0;const k=(rc.key||rc.id)+'|'+(rc.y||0);if(ATTR81_RW.has(k))return ATTR81_RW.get(k);let w=0;
+  try{const cfg=trackCfg(rc);
+    if(typeof tyWx89==='function'){const h=tyWx89(rc).h||[];let n=0;for(const x of h)if(x>0.25)n++;w=h.length?0.85*n/h.length:0;}
+    else{const W=r3dWeather({rc,cfg,T:[[0,1]],startIdx:0});w=W&&W.rain?0.85:0;}
+    if(['snow','mud','gravel','ice'].includes(cfg.terr))w=Math.max(w,0.6);}catch(e){errQuiet(e);w=0;}
   if(ATTR81_RW.size>400)ATTR81_RW.clear();ATTR81_RW.set(k,w);return w;}
 function effSk81(d,sk,rc){if(!rc||globalThis.ATTR81_OFF)return sk;const a=drvAttr81(d&&d.id?{id:d.id,sk:d.sk||sk}:{id:'x|'+sk,sk});if(!a)return sk;
   const W=ATTR81_W[rc.t]||ATTR81_W.circuit,w=rcWet81(rc);let s=0,n=0;

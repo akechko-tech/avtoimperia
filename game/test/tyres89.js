@@ -26,6 +26,25 @@ for(const [id,y] of [['gpacf',1909],['gpacf',1908],['monaco',1937],['monaco',196
     CK(Math.min(...Object.values(M))===M.rain&&pc(M.inter,M.rain)>=2.5&&pc(M.inter,M.rain)<=4.5&&pc(M.mid,M.rain)>=12,nm+': мокрая — дождевые лучшие, промежуточные +'+f(pc(M.inter,M.rain))+', слик +'+f(pc(M.mid,M.rain)));}
   tySet89(me,'mid');CK(Math.abs(me.grip/g0-1)<1e-9&&Math.abs(me.m-m0)<1e-6&&Math.abs(me.wearK/w0-1)<1e-9,nm+': сменили и вернули — машина прежняя');
   CK(ty89Wear('rain',0,'asphalt')===3&&ty89Wear('rain',1,'asphalt')<1,nm+': дождевые на сухом горят втрое быстрее');R=null;}
+// ---------- таблица п. 3 на пяти других трассах (89.12 п. 12): порядок тот же; на быстрых трассах разрывы меньше ----------
+for(const [id,y] of [['santamonica',1909],['degp',1937],['itgp',1965],['bgp',1985],['jpgp',1999]]){const rc=RCK(id,y);if(!rc||rc.y!==y){CK(false,'нет гонки '+id+' '+y);continue;}const me=put(rc),T={};
+  for(const [n,W] of [['сухая',DRY],['сырая',DAMP],['мокрая',WET]]){T[n]={};for(const k of tyList89(rc))T[n][k]=lapOf(me,k,W);}const D=T['сухая'],S=T['сырая'],M=T['мокрая'],pc=(a,b)=>(a/b-1)*100,f=x=>(x>=0?'+':'')+x.toFixed(1)+' %',nm=rc.key,bst=o=>Math.min(...Object.values(o));
+  console.log('  '+nm+' ('+(R.trk.len/D.mid*3.6).toFixed(0)+' км/ч): '+['сухая','сырая','мокрая'].map(n=>n+' — '+Object.keys(T[n]).map(k=>tyName89(k)+' '+(T[n][k]===bst(T[n])?'лучшие':f(pc(T[n][k],bst(T[n]))))).join(', ')).join('; '));
+  CK(D.soft<D.mid&&D.mid<D.hard,nm+': на сухом мягкие — средние — жёсткие, разница '+f(pc(D.hard,D.soft)));
+  if(y<1920)CK(D.stud>D.mid&&bst(M)===M.stud&&pc(M.mid,M.stud)>=.5,nm+': с шипами на сухом хуже на '+f(pc(D.stud,D.mid))+', на мокром — лучшие, средние '+f(pc(M.mid,M.stud)));
+  if(y>=1920&&y<1963)CK(Object.keys(D).length===3&&M.soft<M.mid&&M.mid<M.hard,nm+': особых шин нет, порядок на мокром прежний');
+  if(y>=1963)CK(bst(D)===D.soft&&pc(D.rain,D.mid)>=1.5&&pc(D.rain,D.mid)<=6.5&&bst(M)===M.rain,nm+': дождевые на сухом '+f(pc(D.rain,D.mid))+', на мокром — лучшие');
+  if(y>=1963&&y<1970)CK(pc(M.mid,M.rain)>=3.5&&pc(M.mid,M.rain)<=9,nm+': протектор на мокром '+f(pc(M.mid,M.rain)));
+  if(y>=1970){CK(D.mid<D.inter&&D.inter<D.rain&&pc(D.inter,D.mid)>=.8&&pc(D.inter,D.mid)<=2.2,nm+': на сухом средние — промежуточные ('+f(pc(D.inter,D.mid))+') — дождевые');
+    CK(bst(S)===S.inter&&pc(S.mid,S.inter)>=1.5&&pc(S.mid,S.inter)<=4&&pc(S.rain,S.inter)>=1.2&&pc(S.rain,S.inter)<=3.5,nm+': сырая — промежуточные лучшие, средние '+f(pc(S.mid,S.inter))+', дождевые '+f(pc(S.rain,S.inter)));
+    CK(M.rain<M.inter&&M.inter<M.mid&&pc(M.inter,M.rain)>=2&&pc(M.inter,M.rain)<=4.5&&pc(M.mid,M.rain)>=9,nm+': мокрая — дождевые, промежуточные '+f(pc(M.inter,M.rain))+', слик '+f(pc(M.mid,M.rain)));}
+  R=null;}
+// ---------- умение ехать в дождь в расчёте без заезда (rcWet81): на сухом — ноль, в дождь — разброс в пределах нескольких процентов ----------
+{const dry=RACES.filter(r=>r.y>=1950&&r.t==='circuit'&&!tyWx89(r).h.some(x=>x>.25)),wet=RACES.filter(r=>r.y>=1950&&r.t==='circuit'&&tyWx89(r).h.filter(x=>x>.25).length>=54);
+  CK(dry.length>50&&dry.every(r=>rcWet81(r)===0),'сухая гонка: поправки на дождь нет, гонок '+dry.length);CK(wet.length>5&&wet.every(r=>rcWet81(r)>.75&&rcWet81(r)<=.85),'дождь всю гонку: мокрых гонок '+wet.length+', доля '+(wet.length?rcWet81(wet[0]).toFixed(2):'—'));
+  if(wet.length&&dry.length){const rc=wet[0],D=DRIVERS.filter(d=>d.from<=rc.y&&d.to>=rc.y&&!d.moto),k=D.map(d=>perfK81(effSk81(d,d.sk,dry.find(r=>r.y>=rc.y)||dry[0]),effSk81(d,d.sk,rc)));const lo=Math.min(...k),hi=Math.max(...k);
+    CK(D.length>50&&lo<.995&&hi>1.005&&lo>.96&&hi<1.05,rc.key+': сила пилотов в дождь — от ×'+lo.toFixed(3)+' до ×'+hi.toFixed(3)+' (пилотов '+D.length+')');
+    const a=D.map(d=>drvAttr81(d)).filter(Boolean),up=D.filter((d,i)=>k[i]>1.004).every(d=>{const q=drvAttr81(d);return q.wet>Math.min(q.spd,q.brk);});CK(a.length>50&&up,'в дождь прибавляют те, у кого «дождь» выше скорости или тормозов');}}
 // аквапланирование — только у слика в луже
 {const me=put(RCK('monaco',1985),'mid');R.wetK=1;R.rainK=.9;me.vx=30;me.surf='puddle';tyTick89();const a=me.tk89;me.tyreType='rain';tyTick89();CK(a<.3&&me.tk89>1,'слик в луже всплывает ('+a.toFixed(2)+'), дождевая — нет ('+me.tk89.toFixed(2)+')');R=null;}
 // ---------- пробег ----------
