@@ -105,5 +105,5 @@
 {"id":"cy3wovbnyi","ru":"🃏 Шанс: {1}. {2}","at":"addLog()","h":["C.title","C.mean"]},
 {"id":"np4jdveakl","ru":"Отлично!","at":"поле choices"},
 {"id":"etdh3fe7z5","ru":"ШАНС","at":"жирное"},
-{"id":"pkodswrunn","ru":"Что это даёт","at":"жирное"}
+{"id":"pkodswrunn","ru":"Что это даёт","at":"жирное","n":2}
 ]}

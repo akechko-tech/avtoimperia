@@ -1,4 +1,4 @@
-{"file":"44b-heropack80","units":86,"words":311,"list":[
+{"file":"44b-heropack80","units":85,"words":310,"list":[
 {"id":"pzotzdwlht","ru":"{1} — модель марки {2} года.","at":"поле t","h":["r.n","r.y"],"n":2},
 {"id":"94ou0yxs42","ru":"В разработке — «{1}»: в истории вышла {2}{3} года. Проект уже оплачен, готовность — через {4} мес.","at":"addLog()","h":["x.name","x.m!=null?MONTHS[x.m].toLowerCase()+' ':''","x.y","mo"]},
 {"id":"pltt4t5ikc","ru":"· закрыто: {1}","at":"li","h":["esc(a[3])"]},
@@ -32,7 +32,7 @@
 {"id":"mxu2dx0bn2","ru":"Курбевуа","at":"поле bleriot"},
 {"id":"u8fvhk33xg","ru":"Сюрен","at":"поле bleriot"},
 {"id":"3krqsq4n12","ru":"Мольсем","at":"поле bugatti"},
-{"id":"uvnubtcqzy","ru":"Сеул","at":"поле chung","en":"Seoul"},
+{"id":"uvnubtcqzy","ru":"Сеул","at":"поле chung","n":2,"en":"Seoul"},
 {"id":"n4shjrzhq9","ru":"Париж (набережная Жавель)","at":"поле citroen"},
 {"id":"6kx62tbnat","ru":"Хаммондспорт","at":"поле curtiss","n":2},
 {"id":"mh7z0uvorn","ru":"Буффало","at":"поле curtiss","n":2},
@@ -46,7 +46,7 @@
 {"id":"kholu1egj3","ru":"Амстердам","at":"поле fokker","n":2,"en":"Amsterdam"},
 {"id":"7leha7wwti","ru":"Дирборн","at":"поле ford","n":2},
 {"id":"42f79yjh38","ru":"Спрингфилд","at":"поле hendee","n":2},
-{"id":"33cebe5tba","ru":"Кёльн","at":"поле horch","en":"Cologne"},
+{"id":"33cebe5tba","ru":"Кёльн","at":"поле horch","n":2,"en":"Cologne"},
 {"id":"9vv1pvbkzc","ru":"Райхенбах","at":"поле horch"},
 {"id":"0may8mg4eu","ru":"Цвиккау","at":"поле horch","n":2},
 {"id":"s61qwlz0nb","ru":"Прага","at":"поле janecek","en":"Prague"},
@@ -57,7 +57,6 @@
 {"id":"agq1ymq3hb","ru":"Милан (Портелло)","at":"поле merosi"},
 {"id":"o8dggz7j7t","ru":"Оксфорд (Коули)","at":"поле morris"},
 {"id":"9959n0ejg9","ru":"Лансинг","at":"поле olds","n":2},
-{"id":"xogh56m2mk","ru":"Рюссельсхайм","at":"поле opel","n":2},
 {"id":"a4t3165xbs","ru":"Уоррен","at":"поле packard"},
 {"id":"7980i5lw7h","ru":"Одинкур","at":"поле peugeot"},
 {"id":"iksh9rs1em","ru":"Болонья","at":"поле r_maserati","en":"Bologna"},

@@ -1,7 +1,8 @@
-{"file":"31zz2-forn81","units":9,"words":34,"list":[
+{"file":"31zz2-forn81","units":10,"words":39,"list":[
 {"id":"aqohtebwgd","ru":"цена {1}{2}","at":"текст","h":["dc>0?'+':'−'","money(Math.abs(Math.round(dc)))"]},
 {"id":"xo2e1d8085","ru":"проекту: оценка покупателя {1}{2} · себестоимость {3}{4}","at":"fn81Gain()","h":["Math.abs(p)<0.05?'та же':`<b class=\"${p>0?'good':'bad'}\">${p>0?'+':'−'}${Math.abs(p).toFixed(1).replace('.'…","Math.abs(dv)>=0.5?` · скорость ${dv>0?'+':'−'}${Math.round(Math.abs(dv))} км/ч`:''","Math.abs(G2.dC)<0.5?'та же':(G2.dC>0?'+':'−')+money(Math.abs(Math.round(G2.dC)))","G2.op?' · <span class=\"bad\">рама этот мотор не держит</span>':''"]},
 {"id":"lzbygnuq9v","ru":"· скорость {1}{2} км/ч","at":"fn81Gain()","h":["dv>0?'+':'−'","Math.round(Math.abs(dv))"]},
+{"id":"1p4v4h1g7t","ru":"· <1>рама этот мотор не держит</1>","at":"fn81Gain()","n":2},
 {"id":"xhccx9f4z0","ru":"· {1} · патент до {2}","at":"блок","h":["n.share?'фирма делится':'фирма не делится'","yEnd(n.until)"]},
 {"id":"77z8zdovva","ru":"против «{1}»: {2}","at":"абзац","h":["esc(x?x.name:'—')","fn81Diff(n,x,k,s)"]},
 {"id":"5c0ayr7lf7","ru":"Скопировать · {1}<1>риск суда: в 80 % — отчисления вдвое</1>","at":"кнопка","h":["money(cp)"]},

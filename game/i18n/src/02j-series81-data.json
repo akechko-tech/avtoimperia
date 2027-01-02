@@ -1,7 +1,7 @@
 {"file":"02j-series81-data","units":51,"words":207,"list":[
 {"id":"0b8bmd8ddi","ru":"wrc.tsv (Rallypedia, Википедия)","at":"поле src"},
 {"id":"4j7tm2bcly","ru":"Международный кубок производителей (ралли)","at":"поле n"},
-{"id":"6tatjgibin","ru":"Чемпионат США","at":"поле n"},
+{"id":"6tatjgibin","ru":"Чемпионат США","at":"поле n","n":2},
 {"id":"317glm2b42","ru":"Чемпионат AAA","at":"поле names"},
 {"id":"l0j9mxumwp","ru":"Чемпионат USAC","at":"поле names"},
 {"id":"lx0jfty657","ru":"champcar.tsv (Википедия)","at":"поле src"},

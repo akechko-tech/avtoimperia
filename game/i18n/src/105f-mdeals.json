@@ -15,7 +15,7 @@
 {"id":"jpmzir582w","ru":"Нельзя: {1}","at":"toast()","h":["b"]},
 {"id":"4zufkeqpyv","ru":"Купить «{1}»","at":"заголовок","h":["esc(M.nm)"],"n":2},
 {"id":"b77zd0xpnq","ru":"Мотомарка · {1}{2} · {3} {4} в год · доля {5}","at":"абзац","h":["esc(COUNTRIES[c].name)","H.city?' · '+esc(H.city):''","fmtN(Math.round(M.va))","word82(Math.round(M.va),'мотоциклов')","pct(M.sh,1)"]},
-{"id":"xwq9j62gt9","ru":"Что вы получите","at":"подпись"},
+{"id":"xwq9j62gt9","ru":"Что вы получите","at":"подпись","n":2},
 {"id":"2xwfrfwv6j","ru":"• Её цеха — места в вашем заводе: ещё ≈ {1} {2} в месяц","at":"абзац","h":["fmtN(Math.round(M.capU/Math.max(0.02,motoCx(s))))","word82(Math.round(M.capU/Math.max(0.02,motoCx(s))),'мотоциклов')"]},
 {"id":"jr0chkj2mt","ru":"• Часть её покупателей — несколько лет, если ваши мотоциклы не хуже","at":"openSheet()"},
 {"id":"2ok2tf0zlp","ru":"Цена (оценка {1} + {2}% владельцам{3})","at":"блок","h":["money(M.V)","Math.round(mdealPrem(M)*100)","M.sh>0.05?' — лидер рынка знает себе цену':''"]},

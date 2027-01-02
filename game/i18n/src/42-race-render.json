@@ -1,4 +1,4 @@
-{"file":"42-race-render","units":107,"words":488,"list":[
+{"file":"42-race-render","units":106,"words":487,"list":[
 {"id":"1u0a7qgysh","ru":"3D-графика недоступна — упрощённая картинка","at":"toast()"},
 {"id":"sqgwoxjy7l","ru":"ведите пальцем по рулю","at":"measureText()"},
 {"id":"qezvddbs91","ru":"Досчитать","at":"кнопка"},
@@ -21,7 +21,6 @@
 {"id":"65rxupy8nb","ru":"▲ {1} с","at":"gap","h":["sec(Math.max(0,gF-g))"]},
 {"id":"is3mubdtax","ru":"▼ {1} с","at":"gap","h":["sec(Math.max(0,g-gF))"]},
 {"id":"35fweexqps","ru":"+{1} с","at":"gap","h":["sec(g)"]},
-{"id":"x8pxuw2pzm","ru":"{1} · частник","at":"mq","h":["o.name"],"n":2},
 {"id":"s9mjm3vnax","ru":"СТРОЙ · ОБГОН ЗАПРЕЩЁН","at":"raceHUD()"},
 {"id":"ticerh33oh","ru":"К МАШИНАМ!","at":"raceHUD()"},
 {"id":"jgbdonfczc","ru":"ВНИМАНИЕ!","at":"raceHUD()"},
